@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr" data-jeu="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Madrid, piste A : Nuit de décembre</title>
+  <link rel="preload" href="../shared/fonts/bodoni-moda-normal-855ea6.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/bodoni-moda-italic-f6921f.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/jost-normal-0428ef.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/fonts/polices.css">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../shared/icones.js"></script>
+  <script src="../shared/data/sejour.js"></script>
+  <script src="../shared/data/cartes.js"></script>
+  <script src="../shared/kit.js"></script>
+</head>
+<body>
+  <div class="app">
+    <main>
+      <section class="ecran" data-ecran="aujourdhui" aria-label="Aujourd'hui"></section>
+      <section class="ecran" data-ecran="vol" aria-label="Réservations"></section>
+      <section class="ecran" data-ecran="lieu" aria-label="Explorer"></section>
+    </main>
+    <nav class="onglets" aria-label="Sections">
+      <a href="#" data-vers="aujourdhui"><i data-icone="aujourdhui"></i>Aujourd'hui</a>
+      <a href="#" data-vers="programme"><i data-icone="programme"></i>Programme</a>
+      <a href="#" data-vers="lieu"><i data-icone="explorer"></i>Explorer</a>
+      <a href="#" data-vers="vol"><i data-icone="resas"></i>Résas</a>
+      <a href="#" data-vers="conseils"><i data-icone="conseils"></i>Conseils</a>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

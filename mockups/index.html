@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Madrid, décembre 2026 : trois directions</title>
+  <style>
+    :root {
+      --f: system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      --fond: #18181a; --carte: #222225; --texte: #f2f2f4; --texte-2: #a3a3aa; --filet: rgb(255 255 255 / 0.1); --actif: #f2f2f4; --sur-actif: #18181a;
+      color-scheme: dark;
+    }
+    :root.clair { --fond: #e9e9ec; --carte: #f6f6f8; --texte: #17171a; --texte-2: #5d5d66; --filet: rgb(0 0 0 / 0.1); --actif: #17171a; --sur-actif: #fff; color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; }
+    body { background: var(--fond); color: var(--texte); font: 400 16px/1.45 var(--f); transition: background-color 300ms; }
+    .page { max-width: 1400px; margin: 0 auto; padding: 40px 28px 80px; }
+    header.tete { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; }
+    h1 { margin: 0; font: 700 34px/1.1 var(--f); letter-spacing: -0.03em; max-width: 18ch; }
+    .tete p { margin: 10px 0 0; color: var(--texte-2); max-width: 56ch; }
+    .reglages { display: flex; flex-wrap: wrap; gap: 12px; }
+    .choix { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--carte); box-shadow: inset 0 0 0 1px var(--filet); }
+    .choix button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: 600 14px/1 var(--f); color: var(--texte-2); background: none; cursor: pointer; transition: background-color 180ms, color 180ms; }
+    .choix button[aria-pressed='true'] { color: var(--sur-actif); background: var(--actif); }
+    .choix button:focus-visible, .rejouer:focus-visible, a:focus-visible { outline: 2px solid var(--texte); outline-offset: 2px; }
+    .pistes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+    .piste { min-width: 0; }
+    .piste h2 { margin: 0; font: 700 20px/1.2 var(--f); letter-spacing: -0.02em; }
+    .piste h2 span { color: var(--texte-2); font-weight: 500; }
+    .piste .intention { margin: 6px 0 0; color: var(--texte-2); font-size: 15px; min-height: 4.4em; }
+    .materiaux { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 12px 0 18px; font-size: 13px; color: var(--texte-2); }
+    .materiaux .nuancier { display: inline-flex; }
+    .materiaux .nuancier i { width: 18px; height: 18px; border-radius: 50%; margin-right: -5px; box-shadow: 0 0 0 2px var(--fond); }
+    .telephone { position: relative; width: 100%; aspect-ratio: 393 / 852; border-radius: calc(55px * var(--k, 1)); overflow: hidden; background: #000; box-shadow: 0 0 0 calc(10px * var(--k, 1)) #0c0c0d, 0 0 0 calc(11px * var(--k, 1)) #3a3a3e, 0 40px 80px -30px rgb(0 0 0 / 0.6); }
+    .telephone iframe { position: absolute; left: 0; top: 0; width: 393px; height: 852px; border: 0; transform-origin: 0 0; transform: scale(var(--k, 1)); }
+    .sous-tel { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; font-size: 13px; color: var(--texte-2); }
+    .rejouer, .ouvrir { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; font: 600 13px/1 var(--f); color: var(--texte); background: var(--carte); box-shadow: inset 0 0 0 1px var(--filet); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+    .notes { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--filet); color: var(--texte-2); font-size: 14px; max-width: 80ch; }
+    .notes p { margin: 0 0 8px; }
+    @media (max-width: 980px) {
+      .pistes { grid-template-columns: minmax(0, 420px); justify-content: center; }
+      .piste .intention { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="tete">
+      <div>
+        <h1>Madrid, décembre 2026 : trois directions</h1>
+        <p>Les mêmes trois écrans, avec les vraies données du séjour, dans trois partis pris différents. Touche les onglets dans chaque téléphone : tout est cliquable et animé.</p>
+      </div>
+      <div class="reglages">
+        <div class="choix" role="group" aria-label="Écran">
+          <button type="button" data-ecran="aujourdhui" aria-pressed="true">Aujourd'hui</button>
+          <button type="button" data-ecran="vol" aria-pressed="false">Vol</button>
+          <button type="button" data-ecran="lieu" aria-pressed="false">Lieu</button>
+        </div>
+        <div class="choix" role="group" aria-label="Mode">
+          <button type="button" data-theme="sombre" aria-pressed="true">Sombre</button>
+          <button type="button" data-theme="clair" aria-pressed="false">Clair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="pistes">
+      <section class="piste" data-dossier="a-nuit">
+        <h2>A <span>Nuit de décembre</span></h2>
+        <p class="intention">Madrid un soir d'hiver : velours bordeaux, or des illuminations, lacería des vieux carrelages. Une app qui s'ouvre comme un programme de théâtre.</p>
+        <div class="materiaux"><span class="nuancier"><i style="background:#150a0d"></i><i style="background:#321320"></i><i style="background:#d9b56e"></i><i style="background:#e07c52"></i><i style="background:#f5e9d6"></i></span><span>Bodoni Moda et Jost</span><span>icônes Phosphor fines</span></div>
+        <div class="telephone"><iframe title="Piste A" loading="lazy"></iframe></div>
+        <div class="sous-tel"><span>Signature : la guirlande s'allume</span><button class="rejouer" type="button">Rejouer</button></div>
+      </section>
+      <section class="piste" data-dossier="b-linea">
+        <h2>B <span>Línea</span></h2>
+        <p class="intention">Ta journée comme une ligne de métro madrilène : chaque jour prend la couleur d'une ligne, chaque étape est une station, tout est posé sur le vrai plan.</p>
+        <div class="materiaux"><span class="nuancier"><i style="background:#f2f3f6"></i><i style="background:#14161b"></i><i style="background:#e3368c"></i><i style="background:#2a9fd8"></i><i style="background:#e1261c"></i></span><span>SF Pro, comme iOS</span><span>icônes Lucide</span></div>
+        <div class="telephone"><iframe title="Piste B" loading="lazy"></iframe></div>
+        <div class="sous-tel"><span>Signature : la ligne se trace</span><button class="rejouer" type="button">Rejouer</button></div>
+      </section>
+      <section class="piste" data-dossier="c-cartel">
+        <h2>C <span>Cartel</span></h2>
+        <p class="intention">Madrid en affiche : un aplat de couleur franche par écran, des chiffres immenses lisibles d'un coup d'œil, comme un panneau de départs.</p>
+        <div class="materiaux"><span class="nuancier"><i style="background:#ef4b2c"></i><i style="background:#2443d0"></i><i style="background:#f5c125"></i><i style="background:#0a0a0a"></i><i style="background:#ffffff"></i></span><span>Archivo, de l'étroit au large</span><span>icônes Phosphor grasses</span></div>
+        <div class="telephone"><iframe title="Piste C" loading="lazy"></iframe></div>
+        <div class="sous-tel"><span>Signature : panneau à palettes</span><button class="rejouer" type="button">Rejouer</button></div>
+      </section>
+    </main>
+
+    <section class="notes">
+      <p>Instant simulé : jeudi 17 décembre 2026, 9 h 41 à Tel Aviv, le matin du départ. Météo : prévision Open-Meteo pour Madrid relevée le 8 décembre. Plan : OpenStreetMap. Côtes : Natural Earth.</p>
+      <p>Aucune référence de réservation dans ces pages : les lignes du Coffre sont masquées, comme elles le seront tant que tu ne les as pas saisies sur ton iPhone.</p>
+    </section>
+  </div>
+  <script>
+    const etat = { ecran: 'aujourdhui', theme: 'sombre' };
+    const pistes = [...document.querySelectorAll('.piste')];
+    function charger() {
+      document.documentElement.classList.toggle('clair', etat.theme === 'clair');
+      pistes.forEach((p) => {
+        p.querySelector('iframe').src = `${p.dataset.dossier}/?ecran=${etat.ecran}&theme=${etat.theme}&cadre=1`;
+      });
+    }
+    function ajuster() {
+      pistes.forEach((p) => {
+        const t = p.querySelector('.telephone');
+        t.style.setProperty('--k', String(t.clientWidth / 393));
+      });
+    }
+    document.querySelectorAll('.choix button').forEach((b) => b.addEventListener('click', () => {
+      const cle = b.dataset.ecran ? 'ecran' : 'theme';
+      etat[cle] = b.dataset[cle];
+      b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      charger();
+    }));
+    pistes.forEach((p) => p.querySelector('.rejouer').addEventListener('click', () => {
+      const f = p.querySelector('iframe');
+      f.src = f.src;
+    }));
+    addEventListener('resize', ajuster);
+    ajuster();
+    charger();
+  </script>
+</body>
+</html>

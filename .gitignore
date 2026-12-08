@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+dist/
+*.log
+.env*
+.brut/
+# Captures régénérables (pnpm captures) : on ne garde que les planches et la vidéo
+mockups/captures/*
+!mockups/captures/planche-*.png
+!mockups/captures/signatures.mp4

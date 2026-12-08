@@ -1,0 +1,18 @@
+{
+  "name": "madrid-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "maquettes": "node mockups/outils/servir.mjs",
+    "captures": "node mockups/outils/capturer.mjs"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "d3-geo": "^3.1.2",
+    "lucide-static": "^1.88.0",
+    "playwright": "1.62.1",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

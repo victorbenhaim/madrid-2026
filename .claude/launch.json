@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "madrid-maquettes",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["mockups/outils/servir.mjs", "5320"],
+      "port": 5320
+    }
+  ]
+}
