@@ -19,6 +19,9 @@ const VUES = {
   lieu: { route: '/explorer/bodega-de-la-ardosa', maintenant: '2026-12-17T21:40:00+01:00' },
   reservations: { route: '/reservations', maintenant: '2026-12-17T09:41:00+02:00' },
   conseils: { route: '/conseils', maintenant: '2026-12-08T19:30:00+02:00' },
+  'conseils-22': { route: '/conseils/depart22', maintenant: '2026-12-08T19:30:00+02:00' },
+  'conseils-phrases': { route: '/conseils/phrases', maintenant: '2026-12-08T19:30:00+02:00' },
+  'conseils-detaxe': { route: '/conseils/detaxe', maintenant: '2026-12-08T19:30:00+02:00' },
 };
 const vues = arg('vues', Object.keys(VUES).join(',')).split(',');
 const themes = arg('themes', 'sombre,clair').split(',');
