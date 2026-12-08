@@ -72,7 +72,7 @@ function habiller(carte: CarteML, conteneur: Element) {
   for (const [couche, props] of Object.entries(ORIGINE)) {
     for (const [prop, origine] of Object.entries(props)) {
       const val = PEINTURE[t][couche]?.[prop] ?? origine;
-      if (val !== undefined) carte.setPaintProperty(couche, prop as Prop, val);
+      if (val !== undefined && val !== null) carte.setPaintProperty(couche, prop as Prop, val as Parameters<CarteML['setPaintProperty']>[2]);
     }
   }
   const fonce = couleur('--ligne-fonce', conteneur);
