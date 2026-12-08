@@ -8,3 +8,5 @@ dist/
 mockups/captures/*
 !mockups/captures/planche-*.png
 !mockups/captures/signatures.mp4
+.recherche/
+captures/

@@ -54,7 +54,7 @@ function rendreVol() {
       <div><span class="lib">${c.libelle}</span><span class="masque" aria-label="masqué">••••••</span></div>
       <button class="copier" type="button" data-copier="Copier" aria-label="Copier ${c.libelle}">${ic('copier', 'ic-copie')}${ic('coche', 'ic-coche')}<span class="etat">Copier</span></button></li>`).join('');
   document.querySelector('[data-ecran="vol"]').innerHTML = `
-    <header class="entete revele"><h1 class="grand-titre">Résas</h1></header>
+    <header class="entete revele"><h1 class="grand-titre">Réservations</h1></header>
     <div class="segments revele" role="tablist" aria-label="Réservations">
       <button type="button" role="tab" aria-selected="true">Vol aller</button>
       <button type="button" role="tab" aria-selected="false">Vol retour</button>

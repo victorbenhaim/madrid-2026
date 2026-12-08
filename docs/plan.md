@@ -12,7 +12,7 @@ Cinq onglets en bas, toujours visibles (rien de rangé derrière un menu) :
 | Aujourd'hui | `/` | Avant le départ : compte à rebours et liste « avant de partir ». Pendant le séjour : « Jour X sur 6 », prochaine station, météo du jour, rappel contextuel, ligne du jour. |
 | Programme | `/programme/:jour` | Onglets J1 à J6 (un par couleur de ligne) ; étapes en stations avec horaire, trajet et lien Google Maps ; on coche, on réordonne au doigt. Les événements du jour y sont rappelés. |
 | Explorer | `/explorer`, `/explorer/:lieu` | Plan interactif et listes filtrables (restaurants, tapas, cafés et brunch, bars, LGBTQ+, soirées, shopping, visites). Un segment « Agenda » donne les événements par date. La fiche d'un lieu est une feuille qu'on tire sur le plan. |
-| Résas | `/resas` | Billets aller et retour, hôtel (modifiable dans l'app), avantages de la carte. Le Coffre est en bas de l'écran et dans chaque billet (bouton copier). |
+| Réservations | `/reservations` | Billets aller et retour, hôtel (modifiable dans l'app), avantages de la carte. Le Coffre est en bas de l'écran et dans chaque billet (bouton copier). |
 | Conseils | `/conseils` | Transports, rythme espagnol, détaxe, pourboires, sécurité, urgences, 30 phrases avec prononciation, checklists valise et « avant le départ ». |
 
 ## 2. Modèle de données (`src/data/*.ts`, typé)
@@ -79,7 +79,7 @@ titre 2 22/28 ; titre 3 20/25 ; corps 17/22 ; légende 15/20 ; note 13/18 ; ongl
 
 1. Socle : projet Vite, jetons, typographie, barre d'onglets, navigation, stockage local. Captures.
 2. Aujourd'hui.
-3. Résas et Coffre.
+3. Réservations et Coffre.
 4. Programme J1 à J6 (horaires des musées vérifiés jour par jour, réveil et trajet du 22 calculés).
 5. Explorer : plan, listes, fiches, puis l'Agenda.
 6. Conseils.

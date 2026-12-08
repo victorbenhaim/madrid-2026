@@ -1,0 +1,111 @@
+// La coque de l'app : les cinq écrans restent montés (le plan d'Explorer ne se recharge pas, chaque écran
+// garde sa position de défilement), un seul est visible. La barre d'onglets reste en bas, toujours.
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { motion, useReducedMotion } from 'motion/react';
+import { Sunrise, Route, Compass, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
+import { ContexteEntree } from './Revele';
+import { BarreEtat } from './BarreEtat';
+import { useMaintenant } from '../lib/maintenant';
+import { phase } from '../lib/temps';
+import { Aujourdhui } from '../ecrans/Aujourdhui';
+import { Programme } from '../ecrans/Programme';
+import { Explorer } from '../ecrans/Explorer';
+import { Reservations } from '../ecrans/Reservations';
+import { Conseils } from '../ecrans/Conseils';
+
+export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'reservations' | 'conseils';
+
+const ONGLETS: { id: Onglet; racine: string; nom: string; Icone: LucideIcon; Ecran: ComponentType<{ actif: boolean }> }[] = [
+  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: Aujourdhui },
+  { id: 'programme', racine: '/programme', nom: 'Programme', Icone: Route, Ecran: Programme },
+  { id: 'explorer', racine: '/explorer', nom: 'Explorer', Icone: Compass, Ecran: Explorer },
+  { id: 'reservations', racine: '/reservations', nom: 'Réservations', Icone: Ticket, Ecran: Reservations },
+  { id: 'conseils', racine: '/conseils', nom: 'Conseils', Icone: Lightbulb, Ecran: Conseils },
+];
+
+export function ongletDe(chemin: string): Onglet {
+  const premier = chemin.split('/')[1] ?? '';
+  return (ONGLETS.find((o) => o.racine === `/${premier}`)?.id ?? 'aujourdhui');
+}
+
+export function Coque() {
+  const { pathname } = useLocation();
+  const naviguer = useNavigate();
+  const actif = ongletDe(pathname);
+  const reduit = useReducedMotion();
+  const maintenant = useMaintenant();
+  const p = phase(maintenant);
+  // La couleur du jour en cours habille toute l'app (le Programme la change pour le jour affiché).
+  const jourCouleur = p.nom === 'pendant' ? p.jour : p.nom === 'avant' ? 1 : 6;
+  // Dernière adresse vue dans chaque onglet : y revenir retrouve l'écran tel qu'on l'a laissé.
+  const dernieres = useRef<Record<Onglet, string>>({ aujourdhui: '/', programme: '/programme', explorer: '/explorer', reservations: '/reservations', conseils: '/conseils' });
+  const [ouverts, setOuverts] = useState<Set<Onglet>>(() => new Set([actif]));
+  const sections = useRef<Partial<Record<Onglet, HTMLElement | null>>>({});
+
+  useEffect(() => {
+    dernieres.current[actif] = pathname;
+    setOuverts((s) => (s.has(actif) ? s : new Set(s).add(actif)));
+  }, [actif, pathname]);
+
+  const toucher = (o: (typeof ONGLETS)[number]) => {
+    if (o.id === actif) {
+      // Toucher l'onglet déjà ouvert : retour à sa racine, en haut.
+      sections.current[o.id]?.scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' });
+      if (pathname !== o.racine) naviguer(o.racine);
+      return;
+    }
+    naviguer(dernieres.current[o.id]);
+  };
+
+  return (
+    <div className="relative h-dvh overflow-hidden isolate bg-fond" data-jour={jourCouleur}>
+      <BarreEtat />
+      {ONGLETS.map(({ id, nom, Ecran }) => {
+        const visible = id === actif;
+        // Un écran jamais ouvert n'est pas monté ; un écran ouvert reste monté et caché.
+        if (!ouverts.has(id) && !visible) return null;
+        return (
+          <motion.section
+            key={id}
+            ref={(el) => { sections.current[id] = el; }}
+            aria-label={nom}
+            aria-hidden={!visible}
+            inert={!visible}
+            className="absolute inset-0 overflow-y-auto overflow-x-clip overscroll-contain [scrollbar-width:none]"
+            style={{ paddingTop: 'var(--haut)', paddingBottom: 'calc(var(--onglets) + var(--bas) + 24px)', visibility: visible ? 'visible' : 'hidden' }}
+            initial={false}
+            animate={{ opacity: visible ? 1 : 0 }}
+            transition={{ duration: visible ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <ContexteEntree.Provider value={{ jouer: true }}>
+              <Ecran actif={visible} />
+            </ContexteEntree.Provider>
+          </motion.section>
+        );
+      })}
+
+      <nav
+        aria-label="Sections"
+        className="absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
+        style={{ paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
+      >
+        {ONGLETS.map((o) => {
+          const est = o.id === actif;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => toucher(o)}
+              aria-current={est ? 'page' : undefined}
+              className={`flex min-h-[50px] flex-col items-center justify-center gap-[3px] text-[10px] font-medium leading-[1.1] tracking-normal transition-transform duration-150 active:scale-[0.94] ${est ? 'text-ligne-texte' : 'text-encre-3'}`}
+            >
+              <o.Icone aria-hidden size={25} strokeWidth={est ? 2.2 : 1.8} />
+              {o.nom}
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}

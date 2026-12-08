@@ -1,0 +1,130 @@
+// Modèle de données de l'app. Une donnée introuvable reste vide (null) avec le statut « a-confirmer » :
+// on n'invente jamais un lieu, un prix, un horaire ou une adresse.
+
+export type Statut = 'verifie' | 'a-confirmer';
+
+export interface Source {
+  nom: string;
+  url: string;
+  /** Date de vérification, AAAA-MM-JJ. */
+  consulte: string;
+}
+
+export type Categorie = 'restaurant' | 'tapas' | 'cafe' | 'bar' | 'lgbt' | 'soiree' | 'shopping' | 'visite';
+
+export type CleJour = 'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim';
+
+/** Plages « HH:MM-HH:MM » séparées par des virgules, « fermé », ou null si inconnu. */
+export type Horaires = Record<CleJour, string | null>;
+
+export interface Lieu {
+  id: string;
+  nom: string;
+  categories: Categorie[];
+  quartier: string;
+  adresse: string;
+  lat: number;
+  lon: number;
+  pourquoi: string;
+  aFaire: string[];
+  horaires: Horaires | null;
+  horairesNote: string | null;
+  bonHoraire: string | null;
+  prix: string | null;
+  site: string | null;
+  sources: Source[];
+  statut: Statut;
+  aConfirmer: string[];
+  pertinence: number;
+}
+
+export interface Evenement {
+  id: string;
+  titre: string;
+  /** Un jour (AAAA-MM-JJ) ou une période. */
+  date: string | null;
+  du?: string | null;
+  au?: string | null;
+  heure: string | null;
+  lieu: string;
+  adresse: string | null;
+  lat: number | null;
+  lon: number | null;
+  prixAPartirDe: string | null;
+  billetterie: string | null;
+  description: string;
+  sources: Source[];
+  statut: Statut;
+  aConfirmer: string[];
+  pertinence: number;
+}
+
+/** Comment on rejoint l'étape suivante : le trait de la ligne en dépend. */
+export type Mode = 'ligne' | 'vol' | 'pied' | null;
+
+export interface Etape {
+  id: string;
+  /** « HH:MM », heure locale du lieu de l'étape. */
+  heure: string;
+  titre: string;
+  detail?: string;
+  lieuId?: string;
+  evenementId?: string;
+  /** Lien Google Maps (ou billetterie) pour y aller. */
+  lien?: string;
+  vers: Mode;
+  /** Étape facultative (concert en option). */
+  option?: boolean;
+  /** Fuseau de l'heure affichée quand ce n'est pas Madrid. */
+  fuseau?: 'Asia/Jerusalem';
+}
+
+export interface Jour {
+  numero: 1 | 2 | 3 | 4 | 5 | 6;
+  /** AAAA-MM-JJ */
+  date: string;
+  titre: string;
+  /** Ligne de métro dont le jour prend la couleur. */
+  ligne: string;
+  etapes: Etape[];
+  /** Entre deux étapes : changement de fuseau (« À Madrid, une heure de moins »). */
+  changementFuseauApres?: string;
+}
+
+export interface Vol {
+  id: 'aller' | 'retour';
+  sens: string;
+  numero: string;
+  compagnie: string;
+  depart: { code: string; ville: string; aeroport: string; terminal: string | null; iso: string; fuseau: string };
+  arrivee: { code: string; ville: string; aeroport: string; terminal: string | null; iso: string; fuseau: string };
+  direct: boolean;
+  tarif: string;
+  formule: string;
+  bagages: { soute: string; cabine: string };
+  /** Ouverture de l'enregistrement en ligne (48 h avant). */
+  enregistrement: string;
+  sources: Source[];
+}
+
+export interface Hotel {
+  statut: 'a-reserver' | 'reserve';
+  nom: string;
+  adresse: string;
+  lat: number;
+  lon: number;
+  nuits: number;
+  petitDejeuner: boolean;
+  arrivee: string;
+  depart: string;
+  bagagerie: string;
+  site: string | null;
+}
+
+export interface Avantage {
+  id: string;
+  titre: string;
+  detail: string;
+  action?: { libelle: string; url: string };
+  aFaireAvantDepart: boolean;
+}

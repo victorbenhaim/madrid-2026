@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/* ===== Jetons « Línea » (plan, section 3). Le thème suit l'iPhone ; data-theme le force (captures). ===== */
+:root {
+  --marge: 20px;
+  --haut: env(safe-area-inset-top, 0px);
+  --bas: env(safe-area-inset-bottom, 0px);
+  --onglets: 56px;
+  --ressort: cubic-bezier(0.16, 1, 0.3, 1);
+  --sortie: cubic-bezier(0.4, 0, 1, 1);
+  color-scheme: light;
+  --fond: #f2f3f6;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --encre: #14161b;
+  --encre-2: #565c69;
+  --encre-3: #686e7b;
+  --filet: rgb(20 22 27 / 0.08);
+  --filet-fort: rgb(20 22 27 / 0.14);
+  --gris-ui: rgb(120 128 145 / 0.14);
+  --barre: #f7f7f9;
+  --ombre: 0 0 0 1px rgb(20 22 27 / 0.05), 0 1px 2px -1px rgb(20 22 27 / 0.08), 0 10px 30px -12px rgb(20 22 27 / 0.18);
+  --ombre-haute: 0 0 0 1px rgb(20 22 27 / 0.05), 0 18px 50px -18px rgb(20 22 27 / 0.35);
+  --ok: #1b7f45;
+  --attention: #9a5b00;
+  --terres: #e4e7ec;
+  /* Lignes des jours : trait vif, fond de bouton (texte blanc AA), texte (AA sur fond et surface). */
+  --j1: #e3368c; --j1-fonce: #c3186c; --j1-texte: #b8166a;
+  --j2: #2a9fd8; --j2-fonce: #217ca8; --j2-texte: #1f749e;
+  --j3: #e1261c; --j3-fonce: #c8211a; --j3-texte: #c8211a;
+  --j4: #7fb52a; --j4-fonce: #597f1d; --j4-texte: #54771c;
+  --j5: #9b6a33; --j5-fonce: #8a5d2c; --j5-texte: #8a5d2c;
+}
+:root[data-theme='sombre'] {
+  color-scheme: dark;
+  --fond: #0a0e14;
+  --surface: #141922;
+  --surface-2: #1b212c;
+  --encre: #f1f3f7;
+  --encre-2: #a7aebb;
+  --encre-3: #9098a7;
+  --filet: rgb(255 255 255 / 0.08);
+  --filet-fort: rgb(255 255 255 / 0.14);
+  --gris-ui: rgb(120 128 145 / 0.2);
+  --barre: #10151d;
+  --ombre: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  --ombre-haute: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 60px -20px rgb(0 0 0 / 0.9);
+  --ok: #4cc27f;
+  --attention: #f0a93b;
+  --terres: #252e3c;
+  --j1: #ff4fa3; --j1-fonce: #d81f7b; --j1-texte: #ff7cba;
+  --j2: #45b6f0; --j2-fonce: #2f7ca3; --j2-texte: #45b6f0;
+  --j3: #ff4a3d; --j3-fonce: #d43d33; --j3-texte: #ff6b60;
+  --j4: #93cc3d; --j4-fonce: #5b7e26; --j4-texte: #93cc3d;
+  --j5: #c48a4a; --j5-fonce: #996c3a; --j5-texte: #c9925a;
+}
+
+/* La couleur vive de l'écran : celle du jour affiché (une seule par écran). */
+[data-jour='1'], [data-jour='6'] { --ligne: var(--j1); --ligne-fonce: var(--j1-fonce); --ligne-texte: var(--j1-texte); }
+[data-jour='2'] { --ligne: var(--j2); --ligne-fonce: var(--j2-fonce); --ligne-texte: var(--j2-texte); }
+[data-jour='3'] { --ligne: var(--j3); --ligne-fonce: var(--j3-fonce); --ligne-texte: var(--j3-texte); }
+[data-jour='4'] { --ligne: var(--j4); --ligne-fonce: var(--j4-fonce); --ligne-texte: var(--j4-texte); }
+[data-jour='5'] { --ligne: var(--j5); --ligne-fonce: var(--j5-fonce); --ligne-texte: var(--j5-texte); }
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-encre: var(--encre);
+  --color-encre-2: var(--encre-2);
+  --color-encre-3: var(--encre-3);
+  --color-filet: var(--filet);
+  --color-ligne: var(--ligne);
+  --color-ligne-fonce: var(--ligne-fonce);
+  --color-ligne-texte: var(--ligne-texte);
+  --color-ok: var(--ok);
+  --color-attention: var(--attention);
+  --radius-segment: 8px;
+  --radius-bouton: 12px;
+  --radius-grand-bouton: 14px;
+  --radius-liste: 16px;
+  --radius-carte: 18px;
+  --radius-billet: 24px;
+  --shadow-carte: var(--ombre);
+  --shadow-haute: var(--ombre-haute);
+  /* Échelle typographique d'iOS (taille / interligne). */
+  --text-grand-titre: 34px;
+  --text-grand-titre--line-height: 41px;
+  --text-titre-1: 28px;
+  --text-titre-1--line-height: 34px;
+  --text-titre-2: 22px;
+  --text-titre-2--line-height: 28px;
+  --text-titre-3: 20px;
+  --text-titre-3--line-height: 25px;
+  --text-corps: 17px;
+  --text-corps--line-height: 22px;
+  --text-legende: 15px;
+  --text-legende--line-height: 20px;
+  --text-note: 13px;
+  --text-note--line-height: 18px;
+  --text-mini: 12px;
+  --text-mini--line-height: 16px;
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--fond); }
+  body {
+    margin: 0; min-height: 100dvh; background: var(--fond); color: var(--encre);
+    font: 400 17px/1.35 var(--font-sans); letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid var(--ligne, var(--j1)); outline-offset: 2px; border-radius: 10px; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+}
+
+/* Mode capture (outils/capturer.mjs) : un iPhone 15 Pro simulé, zones de sécurité comprises. */
+html.cadre { --haut: 59px; --bas: 34px; }
+
+/* La ligne du jour : chaque étape est une station, le trait dit comment on va à la suivante. */
+@layer components {
+  .rail { position: relative; }
+  .rail::before, .rail::after { content: ''; position: absolute; left: 50%; width: 6px; margin-left: -3px; }
+  .rail::before { top: 0; height: 22px; }
+  .rail::after { top: 22px; bottom: 0; }
+  .avant-ligne .rail::before, .apres-ligne .rail::after { background: var(--ligne); }
+  .avant-vol .rail::before, .apres-vol .rail::after {
+    width: 4px; margin-left: -2px; background: repeating-linear-gradient(180deg, var(--ligne) 0 7px, transparent 7px 12px);
+  }
+  .avant-pied .rail::before, .apres-pied .rail::after {
+    background: radial-gradient(circle at 50% 3px, var(--ligne) 2.6px, transparent 3px) 0 0 / 6px 9px repeat-y;
+  }
+  .station-point {
+    position: absolute; z-index: 1; left: 50%; top: 22px; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 4px var(--ligne);
+  }
+  .station-faite .station-point { background: var(--ligne); }
+  .station-suivante .station-point {
+    width: 26px; height: 26px; margin: -13px 0 0 -13px;
+    box-shadow: inset 0 0 0 6px var(--ligne), 0 0 0 5px color-mix(in srgb, var(--ligne) 18%, transparent);
+  }
+}

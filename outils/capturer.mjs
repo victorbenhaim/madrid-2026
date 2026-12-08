@@ -1,0 +1,61 @@
+// Photographie l'app au format iPhone 15 Pro (393 × 852), en sombre et en clair, dans le moteur de Safari,
+// et relève ce qui déborde, les zones tactiles trop petites et les erreurs de la console.
+// node outils/capturer.mjs [--vues aujourdhui,reservations] [--plein] [--moteur chromium]
+import { webkit, chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+const arg = (nom, defaut) => { const i = process.argv.indexOf(`--${nom}`); return i > -1 ? process.argv[i + 1] : defaut; };
+const BASE = arg('base', 'http://localhost:5321/madrid-2026/');
+const MOTEUR = arg('moteur', 'webkit');
+const PLEIN = process.argv.includes('--plein');
+// Instants simulés : avant le départ (aujourd'hui), le matin du départ, et un jour à Madrid.
+const VUES = {
+  'aujourdhui-avant': { route: '/', maintenant: '2026-12-08T19:30:00+02:00' },
+  aujourdhui: { route: '/', maintenant: '2026-12-17T09:41:00+02:00' },
+  'aujourdhui-j2': { route: '/', maintenant: '2026-12-18T11:20:00+01:00' },
+  programme: { route: '/programme/2', maintenant: '2026-12-18T11:20:00+01:00' },
+  explorer: { route: '/explorer', maintenant: '2026-12-18T11:20:00+01:00' },
+  lieu: { route: '/explorer/bodega-de-la-ardosa', maintenant: '2026-12-17T21:40:00+01:00' },
+  reservations: { route: '/reservations', maintenant: '2026-12-17T09:41:00+02:00' },
+  conseils: { route: '/conseils', maintenant: '2026-12-08T19:30:00+02:00' },
+};
+const vues = arg('vues', Object.keys(VUES).join(',')).split(',');
+const themes = arg('themes', 'sombre,clair').split(',');
+const DOSSIER = path.resolve(import.meta.dirname, '../captures', PLEIN ? 'plein' : '', MOTEUR === 'webkit' ? '' : MOTEUR);
+await mkdir(DOSSIER, { recursive: true });
+
+const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch();
+const ctx = await nav.newContext({ viewport: { width: 393, height: PLEIN ? 1700 : 852 }, deviceScaleFactor: 2, isMobile: MOTEUR === 'webkit', hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
+for (const v of vues) {
+  const { route, maintenant } = VUES[v];
+  for (const t of themes) {
+    const page = await ctx.newPage();
+    const erreurs = [];
+    page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+    page.on('pageerror', (e) => erreurs.push(e.message));
+    await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}#${route}`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(700);
+    const mesure = await page.evaluate(() => {
+      const ecran = document.querySelector('section[aria-hidden="false"]');
+      const L = innerWidth;
+      const dehors = [...(ecran?.querySelectorAll('*') ?? [])].filter((el) => {
+        if (el.closest('svg') && el.tagName !== 'svg') return false;
+        if (el.closest('.maplibregl-map')) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && (r.right > L + 0.5 || r.left < -0.5) && getComputedStyle(el).visibility !== 'hidden';
+      }).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 3).join('.')}`);
+      const petits = [...document.querySelectorAll('section[aria-hidden="false"] a, section[aria-hidden="false"] button, nav button')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44);
+      }).map((el) => `${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24)} ${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)}`);
+      return { defile: document.scrollingElement.scrollWidth > L || (ecran ? ecran.scrollWidth > ecran.clientWidth : false), dehors: dehors.slice(0, 6), petits: petits.slice(0, 6), hauteur: ecran?.scrollHeight ?? 0 };
+    });
+    await page.screenshot({ path: path.join(DOSSIER, `${v}-${t}.png`) });
+    const soucis = [mesure.defile && 'DÉFILEMENT HORIZONTAL', mesure.dehors.length && `dehors: ${mesure.dehors.join(' | ')}`, mesure.petits.length && `petits: ${mesure.petits.join(' | ')}`, erreurs.length && `console: ${erreurs.slice(0, 3).join(' | ')}`].filter(Boolean);
+    console.log(`${`${v}-${t}`.padEnd(26)} h=${mesure.hauteur} ${soucis.length ? soucis.join(' ; ') : 'ok'}`);
+    await page.close();
+  }
+}
+await nav.close();
