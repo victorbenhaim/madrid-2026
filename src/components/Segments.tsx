@@ -1,0 +1,29 @@
+// Contrôle segmenté façon iOS : la pastille glisse d'un choix à l'autre (ressort sans rebond).
+import { motion } from 'motion/react';
+import { useId } from 'react';
+
+export function Segments<T extends string>({ choix, valeur, onChange, libelle }: {
+  choix: { id: T; nom: string }[];
+  valeur: T;
+  onChange: (v: T) => void;
+  libelle: string;
+}) {
+  const id = useId();
+  return (
+    <div role="tablist" aria-label={libelle} className="grid rounded-[11px] bg-[var(--gris-ui)] p-[3px]" style={{ gridTemplateColumns: `repeat(${choix.length}, minmax(0, 1fr))` }}>
+      {choix.map((c) => {
+        const actif = c.id === valeur;
+        return (
+          <button key={c.id} type="button" role="tab" aria-selected={actif} onClick={() => onChange(c.id)}
+            className={`relative min-h-11 rounded-segment text-[14px] font-semibold transition-colors duration-200 ${actif ? 'text-encre' : 'text-encre-2'}`}>
+            {actif ? (
+              <motion.span layoutId={`pastille-${id}`} className="absolute inset-0 rounded-segment bg-surface shadow-[0_1px_3px_rgb(0_0_0/0.12),0_0_0_0.5px_rgb(0_0_0/0.04)]"
+                transition={{ type: 'spring', bounce: 0, duration: 0.35 }} />
+            ) : null}
+            <span className="relative">{c.nom}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

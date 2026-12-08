@@ -1,6 +1,80 @@
-// Écran « Réservations » : construit à son tour, après le socle (plan, section 5).
+// Écran « Réservations » : un billet ou l'hôtel à la fois (contrôle segmenté), les avantages de la carte,
+// et le Coffre en bas, toujours visible.
+import { useState } from 'react';
+import { Lock, ShieldCheck, PlaneTakeoff, BadgePercent, Check } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
+import { Revele } from '../components/Revele';
+import { Segments } from '../components/Segments';
+import { Billet } from '../components/Billet';
+import { CarteHotel } from '../components/Hotel';
+import { LigneCoffre } from '../components/Coffre';
+import { useMaintenant } from '../lib/maintenant';
+import { useStockage } from '../lib/stockage';
+import { VOLS, AVANTAGES } from '../data/sejour';
+
+type Vue = 'aller' | 'retour' | 'hotel' | 'avantages';
+const ICONES = { assurance: ShieldCheck, 'ben-gurion': PlaneTakeoff, change: BadgePercent } as const;
+const CASE_AVANTAGE: Record<string, string> = { assurance: 'avant-assurance', 'ben-gurion': 'avant-ben-gurion' };
 
 export function Reservations(_: { actif: boolean }) {
-  return <EnTete titre="Réservations" sous="En construction" />;
+  const maintenant = useMaintenant();
+  const [aller, retour] = VOLS;
+  // Par défaut, le prochain vol : l'aller jusqu'à l'atterrissage à Madrid, puis le retour.
+  const [vue, setVue] = useState<Vue>(() => (aller && maintenant < new Date(aller.arrivee.iso) ? 'aller' : 'retour'));
+  const [coches, setCoches] = useStockage<string[]>('coches', []);
+  const basculer = (id: string) => setCoches((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+
+  return (
+    <div>
+      <EnTete titre="Réservations" />
+      <Revele i={1} className="mx-[var(--marge)] mt-4">
+        <Segments<Vue> libelle="Réservations" valeur={vue} onChange={setVue}
+          choix={[{ id: 'aller', nom: 'Aller' }, { id: 'retour', nom: 'Retour' }, { id: 'hotel', nom: 'Hôtel' }, { id: 'avantages', nom: 'Avantages' }]} />
+      </Revele>
+      <Revele i={2} className="mx-[var(--marge)] mt-4">
+        {vue === 'aller' && aller ? <Billet vol={aller} maintenant={maintenant} /> : null}
+        {vue === 'retour' && retour ? <Billet vol={retour} maintenant={maintenant} /> : null}
+        {vue === 'hotel' ? <CarteHotel /> : null}
+        {vue === 'avantages' ? (
+          <ul className="space-y-3">
+            {AVANTAGES.map((a) => {
+              const Icone = ICONES[a.id as keyof typeof ICONES] ?? BadgePercent;
+              const cle = CASE_AVANTAGE[a.id];
+              const fait = cle ? coches.includes(cle) : false;
+              return (
+                <li key={a.id} className="rounded-carte bg-surface p-4 shadow-carte">
+                  <div className="flex gap-3">
+                    <Icone aria-hidden size={24} strokeWidth={1.85} className="mt-0.5 shrink-0 text-ligne-texte" />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-corps font-semibold">{a.titre}</h3>
+                      <p className="mt-0.5 text-legende text-encre-2">{a.detail}</p>
+                    </div>
+                  </div>
+                  {cle || a.action ? (
+                    <div className="mt-3 flex gap-2">
+                      {a.action ? <a href={a.action.url} target="_blank" rel="noopener" className="flex min-h-11 flex-1 items-center justify-center rounded-bouton bg-ligne-fonce text-legende font-semibold text-white">{a.action.libelle}</a> : null}
+                      {cle ? (
+                        <button type="button" onClick={() => basculer(cle)} aria-pressed={fait}
+                          className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-bouton text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] ${fait ? 'bg-surface-2 text-ok' : 'bg-surface-2'}`}>
+                          {fait ? <><Check aria-hidden size={18} strokeWidth={2.4} /> C’est fait</> : 'Marquer comme fait'}
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+      </Revele>
+
+      <Revele i={3} as="section" className="mx-[var(--marge)] mt-7">
+        <h2 className="mb-2 ml-1 flex items-center gap-1.5 text-note font-semibold text-encre-2"><Lock aria-hidden size={15} strokeWidth={2} /> Coffre</h2>
+        <div className="overflow-hidden rounded-liste bg-surface shadow-carte">
+          <LigneCoffre cle="flyall" /><LigneCoffre cle="pnr" /><LigneCoffre cle="billet" /><LigneCoffre cle="hotel" />
+        </div>
+        <p className="mx-1 mt-2 text-note text-encre-2">Tu les saisis une fois. Elles restent sur cet iPhone, jamais en ligne.</p>
+      </Revele>
+    </div>
+  );
 }

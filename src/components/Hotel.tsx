@@ -1,0 +1,100 @@
+// L'hôtel : « à réserver » tant que Victor ne l'a pas saisi ; tout se modifie ici et reste sur l'iPhone.
+// Une nouvelle adresse est placée sur le plan (OpenStreetMap) pour recalculer les distances à pied.
+import { useEffect, useState } from 'react';
+import { Navigation, Pencil, Coffee, Luggage, Moon } from 'lucide-react';
+import type { Hotel as H } from '../data/types';
+import { HOTEL_PAR_DEFAUT } from '../data/sejour';
+import { useStockage } from '../lib/stockage';
+import { Feuille } from './Feuille';
+import { Segments } from './Segments';
+import { LigneCoffre } from './Coffre';
+
+export function useHotel() {
+  return useStockage<H>('hotel', HOTEL_PAR_DEFAUT);
+}
+
+async function placer(adresse: string): Promise<{ lat: number; lon: number } | null> {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=es&q=${encodeURIComponent(adresse)}`);
+    const d = await r.json();
+    return d[0] ? { lat: Number(d[0].lat), lon: Number(d[0].lon) } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function CarteHotel() {
+  const [hotel, setHotel] = useHotel();
+  const [edition, setEdition] = useState(false);
+  const reserve = hotel.statut === 'reserve';
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.nom}, ${hotel.adresse}`)}`;
+  return (
+    <article className="overflow-hidden rounded-billet bg-surface shadow-carte">
+      <div className="px-5 pt-5">
+        <span className={`inline-flex rounded-full px-2.5 py-1 text-note font-semibold ${reserve ? 'bg-[color-mix(in_srgb,var(--ok)_14%,transparent)] text-ok' : 'bg-[color-mix(in_srgb,var(--attention)_14%,transparent)] text-attention'}`}>
+          {reserve ? 'Réservé' : 'À réserver'}
+        </span>
+        <h2 className="mt-2.5 text-titre-1 font-bold tracking-[-0.03em]">{hotel.nom}</h2>
+        <p className="mt-0.5 text-legende text-encre-2">{hotel.adresse}</p>
+        <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] bg-[var(--filet)] text-legende">
+          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Arrivée</dt><dd className="font-semibold">Jeudi 17, {hotel.arrivee}</dd></div>
+          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Départ</dt><dd className="font-semibold">Mardi 22, {hotel.depart}</dd></div>
+        </dl>
+        <ul className="mt-4 space-y-2.5 text-legende">
+          <li className="flex items-center gap-2.5"><Moon aria-hidden size={19} className="text-encre-2" /> {hotel.nuits} nuits</li>
+          {hotel.petitDejeuner ? <li className="flex items-center gap-2.5"><Coffee aria-hidden size={19} className="text-encre-2" /> Petit-déjeuner inclus</li> : null}
+          <li className="flex items-center gap-2.5"><Luggage aria-hidden size={19} className="text-encre-2" /> {hotel.bagagerie}</li>
+        </ul>
+        <div className="mt-5 grid grid-cols-2 gap-2 pb-4">
+          <a href={maps} target="_blank" rel="noopener" className="flex min-h-[50px] items-center justify-center gap-2 rounded-bouton bg-ligne-fonce text-legende font-semibold text-white active:scale-[0.97]"><Navigation aria-hidden size={18} /> Itinéraire</a>
+          <button type="button" onClick={() => setEdition(true)} className="flex min-h-[50px] items-center justify-center gap-2 rounded-bouton bg-surface-2 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]"><Pencil aria-hidden size={17} /> Modifier</button>
+        </div>
+      </div>
+      <div className="mx-1 mb-1 rounded-b-[20px] bg-surface-2"><LigneCoffre cle="hotel" sansBordure /></div>
+      <EditionHotel ouverte={edition} onFermer={() => setEdition(false)} hotel={hotel} onEnregistrer={setHotel} />
+    </article>
+  );
+}
+
+function EditionHotel({ ouverte, onFermer, hotel, onEnregistrer }: { ouverte: boolean; onFermer: () => void; hotel: H; onEnregistrer: (h: H) => void }) {
+  const [b, setB] = useState(hotel);
+  const [attente, setAttente] = useState(false);
+  const [message, setMessage] = useState('');
+  useEffect(() => { if (ouverte) { setB(hotel); setMessage(''); } }, [ouverte, hotel]);
+  const champ = 'mt-1 w-full rounded-[12px] bg-surface-2 px-3.5 py-3 text-corps outline-none shadow-[inset_0_0_0_1px_var(--filet)] focus:shadow-[inset_0_0_0_2px_var(--ligne)]';
+  const enregistrer = async () => {
+    let suivant = b;
+    let introuvable = false;
+    if (b.adresse.trim() !== hotel.adresse.trim()) {
+      setAttente(true);
+      const lieu = await placer(b.adresse);
+      setAttente(false);
+      if (lieu) suivant = { ...b, ...lieu };
+      else introuvable = true;
+    }
+    onEnregistrer(suivant);
+    if (introuvable) setMessage('Enregistré, mais adresse introuvable sur le plan : les distances restent celles de l’ancienne adresse.');
+    else onFermer();
+  };
+  return (
+    <Feuille ouverte={ouverte} onFermer={onFermer} titre="Ton hôtel">
+      <form className="mt-2 space-y-4" onSubmit={(e) => { e.preventDefault(); void enregistrer(); }}>
+        <Segments libelle="Statut" valeur={b.statut} onChange={(statut) => setB({ ...b, statut })} choix={[{ id: 'a-reserver', nom: 'À réserver' }, { id: 'reserve', nom: 'Réservé' }]} />
+        <label className="block text-note text-encre-2">Nom<input className={champ} value={b.nom} onChange={(e) => setB({ ...b, nom: e.target.value })} /></label>
+        <label className="block text-note text-encre-2">Adresse<input className={champ} value={b.adresse} onChange={(e) => { setB({ ...b, adresse: e.target.value }); setMessage(''); }} /></label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block text-note text-encre-2">Arrivée<input className={champ} value={b.arrivee} onChange={(e) => setB({ ...b, arrivee: e.target.value })} /></label>
+          <label className="block text-note text-encre-2">Départ<input className={champ} value={b.depart} onChange={(e) => setB({ ...b, depart: e.target.value })} /></label>
+        </div>
+        <label className="flex min-h-11 items-center justify-between text-corps">Petit-déjeuner inclus
+          <input type="checkbox" checked={b.petitDejeuner} onChange={(e) => setB({ ...b, petitDejeuner: e.target.checked })} className="h-6 w-6 accent-[var(--ligne-fonce)]" />
+        </label>
+        {message ? <p className="text-note text-attention">{message}</p> : null}
+        <button type="submit" disabled={attente} className="flex min-h-[52px] w-full items-center justify-center rounded-grand-bouton bg-ligne-fonce text-corps font-semibold text-white disabled:opacity-60">
+          {attente ? 'Placement sur le plan…' : 'Enregistrer'}
+        </button>
+        <p className="text-center text-note text-encre-3">Gardé sur cet iPhone seulement.</p>
+      </form>
+    </Feuille>
+  );
+}

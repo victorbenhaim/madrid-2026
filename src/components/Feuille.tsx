@@ -1,0 +1,49 @@
+// Une feuille modale qui monte du bas (ressort sans rebond), avec un voile qui assombrit l'écran derrière.
+// Elle se ferme d'un geste vers le bas, par le bouton, la touche Échap ou en touchant le voile.
+import { useEffect, useRef, type ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react';
+import { X } from 'lucide-react';
+
+export function Feuille({ ouverte, onFermer, titre, children }: { ouverte: boolean; onFermer: () => void; titre: string; children: ReactNode }) {
+  const reduit = useReducedMotion();
+  const panneau = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ouverte) return;
+    const echap = (e: KeyboardEvent) => { if (e.key === 'Escape') onFermer(); };
+    document.addEventListener('keydown', echap);
+    panneau.current?.focus();
+    return () => document.removeEventListener('keydown', echap);
+  }, [ouverte, onFermer]);
+  const lacher = (_: unknown, info: PanInfo) => {
+    // Un geste vif ou assez long vers le bas ferme la feuille ; sinon elle revient.
+    if (info.velocity.y > 500 || info.offset.y > 140) onFermer();
+  };
+  return (
+    <AnimatePresence>
+      {ouverte ? (
+        <div className="fixed inset-0 z-40">
+          <motion.button type="button" aria-label="Fermer" className="absolute inset-0 bg-black/40" onClick={onFermer}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+          <motion.div
+            ref={panneau}
+            role="dialog" aria-modal="true" aria-label={titre} tabIndex={-1}
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[24px] bg-surface px-[var(--marge)] pt-2 shadow-haute outline-none"
+            style={{ paddingBottom: 'calc(var(--bas) + 20px)' }}
+            initial={reduit ? { opacity: 0 } : { y: '100%' }}
+            animate={reduit ? { opacity: 1 } : { y: 0 }}
+            exit={reduit ? { opacity: 0 } : { y: '100%' }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.42 }}
+            drag={reduit ? false : 'y'} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.05, bottom: 0.6 }} onDragEnd={lacher}
+          >
+            <span aria-hidden className="mx-auto mb-2 block h-[5px] w-[38px] rounded-[3px] bg-[var(--gris-ui)]" />
+            <div className="flex items-center justify-between">
+              <h2 className="text-titre-3 font-bold tracking-[-0.02em]">{titre}</h2>
+              <button type="button" onClick={onFermer} aria-label="Fermer" className="grid h-11 w-11 place-items-center rounded-full text-encre-2"><X aria-hidden size={22} /></button>
+            </div>
+            {children}
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
