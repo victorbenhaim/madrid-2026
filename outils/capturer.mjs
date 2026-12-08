@@ -25,7 +25,8 @@ const themes = arg('themes', 'sombre,clair').split(',');
 const DOSSIER = path.resolve(import.meta.dirname, '../captures', PLEIN ? 'plein' : '', MOTEUR === 'webkit' ? '' : MOTEUR);
 await mkdir(DOSSIER, { recursive: true });
 
-const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch();
+// Chromium dessine le plan (WebGL) avec la vraie puce du Mac ; WebKit sans écran ne le dessine pas.
+const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch(MOTEUR === 'chromium' ? { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] } : {});
 const ctx = await nav.newContext({ viewport: { width: 393, height: PLEIN ? 1700 : 852 }, deviceScaleFactor: 2, isMobile: MOTEUR === 'webkit', hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
 for (const v of vues) {
   const { route, maintenant } = VUES[v];
@@ -34,15 +35,15 @@ for (const v of vues) {
     const erreurs = [];
     page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
     page.on('pageerror', (e) => erreurs.push(e.message));
-    await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}#${route}`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}#${route}`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(route.startsWith('/explorer') ? 3500 : 700);
     const mesure = await page.evaluate(() => {
       const ecran = document.querySelector('section[aria-hidden="false"]');
       const L = innerWidth;
       const dehors = [...(ecran?.querySelectorAll('*') ?? [])].filter((el) => {
         if (el.closest('svg') && el.tagName !== 'svg') return false;
-        if (el.closest('.maplibregl-map')) return false;
+        if (el.closest('.maplibregl-map') || el.closest('[data-defile-h]')) return false;
         const r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && (r.right > L + 0.5 || r.left < -0.5) && getComputedStyle(el).visibility !== 'hidden';
       }).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 3).join('.')}`);

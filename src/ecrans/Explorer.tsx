@@ -1,6 +1,170 @@
-// Écran « Explorer » : construit à son tour, après le socle (plan, section 5).
-import { EnTete } from '../components/EnTete';
+// Écran « Explorer » : le vrai plan de Madrid en plein écran, et une feuille posée dessus avec
+// les lieux (filtrables par catégorie, triés par pertinence) ou l'Agenda des événements du séjour.
+// Toucher un point ou une ligne ouvre la fiche du lieu ; l'adresse #/explorer/<lieu> y mène directement.
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { Heart, Ticket, MapPin, BadgeCheck } from 'lucide-react';
+import { Tiroir, type Cran } from '../explorer/Tiroir';
+import { Fiche } from '../explorer/Fiche';
+import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
+import { Segments } from '../components/Segments';
+import { BadgeVerif } from '../components/BadgeVerif';
+import { LIEUX, lieuParId } from '../data/lieux';
+import { AGENDA } from '../data/agenda';
+import type { Categorie, Evenement } from '../data/types';
+import { useStockage } from '../lib/stockage';
+import { useHotel } from '../components/Hotel';
+import { useMaintenant } from '../lib/maintenant';
+import { phase, dateLongue, majuscule, heureFr } from '../lib/temps';
+import { JOURS_DU_SEJOUR } from '../data/sejour';
+import { metres, minutesAPied } from '../lib/distances';
+import { horaireDuJour } from '../lib/horaires';
 
-export function Explorer(_: { actif: boolean }) {
-  return <EnTete titre="Explorer" sous="En construction" />;
+const Carte = lazy(() => import('../explorer/Carte'));
+type Vue = 'lieux' | 'agenda';
+
+export function Explorer({ actif }: { actif: boolean }) {
+  const { pathname } = useLocation();
+  const naviguer = useNavigate();
+  const maintenant = useMaintenant();
+  const p = phase(maintenant);
+  const dateDuJour = p.nom === 'pendant' ? JOURS_DU_SEJOUR[p.jour - 1]! : JOURS_DU_SEJOUR[0];
+  const [hotel] = useHotel();
+  const [favoris, setFavoris] = useStockage<string[]>('favoris', []);
+  const [filtres, setFiltres] = useState<Categorie[]>([]);
+  const [seulementFavoris, setSeulementFavoris] = useState(false);
+  const [vue, setVue] = useState<Vue>('lieux');
+  const [cran, setCran] = useState<Cran>('milieu');
+  const [masque, setMasque] = useState(380);
+  const idChoisi = pathname.split('/')[2] ?? null;
+  const choisi = idChoisi ? lieuParId(decodeURIComponent(idChoisi)) ?? null : null;
+
+  const lieux = useMemo(() => LIEUX
+    .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
+    .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
+    .map((l) => ({ l, m: metres(hotel, l) }))
+    .sort((a, b) => b.l.pertinence - a.l.pertinence || a.m - b.m), [filtres, seulementFavoris, favoris, hotel]);
+
+  const basculer = (c: Categorie) => setFiltres((f) => (f.includes(c) ? f.filter((x) => x !== c) : [...f, c]));
+  const choisir = (id: string) => { naviguer(`/explorer/${id}`); setCran('milieu'); };
+
+  const puce = (actif2: boolean) => `inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold transition-colors duration-150 ${actif2 ? 'bg-ligne-fonce text-white' : 'bg-surface-2 text-encre shadow-[inset_0_0_0_1px_var(--filet)]'}`;
+
+  const entete = choisi ? null : (
+    <div className="px-[var(--marge)] pb-3">
+      <Segments<Vue> libelle="Explorer" valeur={vue} onChange={setVue} choix={[{ id: 'lieux', nom: 'Lieux' }, { id: 'agenda', nom: 'Agenda' }]} />
+      {vue === 'lieux' ? (
+        // Une seule rangée qu'on fait glisser du doigt (voulu, et contenu dans la feuille : la page ne bouge pas).
+        <div data-defile-h className="-mx-[var(--marge)] mt-3 flex gap-1.5 overflow-x-auto px-[var(--marge)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {CATEGORIES.map((c) => (
+            <button key={c.id} type="button" aria-pressed={filtres.includes(c.id)} onClick={() => basculer(c.id)} className={puce(filtres.includes(c.id))}>
+              <c.Icone aria-hidden size={16} strokeWidth={2} /> {c.nom}
+            </button>
+          ))}
+          <button type="button" aria-pressed={seulementFavoris} onClick={() => setSeulementFavoris((s) => !s)} className={puce(seulementFavoris)}>
+            <Heart aria-hidden size={16} strokeWidth={2} fill={seulementFavoris ? 'currentColor' : 'none'} /> Favoris
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+
+  return (
+    // La section qui porte l'écran a des marges pour l'heure et les onglets : le plan, lui, va jusqu'aux bords.
+    <div className="absolute inset-0 overflow-hidden" style={{ top: 0 }}>
+      <div className="absolute inset-0 bg-[var(--terres)]">
+        {actif || choisi ? (
+          <Suspense fallback={null}>
+            <Carte lieux={lieux.map((x) => x.l)} selection={choisi?.id ?? null} hotel={hotel} favoris={favoris} onChoisir={choisir} masqueBas={masque} />
+          </Suspense>
+        ) : null}
+      </div>
+      <Tiroir cran={cran} onCran={setCran} entete={entete} onHauteurVisible={setMasque}>
+        {choisi ? (
+          <Fiche lieu={choisi} hotel={hotel} dateDuJour={dateDuJour} onRetour={() => naviguer('/explorer')} />
+        ) : vue === 'lieux' ? (
+          <ul aria-label="Lieux">
+            <li className="px-[var(--marge)] pb-1 text-note text-encre-2">{lieux.length} lieux, les plus utiles d’abord. Horaires du {dateLongue(dateDuJour).replace(' décembre', '')}.</li>
+            {lieux.map(({ l, m }) => {
+              const Icone = iconeDe(l);
+              const horaire = horaireDuJour(l.horaires, dateDuJour);
+              const fav = favoris.includes(l.id);
+              return (
+                <li key={l.id} className="flex items-stretch gap-1 pl-[var(--marge)] pr-2 [&+&>*:first-child]:shadow-[inset_0_1px_0_var(--filet)]">
+                  <button type="button" onClick={() => choisir(l.id)} className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left">
+                    <Icone aria-hidden size={22} strokeWidth={1.8} className="shrink-0 text-encre-2" />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1 text-corps font-semibold">
+                        <span className="truncate">{l.nom}</span>
+                        {l.statut === 'verifie' ? <BadgeCheck aria-label="vérifié" size={15} strokeWidth={2.2} className="shrink-0 text-ok" /> : null}
+                      </span>
+                      <span className="block truncate text-note text-encre-2">{genreDe(l)}, {minutesAPied(m)}{' '}min</span>
+                      <span className={`block truncate text-note ${horaire === 'Fermé' ? 'text-attention' : 'text-encre-3'}`}>{horaire ?? 'Horaires à confirmer'}</span>
+                    </span>
+                  </button>
+                  <button type="button" aria-pressed={fav} aria-label={fav ? `Retirer ${l.nom} des favoris` : `Garder ${l.nom} en favori`}
+                    onClick={() => setFavoris((f) => (f.includes(l.id) ? f.filter((x) => x !== l.id) : [...f, l.id]))}
+                    className={`grid w-11 shrink-0 place-items-center ${fav ? 'text-ligne-texte' : 'text-encre-3'}`}>
+                    <Heart aria-hidden size={20} fill={fav ? 'currentColor' : 'none'} />
+                  </button>
+                </li>
+              );
+            })}
+            {!lieux.length ? <li className="px-[var(--marge)] py-6 text-legende text-encre-2">Aucun lieu pour ces filtres. Touche une catégorie pour la retirer.</li> : null}
+          </ul>
+        ) : (
+          <Agenda />
+        )}
+      </Tiroir>
+    </div>
+  );
+}
+
+function Agenda() {
+  const enContinu = AGENDA.filter((e) => !e.date || e.du).sort((a, b) => b.pertinence - a.pertinence);
+  const parJour = JOURS_DU_SEJOUR.map((d) => ({ d, evenements: AGENDA.filter((e) => e.date === d && !e.du).sort((a, b) => (a.heure ?? '').localeCompare(b.heure ?? '')) }));
+  return (
+    <div className="px-[var(--marge)]">
+      <h2 className="mt-1 text-titre-3 font-bold tracking-[-0.02em]">Tout le séjour</h2>
+      <ul className="mt-1">{enContinu.map((e) => <LigneEvenement key={e.id} e={e} />)}</ul>
+      {parJour.filter((j) => j.evenements.length).map(({ d, evenements }) => (
+        <section key={d} className="mt-5">
+          <h2 className="text-titre-3 font-bold tracking-[-0.02em]">{majuscule(dateLongue(d))}</h2>
+          <ul className="mt-1">{evenements.map((e) => <LigneEvenement key={e.id} e={e} />)}</ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function LigneEvenement({ e }: { e: Evenement }) {
+  const [ouvert, setOuvert] = useState(false);
+  const heure = e.heure && /^\d{1,2}:\d{2}/.test(e.heure) ? heureFr(e.heure.slice(0, 5)) : null;
+  const periode = e.du || e.au ? `Jusqu’au ${e.au ? dateLongue(e.au).split(' ').slice(1).join(' ') : '?'}` : null;
+  const maps = e.adresse ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.lieu}, ${e.adresse}`)}` : null;
+  return (
+    <li className="py-3 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+      <button type="button" onClick={() => setOuvert((o) => !o)} aria-expanded={ouvert} className="block min-h-11 w-full text-left">
+        <p className="text-corps font-semibold">{e.titre}</p>
+        <p className="text-note text-encre-2">{[heure ?? periode, e.lieu].filter(Boolean).join(', ')}</p>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-note">
+          {e.prixAPartirDe ? <span className="text-encre-2">Dès {e.prixAPartirDe.replace(/^dès /i, '')}</span> : null}
+          <BadgeVerif statut={e.statut} sources={e.sources} />
+        </p>
+      </button>
+      {ouvert ? (
+        <div className="mt-2 rounded-[14px] bg-surface-2 p-3 text-note text-encre-2 shadow-[inset_0_0_0_1px_var(--filet)]">
+          {e.description ? <p className="text-legende text-encre">{e.description}</p> : null}
+          {e.heure && !heure ? <p className="mt-1">{e.heure}</p> : null}
+          {e.adresse ? <p className="mt-1 flex items-start gap-1.5"><MapPin aria-hidden size={15} className="mt-px shrink-0" /> {e.adresse}</p> : null}
+          {e.aConfirmer.length ? <p className="mt-1 text-attention">Reste à confirmer : {e.aConfirmer.join(' ; ')}</p> : null}
+          <p className="mt-1">Sources : {e.sources.map((s, i) => <a key={s.url} href={s.url} target="_blank" rel="noopener" className="underline underline-offset-2">{s.nom}{i < e.sources.length - 1 ? ', ' : ''}</a>)}</p>
+        </div>
+      ) : null}
+      <div className="mt-1.5 flex gap-2">
+        {e.billetterie ? <a href={e.billetterie} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton bg-ligne-fonce px-3.5 text-legende font-semibold text-white"><Ticket aria-hidden size={17} /> Billets</a> : null}
+        {maps ? <a href={maps} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton bg-surface-2 px-3.5 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)]"><MapPin aria-hidden size={17} /> Y aller</a> : null}
+      </div>
+    </li>
+  );
 }
