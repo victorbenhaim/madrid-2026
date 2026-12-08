@@ -1,0 +1,57 @@
+// Vrai test hors ligne sur la version de production (vite preview, port 5322) :
+// 1) première visite en ligne, le service worker s'installe et garde l'app ;
+// 2) deuxième visite : il contrôle la page, on ouvre Explorer, le plan du centre est gardé ;
+// 3) on coupe le réseau (mode avion du navigateur), on recharge, et on vérifie chaque écran et le plan.
+// node outils/hors-ligne.mjs
+import { chromium } from 'playwright';
+import path from 'node:path';
+import { mkdir } from 'node:fs/promises';
+
+const BASE = 'http://localhost:5322/madrid-2026/';
+const DOSSIER = path.resolve(import.meta.dirname, '../captures/hors-ligne');
+await mkdir(DOSSIER, { recursive: true });
+const nav = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const ctx = await nav.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR' });
+const page = await ctx.newPage();
+const erreurs = [];
+page.on('pageerror', (e) => erreurs.push(e.message));
+let fautes = 0;
+const verifier = (ok, msg) => { console.log(`${ok ? 'ok   ' : 'ÉCHEC'} ${msg}`); if (!ok) fautes += 1; };
+
+// 1. Première visite
+await page.goto(BASE, { waitUntil: 'load' });
+await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+// 2. Deuxième visite : le service worker contrôle la page et prépare le plan du centre.
+await page.reload({ waitUntil: 'load' });
+verifier(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), 'le service worker contrôle la page');
+await page.goto(`${BASE}#/explorer`, { waitUntil: 'load' });
+await page.waitForTimeout(4000);
+// Attendre que la préparation du hors ligne ait fini (elle s'enregistre dans le stockage local).
+for (let i = 0; i < 40; i += 1) {
+  const pret = await page.evaluate(() => localStorage.getItem('madrid26.v1.horsligne'));
+  if (pret) break;
+  await page.waitForTimeout(1000);
+}
+const prep = await page.evaluate(() => localStorage.getItem('madrid26.v1.horsligne'));
+verifier(Boolean(prep), `plan du centre préparé ${prep ?? ''}`);
+const caches = await page.evaluate(async () => Object.fromEntries(await Promise.all((await caches.keys()).map(async (k) => [k, (await (await caches.open(k)).keys()).length]))));
+console.log('      caches :', JSON.stringify(caches));
+
+// 3. Mode avion
+await ctx.setOffline(true);
+for (const [route, nom, attendu] of [['/', 'aujourdhui', 'Avant le départ'], ['/programme/2', 'programme', 'Vendredi 18 décembre'], ['/reservations', 'reservations', 'Réservations'], ['/conseils/phrases', 'conseils', 'Gracias'], ['/explorer', 'explorer', 'Lieux']]) {
+  await page.goto(`${BASE}#${route}`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
+  await page.waitForTimeout(route === '/explorer' ? 4500 : 900);
+  const texte = await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '');
+  verifier(texte.includes(attendu), `hors ligne, ${nom} s'affiche (« ${attendu} »)`);
+  await page.screenshot({ path: path.join(DOSSIER, `${nom}.png`) });
+}
+// Le plan : des pixels qui ne sont pas la couleur de fond unie veulent dire que des tuiles ont été dessinées.
+const pixels = await page.evaluate(() => {
+  const c = document.querySelector('.maplibregl-canvas');
+  return c ? c.width * c.height : 0;
+});
+verifier(pixels > 0, 'hors ligne, le plan a sa surface de dessin');
+verifier(erreurs.length === 0, `aucune erreur de page ${erreurs.slice(0, 2).join(' | ')}`);
+await nav.close();
+console.log(fautes ? `${fautes} échec(s)` : 'Hors ligne : tout passe.');

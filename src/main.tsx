@@ -9,8 +9,6 @@ const force = params.get('theme');
 const systeme = matchMedia('(prefers-color-scheme: dark)');
 const poserTheme = () => {
   document.documentElement.dataset.theme = force === 'clair' || force === 'sombre' ? force : systeme.matches ? 'sombre' : 'clair';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--barre').trim());
 };
 poserTheme();
 systeme.addEventListener('change', poserTheme);
@@ -18,6 +16,12 @@ systeme.addEventListener('change', poserTheme);
 if (params.get('cadre') === '1') document.documentElement.classList.add('cadre');
 // Mode capture : tout est posé dans son état final, sans animation d'entrée.
 if (params.get('fige') === '1') document.documentElement.classList.add('fige');
+
+// Une fois l'app affichée et au calme : garder le plan du centre pour le hors ligne.
+if (!params.has('cadre')) {
+  const plusTard = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f) : setTimeout(f, 4000));
+  addEventListener('load', () => plusTard(() => { void import('./lib/horsLigne').then((m) => m.preparerHorsLigne()); }));
+}
 
 createRoot(document.getElementById('racine')!).render(
   <StrictMode>
