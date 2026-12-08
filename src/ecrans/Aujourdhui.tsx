@@ -9,6 +9,7 @@ import { useMaintenant } from '../lib/maintenant';
 import { phase, minutesEntre, duree, heureFr, dateLongue, majuscule, morceaux, dateLocale } from '../lib/temps';
 import { useMeteo, decrire, previsionDu } from '../lib/meteo';
 import { useStockage } from '../lib/stockage';
+import { useCoches } from '../lib/coches';
 import { instantEtape, ordonner, prochaine } from '../lib/programme';
 import { jourNumero } from '../data/programme';
 import { VOLS, HOTEL_PAR_DEFAUT, JOURS_DU_SEJOUR, LENDEMAIN } from '../data/sejour';
@@ -23,6 +24,7 @@ export function Aujourdhui(_: { actif: boolean }) {
   const p = phase(maintenant);
   const [hotel] = useStockage<Hotel>('hotel', HOTEL_PAR_DEFAUT);
   const [coches, setCoches] = useStockage<string[]>('coches', []);
+  const { estFait, basculer } = useCoches();
   const [ordres] = useStockage<Record<string, string[]>>('ordre', {});
   const { meteo, releve, horsLigne } = useMeteo();
   const naviguer = useNavigate();
@@ -67,7 +69,7 @@ export function Aujourdhui(_: { actif: boolean }) {
   const dateJour = p.nom === 'avant' ? JOURS_DU_SEJOUR[0] : aujourdMadrid;
   const previsionJour = previsionDu(meteo, dateJour);
 
-  const restants = CHECKLIST_DEPART.filter((c) => !coches.includes(c.id));
+  const restants = CHECKLIST_DEPART.filter((c) => !estFait(c.id));
 
   return (
     <div data-jour={numero}>
@@ -142,7 +144,7 @@ export function Aujourdhui(_: { actif: boolean }) {
           </Revele>
           <Revele i={5} as="section" className="mx-[var(--marge)] overflow-hidden rounded-liste bg-surface shadow-carte">
             {restants.slice(0, 4).map((c) => (
-              <button key={c.id} type="button" onClick={() => cocher(c.id)} className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+              <button key={c.id} type="button" onClick={() => basculer(c.id)} className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
                 <span aria-hidden className="h-[22px] w-[22px] shrink-0 rounded-full shadow-[inset_0_0_0_2px_var(--filet-fort)]" />
                 <span className="text-corps">{c.titre}</span>
               </button>

@@ -40,7 +40,7 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
  "yass-party-sala-but": {
   "lat": 40.42699,
   "lon": -3.69959,
-  "nom": "Sala But (salle habituelle du vendredi)",
+  "nom": "Sala But",
   "adresse": "Calle de Barceló 11, 28004 Madrid"
  },
  "zara-gran-via-34": {

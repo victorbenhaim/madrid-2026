@@ -11,7 +11,7 @@ import { Revele } from '../components/Revele';
 import { PRATIQUE, type Fait } from '../data/pratique';
 import { PHRASES, CHECKLIST_VALISE } from '../data/conseils';
 import { CHECKLIST_DEPART, type ElementChecklist } from '../data/checklists';
-import { useStockage } from '../lib/stockage';
+import { useCoches } from '../lib/coches';
 
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
 const SUJETS: Sujet[] = [
@@ -157,17 +157,17 @@ function Phrases() {
 }
 
 function Checklist({ liste }: { liste: ElementChecklist[] }) {
-  const [coches, setCoches] = useStockage<string[]>('coches', []);
-  const faits = liste.filter((c) => coches.includes(c.id)).length;
+  const { estFait, basculer } = useCoches();
+  const faits = liste.filter((c) => estFait(c.id)).length;
   return (
     <div className="mx-[var(--marge)]">
       <p className="num text-note text-encre-2">{faits} sur {liste.length}</p>
       <ul className="mt-2 overflow-hidden rounded-liste bg-surface shadow-carte">
         {liste.map((c) => {
-          const fait = coches.includes(c.id);
+          const fait = estFait(c.id);
           return (
             <li key={c.id} className="[&+&]:shadow-[inset_0_1px_0_var(--filet)]">
-              <button type="button" role="checkbox" aria-checked={fait} onClick={() => setCoches((x) => (x.includes(c.id) ? x.filter((y) => y !== c.id) : [...x, c.id]))}
+              <button type="button" role="checkbox" aria-checked={fait} onClick={() => basculer(c.id)}
                 className="flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-left">
                 <span aria-hidden className={`grid h-[24px] w-[24px] shrink-0 place-items-center rounded-full transition-colors duration-200 ${fait ? 'bg-ligne-fonce text-white' : 'shadow-[inset_0_0_0_2px_var(--filet-fort)]'}`}>
                   {fait ? <Check size={15} strokeWidth={3} /> : null}

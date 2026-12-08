@@ -41,25 +41,23 @@ export const AGENDA: Evenement[] = [
   "date": "2026-12-18",
   "du": null,
   "au": null,
-  "heure": "00:15 (portes à 23:59, horaire habituel de la Sala But)",
-  "lieu": "Sala But (salle habituelle du vendredi)",
+  "heure": "00:15 (portes à 23:59), jusqu’à 6:00",
+  "lieu": "Sala But",
   "adresse": "Calle de Barceló 11, 28004 Madrid",
   "lat": 40.42699,
   "lon": -3.69959,
-  "prixAPartirDe": "16 € en prévente, 18 € sur place (tarifs habituels)",
+  "prixAPartirDe": "14 € en prévente (puis 16 €), 18 € sur place, une boisson comprise",
   "billetterie": "https://yassparty.com/en/evento-madrid/?id=r4a8amwwfotkus2w8ww1hbm8nz3nhxwt",
-  "description": "La soirée YASS! du vendredi, 18 ans et plus.",
+  "description": "La soirée LGBTQ+ du vendredi, deux salles (hits et pop, house), 18 ans et plus. Une invitation gratuite (places limitées) permet d’entrer jusqu’à 1 h 30, sans boisson.",
   "sources": [
    {
-    "nom": "YASS! Party Madrid (site officiel)",
-    "url": "https://yassparty.com/en/madrid/",
-    "consulte": "2026-12-08"
+    "nom": "YASS! Party, billetterie officielle (Fourvenues, sur yassparty.com)",
+    "url": "https://yassparty.com/en/evento-madrid/?id=r4a8amwwfotkus2w8ww1hbm8nz3nhxwt",
+    "consulte": "2026-12-09"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Le lieu du 18 décembre n'est pas écrit sur la page de l'événement : la Sala But est la salle habituelle du vendredi"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -335,7 +333,7 @@ export const AGENDA: Evenement[] = [
   "lon": -3.71058,
   "prixAPartirDe": null,
   "billetterie": "https://www.teatroreal.es/en/entradas",
-  "description": "Oratorio de Noël avec Justin Doyle, l'Akademie für Alte Musik et le RIAS Kammerchor ; ne se cumule pas avec Zahara le même soir.",
+  "description": "Le Messie de Händel au Teatro Real : complet au 8 décembre sur le site officiel.",
   "sources": [
    {
     "nom": "Teatro Real (site officiel) : Messiah, 18/12/2026 19:30, complet",
@@ -348,38 +346,9 @@ export const AGENDA: Evenement[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Page officielle du Teatro Real (08/12) : séance du 18/12 à 19:30 en Sala principal, statut « complet » (abonnement A) ; prix non affichés ; seules des places de revente ou de dernière minute seraient possibles."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
- },
- {
-  "id": "orcam-resonancias-de-navidad-auditorio-nacional",
-  "titre": "Resonancias de Navidad (ORCAM, Auditorio Nacional)",
-  "date": "2026-12-21",
-  "du": null,
-  "au": null,
-  "heure": "19:30",
-  "lieu": "Auditorio Nacional de Música (Sala Sinfónica)",
-  "adresse": "Calle del Príncipe de Vergara 146, 28002 Madrid",
-  "lat": 40.44598,
-  "lon": -3.67768,
-  "prixAPartirDe": null,
-  "billetterie": "https://auditorionacional.inaem.gob.es",
-  "description": "Concert symphonique de Noël de l'orchestre et chœur de la Communauté de Madrid, programme repris le lendemain à l'Escorial.",
-  "sources": [
-   {
-    "nom": "El Español : Resonancias de Navidad (tirage au sort)",
-    "url": "https://www.elespanol.com/zona_n/sorteos/vive-fiestas-resonancias-navidad-auditorio-nacional/1_2271.html",
-    "consulte": "2026-12-08"
-   }
-  ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Concert du 21/12 introuvable dans l'agenda officiel de l'Auditorio Nacional consulté le 08/12 (seul un concert ORCAM du 09/12 y figure) : existence, prix et disponibilité à confirmer."
-  ],
-  "pertinence": 2
  },
  {
   "id": "six-el-musical-teatro-gran-via",

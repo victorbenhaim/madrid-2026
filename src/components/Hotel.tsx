@@ -1,6 +1,7 @@
 // L'hôtel : « à réserver » tant que Victor ne l'a pas saisi ; tout se modifie ici et reste sur l'iPhone.
 // Une nouvelle adresse est placée sur le plan (OpenStreetMap) pour recalculer les distances à pied.
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Navigation, Pencil, Coffee, Luggage, Moon } from 'lucide-react';
 import type { Hotel as H } from '../data/types';
 import { HOTEL_PAR_DEFAUT } from '../data/sejour';
@@ -23,9 +24,12 @@ async function placer(adresse: string): Promise<{ lat: number; lon: number } | n
   }
 }
 
-export function CarteHotel() {
+export function CarteHotel({ editionDemandee = false }: { editionDemandee?: boolean }) {
   const [hotel, setHotel] = useHotel();
-  const [edition, setEdition] = useState(false);
+  const [edition, setEdition] = useState(editionDemandee);
+  const naviguer = useNavigate();
+  useEffect(() => { if (editionDemandee) setEdition(true); }, [editionDemandee]);
+  const fermer = () => { setEdition(false); if (editionDemandee) naviguer('/reservations/hotel', { replace: true }); };
   const reserve = hotel.statut === 'reserve';
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.nom}, ${hotel.adresse}`)}`;
   return (
@@ -51,16 +55,17 @@ export function CarteHotel() {
         </div>
       </div>
       <div className="mx-1 mb-1 rounded-b-[20px] bg-surface-2"><LigneCoffre cle="hotel" sansBordure /></div>
-      <EditionHotel ouverte={edition} onFermer={() => setEdition(false)} hotel={hotel} onEnregistrer={setHotel} />
+      <EditionHotel ouverte={edition} onFermer={fermer} hotel={hotel} onEnregistrer={setHotel} reserveParDefaut={editionDemandee} />
     </article>
   );
 }
 
-function EditionHotel({ ouverte, onFermer, hotel, onEnregistrer }: { ouverte: boolean; onFermer: () => void; hotel: H; onEnregistrer: (h: H) => void }) {
+function EditionHotel({ ouverte, onFermer, hotel, onEnregistrer, reserveParDefaut }: { ouverte: boolean; onFermer: () => void; hotel: H; onEnregistrer: (h: H) => void; reserveParDefaut: boolean }) {
   const [b, setB] = useState(hotel);
   const [attente, setAttente] = useState(false);
   const [message, setMessage] = useState('');
-  useEffect(() => { if (ouverte) { setB(hotel); setMessage(''); } }, [ouverte, hotel]);
+  // Arrivé par « C'est réservé » : le statut est déjà sur « Réservé », il ne reste qu'à vérifier le nom et l'adresse.
+  useEffect(() => { if (ouverte) { setB(reserveParDefaut ? { ...hotel, statut: 'reserve' } : hotel); setMessage(''); } }, [ouverte, hotel, reserveParDefaut]);
   const champ = 'mt-1 w-full rounded-[12px] bg-surface-2 px-3.5 py-3 text-corps outline-none shadow-[inset_0_0_0_1px_var(--filet)] focus:shadow-[inset_0_0_0_2px_var(--ligne)]';
   const enregistrer = async () => {
     let suivant = b;

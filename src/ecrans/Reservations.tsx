@@ -1,6 +1,7 @@
 // Écran « Réservations » : un billet ou l'hôtel à la fois (contrôle segmenté), les avantages de la carte,
 // et le Coffre en bas, toujours visible.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import { Lock, ShieldCheck, PlaneTakeoff, BadgePercent, Check } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
@@ -20,7 +21,12 @@ export function Reservations(_: { actif: boolean }) {
   const maintenant = useMaintenant();
   const [aller, retour] = VOLS;
   // Par défaut, le prochain vol : l'aller jusqu'à l'atterrissage à Madrid, puis le retour.
+  const { pathname } = useLocation();
   const [vue, setVue] = useState<Vue>(() => (aller && maintenant < new Date(aller.arrivee.iso) ? 'aller' : 'retour'));
+  // #/reservations/hotel ouvre la fiche de l'hôtel ; #/reservations/hotel/modifier ouvre aussi le formulaire.
+  const demande = pathname.split('/')[2];
+  const modifier = pathname.split('/')[3] === 'modifier';
+  useEffect(() => { if (demande === 'hotel' || demande === 'aller' || demande === 'retour' || demande === 'avantages') setVue(demande); }, [demande]);
   const [coches, setCoches] = useStockage<string[]>('coches', []);
   const basculer = (id: string) => setCoches((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
 
@@ -34,7 +40,7 @@ export function Reservations(_: { actif: boolean }) {
       <Revele i={2} className="mx-[var(--marge)] mt-4">
         {vue === 'aller' && aller ? <Billet vol={aller} maintenant={maintenant} /> : null}
         {vue === 'retour' && retour ? <Billet vol={retour} maintenant={maintenant} /> : null}
-        {vue === 'hotel' ? <CarteHotel /> : null}
+        {vue === 'hotel' ? <CarteHotel editionDemandee={modifier} /> : null}
         {vue === 'avantages' ? (
           <ul className="space-y-3">
             {AVANTAGES.map((a) => {

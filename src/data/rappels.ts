@@ -25,7 +25,7 @@ export function rappelsDu({ maintenant, hotel, coches }: Contexte): Rappel[] {
     liste.push({ id: 'enregistrement-bientot', titre: 'Enregistrement en ligne', detail: 'Il ouvre mardi 15 décembre à 16 h 05', priorite: 3 });
   }
   if (hotel.statut === 'a-reserver' && aller && n < t(aller.depart.iso)) {
-    liste.push({ id: 'hotel', titre: 'Hôtel encore à réserver', detail: `${hotel.nom} est le candidat, 5 nuits`, action: { libelle: 'Voir', vers: '/reservations' }, priorite: 2 });
+    liste.push({ id: 'hotel', titre: 'Hôtel à réserver', detail: 'Déjà fait ? Indique-le ici, ça reste sur ton iPhone', action: { libelle: 'C\u2019est réservé', vers: '/reservations/hotel/modifier' }, priorite: 2 });
   }
   if (!coches.includes('avant-assurance') && aller && n < t(aller.depart.iso)) {
     liste.push({ id: 'assurance', titre: 'Assurance Harel à souscrire', detail: 'Offerte par ta carte, 10 jours, sur le site de Cal', action: { libelle: 'Cal', url: 'https://www.cal-online.co.il/' }, priorite: 4 });

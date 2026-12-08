@@ -160,14 +160,19 @@ export const LIEUX: Lieu[] = [
    "mer": "22:00-3:00",
    "jeu": "22:00-3:00",
    "ven": "22:00-3:30",
-   "sam": "18:30-21:30,22:00-3:30",
+   "sam": "19:00-3:30",
    "dim": "22:00-3:00"
   },
-  "horairesNote": "site officiel : ouvert tous les jours, shows de 22 h 30 jusqu'à la fermeture, tardeo le samedi 18 h 30-21 h 30 ; heures de fermeture issues de NightTours (indicatives)",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": "Shows de drag chaque soir à partir de 22 h 30 (site officiel)",
   "prix": "entrée libre (madridtourism.org, juillet 2026)",
   "site": "https://llshowbar.com",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/LL+Bar/@40.4223736,-3.6989561,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288616c2bd5b:0x94026a67d7a081fc!8m2!3d40.4223736!4d-3.6989561!16s%2Fg%2F1hc7fhbzw?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "LL Show Bar (site officiel)",
     "url": "https://llshowbar.com",
@@ -184,10 +189,9 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Numéro de rue (Pelayo 11) absent du site officiel, identique sur toutes les fiches tierces",
-   "Heures de fermeture exactes (NightTours, indicatives)"
+   "Numéro de rue (Pelayo 11) absent du site officiel, identique sur toutes les fiches tierces"
   ],
   "pertinence": 5
  },
@@ -262,11 +266,16 @@ export const LIEUX: Lieu[] = [
    "sam": "10:00-21:00",
    "dim": "10:00-14:30"
   },
-  "horairesNote": "Fermé le mardi (donc FERMÉ mardi 22 décembre, sans conséquence) ; le dimanche 20 décembre : seulement jusqu'à 14:30. La page officielle indique la billetterie payante 10:00-19:00 et la gratuité jusqu'à 21:00 ; l'amplitude 10:00-21:00 vient d'une source de presse du 3/12/2026. Fermé aussi les 24, 25 et 31 décembre.",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
   "bonHoraire": null,
   "prix": "12 € plein tarif (18 € avec audioguide mobile) ; gratuit lun et mer-sam 19:00-21:00 et dim 12:30-14:30 (billet gratuit à réserver en ligne, visiteurs individuels seulement)",
   "site": "https://www.museoreinasofia.es",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Museo+Nacional+Centro+de+Arte+Reina+Sof%C3%ADa/@40.4079123,-3.6945569,17z/data=!3m1!4b1!4m6!3m5!1s0xd422628db3a07bd:0x309814d159babf71!8m2!3d40.4079123!4d-3.6945569!16zL20vMDFqY3lo?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Museo Reina Sofía : informations pratiques",
     "url": "https://www.museoreinasofia.es/visita",
@@ -278,10 +287,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Heure de fermeture réelle en semaine (19:00 pour les billets payants, 21:00 avec la plage gratuite) et horaire du dimanche (10:00-14:30 selon la presse ; la page officielle ne l'étiquette pas)."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 5
  },
  {
@@ -398,19 +405,24 @@ export const LIEUX: Lieu[] = [
    "Cocina castiza (plats traditionnels)"
   ],
   "horaires": {
-   "lun": "12:30-16:30, 19:30-0:00",
-   "mar": "12:30-16:30, 19:30-0:00",
-   "mer": "12:30-16:30, 19:30-0:00",
-   "jeu": "12:30-16:30, 19:30-0:00",
-   "ven": "12:30-16:30, 19:30-1:00",
-   "sam": "12:30-16:30, 19:30-1:00",
-   "dim": "12:30-16:30, 19:30-1:00"
+   "lun": "12:30-17:00, 20:00-0:30",
+   "mar": "12:30-17:00, 20:00-0:30",
+   "mer": "12:30-0:30",
+   "jeu": "12:30-0:30",
+   "ven": "12:30-1:00",
+   "sam": "12:30-1:00",
+   "dim": "12:30-0:30"
   },
-  "horairesNote": "horaires de cuisine selon Time Out ; les autres sources divergent",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": "plats de 16 à 26 € (Frommer's)",
   "site": "https://tabernalacarmencita.es",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Taberna+La+Carmencita/@40.4211596,-3.6972845,17z/data=!3m1!4b1!4m6!3m5!1s0xd422885d04db1e9:0x84ae97365287ad5!8m2!3d40.4211596!4d-3.6972845!16s%2Fg%2F11f19sj4pr?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/taberna-la-carmencita",
@@ -422,10 +434,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Horaires divergents entre sources ; pas de mention Michelin trouvée"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 5
  },
  {
@@ -436,7 +446,7 @@ export const LIEUX: Lieu[] = [
    "soiree"
   ],
   "quartier": "Malasaña / Chueca",
-  "adresse": "Calle de Barceló 11, Local B, 28004 Madrid (Sala BUT)",
+  "adresse": "Calle de Barceló 11, 28004 Madrid (Sala But)",
   "lat": 40.42702,
   "lon": -3.69971,
   "pourquoi": "Soirée LGBTIQ+ hebdomadaire du vendredi à la Sala BUT. Le site de la soirée annonce la date du vendredi 18 décembre 2026 à 00 h 15, lieu Sala But, Calle Barceló 11.",
@@ -446,41 +456,27 @@ export const LIEUX: Lieu[] = [
    "Pas de dress code"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "23:59-6:00",
+   "sam": "fermé",
+   "dim": "fermé"
   },
-  "horairesNote": "lieu confirmé par le site YASS pour le 18 décembre 2026 : Sala But, Calle Barceló 11 ; portes 23 h 59, début 00 h 15 ; heure de fin non publiée (06 h 00 sur une ancienne fiche Fever)",
-  "bonHoraire": "Début de la soirée à 00 h 15 ; les grandes soirées de la salle montent entre 2 h et 4 h (guide local)",
-  "prix": "16 € en prévente, 18 € à la porte (site YASS) ; 18 ans et plus",
+  "horairesNote": "Soirée du vendredi soir (portes à 23 h 59, début à 0 h 15) ; les autres soirs, la Sala But accueille d’autres soirées.",
+  "bonHoraire": "Avant 1 h 30 avec une invitation gratuite (places limitées)",
+  "prix": "14 € en prévente (puis 16 €), 18 € sur place, une boisson comprise",
   "site": "https://yassparty.com/en/madrid/",
   "sources": [
    {
-    "nom": "YASS! Party Madrid",
-    "url": "https://yassparty.com/en/madrid/",
-    "consulte": "2026-12-08"
-   },
-   {
-    "nom": "Sala BUT",
-    "url": "https://www.salabut.es/",
-    "consulte": "2026-12-08"
-   },
-   {
-    "nom": "Sala BUT (adresse)",
-    "url": "https://www.salabut.es/",
-    "consulte": "2026-12-08"
+    "nom": "YASS! Party, billetterie officielle (Fourvenues, sur yassparty.com)",
+    "url": "https://yassparty.com/en/evento-madrid/?id=r4a8amwwfotkus2w8ww1hbm8nz3nhxwt",
+    "consulte": "2026-12-09"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Heure de fermeture non publiée",
-   "L'agenda de la Sala BUT affiche une session YASS 18 h-23 h un vendredi 20 (autre mois) : sans lien avec le 18 décembre",
-   "Une fiche Fourvenues d'été indique parfois LOCAMENTE : vérifier le lieu à l'achat"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 5
  },
  {
@@ -553,11 +549,16 @@ export const LIEUX: Lieu[] = [
    "sam": "10:00-22:00",
    "dim": "10:00-22:00"
   },
-  "horairesNote": "horaires habituels de la fiche esMadrid (lundi-dimanche 10 h-22 h) ; fiche non datée",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.zara.com/es/en/stores-locator/zara-madrid-plaza-espa%C3%B1a-s14766",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/ZARA/@40.4238661,-3.7108072,17z/data=!3m1!4b1!4m6!3m5!1s0xd42293b7a2eda47:0x964e04f10f121e85!8m2!3d40.4238661!4d-3.7108072!16s%2Fg%2F11sp497vvj?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "esMadrid, fiche Zara Plaza de España",
     "url": "https://www.esmadrid.com/compras/zara-plaza-espana",
@@ -574,10 +575,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Le localisateur Zara affichait « fermé » au moment de la consultation (instant inconnu) : confirmer l'ouverture et les horaires sur zara.com"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 5
  },
  {
@@ -687,19 +686,24 @@ export const LIEUX: Lieu[] = [
    "Show de drag"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
    "jeu": "21:00-3:00",
    "ven": "20:00-3:30",
    "sam": "20:00-3:30",
    "dim": "fermé"
   },
-  "horairesNote": "horaires de Time Out ; The Gay Agenda indique le dimanche fermé ; lundi à mercredi non précisés",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Barbanarama/@40.4217161,-3.6984477,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288666864e23:0x1b60fd31e72fb048!8m2!3d40.4217161!4d-3.6984477!16s%2Fg%2F11bx1xv5r3?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/barbanarama",
@@ -711,9 +715,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Jours d'ouverture hors jeudi-samedi non précisés",
    "Prix non trouvés"
   ],
   "pertinence": 4
@@ -733,19 +736,24 @@ export const LIEUX: Lieu[] = [
    "Voir le nouveau concept de magasin de la marque (Modaes, FashionUnited)"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
   },
-  "horairesNote": "aucun horaire trouvé dans les sources consultées",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.bershka.com/es/store-locator.html",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Bershka/@40.4199434,-3.7021649,17z/data=!3m1!4b1!4m6!3m5!1s0xd422887707179db:0xc7c9f9c162b08bb1!8m2!3d40.4199434!4d-3.7021649!16s%2Fg%2F1thx9yb6?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Modaes, réouverture du magasin amiral Gran Vía",
     "url": "https://www.modaes.com/empresas/bershka-reabre-su-flagship-de-gran-via-de-madrid-bajo-su-nueva-identidad-de-marca",
@@ -757,10 +765,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires de décembre à vérifier dans le localisateur Bershka ; Article de presse de 2024 : confirmer que le magasin est toujours ouvert à cette adresse"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -989,16 +995,21 @@ export const LIEUX: Lieu[] = [
    "lun": "10:00-23:00",
    "mar": "10:00-23:00",
    "mer": "10:00-23:00",
-   "jeu": "10:00-23:00",
+   "jeu": "fermé",
    "ven": "10:00-23:00",
    "sam": "10:00-23:00",
    "dim": "10:00-23:00"
   },
-  "horairesNote": "Time Out (10:00-23:00 tous les jours) ; Salir donne 9:00-23:00 et jusqu'à minuit vendredi/samedi",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": "environ 4,50 € le bocadillo, paiement en espèces seulement (guide de septembre 2026)",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Cervecer%C3%ADa+La+Campana/@40.4149117,-3.7068219,17z/data=!4m6!3m5!1s0xd42287f228ad10f:0xce01fda329a51776!8m2!3d40.4149117!4d-3.7068219!16s%2Fg%2F1td7dg71?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/la-campana",
@@ -1010,9 +1021,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires divergents entre sources ; un site indique une fermeture le lundi, non confirmée",
    "Espèces seulement"
   ],
   "pertinence": 4
@@ -1077,55 +1087,6 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
-  "id": "el-bocaito",
-  "nom": "El Bocaíto",
-  "categories": [
-   "tapas",
-   "restaurant"
-  ],
-  "quartier": "Chueca",
-  "adresse": "Calle de la Libertad 6, 28004 Madrid",
-  "lat": 40.42055,
-  "lon": -3.69736,
-  "pourquoi": "Taverne andalouse-madrilène à Chueca, tapas et raciones au comptoir ou en salle.",
-  "aFaire": [
-   "Tapas et raciones",
-   "Jamón (jambon)",
-   "Vin au verre"
-  ],
-  "horaires": {
-   "lun": "12:30-16:00, 20:00-0:00",
-   "mar": "12:30-16:00, 20:00-0:00",
-   "mer": "12:30-16:00, 20:00-0:00",
-   "jeu": "12:30-16:00, 20:00-0:00",
-   "ven": "12:30-16:00, 20:00-0:00",
-   "sam": "12:30-16:00, 20:00-0:00",
-   "dim": "fermé"
-  },
-  "horairesNote": "Time Out : fermé le dimanche, mais une autre source donne le dimanche midi ouvert",
-  "bonHoraire": null,
-  "prix": null,
-  "site": null,
-  "sources": [
-   {
-    "nom": "Time Out Madrid",
-    "url": "https://www.timeout.es/madrid/es/restaurantes-y-cafes/el-bocaito",
-    "consulte": "2026-12-08"
-   },
-   {
-    "nom": "Frommer's",
-    "url": "https://www.frommers.com/destinations/madrid/restaurants/bocaito",
-    "consulte": "2026-12-08"
-   }
-  ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Ouverture du dimanche contradictoire",
-   "Fermé deux semaines en août"
-  ],
-  "pertinence": 4
- },
- {
   "id": "el-corte-ingles-callao-gourmet-experience",
   "nom": "El Corte Inglés Callao et Gourmet Experience",
   "categories": [
@@ -1148,13 +1109,18 @@ export const LIEUX: Lieu[] = [
    "jeu": "10:00-22:00",
    "ven": "10:00-22:00",
    "sam": "10:00-22:00",
-   "dim": "11:00-21:00"
+   "dim": "10:00-22:00"
   },
-  "horairesNote": "Gourmet Experience : lundi-samedi 10 h-22 h, dimanche 11 h-21 h (fiche Madrid Tourism mise à jour le 09/10/2026) ; les horaires du magasin lui-même ne sont pas confirmés ; Time Out donne la terrasse ouverte jusqu'à minuit en semaine et 1 h vendredi-samedi",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.elcorteingles.es/centroscomerciales/es/eci/centros/centro-comercial-preciados-callao",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/El+Corte+Ingl%C3%A9s+Preciados-+Callao+Edificio+Electr%C3%B3nica/@40.4179409,-3.7050751,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287db986ff27:0x30550cddc705e4e8!8m2!3d40.4179409!4d-3.7050751!16s%2Fg%2F11bw2g7h_p?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Madrid Tourism (ex-esMadrid), Gourmet Experience Callao",
     "url": "https://www.madridcitytourism.com/en/points-of-interest/gourmet-experience-callao",
@@ -1166,10 +1132,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Gourmet Experience : lundi-samedi 10:00-22:00, dimanche 11:00-21:00 confirmés par Madrid City Tourism (fiche mise à jour le 09/10/2026) ; horaires du magasin El Corte Inglés lui-même non confirmés (site officiel inaccessible, erreur 403) ; terrasse : fermeture 21 h-22 h (esMadrid) ou minuit-1 h (Time Out)."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -1374,19 +1338,24 @@ export const LIEUX: Lieu[] = [
    "Accompagner de conserves et fromage"
   ],
   "horaires": {
-   "lun": "12:30-15:30,19:30-0:00",
-   "mar": "12:30-15:30,19:30-0:00",
-   "mer": "12:30-15:30,19:30-0:00",
-   "jeu": "12:30-15:30,19:30-0:00",
-   "ven": "12:30-15:30,19:30-0:00",
-   "sam": "12:30-15:30,19:30-0:00",
-   "dim": "12:30-15:30,19:30-0:00"
+   "lun": "12:30-15:30, 19:30-24:00",
+   "mar": "12:30-15:30, 19:30-24:00",
+   "mer": "12:30-15:30, 19:30-24:00",
+   "jeu": "12:30-15:30, 19:30-24:00",
+   "ven": "12:30-15:30, 19:30-24:00",
+   "sam": "12:30-15:30, 19:30-24:00",
+   "dim": "12:30-15:30, 19:30-24:00"
   },
-  "horairesNote": "horaires habituels (esMadrid) ; Time Out et Salir donnent une fermeture à 1 h 30",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Venencia/@40.4158357,-3.6995633,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228810eb286a1:0x2b84d4360e8a4a30!8m2!3d40.4158357!4d-3.6995633!16s%2Fg%2F1z44b9wtw?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "esMadrid",
     "url": "https://www.esmadrid.com/restaurantes/venencia",
@@ -1398,9 +1367,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Heure de fermeture du soir (minuit ou 1 h 30)",
    "Prix non trouvés",
    "Pas de source datée de décembre 2026"
   ],
@@ -1707,19 +1675,24 @@ export const LIEUX: Lieu[] = [
    "Bon contrepoint aux enseignes Inditex voisines"
   ],
   "horaires": {
-   "lun": "10:00-22:00",
-   "mar": "10:00-22:00",
-   "mer": "10:00-22:00",
-   "jeu": "10:00-22:00",
-   "ven": "10:00-22:00",
-   "sam": "10:00-22:00",
-   "dim": null
+   "lun": "9:30-22:00",
+   "mar": "9:30-22:00",
+   "mer": "9:30-22:00",
+   "jeu": "9:30-22:00",
+   "ven": "9:30-22:00",
+   "sam": "9:30-22:30",
+   "dim": "9:30-22:00"
   },
-  "horairesNote": "lundi-samedi 10 h-22 h selon l'annuaire Salir.com (source tierce) ; dimanche non trouvé",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.primark.com/es-es/stores/madrid",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Primark/@40.4205637,-3.7034011,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287d82b94b69:0xd17e97e7d0276924!8m2!3d40.4205637!4d-3.7034011!16s%2Fg%2F11c3sqy76l?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Salir.com, Primark Gran Vía",
     "url": "https://www.salir.com/primark-gran-via-madrid-neg-126876.html",
@@ -1731,10 +1704,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Adresse confirmée (Madrid City Tourism et Salir.com) ; horaires lundi-samedi 10:00-22:00 d'une source tierce (Salir.com) ; dimanche, y compris le 20/12, non trouvé ; aucune source officielle (stores.primark.com introuvable)."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -1844,11 +1815,16 @@ export const LIEUX: Lieu[] = [
    "sam": "22:00-3:30",
    "dim": "22:00-3:30"
   },
-  "horairesNote": "horaires de Gay Passport et Schlouk Map ; Cityzeum indique une fermeture à 5 h",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
   "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
   "prix": "pas de prix d'entrée trouvé ; cocktails jugés chers par un avis",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Why+Not/@40.4216733,-3.6986217,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288667c4260f:0x8daa21c4efba007a!8m2!3d40.4216733!4d-3.6986217!16s%2Fg%2F1z44bdfdm?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/why-not",
@@ -1860,9 +1836,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Heure de fermeture (3 h 30 ou 5 h)",
    "Prix d'entrée"
   ],
   "pertinence": 4
@@ -1985,15 +1960,20 @@ export const LIEUX: Lieu[] = [
    "mar": "17:30-2:00",
    "mer": "17:30-2:00",
    "jeu": "17:30-2:00",
-   "ven": "17:30-2:00",
+   "ven": "17:30-2:30",
    "sam": "fermé",
    "dim": "fermé"
   },
-  "horairesNote": "fiche Madrid City Tourism du 9 octobre 2026 : bar à cocktails lun-ven 17 h 30-2 h (restaurant et bar à vins lun-ven 17 h 30-0 h 30) ; week-end non listé sur cette fiche (fermeture samedi-dimanche selon Difford's Guide, non daté)",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Angelita+Madrid/@40.4203613,-3.700395,17z/data=!3m1!4b1!4m6!3m5!1s0xd422887020233b1:0x73f9d03c5fe29da!8m2!3d40.4203613!4d-3.700395!16s%2Fg%2F11cmmwbdf2?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Madrid City Tourism",
     "url": "https://www.madridcitytourism.com/en/points-of-interest/angelita-madrid",
@@ -2010,9 +1990,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Week-end non listé par la fiche de 2026 : fermé sam. 19 et dim. 20 selon Difford's (ancien), à reconfirmer",
    "Prix non trouvés"
   ],
   "pertinence": 3
@@ -2034,19 +2013,24 @@ export const LIEUX: Lieu[] = [
    "Entrée gratuite habituelle pour les bars de Chueca (guide général)"
   ],
   "horaires": {
-   "lun": "20:00-2:00",
+   "lun": "19:00-1:00",
    "mar": "19:00-2:00",
    "mer": "19:00-2:00",
    "jeu": "19:00-2:00",
    "ven": "19:00-3:30",
    "sam": "19:00-3:30",
-   "dim": "20:00-2:00"
+   "dim": "19:00-2:00"
   },
-  "horairesNote": "horaires de Time Out ; TravelGay et Gay Passport donnent des variantes",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (position identique à notre fiche).",
   "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Bears+Bar/@40.4219645,-3.6990047,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228866ab3917d:0x3584f8fd7f2c3026!8m2!3d40.4219645!4d-3.6990047!16s%2Fg%2F11ckvvc3gp?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/bears-bar",
@@ -2058,9 +2042,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires divergents entre sources",
    "Prix non trouvés"
   ],
   "pertinence": 3
@@ -2121,19 +2104,24 @@ export const LIEUX: Lieu[] = [
    "Chaussures de la marque majorquine"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "12:00-20:00",
+   "mar": "12:00-20:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
   },
-  "horairesNote": "horaires non indiqués sur la page de la marque",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.camper.com/en_GB/content/serrano-madrid",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Camper+Serrano/@40.4237716,-3.6878924,17z/data=!3m1!4b1!4m6!3m5!1s0xd422890abf5a163:0x43041a57485ba3e2!8m2!3d40.4237716!4d-3.6878924!16s%2Fg%2F1thxmcml?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Camper, magasin Serrano Madrid",
     "url": "https://www.camper.com/en_GB/content/serrano-madrid",
@@ -2145,10 +2133,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Adresse confirmée par la page officielle Camper (Serrano 24, 28001) ; horaires non affichés, voir le localisateur Camper (camper.com/int/shops)."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -2168,19 +2154,24 @@ export const LIEUX: Lieu[] = [
    "Tapas généreuses"
   ],
   "horaires": {
-   "lun": "12:00-2:00",
-   "mar": "12:00-2:00",
-   "mer": "12:00-2:00",
-   "jeu": "12:00-2:00",
-   "ven": "12:00-2:30",
-   "sam": "12:00-2:30",
-   "dim": "fermé"
+   "lun": "12:30-2:00",
+   "mar": "fermé",
+   "mer": "12:30-2:00",
+   "jeu": "12:30-2:00",
+   "ven": "12:30-2:00",
+   "sam": "12:30-2:00",
+   "dim": "9:00-17:00"
   },
-  "horairesNote": "horaires Time Out ; esMadrid indique lun-sam 12 h 30-2 h sans préciser le dimanche",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Casa+Camacho/@40.4256372,-3.7038162,17z/data=!3m1!4b1!4m6!3m5!1s0xd422862621941c9:0xe2f05c206882c60d!8m2!3d40.4256372!4d-3.7038162!16s%2Fg%2F1ttpj5ty?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/casa-camacho",
@@ -2192,57 +2183,9 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Fermeture le dimanche à reconfirmer (dim. 20 décembre)",
    "Prix non trouvés"
-  ],
-  "pertinence": 3
- },
- {
-  "id": "casa-julio",
-  "nom": "Casa Julio",
-  "categories": [
-   "tapas"
-  ],
-  "quartier": "Malasaña",
-  "adresse": "Calle de la Madera 37, 28004 Madrid",
-  "lat": 40.42431,
-  "lon": -3.70366,
-  "pourquoi": "Bar de Malasaña spécialisé dans les croquetas (croquettes), au comptoir ; ouvert jusqu'à minuit.",
-  "aFaire": [
-   "Croquetas (croquettes)",
-   "Vin ou bière"
-  ],
-  "horaires": {
-   "lun": "13:00-16:00, 18:00-0:00",
-   "mar": "13:00-16:00, 18:00-0:00",
-   "mer": "13:00-16:00, 18:00-0:00",
-   "jeu": "13:00-16:00, 18:00-0:00",
-   "ven": "13:00-16:00, 18:00-0:00",
-   "sam": "13:00-16:00, 18:00-0:00",
-   "dim": null
-  },
-  "horairesNote": "esMadrid (lundi-samedi) ; dimanche non indiqué",
-  "bonHoraire": null,
-  "prix": "douze croquetas environ 13 € (source ancienne)",
-  "site": null,
-  "sources": [
-   {
-    "nom": "esMadrid",
-    "url": "https://www.esmadrid.com/restaurantes/casa-julio",
-    "consulte": "2026-12-08"
-   },
-   {
-    "nom": "Time Out Madrid",
-    "url": "https://www.timeout.es/madrid/es/bares-y-pubs/casa-julio",
-    "consulte": "2026-12-08"
-   }
-  ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Un avis indique le décès récent du propriétaire et une fermeture : confirmer que le bar est ouvert",
-   "Paiement : espèces ou carte selon les sources"
   ],
   "pertinence": 3
  },
@@ -2486,19 +2429,24 @@ export const LIEUX: Lieu[] = [
    "Cadeaux à rapporter"
   ],
   "horaires": {
-   "lun": "11:00-22:00",
-   "mar": "11:00-22:00",
-   "mer": "11:00-22:00",
-   "jeu": "11:00-22:00",
-   "ven": "11:00-22:00",
-   "sam": "11:00-22:00",
-   "dim": "11:00-22:00"
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "11:00-21:00"
   },
-  "horairesNote": "article ancien de Neo2 (tous les jours 11 h-22 h) ; non confirmé pour 2026",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://elmoderno.es",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/El+Moderno+Concept+Store/@40.4223706,-3.7043407,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287d3844baaf:0xed4ca159c84f0267!8m2!3d40.4223706!4d-3.7043407!16s%2Fg%2F11cs0f3nfp?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid, El Moderno Concept Store",
     "url": "https://www.timeout.es/madrid/es/tiendas/el-moderno-concept-store",
@@ -2510,10 +2458,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires de 2026 non trouvés : vérifier elmoderno.es"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -2523,28 +2469,33 @@ export const LIEUX: Lieu[] = [
    "tapas"
   ],
   "quartier": "Chueca",
-  "adresse": "Calle de las Infantas 30, 28004 Madrid",
-  "lat": 40.4203,
-  "lon": -3.69873,
+  "adresse": "Calle de las Infantas 23, 28004 Madrid",
+  "lat": 40.42036,
+  "lon": -3.69785,
   "pourquoi": "Sidrerie de Chueca où chaque boisson est servie avec des tapas offertes ; très fréquentée, surtout le week-end.",
   "aFaire": [
    "Sidra ou caña avec tapas incluses",
    "Racion de jamón ou de tortilla"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "12:00-0:30",
+   "mar": "12:00-0:30",
+   "mer": "12:00-0:30",
+   "jeu": "12:00-0:30",
+   "ven": "12:00-1:00",
+   "sam": "12:00-1:00",
+   "dim": "12:00-0:30"
   },
-  "horairesNote": "horaires non trouvés dans les sources consultées",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026. Il y a plusieurs bars El Tigre dans cette rue : celui-ci est au numéro 23.",
   "bonHoraire": null,
   "prix": "tapas incluses avec la boisson (Time Out)",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/El+Tigre+Sidra+Bar/@40.4203579,-3.6978537,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288685e1ab21:0xe3121cc3b13ea7f2!8m2!3d40.4203579!4d-3.6978537!16s%2Fg%2F11cn5rxp6h?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/el-tigre",
@@ -2556,9 +2507,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires à confirmer",
    "Le plus ancien des trois établissements est au 30 (autres au 23)"
   ],
   "pertinence": 3
@@ -2580,19 +2530,24 @@ export const LIEUX: Lieu[] = [
    "Jeudi 17 décembre, nuit d'arrivée : sortie possible tard"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": "22:00-5:30",
-   "ven": "22:00-6:00",
-   "sam": "22:00-6:00",
-   "dim": null
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "22:00-24:00",
+   "sam": "0:00-6:00, 22:00-24:00",
+   "dim": "0:00-6:00"
   },
-  "horairesNote": "horaires de Time Out (version espagnole) ; esMadrid (mise à jour 2024) donne dim-mer 20 h-3 h, jeu 20 h-5 h 30, ven-sam 20 h-6 h ; Time Out anglais indique ven-dim minuit-6 h",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Escape/@40.4229433,-3.69724,17z/data=!3m1!4b1!4m6!3m5!1s0xd422885fa23fb17:0xc5e9c3009a1935df!8m2!3d40.4229433!4d-3.69724!16s%2Fg%2F1hc5txbzq?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/clubs/escape",
@@ -2604,9 +2559,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires divergents entre sources",
    "Prix d'entrée non trouvé"
   ],
   "pertinence": 3
@@ -2667,29 +2621,33 @@ export const LIEUX: Lieu[] = [
    "Entrée avec boisson incluse selon Wanderlog"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": "23:00-6:00",
-   "dim": null
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "fermé",
+   "sam": "23:30-24:00",
+   "dim": "0:00-6:00"
   },
-  "horairesNote": "Gay Passport (mise à jour du 28 juin 2025) : samedi 23 h-6 h, « de minuit à 6 h » dans le texte",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": "Soirée de minuit à 6 h (Gay Passport)",
   "prix": "non publié (entrée avec boisson incluse selon Wanderlog, sans montant)",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/KLUSTER/@40.4316595,-3.6981632,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288b6479666f:0x1b4d1822bbc8e241!8m2!3d40.4316595!4d-3.6981632!16s%2Fg%2F11bccjk_07?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "The Gay Passport",
     "url": "https://thegaypassport.com/venue/kluster-rebel/",
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
    "Source de 2025 : confirmer que la soirée existe encore en décembre 2026",
-   "OpenStreetMap place à cette adresse un club nommé Changó Club : le nom du lieu a peut-être changé",
    "Prix d'entrée"
   ],
   "pertinence": 3
@@ -2750,29 +2708,32 @@ export const LIEUX: Lieu[] = [
    "Menu du soir/week-end"
   ],
   "horaires": {
-   "lun": "13:00-16:00, 20:30-23:45",
-   "mar": "13:00-16:00, 20:30-23:45",
-   "mer": "13:00-16:00, 20:30-23:45",
-   "jeu": "13:00-16:00, 20:30-23:45",
-   "ven": "13:00-16:00, 20:30-23:45",
-   "sam": "13:00-16:00, 20:30-23:45",
-   "dim": "13:00-16:00, 20:30-23:45"
+   "lun": "13:00-23:00",
+   "mar": "13:00-23:00",
+   "mer": "13:00-23:00",
+   "jeu": "13:00-23:00",
+   "ven": "13:00-23:30",
+   "sam": "13:00-23:30",
+   "dim": "13:00-23:00"
   },
-  "horairesNote": "Time Out, tous les jours",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Gloria+de+Montera/@40.4194528,-3.7007693,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288718dc67b9:0x894bd93a667642e4!8m2!3d40.4194528!4d-3.7007693!16s%2Fg%2F1tvs00dj?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/restaurantes-y-cafes/la-gloria-de-montera",
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Horaires non datés"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -2791,26 +2752,31 @@ export const LIEUX: Lieu[] = [
    "Vermouth"
   ],
   "horaires": {
-   "lun": "13:00-16:00, 20:15-0:00",
-   "mar": "13:00-16:00, 20:15-0:00",
-   "mer": "13:00-16:00, 20:15-0:00",
-   "jeu": "13:00-16:00, 20:15-0:00",
-   "ven": "13:00-16:00, 20:15-0:00",
-   "sam": "13:00-16:00, 20:15-0:00",
-   "dim": "13:00-16:00, 20:15-0:00"
+   "lun": "13:00-16:00, 20:15-24:00",
+   "mar": "13:00-16:00, 20:15-24:00",
+   "mer": "13:00-16:00, 20:15-24:00",
+   "jeu": "13:00-16:00, 20:15-24:00",
+   "ven": "13:00-16:00, 20:15-24:00",
+   "sam": "13:00-16:00, 20:15-24:00",
+   "dim": "13:00-16:00, 20:15-24:00"
   },
-  "horairesNote": "Time Out, tous les jours",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Perejila/@40.4123164,-3.7092258,17z/data=!3m1!4b1!4m6!3m5!1s0xd4227d618a87d9b:0x39985efc55370452!8m2!3d40.4123164!4d-3.7092258!16s%2Fg%2F12qf6p29r?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/la-perejila",
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
    "Une seule source, non datée ; plats à vérifier sur place"
   ],
@@ -2874,19 +2840,24 @@ export const LIEUX: Lieu[] = [
    "Marcher ensuite sur Serrano vers Camper et Adolfo Domínguez"
   ],
   "horaires": {
-   "lun": "11:00-20:00",
-   "mar": "11:00-20:00",
-   "mer": "11:00-20:00",
-   "jeu": "11:00-20:00",
-   "ven": "11:00-20:00",
-   "sam": "11:00-20:00",
-   "dim": "12:00-19:00"
+   "lun": "10:30-21:00",
+   "mar": "10:30-21:00",
+   "mer": "10:30-21:00",
+   "jeu": "10:30-21:00",
+   "ven": "10:30-21:00",
+   "sam": "10:30-21:00",
+   "dim": "12:00-19:30"
   },
-  "horairesNote": "horaires de la fiche Time Out Madrid (non datée)",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.loewe.com",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/CASA+LOEWE+Madrid/@40.4251492,-3.6876601,17z/data=!3m1!4b1!4m6!3m5!1s0xd42289734cdaa7b:0x4dd92ece160af53c!8m2!3d40.4251492!4d-3.6876601!16s%2Fg%2F11xdfwqy7?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid, Loewe",
     "url": "https://www.timeout.com/madrid/shops/loewe",
@@ -2898,10 +2869,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires de décembre, fiche Time Out non datée ; Gran Vía 8 : pas de date de réouverture trouvée"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -2921,19 +2890,24 @@ export const LIEUX: Lieu[] = [
    "Sandwich ou pâtisserie"
   ],
   "horaires": {
-   "lun": null,
-   "mar": "13:00-1:00",
-   "mer": "13:00-1:00",
-   "jeu": "13:00-2:00",
-   "ven": "13:00-3:30",
-   "sam": "13:00-3:30",
-   "dim": "13:00-23:00"
+   "lun": "19:00-1:00",
+   "mar": "19:00-2:00",
+   "mer": "19:00-2:00",
+   "jeu": "19:00-2:30",
+   "ven": "17:00-3:30",
+   "sam": "17:00-3:30",
+   "dim": "19:00-1:00"
   },
-  "horairesNote": "horaires donnés par Time Out ; une autre fiche (Mes Prestiges) indique plutôt 18 h-2 h tous les jours",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": "environ 10 € le cocktail selon des avis (non officiel)",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/MACERA+TALLER+BAR/@40.426179,-3.698088,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228892ea08ee7:0xe2a4335d3b7f29c2!8m2!3d40.426179!4d-3.698088!16s%2Fg%2F11b862z_qg?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/macera",
@@ -2945,9 +2919,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires divergents ; lundi inconnu",
    "Prix non officiels"
   ],
   "pertinence": 3
@@ -2970,19 +2943,24 @@ export const LIEUX: Lieu[] = [
    "Pinchos et vermouth debout au comptoir"
   ],
   "horaires": {
-   "lun": "10:00-0:00",
-   "mar": "10:00-0:00",
-   "mer": "10:00-0:00",
-   "jeu": "10:00-0:00",
+   "lun": "10:00-24:00",
+   "mar": "10:00-24:00",
+   "mer": "10:00-24:00",
+   "jeu": "10:00-24:00",
    "ven": "10:00-1:00",
    "sam": "10:00-1:00",
-   "dim": "10:00-0:00"
+   "dim": "10:00-24:00"
   },
-  "horairesNote": "Horaires habituels de 2026 (guides). Le marché a rouvert le 26 février 2026 après des travaux de conservation. Ouvert tous les jours du 17 au 21 décembre ; horaires des jours fériés (24, 25, 31) non confirmés. Très touristique et plus cher que les bars de quartier.",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": "Entrée gratuite ; consommation à partir de quelques euros par tapa",
   "site": "https://mercadodesanmiguel.es",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Mercado+de+San+Miguel/@40.4153794,-3.7089697,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287921196e2d:0x162fe6d34dd190e8!8m2!3d40.4153794!4d-3.7089697!16s%2Fm%2F0h3v9yq?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "La Maleta Inquieta : Mercado de San Miguel 2026",
     "url": "https://lamaletainquieta.com/?p=4763",
@@ -2994,10 +2972,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Horaires issus de guides tiers (le site officiel n'a pas été lu) ; à reconfirmer sur mercadodesanmiguel.es."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -3063,11 +3039,16 @@ export const LIEUX: Lieu[] = [
    "sam": "10:00-22:00",
    "dim": "10:00-22:00"
   },
-  "horairesNote": "plage lundi-dimanche 10 h-22 h de la fiche esMadrid, dont le bloc d'horaires est mélangé avec une autre zone",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.pullandbear.com/es/",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Pull%26Bear/@40.4203677,-3.7037652,17z/data=!3m1!4b1!4m6!3m5!1s0xd42297a68434f79:0xc8863d24ec1535f0!8m2!3d40.4203677!4d-3.7037652!16s%2Fg%2F11txn4c00s?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "esMadrid, fiche Pull & Bear",
     "url": "https://www.esmadrid.com/compras/pull-bear",
@@ -3079,10 +3060,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires non confirmés ; Le numéro 32 est aussi celui du Primark : vérifier sur la carte (OpenStreetMap place les deux enseignes au 32)"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -3195,19 +3174,24 @@ export const LIEUX: Lieu[] = [
    "Voir le nouveau concept de magasin (FashionUnited)"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
   },
-  "horairesNote": "aucun horaire trouvé",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.stradivarius.com/es/",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Stradivarius/@40.4202477,-3.7025515,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287d80908daf:0x4e15be269fc942ab!8m2!3d40.4202477!4d-3.7025515!16s%2Fg%2F1tjcqrsb?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Time Out Madrid, Stradivarius",
     "url": "https://www.timeout.com/madrid/shops/stradivarius",
@@ -3219,10 +3203,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires de décembre inconnus ; Un autre magasin est cité Calle Preciados 14 par un seul guide, non retenu"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -3241,19 +3223,24 @@ export const LIEUX: Lieu[] = [
    "Tapas au comptoir"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "12:00-2:30",
+   "mar": "12:00-2:30",
+   "mer": "12:00-2:30",
+   "jeu": "12:00-2:30",
+   "ven": "12:00-2:30",
+   "sam": "12:00-2:30",
+   "dim": "12:00-1:00"
   },
-  "horairesNote": "horaires non établis : Salir indique 10 h 30-14 h 30, TouchScreenTravels midi-2 h, une autre fiche 12 h-1 h",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Taberna+de+Angel+Sierra/@40.4230118,-3.6974145,17z/data=!3m1!4b1!4m6!3m5!1s0xd422885f8d8d66f:0x883f6338c93ff549!8m2!3d40.4230118!4d-3.6974145!16s%2Fg%2F1tg82s60?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Salir",
     "url": "https://www.salir.com/taberna-de-angel-sierra-madrid-neg-13209.html",
@@ -3265,9 +3252,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires contradictoires : téléphoner (+34 915 31 01 26) ou voir Google Maps",
    "Prix non trouvés"
   ],
   "pertinence": 3
@@ -3332,18 +3318,23 @@ export const LIEUX: Lieu[] = [
   ],
   "horaires": {
    "lun": "fermé",
-   "mar": "18:00-2:00",
-   "mer": "18:00-2:00",
-   "jeu": "18:00-2:00",
-   "ven": "18:00-3:30",
-   "sam": "18:00-3:30",
-   "dim": "18:00-0:00"
+   "mar": "20:00-3:00",
+   "mer": "20:00-3:00",
+   "jeu": "20:00-3:00",
+   "ven": "20:00-3:30",
+   "sam": "20:00-3:30",
+   "dim": "fermé"
   },
-  "horairesNote": "horaires de Schlouk Map (non datés) ; Gay Passport (juin 2025) : sam 20 h-3 h 30, dim 20 h-minuit",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/THICK+Bar+Madrid/@40.4215145,-3.6989412,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228866974627d:0xdf5dfd9d07c30402!8m2!3d40.4215145!4d-3.6989412!16s%2Fg%2F11dyxt8hxx?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Schlouk Map",
     "url": "https://www.schlouk-map.com/en/places/thick",
@@ -3355,9 +3346,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Heure d'ouverture divergente (18 h ou 20 h)",
    "Prix non trouvés"
   ],
   "pertinence": 3
@@ -3475,11 +3465,16 @@ export const LIEUX: Lieu[] = [
    "sam": "18:00-3:30",
    "dim": "17:00-3:00"
   },
-  "horairesNote": "horaires de Gay Passport et NightTours (fiches anciennes, une de 2022)",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
   "bonHoraire": "Idéal pour l'apéritif avant de sortir : ouvre à 20 h en semaine, 17-18 h le week-end",
   "prix": null,
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/YOU%26ME+Gay+Bar+Chueca+Madrid/@40.4215886,-3.6985976,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228866e886c7d:0x25a6c18144b2708e!8m2!3d40.4215886!4d-3.6985976!16s%2Fg%2F11hc_56d03?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "The Gay Passport",
     "url": "https://thegaypassport.com/venue/youme/",
@@ -3491,9 +3486,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires de fiches anciennes",
    "Prix non trouvés"
   ],
   "pertinence": 3
@@ -3596,19 +3590,24 @@ export const LIEUX: Lieu[] = [
    "Sacs et accessoires de la marque"
   ],
   "horaires": {
-   "lun": "10:30-21:00",
-   "mar": "10:30-21:00",
-   "mer": "10:30-21:00",
-   "jeu": "10:30-21:00",
-   "ven": "10:30-21:00",
-   "sam": "10:30-21:00",
+   "lun": "10:00-20:30",
+   "mar": "12:00-20:00",
+   "mer": "10:00-20:30",
+   "jeu": "10:00-20:30",
+   "ven": "10:00-20:30",
+   "sam": "10:00-20:30",
    "dim": "12:00-20:00"
   },
-  "horairesNote": "fiche esMadrid non datée ; sources de plusieurs années",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.bimbaylola.com",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/BIMBA+Y+LOLA/@40.4235527,-3.6879833,17z/data=!3m1!4b1!4m6!3m5!1s0xd42289a074df677:0xe68797768ed61481!8m2!3d40.4235527!4d-3.6879833!16s%2Fg%2F1v1kr4w4?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "esMadrid, Bimba y Lola",
     "url": "https://www.esmadrid.com/compras/bimba-lola",
@@ -3620,10 +3619,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Adresse et horaires issus de sources anciennes : vérifier le localisateur de la marque"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {
@@ -3642,19 +3639,24 @@ export const LIEUX: Lieu[] = [
    "Mélange avec des marques espagnoles (Time Out)"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-21:00"
   },
-  "horairesNote": "aucun horaire publié dans les sources consultées",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": "de 60 € à 2 000 € selon la presse",
   "site": null,
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Malva+Serrano/@40.4221493,-3.6881563,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229004658448f:0xbe2df24d01efac81!8m2!3d40.4221493!4d-3.6881563!16s%2Fg%2F11ntgt77qz?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "FashionUnited, Malva ouvre à Madrid (04/12/2026)",
     "url": "https://fashionunited.es/noticias/retail/malva-desembarca-en-europa-y-abre-en-madrid-una-tienda-puente-para-la-moda-latinoamericana/2026120451464",
@@ -3666,10 +3668,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Ouverture confirmée : la boutique a ouvert au public le 26/11 (inauguration le 03/12) selon FashionUnited, l'étage inférieur restant fermé ; horaires et site officiel toujours introuvables."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {
@@ -3688,19 +3688,24 @@ export const LIEUX: Lieu[] = [
    "La page Massimo Dutti Paper décrit un espace avec des œuvres d'art mêlées aux collections"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "10:00-21:30",
+   "mar": "12:00-20:00",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "12:00-20:00"
   },
-  "horairesNote": "horaires non trouvés pour ce magasin",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.massimodutti.com/es/store-locator",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Massimo+Dutti/@40.4251565,-3.6795747,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228a4e9f471d1:0x93183d64619b38a!8m2!3d40.4251565!4d-3.6795747!16s%2Fg%2F1tmkm8ng?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Modaes, Massimo Dutti déménage au 67 Goya",
     "url": "https://www.modaes.com/empresa/massimo-dutti-se-mueve-en-goya-se-traslada-al-67-para-ganar-superficie",
@@ -3712,53 +3717,8 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires de décembre inconnus ; Date d'ouverture de l'article non relevée : confirmer que le magasin est actif"
-  ],
-  "pertinence": 2
- },
- {
-  "id": "navidades-queer-madrid",
-  "nom": "Navidades Queer Madrid 2026-2027",
-  "categories": [
-   "lgbt",
-   "soiree"
-  ],
-  "quartier": "Chueca",
-  "adresse": "Chueca (lieux non précisés)",
-  "lat": 40.42271,
-  "lon": -3.6976,
-  "pourquoi": "Programme de Noël LGBT+ annoncé du 20 décembre 2026 au 5 janvier 2027 : lumières dans Chueca, cabaret drag et dîners ; il commence pendant votre séjour.",
-  "aFaire": [
-   "Cabaret drag",
-   "Lumières de Noël de Chueca"
-  ],
-  "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
-  },
-  "horairesNote": "aucun horaire, lieu ni billetterie publié ; événements confirmés à venir selon la page source",
-  "bonHoraire": null,
-  "prix": null,
-  "site": null,
-  "sources": [
-   {
-    "nom": "El Chat Gay (agenda LGBT+ 2026)",
-    "url": "https://www.elchatgay.net/eventos",
-    "consulte": "2026-12-08"
-   }
-  ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Programme, lieux et prix non publiés",
-   "Coordonnées : centre de la place de Chueca, pas un lieu précis"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {
@@ -3828,29 +3788,32 @@ export const LIEUX: Lieu[] = [
    "Maison et décoration, dans le même immeuble que le grand Zara"
   ],
   "horaires": {
-   "lun": null,
-   "mar": null,
-   "mer": null,
-   "jeu": null,
-   "ven": null,
-   "sam": null,
-   "dim": null
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
   },
-  "horairesNote": "horaires non lus ; la page du localisateur Zara Home existe mais n'a pas pu être consultée",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
   "bonHoraire": null,
   "prix": null,
   "site": "https://www.zarahome.com/es/store-locator/madrid/plaza-de-espa%C3%B1a-zh-in-zara-16090",
   "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/ZARA+HOME/@40.4237532,-3.7107668,17z/data=!3m1!4b1!4m6!3m5!1s0xd42298b42332549:0x4cce7c1a10706a59!8m2!3d40.4237532!4d-3.7107668!16s%2Fg%2F11sb73979n?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Modaes, Zara Home dans l'Edificio España",
     "url": "https://www.modaes.com/empresas/inditex-abre-las-puertas-de-un-zara-home-en-la-segunda-planta-del-edificio-espana",
     "consulte": "2026-12-08"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Localisateur officiel de la marque inaccessible (erreur 403) le 08/12 ; les anciennes fiches esMadrid redirigent désormais vers une page générique, donc non utilisables ; Horaires et étage (un autre article de 2022 parle du troisième étage) à confirmer sur le localisateur Zara Home"
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  }
 ];
