@@ -90,7 +90,9 @@ export interface Jour {
   ligne: string;
   etapes: Etape[];
   /** Entre deux étapes : changement de fuseau (« À Madrid, une heure de moins »). */
-  changementFuseauApres?: string;
+  changementFuseau?: { apres: string; texte: string };
+  /** Une phrase pour finir la journée (rappel du lendemain, coucher tôt). */
+  note?: string;
 }
 
 export interface Vol {

@@ -155,3 +155,6 @@ html.cadre { --haut: 59px; --bas: 34px; }
     .ligne-du-jour .rail::before, .ligne-du-jour .rail::after, .ligne-du-jour .station-point { transform: none !important; opacity: 1 !important; transition: none !important; }
   }
 }
+
+/* Mode capture : rien ne bouge, tout est dans son état final. */
+html.fige *, html.fige *::before, html.fige *::after { transition: none !important; animation: none !important; }
