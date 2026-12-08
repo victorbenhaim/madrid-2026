@@ -1,23 +1,20 @@
 // Ce qu'on sait d'une étape grâce à son lieu ou à son événement : coordonnées, lien d'itinéraire, trajet suivant.
 import type { Etape } from '../data/types';
-import { lieuParId } from '../data/lieux';
-import { evenementParId } from '../data/agenda';
+// Repères légers (générés) plutôt que tous les lieux : l'écran d'accueil reste rapide à ouvrir.
+import { REPERES } from '../data/reperes';
 import { metres, trajetLibelle } from './distances';
 
+const repere = (e: Etape) => REPERES[e.lieuId ?? e.evenementId ?? ''];
+
 export function coordsEtape(e: Etape): { lat: number; lon: number } | null {
-  const l = e.lieuId ? lieuParId(e.lieuId) : undefined;
-  if (l) return { lat: l.lat, lon: l.lon };
-  const ev = e.evenementId ? evenementParId(e.evenementId) : undefined;
-  if (ev?.lat != null && ev.lon != null) return { lat: ev.lat, lon: ev.lon };
-  return null;
+  const r = repere(e);
+  return r ? { lat: r.lat, lon: r.lon } : null;
 }
 
 export function lienEtape(e: Etape): string | null {
   if (e.lien) return e.lien;
-  const l = e.lieuId ? lieuParId(e.lieuId) : undefined;
-  const ev = e.evenementId ? evenementParId(e.evenementId) : undefined;
-  const q = l ? `${l.nom}, ${l.adresse}` : ev ? `${ev.lieu}, ${ev.adresse ?? 'Madrid'}` : null;
-  return q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
+  const r = repere(e);
+  return r ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${r.nom}, ${r.adresse}`)}` : null;
 }
 
 /** Le trajet à pied vers l'étape suivante, quand les deux ont un lieu sur le plan. */

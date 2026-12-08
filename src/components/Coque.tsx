@@ -1,6 +1,6 @@
 // La coque de l'app : les cinq écrans restent montés (le plan d'Explorer ne se recharge pas, chaque écran
 // garde sa position de défilement), un seul est visible. La barre d'onglets reste en bas, toujours.
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
 import { Sunrise, Route, Compass, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
@@ -9,10 +9,12 @@ import { BarreEtat } from './BarreEtat';
 import { useMaintenant } from '../lib/maintenant';
 import { phase } from '../lib/temps';
 import { Aujourdhui } from '../ecrans/Aujourdhui';
-import { Programme } from '../ecrans/Programme';
-import { Explorer } from '../ecrans/Explorer';
-import { Reservations } from '../ecrans/Reservations';
-import { Conseils } from '../ecrans/Conseils';
+// Seul « Aujourd'hui » part avec l'app ; les autres écrans se chargent à leur première ouverture
+// (ils sont tout de même gardés hors ligne par le service worker dès la première visite).
+const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
+const Explorer = lazy(() => import('../ecrans/Explorer').then((m) => ({ default: m.Explorer })));
+const Reservations = lazy(() => import('../ecrans/Reservations').then((m) => ({ default: m.Reservations })));
+const Conseils = lazy(() => import('../ecrans/Conseils').then((m) => ({ default: m.Conseils })));
 
 export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'reservations' | 'conseils';
 
@@ -79,7 +81,9 @@ export function Coque() {
             transition={{ duration: visible ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <ContexteEntree.Provider value={{ jouer: true }}>
-              <Ecran actif={visible} />
+              <Suspense fallback={null}>
+                <Ecran actif={visible} />
+              </Suspense>
             </ContexteEntree.Provider>
           </motion.section>
         );
