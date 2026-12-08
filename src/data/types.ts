@@ -77,6 +77,8 @@ export interface Etape {
   option?: boolean;
   /** Fuseau de l'heure affichée quand ce n'est pas Madrid. */
   fuseau?: 'Asia/Jerusalem';
+  /** Étape pas encore vérifiée (horaire, lieu ou événement) : badge « à confirmer ». */
+  aConfirmer?: boolean;
 }
 
 export interface Jour {

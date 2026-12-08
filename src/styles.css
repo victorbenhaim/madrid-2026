@@ -143,3 +143,15 @@ html.cadre { --haut: 59px; --bas: 34px; }
     box-shadow: inset 0 0 0 6px var(--ligne), 0 0 0 5px color-mix(in srgb, var(--ligne) 18%, transparent);
   }
 }
+
+/* Signature : la ligne se trace station après station (260 ms par tronçon), puis plus rien ne bouge. */
+@layer components {
+  .ligne-du-jour.trace .rail::before, .ligne-du-jour.trace .rail::after { transform: scaleY(0); transform-origin: top; }
+  .ligne-du-jour.trace .station-point { transform: scale(0.4); opacity: 0; }
+  .ligne-du-jour.part .rail::before, .ligne-du-jour.part .rail::after { transform: none; transition: transform 260ms linear; transition-delay: var(--t, 0ms); }
+  .ligne-du-jour.part .station-point { transform: none; opacity: 1; transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1), opacity 200ms linear; transition-delay: var(--t, 0ms); }
+  .station-bouton:active .station-point { transform: scale(0.85); transition: transform 120ms var(--ressort); }
+  @media (prefers-reduced-motion: reduce) {
+    .ligne-du-jour .rail::before, .ligne-du-jour .rail::after, .ligne-du-jour .station-point { transform: none !important; opacity: 1 !important; transition: none !important; }
+  }
+}
