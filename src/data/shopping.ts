@@ -1159,7 +1159,7 @@ export const INDISPENSABLES: Indispensable[] = [
  },
  {
   "id": "eme-5",
-  "marque": "Emé Studios",
+  "marque": "EME Studios",
   "nom": "Veste Sess, couleur fauve",
   "nomBoutique": "Sess Fawn Leather Jacket",
   "prix": 169,
@@ -1236,7 +1236,7 @@ export const INDISPENSABLES: Indispensable[] = [
  },
  {
   "id": "eme-12",
-  "marque": "Emé Studios",
+  "marque": "EME Studios",
   "nom": "Pull en maille Selvedge, marine",
   "nomBoutique": "Selvedge Navy Knit Sweater",
   "prix": 85,
@@ -1258,7 +1258,7 @@ export const INDISPENSABLES: Indispensable[] = [
  },
  {
   "id": "eme-14",
-  "marque": "Emé Studios",
+  "marque": "EME Studios",
   "nom": "Blazer à carreaux Ernst",
   "nomBoutique": "Ernst Plaid Blazer",
   "prix": 129,
@@ -1335,6 +1335,358 @@ export const INDISPENSABLES: Indispensable[] = [
  }
 ];
 
-export const BUZZ: Buzz[] = [];
+export const BUZZ: Buzz[] = [
+ {
+  "id": "zara-galliano-reform",
+  "marque": "Zara",
+  "piece": "Collection Re{form} de John Galliano (sans genre : manteaux, pantalons, chemises)",
+  "ceQuOnEnDit": "Sortie le 1er octobre 2026, cette collection sans genre a été en grande partie épuisée en quelques heures, à des prix rares chez Zara (pantalon à 239 €, manteaux près de 500 €). Good On You relève beaucoup de matières synthétiques, et une partie du rejet rappelle le renvoi de Galliano de chez Dior pour des propos de sympathie nazie.",
+  "ton": "mitige",
+  "sources": [
+   {
+    "nom": "Sky TG24 (2 octobre 2026)",
+    "url": "https://tg24.sky.it/spettacolo/2026/10/02/john-galliano-x-zara",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "desired.de (9 octobre 2026)",
+    "url": "https://www.desired.de/fashion/719-euro-fuer-ein-zara-kleid-warum-die-ersten-kollektion-von-john-galliano-trotzdem-alle-haben-wollten--01M3VPTNQKY2N49TCHST7SDC93",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Good On You (12 octobre 2026)",
+    "url": "https://goodonyou.eco/polyester-in-john-galliano-zara-collaboration/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Ara (23 mars 2026)",
+    "url": "https://es.ara.cat/estilo/zara-galliano-lujo-no_129_5687388.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "zara-kolor",
+  "marque": "Zara",
+  "piece": "Collection Zara x Kolor (duffle-coat à brandebourgs, trench à contrastes, pulls torsadés, pantalon de charpentier)",
+  "ceQuOnEnDit": "Arrivée le 3 décembre 2026 en ligne et dans certaines boutiques, cette collaboration avec la marque japonaise Kolor habille hommes, femmes et enfants, avec des manteaux hybrides et beaucoup de superpositions. Wallpaper cite des prix de 79,99 £ (pull torsadé) à 229 £ (duffle-coat) ; elle est trop récente pour savoir si elle part en rupture.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Wallpaper (3 décembre 2026)",
+    "url": "https://www.wallpaper.com/fashion-beauty/zara-kolor-collaboration",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Business Today (30 novembre 2026)",
+    "url": "https://www.businesstoday.com.my/2026/11/30/zara-and-kolor-join-forces-for-a-cross-category-fashion-collection/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "zara-vestes-brandebourgs",
+  "marque": "Zara",
+  "piece": "Vestes homme à brandebourgs (alamares)",
+  "ceQuOnEnDit": "En novembre 2026, Trendencias et Que.es repèrent quatre vestes homme à brandebourgs chez Zara, d'inspiration militaire et marine, de 35,99 € (effet denim usé, soldée) à 59,95 € (matelassée à col fausse fourrure). Que.es trouve la version matelassée moins réussie et conseille de toucher le tissu et de vérifier les coutures des boucles, qui peuvent s'effilocher.",
+  "ton": "mitige",
+  "sources": [
+   {
+    "nom": "Trendencias, rubrique homme (18 novembre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/cremalleras-botones-alamares-detalle-que-esta-conquistando-chaquetas-masculinas-zara",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Que.es (15 novembre 2026)",
+    "url": "https://www.que.es/2026/11/15/chaquetas-zara-hombre-alamares/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara, fiche « Cazadora relaxed fit alamares metálicos » (boutique Costa Rica, vue dans l'index de recherche)",
+    "url": "https://www.zara.com/cr/es/cazadora-relaxed-fit-alamares-metalicos-p04302370.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "zara-santa-eulalia-chemises",
+  "marque": "Zara",
+  "piece": "Chemises Santa Eulalia Barcelona 1843 x Zara (6 modèles)",
+  "ceQuOnEnDit": "Six chemises de tailleur en édition limitée, créées avec la maison barcelonaise Santa Eulalia (fondée en 1843), à 59,95 € pièce, en coton italien avec coutures anglaises. FashionUnited y voit Zara qui exporte la « marque Espagne » ; aucune rupture signalée.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "FashionUnited (13 octobre 2026)",
+    "url": "https://fashionunited.com/news/fashion/santa-eulalia-x-zara-how-inditex-is-exporting-brand-spain/2026101375137",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, fiche produit (vue dans l'index de recherche)",
+    "url": "https://www.zara.com/es/en/santa-eulalia-barcelona-1843-x-zara-regular-fit-shirt-p05679381.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "bershka-bomber-retro",
+  "marque": "Bershka",
+  "piece": "Blouson bomber effet cuir à graphismes rétro (49,99 €)",
+  "ceQuOnEnDit": "Trendencias le dit viral et adopté par beaucoup d'hommes, et Que.es l'a vu passer trois fois en une semaine sur les réseaux sociaux : blocs de couleur années 80 et lettrage façon campus américain. Coupe ample, à porter avec un jean ou un pantalon à pinces.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Trendencias, rubrique homme (10 novembre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/bershka-firma-chaqueta-bomber-viral-inspiracion-preppy-para-amantes-looks-retro",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Que.es (6 novembre 2026)",
+    "url": "https://www.que.es/2026/11/06/chaqueta-bomber-bershka/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "bershka-blazer-elordi",
+  "marque": "Bershka",
+  "piece": "Blazer carré à carreaux marron, inspiré de Jacob Elordi (69,99 €)",
+  "ceQuOnEnDit": "Inspiré d'une veste Chanel portée par Jacob Elordi fin janvier, pendant la promotion des Hauts de Hurlevent, ce blazer en laine mélangée marron a un revers contrasté et une coupe carrée, assez sobre pour le bureau. Que.es affirme que ce genre de pièce part vite une fois sur les réseaux, sans chiffre à l'appui.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Trendencias, rubrique homme (13 novembre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/bershka-tiene-chaqueta-inspirada-emblematico-look-jacob-elordi-para-darle-giro-elegante-a-tu-armario-este-invierno",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Que.es (11 novembre 2026)",
+    "url": "https://www.que.es/2026/11/11/chaqueta-bershka-jacob-elordi/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "pullbear-dickies-veste-jaune",
+  "marque": "Pull&Bear",
+  "piece": "Veste jaune Pull&Bear x Dickies (69,99 €)",
+  "ceQuOnEnDit": "Pièce phare de la première collaboration avec la marque de vêtements de travail Dickies (automne-hiver 2026) : col montant, poche kangourou, sergé, logo au dos, coupe ample esprit années 90. Que.es et Trendencias la disent virale, sans chiffre de vente.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Que.es (16 octobre 2026)",
+    "url": "https://www.que.es/2026/10/16/chaqueta-pull-bear-dickies-viral/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Trendencias, rubrique homme (20 octobre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/pull-bear-tiene-chaqueta-viral-que-le-planta-cara-al-mal-clima-pieza-su-colaboracion-dickies-para-looks-que-no-pasaran-desapercibidos",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "lefties-basiques-homme",
+  "marque": "Lefties",
+  "piece": "Pantalon baggy (23 €), t-shirt épais à manches longues (12 €), pull torsadé (23 €)",
+  "ceQuOnEnDit": "Le magazine en ligne Kluid juge la qualité très bonne pour le prix et trouve que les mailles tiennent bien au lavage, face à Zara, Pull&Bear ou Bershka au même tarif. Les tailles sont normales (standard Inditex) ; le denim se détend après quelques heures, donc inutile de prendre une taille au-dessus.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Kluid Magazine (26 octobre 2026)",
+    "url": "https://kluidmagazine.com/moda/ropa-hombre-lefties/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "lefties-blazer-pied-de-poule",
+  "marque": "Lefties",
+  "piece": "Blazer pied-de-poule (49,99 €) et surchemise à carreaux (29,99 €)",
+  "ceQuOnEnDit": "Trendencias les propose pour un look preppy à petit prix : le blazer coupe classique avec un pull marron clair et un chino à pinces, la surchemise ample façon années 90 sur une chemise Oxford. L'article ne dit rien de la qualité ni des ventes.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Trendencias, rubrique homme (11 novembre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/lefties-deja-lado-cuadros-camisa-lenador-para-darle-giro-preppy-a-nuestro-look-chaquetas-elegantes-otono",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "massimo-dutti-avis-qualite",
+  "marque": "Massimo Dutti",
+  "piece": "Manteaux, blazers et pulls : la qualité en question",
+  "ceQuOnEnDit": "Sur Trustpilot, la marque a une note de 1,3 sur 5 (3 343 avis). Fin 2026, un acheteur y raconte que les brandebourgs de son manteau homme à 450 £ se sont décousus en quelques jours, et un autre qu'un pull à 100 € boulochait au bout de deux jours.",
+  "ton": "negatif",
+  "sources": [
+   {
+    "nom": "Trustpilot, avis clients Massimo Dutti",
+    "url": "https://www.trustpilot.com/review/massimodutti.com",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "mango-caban-gris",
+  "marque": "Mango",
+  "piece": "Caban croisé en laine gris (119,99 €)",
+  "ceQuOnEnDit": "Trendencias (rubrique homme) et Que.es le citent dans leurs sélections de cabans de novembre 2026 ; Que.es le juge le plus polyvalent, entre le caban H&M à 89,99 € et celui de Galliano pour Zara à 399 €, le plus commenté. Aucun avis client ni chiffre de vente trouvé.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Trendencias, rubrique homme (10 novembre 2026)",
+    "url": "https://www.trendencias.com/vestido-ellos/no-quieres-llevar-chaqueta-siempre-abrigo-marinero-se-convierte-alternativa-sofisticada-elegante-para-tus-looks-otono",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Que.es (6 novembre 2026)",
+    "url": "https://www.que.es/2026/11/06/abrigo-marinero-tendencia-otono/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "mango-essentials-vincent-cassel",
+  "marque": "Mango",
+  "piece": "Ligne Essentials homme (chemises en coton, pantalons droits, blazers déstructurés, pulls fins)",
+  "ceQuOnEnDit": "Mango a choisi l'acteur Vincent Cassel comme ambassadeur de sa ligne Essentials homme, avec la campagne « Craft Your Own Story ». C'est la mise en avant de la marque pour l'homme, pas une pièce virale : aucun avis ni rupture trouvé.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Mango, page de la campagne (vue dans l'index de recherche, le site refuse la lecture automatique)",
+    "url": "https://shop.mango.com/es/es/e/hombre/craft-your-own-story-featuring-vincent-cassel/2db0d8e6",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "springfield-back-to-office",
+  "marque": "Springfield",
+  "piece": "Collection homme Back to Office (mailles texturées, chemises effet daim, denim ample)",
+  "ceQuOnEnDit": "El Español décrit une ligne homme axée sur le confort : coupes amples, denim, mailles texturées pour le froid, chemises effet daim, polos rayés et vestes à motif graphique dans le dos. Aucune pièce virale, rupture ou avis client trouvé pour Springfield cet automne.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "El Español (2 septembre 2026)",
+    "url": "https://www.elespanol.com/mujer/moda/20260902/nueva-coleccion-back-to-office-springfield-viste-tendencia-vuelta-trabajo-comodidad-estilo-casual/1003744369480_0.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "scalpers-man-hiver-2026",
+  "marque": "Scalpers",
+  "piece": "Bomber camel à micro-carreaux, veste technique imperméable, vestes en daim",
+  "ceQuOnEnDit": "Selon El Español, l'hiver de Scalpers Man tourne autour d'un bomber camel à micro-carreaux, d'une veste technique imperméable, d'une veste enduite à col en velours côtelé et de vestes en daim marine ou caramel. La campagne automne-hiver a pour visage le pilote de F1 argentin Franco Colapinto.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "El Español (20 août 2026)",
+    "url": "https://www.elespanol.com/corazon/estilo/20260820/camisa-cuadro-chaqueta-claves-scalpers-man-vestir-impecable-invierno/1003744357092_0.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "FashionUnited (10 septembre 2026)",
+    "url": "https://fashionunited.es/press/moda/scalpers-saca-a-colapinto-del-circuito-para-su-campana/2026091050609",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "eme-studios-archie",
+  "marque": "EME Studios",
+  "piece": "Collection Archie : veste de survêtement rétro, pulls à col marin, mailles zippées",
+  "ceQuOnEnDit": "Neo2 met en avant une veste de survêtement rétro en nylon façon film Marty Supreme, des pulls à col marin et des mailles zippées un peu preppy, vendus en boutique à Madrid et en ligne. Sur le site officiel, les pulls coûtent par exemple 69 € (Sailor) ou 89 € (Master) ; pour le Master, la marque conseille une taille au-dessus pour un effet oversize.",
+  "ton": "positif",
+  "sources": [
+   {
+    "nom": "Neo2 (16 septembre 2026)",
+    "url": "https://www.neo2.com/el-fondo-de-armario-de-eme-studios-para-fw26-es-mucho-mas-que-solo-basicos/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "EME Studios, fiche Sailor Navy Knit Sweater (site officiel)",
+    "url": "https://emestudios.com/es/es/product/sailor-navy-knit-sweater",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "EME Studios, fiche Master Navy Knit Sweater (site officiel)",
+    "url": "https://emestudios.com/es/es/product/master-navy-knit-sweater",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "eme-studios-avis-clients",
+  "marque": "EME Studios",
+  "piece": "Mailles, jeans et service après-vente (avis d'acheteurs)",
+  "ceQuOnEnDit": "Sur Trustpilot (2,5 sur 5, 33 avis), en novembre 2026, un acheteur loue une maille zippée et un autre trouve la maille moyenne mais les jeans solides ; les plaintes portent surtout sur les retours (avoir au lieu d'un remboursement, frais de douane hors Union européenne). La boutique de Fuencarral affiche 4,2 sur 5 sur Google Maps (954 avis).",
+  "ton": "mitige",
+  "sources": [
+   {
+    "nom": "Trustpilot, avis clients EME Studios",
+    "url": "https://www.trustpilot.com/review/emestudios.com",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche EMESTUDIOS",
+    "url": "https://www.google.com/maps/place/EMESTUDIOS/@40.4236212,-3.7008114,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229ccba89fabd:0x29f5e44354b5d0e6!8m2!3d40.4236212!4d-3.7008114!16s%2Fg%2F11y56sdc7x",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ }
+];
 
-export const EME_STUDIOS: FicheMarque | null = null;
+export const EME_STUDIOS: FicheMarque | null = {
+ "bref": "Streetwear espagnol né à Elche en 2017 : mailles, sweats oversize, denim et vestes, avec une boutique à Madrid.",
+ "lieuId": "eme-studios-fuencarral-47",
+ "quoi": "Marque espagnole de streetwear fondée en 2017 à Elche (Alicante) par Conra Martínez, d'abord boutique en ligne d'accessoires, relancée vers 2019 comme marque de mode avec Gabriel Morón. Environ 33 millions d'euros de ventes en 2025 (+175 %), boutiques à Madrid, Barcelone et Valence, pop-up ouvert à Amsterdam le 16 octobre 2026.",
+ "style": "Streetwear de créateur pour homme et femme : sweats et tee-shirts oversize, mailles, denim et vestes, en collections pensées comme des récits (la marque dit fonctionner plus comme un artiste que comme une marque classique).",
+ "exemplePrix": "Pull en maille Master Navy Knit Sweater : 89 € ; veste zippée Forus Navy Track Full Zip : 79 € (site officiel, boutique Espagne, relevé le 9 décembre 2026).",
+ "site": "https://emestudios.com/es/es",
+ "magasinMadrid": "Calle de Fuencarral 47, 28004 Madrid",
+ "sources": [
+  {
+   "nom": "FashionUnited (16 octobre 2026)",
+   "url": "https://fashionunited.es/noticias/retail/eme-studios-desembarca-en-amsterdam-con-una-pop-up/2026101650955",
+   "consulte": "2026-12-09"
+  },
+  {
+   "nom": "EME Studios, site officiel (page Sobre nosotros)",
+   "url": "https://emestudios.com/es/es/sobre-nosotros",
+   "consulte": "2026-12-09"
+  },
+  {
+   "nom": "EME Studios, fiche Master Navy Knit Sweater (site officiel)",
+   "url": "https://emestudios.com/es/es/product/master-navy-knit-sweater",
+   "consulte": "2026-12-09"
+  },
+  {
+   "nom": "EME Studios, fiche Forus Navy Track Full Zip (site officiel)",
+   "url": "https://emestudios.com/es/es/product/forus-navy-track-full-zip",
+   "consulte": "2026-12-09"
+  },
+  {
+   "nom": "Google Maps, fiche EMESTUDIOS",
+   "url": "https://www.google.com/maps/place/EMESTUDIOS/@40.4236212,-3.7008114,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229ccba89fabd:0x29f5e44354b5d0e6!8m2!3d40.4236212!4d-3.7008114!16s%2Fg%2F11y56sdc7x",
+   "consulte": "2026-12-09"
+  }
+ ],
+ "statut": "verifie"
+};

@@ -169,5 +169,5 @@ export interface ComparaisonPrix {
 export interface Indispensable { id: string; marque: string; nom: string; nomBoutique: string; prix: number; url: string; tendance: string | null; pourquoi: string; consulte: string }
 /** Ce qu'il se dit sur internet d'une pièce ou d'une marque (presse, avis d'internautes), avec ses sources. */
 export interface Buzz { id: string; marque: string; piece: string; ceQuOnEnDit: string; ton: 'positif' | 'mitige' | 'negatif'; sources: Source[]; statut: Statut }
-export interface FicheMarque { quoi: string; style: string; exemplePrix: string | null; site: string | null; magasinMadrid: string | null; sources: Source[]; statut: Statut }
+export interface FicheMarque { bref: string; lieuId: string | null; quoi: string; style: string; exemplePrix: string | null; site: string | null; magasinMadrid: string | null; sources: Source[]; statut: Statut }
 

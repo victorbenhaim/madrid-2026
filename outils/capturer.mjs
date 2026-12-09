@@ -34,6 +34,7 @@ const VUES = {
     'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true, detaxe: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true, detaxe: false }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false, detaxe: false }] } },
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
+  'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-toi': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'mes-tailles': { haut: 'M', bas: '40', chaussures: '43', manteau: '' } } },
 };
 const vues = arg('vues', Object.keys(VUES).join(',')).split(',');

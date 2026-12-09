@@ -3601,6 +3601,55 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "eme-studios-fuencarral-47",
+  "nom": "EME Studios Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral 47, 28004 Madrid",
+  "lat": 40.423608,
+  "lon": -3.7008175,
+  "pourquoi": "La boutique madrilène d'EME Studios, marque espagnole de streetwear née à Elche en 2017 : mailles, sweats oversize, denim et vestes.",
+  "aFaire": [
+   "Les pulls en maille (Master, Sailor) et les vestes zippées",
+   "Pour le pull Master, la marque conseille une taille au-dessus pour un effet oversize"
+  ],
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (4,2 sur 5, 954 avis).",
+  "bonHoraire": null,
+  "prix": "Pulls de 69 à 89 € (site officiel, 9 décembre 2026)",
+  "site": "https://emestudios.com/es/es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche EMESTUDIOS",
+    "url": "https://www.google.com/maps/search/?api=1&query=EMESTUDIOS%20Calle%20de%20Fuencarral%2047%20Madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "FashionUnited (16 octobre 2026)",
+    "url": "https://fashionunited.es/noticias/retail/eme-studios-desembarca-en-amsterdam-con-una-pop-up/2026101650955",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/search?query=Calle%20de%20Fuencarral%2047%20Madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "escape-fluide",
   "nom": "Escape (Fluide Escape)",
   "categories": [

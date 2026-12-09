@@ -97,7 +97,7 @@ await writeFile(path.join(racine, 'src/data/pratique.ts'), `${entete('Infos prat
 
 // Le shopping (Conseils › Shopping) : tendances de la saison et guide pratique, s'ils ont été cherchés.
 const lireSi = async (f, defaut) => readFile(path.join(racine, '.recherche', f), 'utf8').then(JSON.parse).catch(() => defaut);
-const srcs = (l) => (l ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-09' }));
+const srcs = (l) => (l ?? []).map((s) => ({ nom: s.nom.replace(/\s*\(lue? dans le navigateur de Victor\)/i, ''), url: s.url, consulte: s.consulte ?? '2026-12-09' }));
 const st = (s) => (s === 'verifie' ? 'verifie' : 'a-confirmer');
 const tend = await lireSi('tendances.json', { tendances: [], couleurs: [], couleurDeLAnnee: null });
 const guide = await lireSi('shopping-guide.json', { marques: [], pratique: [], comparaisonPrix: null });
@@ -131,7 +131,9 @@ const sansTendance = (ind.indispensables ?? []).filter((x) => x.tendance && !TEN
 if (sansTendance.length) problemes.push(`indispensables sans tendance connue : ${sansTendance.map((x) => x.id).join(', ')}`);
 const bz = await lireSi('buzz.json', { buzz: [], emeStudios: null });
 const BUZZ = (bz.buzz ?? []).map((x) => ({ id: x.id, marque: x.marque, piece: x.piece, ceQuOnEnDit: x.ceQuOnEnDit, ton: ['positif', 'mitige', 'negatif'].includes(x.ton) ? x.ton : 'mitige', sources: srcs(x.sources), statut: st(x.statut) }));
-const EME = bz.emeStudios?.quoi ? { quoi: bz.emeStudios.quoi, style: bz.emeStudios.style ?? '', exemplePrix: bz.emeStudios.exemplePrix ?? null, site: bz.emeStudios.site ?? null, magasinMadrid: bz.emeStudios.magasinMadrid ?? null, sources: srcs(bz.emeStudios.sources), statut: st(bz.emeStudios.statut) } : null;
+// En une phrase pour l'écran (résumé de la fiche sourcée) ; la fiche complète reste dans la recherche.
+const EME_BREF = 'Streetwear espagnol né à Elche en 2017 : mailles, sweats oversize, denim et vestes, avec une boutique à Madrid.';
+const EME = bz.emeStudios?.quoi ? { bref: EME_BREF, lieuId: lieux.some((l) => l.id === 'eme-studios-fuencarral-47') ? 'eme-studios-fuencarral-47' : null, quoi: bz.emeStudios.quoi, style: bz.emeStudios.style ?? '', exemplePrix: bz.emeStudios.exemplePrix ?? null, site: bz.emeStudios.site ?? null, magasinMadrid: bz.emeStudios.magasinMadrid ?? null, sources: srcs(bz.emeStudios.sources), statut: st(bz.emeStudios.statut) } : null;
 await writeFile(path.join(racine, 'src/data/shopping.ts'), `${entete('Shopping')}import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque } from './types';\n\nexport const TENDANCES: Tendance[] = ${JSON.stringify(TENDANCES, null, 1)};\n\nexport const COULEURS: CouleurSaison[] = ${JSON.stringify(COULEURS, null, 1)};\n\nexport const COULEUR_ANNEE: { nom: string; annee: number; sources: Source[] } | null = ${JSON.stringify(COULEUR_ANNEE, null, 1)};\n\nexport const MARQUES: Marque[] = ${JSON.stringify(MARQUES, null, 1)};\n\nexport const PRATIQUE_SHOPPING: FaitShopping[] = ${JSON.stringify(PRATIQUE_SHOPPING, null, 1)};\n\nexport const COMPARAISON: ComparaisonPrix | null = ${JSON.stringify(COMPARAISON, null, 1)};\n\n/** ${ind.note ?? ''} */\nexport const INDISPENSABLES: Indispensable[] = ${JSON.stringify(INDISPENSABLES, null, 1)};\n\nexport const BUZZ: Buzz[] = ${JSON.stringify(BUZZ, null, 1)};\n\nexport const EME_STUDIOS: FicheMarque | null = ${JSON.stringify(EME, null, 1)};\n`);
 console.log(`Shopping : ${TENDANCES.length} tendances, ${COULEURS.length} couleurs, ${INDISPENSABLES.length} pièces, ${BUZZ.length} avis, ${MARQUES.length} marques, ${PRATIQUE_SHOPPING.length} faits, comparaison ${COMPARAISON ? 'oui' : 'non'}`);
 

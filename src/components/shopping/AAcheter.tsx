@@ -10,7 +10,7 @@ import { useTaux } from '../../lib/taux';
 import { CLE_LISTE, type Article, euros, shekels } from '../../lib/shopping';
 import { PiedSource } from '../PiedSource';
 
-const ORDRE = ['Zara', 'Bershka', 'Emé Studios', 'Mango', 'Massimo Dutti', 'Pull&Bear', 'Lefties', 'Springfield', 'Scalpers'];
+const ORDRE = ['Zara', 'Bershka', 'EME Studios', 'Mango', 'Massimo Dutti', 'Pull&Bear', 'Lefties', 'Springfield', 'Scalpers'];
 const presentes = new Set([...INDISPENSABLES.map((x) => x.marque), ...BUZZ.map((x) => x.marque)]);
 const FILTRES = ['Tout', ...ORDRE.filter((m) => presentes.has(m)), ...[...presentes].filter((m) => !ORDRE.includes(m))];
 const TON = { positif: ['Plutôt positif', 'text-ok'], mitige: ['Mitigé', 'text-attention'], negatif: ['Plutôt négatif', 'text-danger'] } as const;
@@ -31,7 +31,7 @@ export function AAcheter() {
   const tendances = TENDANCES.map((t) => ({ t, pieces: INDISPENSABLES.filter((x) => x.tendance === t.id && garde(x.marque)) }))
     .filter(({ pieces }) => filtre === 'Tout' || pieces.length);
   const buzz = BUZZ.filter((b) => garde(b.marque));
-  const fiche = filtre === 'Emé Studios' ? EME_STUDIOS : null;
+  const fiche = filtre === 'EME Studios' ? EME_STUDIOS : null;
   const marqueGuide = MARQUES.find((m) => m.nom === filtre || m.nom.startsWith(`${filtre} (`));
 
   return (
@@ -42,11 +42,10 @@ export function AAcheter() {
 
       {fiche || marqueGuide ? (
         <section className="mx-[var(--marge)] mt-4 rounded-carte bg-surface p-4 shadow-carte" aria-label={`À propos de ${filtre}`}>
-          <p className="text-legende leading-[1.45]">{fiche ? fiche.quoi : marqueGuide?.style}</p>
-          {fiche?.style ? <p className="mt-1 text-legende leading-[1.45] text-encre-2">{fiche.style}</p> : null}
+          <p className="text-legende leading-[1.45]">{fiche ? fiche.bref : marqueGuide?.style}</p>
           {fiche?.magasinMadrid ? <p className="mt-1.5 text-note text-encre-2">À Madrid : {fiche.magasinMadrid}</p> : null}
-          {marqueGuide?.lieuIds[0] ? (
-            <button type="button" onClick={() => naviguer(`/explorer/${marqueGuide.lieuIds[0]}`)} className="mt-2 inline-flex min-h-11 items-center gap-1 text-legende font-semibold text-ligne-texte">
+          {fiche?.lieuId || marqueGuide?.lieuIds[0] ? (
+            <button type="button" onClick={() => naviguer(`/explorer/${fiche?.lieuId ?? marqueGuide?.lieuIds[0]}`)} className="mt-2 inline-flex min-h-11 items-center gap-1 text-legende font-semibold text-ligne-texte">
               Le magasin à Madrid <ChevronRight aria-hidden size={17} />
             </button>
           ) : null}
