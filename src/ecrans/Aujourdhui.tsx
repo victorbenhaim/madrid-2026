@@ -1,11 +1,13 @@
 // Écran « Aujourd'hui ». Avant le départ : le compte à rebours et ce qui reste à faire.
-// Pendant le séjour : « Jour X sur 6 », la prochaine station, la météo, un rappel, et la ligne du jour.
+// À Madrid (de l'atterrissage du 17 au soir du 21) : le plan vivant et le copilote (src/aujourdhui/Maintenant.tsx),
+// puis un rappel et la ligne du jour. Le jour du vol (avant l'atterrissage, puis le 22) : le compte à rebours du vol.
 import { useNavigate } from 'react-router';
 import { ChevronRight } from 'lucide-react';
 import { Revele } from '../components/Revele';
 import { Rappel } from '../components/Rappel';
 import { LigneDuJour } from '../components/LigneDuJour';
 import { RentrerHotel } from '../components/RentrerHotel';
+import { Maintenant } from '../aujourdhui/Maintenant';
 import { useMaintenant } from '../lib/maintenant';
 import { phase, minutesEntre, duree, heureFr, dateLongue, majuscule, morceaux, dateLocale } from '../lib/temps';
 import { useMeteo, decrire, previsionDu } from '../lib/meteo';
@@ -21,7 +23,7 @@ import type { Hotel } from '../data/types';
 
 const COULEURS = ['--j1', '--j2', '--j3', '--j4', '--j5', '--j1'];
 
-export function Aujourdhui(_: { actif: boolean }) {
+export function Aujourdhui({ actif }: { actif: boolean }) {
   const maintenant = useMaintenant();
   const p = phase(maintenant);
   const [hotel] = useStockage<Hotel>('hotel', HOTEL_PAR_DEFAUT);
@@ -44,6 +46,12 @@ export function Aujourdhui(_: { actif: boolean }) {
   const { variante, etapes: duJour } = etapesDuJour(jour, choix[jour.date], ajouts[jour.date]);
   const etapes = ordonner(duJour, ordres[cleOrdre(jour.date, variante.id)]);
   const suivante = p.nom === 'pendant' ? prochaine(jour, etapes, maintenant, coches) : null;
+  const aMadrid = p.nom === 'pendant' && p.jour <= 5 && !!aller && maintenant >= new Date(aller.arrivee.iso);
+  // La première étape du lendemain (dans le programme choisi), pour « Repos » une fois la journée finie.
+  const lendemain = numero < 6 ? jourNumero(numero + 1) : null;
+  const demain = lendemain
+    ? (() => { const d = etapesDuJour(lendemain, choix[lendemain.date], ajouts[lendemain.date]); return ordonner(d.etapes, ordres[cleOrdre(lendemain.date, d.variante.id)]).find((e) => !e.fuseau) ?? null; })()
+    : null;
   if (p.nom === 'avant' && aller) {
     hero = { avant: 'Départ dans', chiffres: duree(minutesEntre(maintenant, new Date(aller.depart.iso))), sous: `Vol ${aller.numero}, jeudi 17 décembre à 16 h 05, heure d’Israël` };
   } else if (p.nom === 'pendant' && aller && maintenant < new Date(aller.depart.iso)) {
@@ -76,6 +84,40 @@ export function Aujourdhui(_: { actif: boolean }) {
   const previsionJour = previsionDu(meteo, dateJour);
 
   const restants = CHECKLIST_DEPART.filter((c) => !estFait(c.id));
+
+  const ligneDuJour = (
+    <section className="mt-[30px]">
+      <Revele i={4} className="mx-[var(--marge)] mb-2.5 flex items-baseline justify-between">
+        <h2 className="text-titre-2 font-bold tracking-[-0.02em]">Ta ligne du jour</h2>
+        <span className="text-note text-encre-2">{numero === 1 ? 'Heure d’Israël, puis de Madrid' : 'Heure de Madrid'}</span>
+      </Revele>
+      {/* Le programme suivi ce jour-là, et la porte vers les autres (choisis dans Programme). */}
+      {jour.variantes?.length ? (
+        <Revele i={4} className="mx-[var(--marge)] -mt-1">
+          <button type="button" onClick={() => naviguer(`/programme/${numero}`)} className="inline-flex min-h-11 items-center gap-0.5 text-left text-legende font-semibold text-ligne-texte">
+            Programme « {variante.nom} », ou {jour.variantes.length} autre{jour.variantes.length > 1 ? 's' : ''} au choix <ChevronRight aria-hidden size={17} />
+          </button>
+        </Revele>
+      ) : null}
+      <div className="mx-[var(--marge)] pb-1 pt-2">
+        <LigneDuJour jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} itineraire={!aMadrid} />
+      </div>
+      {/* Une fois à Madrid (après l'atterrissage du 17 et jusqu'au départ du 22) : rentrer d'un geste. */}
+      {aller && retour && maintenant >= new Date(aller.arrivee.iso) && maintenant < new Date(retour.depart.iso) ? <RentrerHotel /> : null}
+    </section>
+  );
+
+  if (aMadrid) {
+    return (
+      <div data-jour={numero}>
+        <Maintenant jour={jour} etapes={etapes} coches={coches} maintenant={maintenant} hotel={{ lat: hotel.lat, lon: hotel.lon }} actif={actif}
+          meteo={meteo} releve={releve} horsLigne={horsLigne} onCocher={cocher} demain={demain}>
+          {rappels.slice(0, 2).map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
+          {ligneDuJour}
+        </Maintenant>
+      </div>
+    );
+  }
 
   return (
     <div data-jour={numero}>
@@ -134,27 +176,7 @@ export function Aujourdhui(_: { actif: boolean }) {
       {rappels.slice(0, 2).map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
 
       {/* Pendant le séjour : la ligne du jour. Avant : ce qu'il reste à faire. */}
-      {p.nom === 'pendant' ? (
-        <section className="mt-[30px]">
-          <Revele i={4} className="mx-[var(--marge)] mb-2.5 flex items-baseline justify-between">
-            <h2 className="text-titre-2 font-bold tracking-[-0.02em]">Ta ligne du jour</h2>
-            <span className="text-note text-encre-2">{numero === 1 ? 'Heure d’Israël, puis de Madrid' : 'Heure de Madrid'}</span>
-          </Revele>
-          {/* Le programme suivi ce jour-là, et la porte vers les autres (choisis dans Programme). */}
-          {jour.variantes?.length ? (
-            <Revele i={4} className="mx-[var(--marge)] -mt-1">
-              <button type="button" onClick={() => naviguer(`/programme/${numero}`)} className="inline-flex min-h-11 items-center gap-0.5 text-legende font-semibold text-ligne-texte">
-                Programme « {variante.nom} », ou {jour.variantes.length} autre{jour.variantes.length > 1 ? 's' : ''} au choix <ChevronRight aria-hidden size={17} />
-              </button>
-            </Revele>
-          ) : null}
-          <div className="mx-[var(--marge)] pb-1 pt-2">
-            <LigneDuJour jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} />
-          </div>
-          {/* Une fois à Madrid (après l'atterrissage du 17 et jusqu'au départ du 22) : rentrer d'un geste. */}
-          {aller && retour && maintenant >= new Date(aller.arrivee.iso) && maintenant < new Date(retour.depart.iso) ? <RentrerHotel /> : null}
-        </section>
-      ) : p.nom === 'avant' ? (
+      {p.nom === 'pendant' ? ligneDuJour : p.nom === 'avant' ? (
         <section className="mt-[30px]">
           <Revele i={4} className="mx-[var(--marge)] mb-2.5 flex items-baseline justify-between">
             <h2 className="text-titre-2 font-bold tracking-[-0.02em]">Avant de partir</h2>
@@ -173,6 +195,6 @@ export function Aujourdhui(_: { actif: boolean }) {
           </Revele>
         </section>
       ) : null}
-        </div>
+    </div>
   );
 }

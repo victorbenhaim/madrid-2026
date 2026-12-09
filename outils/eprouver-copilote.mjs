@@ -56,6 +56,21 @@ const resultats = await page.evaluate(async (base) => {
     (r) => r.pluie?.heure === '14:00' && r.pluie.probabilite === 70);
   essai('pas de pluie annoncée trop tôt', { maintenant: new Date('2026-12-19T09:05:00+01:00'), jour: j3, etapes: j3.etapes, meteo },
     (r) => r.pluie === null);
+  // Retour de Tolède : l'hôtel est à 70 km de la dernière étape située, pas « en retard de 14 h ».
+  const j3t = j3.variantes.find((v) => v.id === 'tolede');
+  essai('Tolède : pas de marche de 70 km', { maintenant: new Date('2026-12-19T17:00:00+01:00'), jour: j3, etapes: j3t.etapes, coches: ['j3t-atocha', 'j3t-blanca', 'j3t-sefardi', 'j3t-retour'] },
+    (r) => r.moment.type === 'en-route' && r.moment.etape.id === 'j3t-pause' && r.moment.marche === null && r.moment.partirDans === null);
+
+  // Le jour du séjour : avant 5 h, la nuit appartient à la veille (sauf le 22, qui commence à 4 h 15).
+  const { phase } = await import(`${racine}src/lib/temps.ts`);
+  const essaiJour = (nom, iso, attendu) => {
+    const p = phase(new Date(iso)); const obtenu = p.nom === 'pendant' ? p.jour : p.nom;
+    cas.push({ nom, ok: obtenu === attendu, erreur: null, resume: `jour obtenu : ${obtenu}, attendu : ${attendu}` });
+  };
+  essaiJour('1 h du matin à la YASS : encore le 18', '2026-12-19T01:00:00+01:00', 2);
+  essaiJour('5 h 30 : le 19 commence', '2026-12-19T05:30:00+01:00', 3);
+  essaiJour('le 17 à 2 h : premier jour, pas avant', '2026-12-17T02:00:00+01:00', 1);
+  essaiJour('le 22 à 4 h 30 : jour du départ', '2026-12-22T04:30:00+01:00', 6);
   // Le 22 à 4 h 30 (journée qui commence avant 5 h) : en route vers le taxi de 5 h, pas vers le lendemain.
   const j6 = jour(6);
   essai('le matin du départ', { maintenant: new Date('2026-12-22T04:30:00+01:00'), jour: j6, etapes: j6.etapes, coches: ['j6-reveil'], position: hotel },

@@ -6,8 +6,10 @@ import type { Etape, Jour } from '../data/types';
 import { Station } from './Station';
 import { lienEtape, trajetVers } from '../lib/etapes';
 
-export function LigneDuJour({ jour, etapes, coches, prochaineId, onCocher, tracer = true }: {
+export function LigneDuJour({ jour, etapes, coches, prochaineId, onCocher, tracer = true, itineraire = true }: {
   jour: Jour; etapes: Etape[]; coches: string[]; prochaineId: string | null; onCocher: (id: string) => void; tracer?: boolean;
+  /** Le bouton « Itinéraire » sous la prochaine station (pas à Madrid : le copilote le donne déjà, juste au-dessus). */
+  itineraire?: boolean;
 }) {
   const [part, setPart] = useState(!tracer);
   useEffect(() => {
@@ -22,7 +24,7 @@ export function LigneDuJour({ jour, etapes, coches, prochaineId, onCocher, trace
     <ol className={`ligne-du-jour ${part ? 'part' : 'trace'}`} data-jour={jour.numero}>
       {etapes.map((e, i) => {
         const suivante = e.id === prochaineId;
-        const lien = suivante ? lienEtape(e) : null;
+        const lien = suivante && itineraire ? lienEtape(e) : null;
         return (
           <li key={e.id} style={{ ['--t' as string]: `${380 + i * 150}ms` }}>
             <Station etape={e} precedent={etapes[i - 1]?.vers ?? null} faite={coches.includes(e.id)} suivante={suivante}

@@ -34,6 +34,10 @@ const VUES = {
     'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true, detaxe: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true, detaxe: false }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false, detaxe: false }] } },
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
+  // Le plan vivant d'Aujourd'hui (à photographier avec --moteur chromium : WebKit sans écran ne dessine pas le plan).
+  'aujourdhui-madrid': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
+  'aujourdhui-sur-place': { route: '/', maintenant: '2026-12-19T12:35:00+01:00', extra: '&position=40.41548,-3.70740', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
+  'aujourdhui-soiree': { route: '/', maintenant: '2026-12-20T02:00:00+01:00', extra: '&position=hotel', attente: 3500 },
   'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
@@ -49,7 +53,7 @@ await mkdir(DOSSIER, { recursive: true });
 const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch(MOTEUR === 'chromium' ? { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] } : {});
 const ctx = await nav.newContext({ viewport: { width: 393, height: PLEIN ? 1700 : 852 }, deviceScaleFactor: 2, isMobile: MOTEUR === 'webkit', hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
 for (const v of vues) {
-  const { route, maintenant, stockage, clic, extra = '' } = VUES[v];
+  const { route, maintenant, stockage, clic, extra = '', attente } = VUES[v];
   for (const t of themes) {
     const page = await ctx.newPage();
     const erreurs = [];
@@ -66,7 +70,7 @@ for (const v of vues) {
     }
     await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}${extra}#${route}`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(route.startsWith('/explorer') || extra.includes('maquette=b') ? 3500 : 700);
+    await page.waitForTimeout(attente ?? (route.startsWith('/explorer') || extra.includes('maquette=b') ? 3500 : 700));
     if (clic) { await page.getByRole('button', { name: clic }).first().click(); await page.waitForTimeout(600); }
     const mesure = await page.evaluate(() => {
       const ecran = document.querySelector('section[aria-hidden="false"]');

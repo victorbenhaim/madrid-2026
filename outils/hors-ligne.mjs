@@ -46,6 +46,13 @@ for (const [route, nom, attendu] of [['/', 'aujourdhui', 'Avant le départ'], ['
   verifier(texte.includes(attendu), `hors ligne, ${nom} s'affiche (« ${attendu} »)`);
   await page.screenshot({ path: path.join(DOSSIER, `${nom}.png`) });
 }
+// Aujourd'hui à Madrid, sans réseau : la consigne du copilote et la ligne du jour restent, le plan vivant se dessine.
+await page.goto(`${BASE}?maintenant=${encodeURIComponent('2026-12-19T12:05:00+01:00')}&position=hotel#/`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
+await page.waitForTimeout(3500);
+const madrid = (await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '')).replace(/\s+/g, ' ');
+verifier(/(Pars dans \d+ min|Pars maintenant|En retard de \d+ min)/.test(madrid) && madrid.includes('Ta ligne du jour'), `hors ligne, à Madrid : la consigne du copilote et la ligne du jour (« ${madrid.slice(0, 60)} »)`);
+verifier(await page.evaluate(() => Boolean(document.querySelector('.plan-vivant .maplibregl-canvas'))), 'hors ligne, à Madrid : le plan vivant se dessine');
+await page.screenshot({ path: path.join(DOSSIER, 'aujourdhui-madrid.png') });
 // Le plan : des pixels qui ne sont pas la couleur de fond unie veulent dire que des tuiles ont été dessinées.
 const pixels = await page.evaluate(() => {
   const c = document.querySelector('.maplibregl-canvas');

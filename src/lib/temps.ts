@@ -1,6 +1,7 @@
 // Le temps du voyage : quel jour on est, combien de temps avant le vol, et l'heure en français.
 // Les formateurs Intl sont créés une fois (en créer à chaque rendu fige l'écran sur iPhone).
 import { JOURS_DU_SEJOUR, FUSEAU_MADRID, FUSEAU_ISRAEL, VOLS } from '../data/sejour';
+import { PROGRAMME } from '../data/programme';
 
 const formateurs = new Map<string, Intl.DateTimeFormat>();
 function formateur(fuseau: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
@@ -73,6 +74,8 @@ export type Phase =
 /**
  * Où en est le voyage. Avant le 17, on compte les jours (en heure d'Israël, où Victor se trouve).
  * Du 17 au 22, le numéro du jour suit la date ; après l'atterrissage du retour, le voyage est fini.
+ * Avant 5 h, la nuit appartient encore à la veille (à 1 h, la YASS du vendredi est toujours au programme du 18),
+ * sauf le jour qui commence tôt (le départ du 22, réveil à 4 h 15).
  */
 export function phase(maintenant: Date): Phase {
   const retour = VOLS[1];
@@ -85,6 +88,7 @@ export function phase(maintenant: Date): Phase {
     return { nom: 'avant', joursAvant: Math.ceil(ms / 86400000) };
   }
   const index = JOURS_DU_SEJOUR.findIndex((d) => d === aujourdMadrid);
-  const numero = index === -1 ? (aujourdMadrid > JOURS_DU_SEJOUR[5] ? 6 : 1) : index + 1;
+  let numero = index === -1 ? (aujourdMadrid > JOURS_DU_SEJOUR[5] ? 6 : 1) : index + 1;
+  if (index > 0 && morceaux(maintenant).heure < 5 && !PROGRAMME.find((j) => j.date === aujourdMadrid)?.debutTot) numero -= 1;
   return { nom: 'pendant', jour: numero as 1 | 2 | 3 | 4 | 5 | 6 };
 }

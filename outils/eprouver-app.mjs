@@ -183,6 +183,48 @@ await page.reload();
 await page.waitForTimeout(700);
 verifier((await ecran().getByRole('textbox').first().inputValue()) === 'M', 'Shopping : les tailles restent après rechargement');
 
+// 9. Aujourd'hui à Madrid : le plan vivant et le copilote ; le jour des vols, le compte à rebours.
+const PLAN = 'La ligne du jour sur le plan de Madrid';
+const consigne = () => ecran().getByRole('region', { name: 'Maintenant' });
+await page.evaluate(() => { localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])); localStorage.removeItem('madrid26.v1.position-accord'); });
+await page.goto(url('/', '2026-12-19T12:05:00+01:00', '&position=hotel'));
+await page.waitForTimeout(800);
+verifier(await ecran().getByRole('img', { name: PLAN }).isVisible(), 'Aujourd’hui à Madrid : le plan de la journée est là');
+verifier(await consigne().getByRole('heading', { name: 'Pars dans 14 min' }).isVisible(), 'Copilote : « Pars dans 14 min » pour la Plaza Mayor de 12 h 30 (11 min à pied depuis l’hôtel)');
+verifier(await consigne().getByText('Ouvert à ton arrivée').isVisible(), 'Copilote : le lieu sera ouvert à l’arrivée');
+const iti = (await consigne().getByRole('link', { name: 'Itinéraire' }).getAttribute('href')) ?? '';
+verifier(/destination=Plaza%20Mayor/.test(iti) && !/origin=/.test(iti), 'Copilote : l’itinéraire vise la Plaza Mayor et n’envoie pas ta position');
+await consigne().getByRole('button', { name: 'J’y suis' }).click();
+await page.waitForTimeout(500);
+verifier(await consigne().getByText('Cervecería La Campana, 13 h 15').isVisible(), 'Copilote : « J’y suis » coche l’étape et passe à la suivante');
+const cochees = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'));
+verifier(cochees.includes('j3-plaza-mayor'), 'Copilote : l’étape cochée est gardée (la ligne du jour et Programme la voient)');
+
+// La position : rien avant le geste ; après « Me situer », la marche part de Victor, et seul le « oui » est gardé.
+await ctx.grantPermissions(['geolocation']);
+await ctx.setGeolocation({ latitude: 40.41694, longitude: -3.70361 });
+await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+await page.goto(url('/', '2026-12-19T12:05:00+01:00'));
+await page.waitForTimeout(800);
+verifier(await consigne().getByText(/à pied depuis Catedral de la Almudena/).isVisible(), 'Sans position : la marche part de l’étape d’avant (l’Almudena)');
+await consigne().getByRole('button', { name: /Me situer/ }).click();
+await page.waitForTimeout(1500);
+const apresPosition = (await consigne().innerText()).replace(/\s+/g, ' ');
+verifier(/à pied/.test(apresPosition) && !/à pied depuis/.test(apresPosition) && !/Me situer/.test(apresPosition), `Position accordée : la marche part de toi (« ${apresPosition.slice(0, 70)} »)`);
+const gardes = await page.evaluate(() => Object.entries(localStorage).filter(([, v]) => /40\.41|-3\.70/.test(v)).map(([k]) => k));
+verifier(!gardes.length, `Position jamais enregistrée sur l’iPhone${gardes.length ? ` (${gardes.join(', ')})` : ''}`);
+
+// Jours des vols, et la nuit qui appartient encore à la veille.
+await page.goto(url('/', '2026-12-17T09:41:00+02:00'));
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('Décollage dans').isVisible() && !(await ecran().getByRole('img', { name: PLAN }).count()), 'Le 17 avant le vol : le compte à rebours, pas de plan');
+await page.goto(url('/', '2026-12-22T05:10:00+01:00'));
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('Décollage dans').isVisible() && !(await ecran().getByRole('img', { name: PLAN }).count()), 'Le 22 : le compte à rebours du vol du retour');
+await page.goto(url('/', '2026-12-19T01:00:00+01:00'));
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('Vendredi 18 décembre').first().isVisible(), 'À 1 h du matin : toujours la journée du vendredi (la YASS)');
+
 verifier(!erreurs.length, `Console sans erreur${erreurs.length ? ` (${erreurs.slice(0, 3).join(' | ')})` : ''}`);
 await nav.close();
 console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nTout fonctionne.');

@@ -164,3 +164,6 @@ html.fige *, html.fige *::before, html.fige *::after { transition: none !importa
 
 /* Clavier ouvert : pas de barre d'onglets coincée entre le texte et le clavier. */
 html[data-clavier] .barre-onglets { visibility: hidden; }
+
+/* Plan vivant d'Aujourd'hui : la feuille recouvre le bas du plan de 28 px, les crédits restent visibles au-dessus. */
+.plan-vivant .maplibregl-ctrl-bottom-left { bottom: 30px; }

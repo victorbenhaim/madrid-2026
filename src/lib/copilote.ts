@@ -47,6 +47,8 @@ export interface Copilote { moment: Moment; pluie: { heure: string; probabilite:
 
 const PRES_M = 150;
 const MIN = 60000;
+/** Au-delà, on ne marche plus : métro, taxi ou train (Tolède est à 70 km). Pas d'heure de départ inventée. */
+const MARCHE_MAX = 45;
 
 /** Où se trouve une étape : son lieu, son événement, ou l'hôtel pour « Pause à l'hôtel ». */
 function ouEst(e: Etape, reperes: Record<string, Repere>, hotel: Point | null): { point: Point; repere: Repere | null } | null {
@@ -129,6 +131,7 @@ export function copilote(e: EntreeCopilote): Copilote {
       const avant = e.etapes.slice(0, e.etapes.indexOf(prochaine)).reverse().map((x) => ouEst(x, e.reperes, e.hotel)).find(Boolean);
       if (avant) { marche = minutesAPied(metres(avant.point, ou.point)); depuis = 'etape-precedente'; }
     }
+    if (marche !== null && marche > MARCHE_MAX) { marche = null; depuis = null; }
     const t = quand(prochaine);
     const partirDans = marche !== null ? Math.round((t - n) / MIN) - marche : null;
     // Ouvert à l'arrivée : à l'heure de l'étape, ou maintenant + la marche si Victor est déjà en retard.

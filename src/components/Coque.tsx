@@ -72,10 +72,17 @@ export function Coque() {
     document.addEventListener('focusout', sort);
     return () => { document.removeEventListener('focusin', entre); document.removeEventListener('focusout', sort); };
   }, []);
-  // Une fois l'app au calme, les autres écrans se chargent d'avance : le premier passage n'est plus blanc.
+  // Les autres écrans se chargent d'avance, pour que leur premier passage ne soit plus blanc. Pas pendant
+  // l'ouverture : lancé tout de suite, ce préchargement (le plan d'Explorer pèse lourd) retardait l'affichage
+  // d'une seconde (Lighthouse 97 → 88). On attend la fin du chargement, puis 6 s, puis un moment calme.
   useEffect(() => {
-    const plusTard = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f) : setTimeout(f, 2500));
-    plusTard(() => { void import('../ecrans/Programme'); void import('../ecrans/Conseils'); void import('../ecrans/Reservations'); void import('../ecrans/Explorer'); });
+    const precharger = () => { void import('../ecrans/Programme'); void import('../ecrans/Conseils'); void import('../ecrans/Reservations'); void import('../ecrans/Explorer'); };
+    let minuteur = 0;
+    const apresChargement = () => {
+      minuteur = window.setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(precharger) : precharger()), 6000);
+    };
+    if (document.readyState === 'complete') apresChargement(); else window.addEventListener('load', apresChargement, { once: true });
+    return () => { window.removeEventListener('load', apresChargement); clearTimeout(minuteur); };
   }, []);
 
   return (

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Sun, Moon, CloudSun, CloudMoon, Cloud, CloudFog, CloudDrizzle, CloudRain, CloudSnow, CloudLightning, type LucideIcon } from 'lucide-react';
 import { lire, ecrire } from './stockage';
+import { morceaux, dateLocale } from './temps';
 
 const ADRESSE =
   'https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038' +
@@ -92,4 +93,13 @@ export function temperatureA(meteo: Meteo | null, dateHeure: string): number | n
   if (!meteo) return null;
   const i = meteo.horaire.heures.indexOf(dateHeure);
   return i === -1 ? null : Math.round(meteo.horaire.temperatures[i] ?? 0);
+}
+
+/** Le temps à Madrid à l'heure qu'il est : la prévision de cette heure, sinon le dernier relevé. */
+export function meteoDeLHeure(meteo: Meteo | null, maintenant: Date): { temperature: number; code: number; jour: boolean } | null {
+  if (!meteo) return null;
+  const m = morceaux(maintenant);
+  const i = meteo.horaire.heures.indexOf(`${dateLocale(maintenant)}T${String(m.heure).padStart(2, '0')}:00`);
+  if (i < 0) return meteo.actuel;
+  return { temperature: meteo.horaire.temperatures[i] ?? meteo.actuel.temperature, code: meteo.horaire.codes[i] ?? meteo.actuel.code, jour: m.heure >= 8 && m.heure < 18 };
 }
