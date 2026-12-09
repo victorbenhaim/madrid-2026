@@ -386,11 +386,730 @@ export const COULEUR_ANNEE: { nom: string; annee: number; sources: Source[] } | 
  ]
 };
 
-export const MARQUES: Marque[] = [];
+export const MARQUES: Marque[] = [
+ {
+  "id": "zara",
+  "nom": "Zara",
+  "groupe": "Inditex",
+  "style": "La marque phare d'Inditex : tendances du moment, basiques et collaborations (Zara / Kolor, Aaron Levine au menu homme).",
+  "gamme": "€€",
+  "exemplePrix": "Pulls homme de 27,95 € (pull regular fit basique) à 129 € (pull 100 % cachemire), jean slim basique à 25,95 € ; relevé le 9 décembre sur zara.com/es.",
+  "pourToi": "Ta marque de base : sur 6 articles identiques comparés le 9 décembre, Zara Israël est en moyenne 84 % plus cher qu'ici.",
+  "lieuIds": [
+   "zara-gran-via-34",
+   "zara-preciados-18",
+   "zara-plaza-de-espana-19",
+   "zara-serrano-23",
+   "zara-fuencarral-126"
+  ],
+  "adresse": "Gran Vía 34, 28013 Madrid (autres magasins : Preciados 18, Plaza de España 19, Serrano 23, Fuencarral 126-128)",
+  "sources": [
+   {
+    "nom": "Zara Espagne, pulls homme (prix)",
+    "url": "https://www.zara.com/es/es/hombre-punto-l681.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, jeans homme (prix)",
+    "url": "https://www.zara.com/es/es/hombre-jeans-l659.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara (localisateur de magasins) (lieu zara-gran-via-34)",
+    "url": "https://www.zara.com/es/en/stores-locator/zara-madrid-gran-via-s57",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Inditex, nos marques",
+    "url": "https://www.inditex.com/itxcomweb/es/es/marcas",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "massimo-dutti",
+  "nom": "Massimo Dutti",
+  "groupe": "Inditex",
+  "style": "Le versant classique et chic d'Inditex, avec beaucoup de laine, de mérinos et de cachemire.",
+  "gamme": "€€",
+  "exemplePrix": "Pulls et cardigans homme de 39,95 € à 169 € (polo 100 % cachemire) ; relevé le 9 décembre sur massimodutti.com/es.",
+  "pourToi": "Si tu aimes Zara mais veux des matières plus nobles pour l'hiver, sans changer de groupe.",
+  "lieuIds": [
+   "massimo-dutti-goya-67"
+  ],
+  "adresse": "Calle de Goya 67, 28001 Madrid",
+  "sources": [
+   {
+    "nom": "Massimo Dutti Espagne, pulls homme (prix)",
+    "url": "https://www.massimodutti.com/es/hombre/jerseis-n1384",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu massimo-dutti-goya-67)",
+    "url": "https://www.google.com/maps/place/Massimo+Dutti/@40.4251565,-3.6795747,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228a4e9f471d1:0x93183d64619b38a!8m2!3d40.4251565!4d-3.6795747!16s%2Fg%2F1tmkm8ng?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Modaes, Massimo Dutti déménage au 67 Goya (lieu massimo-dutti-goya-67)",
+    "url": "https://www.modaes.com/empresa/massimo-dutti-se-mueve-en-goya-se-traslada-al-67-para-ganar-superficie",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Massimo Dutti Paper, Goya 67 (lieu massimo-dutti-goya-67)",
+    "url": "https://social.massimodutti.com/paper/move-on-goya-67",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Inditex, nos marques",
+    "url": "https://www.inditex.com/itxcomweb/es/es/marcas",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "pull-and-bear",
+  "nom": "Pull&Bear",
+  "groupe": "Inditex",
+  "style": "Décontracté et streetwear, avec des licences (NHL, Disney x F1, Dickies).",
+  "gamme": "€",
+  "exemplePrix": "Pulls homme de 19,99 € (pull côtelé) à 45,99 € (pull à capuche Dickies), la plupart entre 25,99 € et 35,99 € ; polo en laine en collaboration à 89,99 € ; quelques modèles en promotion ; relevé le 9 décembre sur pullandbear.com/es.",
+  "pourToi": "Pour les pulls graphiques et sous licence, presque tous sous 50 €.",
+  "lieuIds": [
+   "pull-and-bear-gran-via-32"
+  ],
+  "adresse": "Gran Vía 32, 28013 Madrid",
+  "sources": [
+   {
+    "nom": "Pull&Bear Espagne, pulls homme (prix)",
+    "url": "https://www.pullandbear.com/es/hombre/ropa/punto/jerseis-n6378",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu pull-and-bear-gran-via-32)",
+    "url": "https://www.google.com/maps/place/Pull%26Bear/@40.4203677,-3.7037652,17z/data=!3m1!4b1!4m6!3m5!1s0xd42297a68434f79:0xc8863d24ec1535f0!8m2!3d40.4203677!4d-3.7037652!16s%2Fg%2F11txn4c00s?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "esMadrid, fiche Pull & Bear (lieu pull-and-bear-gran-via-32)",
+    "url": "https://www.esmadrid.com/compras/pull-bear",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Modaes, flagship Pull&Bear Gran Vía (lieu pull-and-bear-gran-via-32)",
+    "url": "https://www.modaes.com/empresas/pullbear-lleva-su-nueva-imagen-a-la-gran-via-de-madrid-con-un-flagship",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Inditex, nos marques",
+    "url": "https://www.inditex.com/itxcomweb/es/es/marcas",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "bershka",
+  "nom": "Bershka",
+  "groupe": "Inditex",
+  "style": "Jeune et tendance : coupes boxy, imprimés, collaborations (Zoo York).",
+  "gamme": "€",
+  "exemplePrix": "Pulls et gilets homme de 19,99 € à 49,99 € (cardigan à brandebourgs), quelques modèles en promotion ; relevé le 9 décembre sur bershka.com/es.",
+  "pourToi": "Pour les pièces mode du moment à moins de 50 €, avec deux grands magasins sur ton trajet Gran Vía et Preciados.",
+  "lieuIds": [
+   "bershka-gran-via-25",
+   "bershka-preciados-13"
+  ],
+  "adresse": "Gran Vía 25, 28013 Madrid (et Calle de Preciados 13)",
+  "sources": [
+   {
+    "nom": "Bershka Espagne, pulls et gilets homme (prix)",
+    "url": "https://www.bershka.com/es/hombre/ropa/jerseis-y-chaquetas-n3710.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu bershka-gran-via-25)",
+    "url": "https://www.google.com/maps/place/Bershka/@40.4199434,-3.7021649,17z/data=!3m1!4b1!4m6!3m5!1s0xd422887707179db:0xc7c9f9c162b08bb1!8m2!3d40.4199434!4d-3.7021649!16s%2Fg%2F1thx9yb6?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Modaes, réouverture du magasin amiral Gran Vía (lieu bershka-gran-via-25)",
+    "url": "https://www.modaes.com/empresas/bershka-reabre-su-flagship-de-gran-via-de-madrid-bajo-su-nueva-identidad-de-marca",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "FashionUnited, nouveau concept Bershka Gran Vía (lieu bershka-gran-via-25)",
+    "url": "https://fashionunited.es/noticias/retail/bershka-estrena-su-nuevo-concepto-de-tienda-en-gran-via/2024093044081",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Inditex, nos marques",
+    "url": "https://www.inditex.com/itxcomweb/es/es/marcas",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "lefties",
+  "nom": "Lefties",
+  "groupe": "Inditex",
+  "style": "La marque à petits prix d'Inditex : basiques homme autour de 20 €.",
+  "gamme": "€",
+  "exemplePrix": "Pulls homme de 19,99 € à 25,99 €, jean droit 19,99 €, veste de costume 49,99 € ; relevé le 9 décembre sur la page « nouveautés homme » de lefties.com/es.",
+  "pourToi": "Pour compléter ta valise à très petit prix, à deux pas de la Puerta del Sol.",
+  "lieuIds": [
+   "lefties-montera-45"
+  ],
+  "adresse": "Calle de la Montera 25, 28013 Madrid (Lefties Digital Store)",
+  "sources": [
+   {
+    "nom": "Lefties Espagne, nouveautés homme (prix)",
+    "url": "https://www.lefties.com/es/hombre/novedades-c1030267564.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu lefties-montera-45)",
+    "url": "https://www.google.com/maps/place/Lefties/@40.4187742,-3.7023859,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229034ad64b35:0x41162708b65b7d1a!8m2!3d40.4187742!4d-3.7023859!16s%2Fg%2F11scr4sc1v?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism, fiche Lefties Digital Store Montera (lieu lefties-montera-45)",
+    "url": "https://www.esmadrid.com/compras/lefties-digital-store-montera-madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Inditex, nos marques",
+    "url": "https://www.inditex.com/itxcomweb/es/es/marcas",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "mango-man",
+  "nom": "Mango (Mango Man)",
+  "groupe": "Mango",
+  "style": "Basiques et maille en laine (mérinos, laine italienne), presque tout sous 70 €.",
+  "gamme": "€€",
+  "exemplePrix": "Pulls et cardigans homme de 29,99 € (pull coton maille fine) à 69,99 € (pull 100 % laine italienne col roulé) ; relevé le 9 décembre sur shop.mango.com/es.",
+  "pourToi": "L'alternative directe à Zara, à comparer pour la maille en laine.",
+  "lieuIds": [
+   "mango-serrano-60"
+  ],
+  "adresse": "Calle de Serrano 60, 28001 Madrid",
+  "sources": [
+   {
+    "nom": "Mango Espagne, pulls et cardigans homme (prix)",
+    "url": "https://shop.mango.com/es/es/c/hombre/jerseis-y-cardigans/89e09112",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu mango-serrano-60)",
+    "url": "https://www.google.com/maps/place/MANGO/@40.4288789,-3.686975,17z/data=!3m1!4b1!4m6!3m5!1s0xd422894973e0a4b:0x36c474e2b41fdd73!8m2!3d40.4288789!4d-3.686975!16s%2Fg%2F11btlzq7z0?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "scalpers",
+  "nom": "Scalpers",
+  "groupe": "Scalpers",
+  "style": "Chic décontracté, avec le crâne (calavera) comme emblème, jusque dans son programme de fidélité « Skulls ».",
+  "gamme": "€€",
+  "exemplePrix": "Pulls homme de 65,99 € à 169 € (pull cachemire col V) ; plusieurs modèles à -30 % le 9 décembre, dès 48,99 € ; relevé sur scalperscompany.com (boutique Espagne, prix en euros).",
+  "pourToi": "Pour changer d'Inditex : un grand magasin sur la Gran Vía, sur ton trajet du vendredi.",
+  "lieuIds": [],
+  "adresse": "Gran Vía 27 (rez-de-chaussée, Edificio Matesanz), 28013 Madrid",
+  "sources": [
+   {
+    "nom": "Scalpers Espagne, pulls et cardigans homme (prix)",
+    "url": "https://scalperscompany.com/collections/hombre-nueva-coleccion-ropa-jerseis-cardigans-1086",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche Scalpers Gran Vía 27",
+    "url": "https://www.google.com/maps/place/Scalpers/@40.4198704,-3.7027218,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229eda0f27121:0x90ab2ac61293dfc6!8m2!3d40.4198704!4d-3.7027218!16s%2Fg%2F11vbbsyw1v?hl=es",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "el-ganso",
+  "nom": "El Ganso",
+  "groupe": "El Ganso",
+  "style": "Classiques colorés d'inspiration vintage (description de sa fiche Google Maps).",
+  "gamme": "€€",
+  "exemplePrix": "Pulls homme de 59,90 € (pull col V basique) à 79,90 € (pull mérinos col rond) ; gilets sans manches 49,90 € ; relevé le 9 décembre sur elganso.com/es.",
+  "pourToi": "Pour des couleurs franches et des cols camionneur, dans une boutique de Fuencarral à quelques pas de Gran Vía.",
+  "lieuIds": [],
+  "adresse": "Calle de Fuencarral 20, 28013 Madrid",
+  "sources": [
+   {
+    "nom": "El Ganso Espagne, pulls homme (prix)",
+    "url": "https://www.elganso.com/es/hombre/jerseis.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche El Ganso Fuencarral 20",
+    "url": "https://www.google.com/maps/place/El+Ganso/@40.4218419,-3.7008539,17z/data=!3m1!4b1!4m6!3m5!1s0xd422887b7dea5a7:0xca5c2b4c40878bed!8m2!3d40.4218419!4d-3.7008539!16s%2Fg%2F1ptxgsb_b?hl=es",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "sfera",
+  "nom": "Sfera",
+  "groupe": "El Corte Inglés",
+  "style": "Basiques à petits prix, vendus dans les magasins Sfera et sur le site d'El Corte Inglés.",
+  "gamme": "€",
+  "exemplePrix": "Pulls homme de 23,99 € à 39,99 € ; relevé le 9 décembre sur la boutique Sfera d'elcorteingles.es.",
+  "pourToi": "Des pulls simples souvent moins chers que chez Zara, en plein Preciados.",
+  "lieuIds": [
+   "sfera-preciados-4"
+  ],
+  "adresse": "Calle de Preciados 4, 28013 Madrid",
+  "sources": [
+   {
+    "nom": "El Corte Inglés, pulls homme Sfera (prix)",
+    "url": "https://www.elcorteingles.es/marcas/sfera/moda-hombre/ropa/jerseis-y-cardigans/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "El Corte Inglés, magasin Sfera Madrid Preciados (adresse, ouvert ce jour 10:00-22:00)",
+    "url": "https://www.elcorteingles.es/centroscomerciales/es/sfera/centros/sfera-madrid-preciados",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "springfield",
+  "nom": "Springfield",
+  "groupe": "Tendam",
+  "style": "Mode décontractée pour jeunes adultes, entre formel et urbain (fiche Google Maps).",
+  "gamme": "€",
+  "exemplePrix": "Pulls homme affichés de 24,99 € à 49,99 € (prix initial) ; le 9 décembre, promotion « Special Christmas » jusqu'à -50 % (ex. pull col camionneur 42,99 € ramené à 24,99 €) ; relevé sur myspringfield.com/es.",
+  "pourToi": "Basiques à petit prix, avec une promotion de Noël en cours le 9 décembre (à revérifier avant ton passage).",
+  "lieuIds": [],
+  "adresse": "Calle de Fuencarral 21, 28013 Madrid",
+  "sources": [
+   {
+    "nom": "Springfield Espagne, pulls homme (prix)",
+    "url": "https://myspringfield.com/es/es/hombre/jerseis",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche Springfield Fuencarral 21",
+    "url": "https://www.google.com/maps/place/Springfield/@40.42145,-3.7012269,17z/data=!3m1!4b1!4m6!3m5!1s0xd422887bbb867a3:0xdc705c89cdc71150!8m2!3d40.42145!4d-3.7012269!16s%2Fg%2F11cmy_jp8n?hl=es",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Tendam, fiche Pedro del Hierro (liste des marques du groupe)",
+    "url": "https://www.tendam.es/en/brands/pedro-del-hierro/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "pedro-del-hierro",
+  "nom": "Pedro del Hierro",
+  "groupe": "Tendam",
+  "style": "Luxe accessible à l'espagnole, selon Tendam, le groupe propriétaire.",
+  "gamme": "€€",
+  "exemplePrix": "Pulls et cardigans homme affichés de 49,99 € à 129 € (prix initial), vendus de 39,90 € à 69,99 € le 9 décembre pendant une promotion (jusqu'à -54 %) ; relevé sur pedrodelhierro.com/es.",
+  "pourToi": "Pour une tenue plus habillée (sortie, dîner), en promotion le 9 décembre (à revérifier avant ton passage).",
+  "lieuIds": [],
+  "adresse": "Calle de Goya 29, 28001 Madrid",
+  "sources": [
+   {
+    "nom": "Pedro del Hierro Espagne, pulls et cardigans homme (prix)",
+    "url": "https://pedrodelhierro.com/es/es/hombre/jerseis-y-cardigans",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche Pedro del Hierro Goya 29",
+    "url": "https://www.google.com/maps/place/Pedro+del+Hierro/@40.4254,-3.68489,17z/data=!3m1!4b1!4m6!3m5!1s0xd422897a6617191:0xfeda76783bdf2fc!8m2!3d40.4254!4d-3.68489!16s%2Fg%2F11bbwyq4_5?hl=es",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Tendam, fiche Pedro del Hierro (liste des marques du groupe)",
+    "url": "https://www.tendam.es/en/brands/pedro-del-hierro/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "adolfo-dominguez",
+  "nom": "Adolfo Domínguez",
+  "groupe": "Adolfo Domínguez",
+  "style": "Mode de créateur (« diseño propio »), avec beaucoup de coton bio et de laine mérinos.",
+  "gamme": "€€€",
+  "exemplePrix": "Pulls homme de 75 € à 150 € au prix plein ; certains réduits (pull col rond en maille 85 € ramené à 55 €), le site annonçant une vente privée jusqu'à -50 % ; relevé le 9 décembre sur adolfodominguez.com/es-es.",
+  "pourToi": "Pour des pièces sobres en matières naturelles, à viser pendant la vente privée.",
+  "lieuIds": [
+   "adolfo-dominguez-serrano-40"
+  ],
+  "adresse": "Calle de Serrano 40, 28001 Madrid",
+  "sources": [
+   {
+    "nom": "Adolfo Domínguez Espagne, maille homme (prix)",
+    "url": "https://www.adolfodominguez.com/es-es/hombre/rebajas/punto/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, résultat Adolfo Domínguez Serrano 40 (fiche active, horaires affichés)",
+    "url": "https://www.google.com/maps/search/Adolfo+Dom%C3%ADnguez+Serrano+40+Madrid/@40.4237011,-3.6880998,17z?hl=es",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "ecoalf",
+  "nom": "Ecoalf",
+  "groupe": "Ecoalf",
+  "style": "Mode durable (« diseño, innovación & sostenibilidad », selon la marque) : manteaux et maille.",
+  "gamme": "€€€",
+  "exemplePrix": "Pulls homme de 99,90 € à 169,90 € ; relevé le 9 décembre sur ecoalf.com (boutique Espagne, prix en euros).",
+  "pourToi": "Une marque espagnole engagée, avec un flagship dans le palais Santa Bárbara.",
+  "lieuIds": [
+   "ecoalf-flagship-santa-barbara"
+  ],
+  "adresse": "Calle de Mejía Lequerica 2, 28004 Madrid",
+  "sources": [
+   {
+    "nom": "Ecoalf Espagne, maille et pulls homme (prix)",
+    "url": "https://ecoalf.com/collections/punto-y-jerseys-260-hombre",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Ecoalf, magasins de Madrid (lieu ecoalf-flagship-santa-barbara)",
+    "url": "https://ecoalf.com/en/pages/madrid",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "camper",
+  "nom": "Camper",
+  "groupe": "Camper",
+  "style": "Chaussures espagnoles, des baskets Runner et Pelotas aux bottines Peu.",
+  "gamme": "€€€",
+  "exemplePrix": "Chaussures homme de 110 € (baskets Runner) à 270 € (bottines Peu) ; Pelotas de 210 € à 240 € ; relevé le 9 décembre sur camper.com/es_ES.",
+  "pourToi": "Pour compléter avec des chaussures, dans la même rue que Zara Serrano, Mango et Loewe.",
+  "lieuIds": [
+   "camper-serrano-24"
+  ],
+  "adresse": "Calle de Serrano 24, 28001 Madrid",
+  "sources": [
+   {
+    "nom": "Camper Espagne, chaussures homme (prix)",
+    "url": "https://www.camper.com/es_ES/hombre/zapatos",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Google Maps, fiche de l’établissement (lieu camper-serrano-24)",
+    "url": "https://www.google.com/maps/place/Camper+Serrano/@40.4237716,-3.6878924,17z/data=!3m1!4b1!4m6!3m5!1s0xd422890abf5a163:0x43041a57485ba3e2!8m2!3d40.4237716!4d-3.6878924!16s%2Fg%2F1thxmcml?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Camper, magasin Serrano Madrid (lieu camper-serrano-24)",
+    "url": "https://www.camper.com/en_GB/content/serrano-madrid",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Time Out Madrid, Camper (lieu camper-serrano-24)",
+    "url": "https://www.timeout.es/madrid/es/tiendas/camper",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie"
+ }
+];
 
-export const PRATIQUE_SHOPPING: FaitShopping[] = [];
+export const PRATIQUE_SHOPPING: FaitShopping[] = [
+ {
+  "id": "ouverture-dimanche-feries",
+  "titre": "Dimanches et jours fériés",
+  "enBref": "Le dimanche 20, chaque magasin choisit d’ouvrir ou non : regarde son horaire dans Boutiques.",
+  "fait": "Dans la Communauté de Madrid, chaque commerce choisit librement ses jours et heures d'ouverture, dimanches et jours fériés compris, depuis le 15 juillet 2012 (loi 2/2012, article 6). Le dimanche 20 décembre, l'ouverture dépend donc de chaque magasin : regarde son horaire avant d'y aller.",
+  "sources": [
+   {
+    "nom": "Comunidad de Madrid, activité commerciale (page mise à jour le 27/11/2026)",
+    "url": "https://www.comunidad.madrid/comercio/actividad-comercial-madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "BOE, loi 2/2012 de dynamisation du commerce de la Comunidad de Madrid, article 6",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-12814",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ },
+ {
+  "id": "soldes-hiver-2027",
+  "titre": "Soldes d'hiver 2026-2027",
+  "enBref": "Pas encore de date ; l’an dernier, les soldes Inditex ont commencé le 7 janvier, après ton séjour.",
+  "fait": "Au 9 décembre 2026, ni Inditex ni El Corte Inglés n'ont publié la date de leurs soldes d'hiver. L'an dernier, Inditex a lancé les soldes en ligne le 6 janvier 2026 à 18 h (Massimo Dutti dès le 5 au soir) et en magasin le 7 janvier. Si ce calendrier se répète, les soldes commenceront après ton séjour.",
+  "sources": [
+   {
+    "nom": "El Español (Quincemil), soldes d'hiver 2026 chez Inditex, 05/01/2026",
+    "url": "https://www.elespanol.com/quincemil/economia/comercio-local/20260105/rebajas-invierno-inditex-hora-descuentos-online-zara-resto-marcas-trt/1003744078306_0.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": "Aucune date officielle pour 2026-2027 trouvée le 9 décembre ; le calendrier 2026 vient d'un article de presse, pas d'un communiqué d'Inditex."
+ },
+ {
+  "id": "promos-avant-noel",
+  "titre": "Promotions déjà en cours",
+  "enBref": "Déjà des réductions chez Springfield, Pedro del Hierro, Scalpers et Adolfo Domínguez.",
+  "fait": "Le 9 décembre, plusieurs marques espagnoles affichaient déjà des réductions sur leur site : Springfield (« Special Christmas » jusqu'à -50 %), Pedro del Hierro (jusqu'à -54 % sur les pulls), Scalpers (-30 % sur une sélection) et Adolfo Domínguez (vente privée annoncée jusqu'à -50 %). Chez Zara, seuls quelques articles étaient réduits (ex. jean straight barrel fit 35,95 € ramené à 19,99 €).",
+  "sources": [
+   {
+    "nom": "Zara Espagne, jeans homme (article réduit)",
+    "url": "https://www.zara.com/es/es/hombre-jeans-l659.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Springfield Espagne, pulls homme",
+    "url": "https://myspringfield.com/es/es/hombre/jerseis",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Pedro del Hierro Espagne, pulls et cardigans homme",
+    "url": "https://pedrodelhierro.com/es/es/hombre/jerseis-y-cardigans",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Scalpers Espagne, pulls et cardigans homme",
+    "url": "https://scalperscompany.com/collections/hombre-nueva-coleccion-ropa-jerseis-cardigans-1086",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Adolfo Domínguez Espagne, maille homme",
+    "url": "https://www.adolfodominguez.com/es-es/hombre/rebajas/punto/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ },
+ {
+  "id": "el-corte-ingles-touristes",
+  "titre": "El Corte Inglés et touristes",
+  "enBref": "Détaxe Global Blue sur place (Preciados 3, 1er étage) et une carte qui rend 10 % aux non-résidents.",
+  "fait": "El Corte Inglés a un Tax Free Lounge Global Blue au 1er étage de Preciados-Callao (Calle de Preciados 3) et dans le magasin de Serrano 47 : on y touche le remboursement de TVA des bordereaux Global Blue, au guichet ou à des bornes. Pour les non-résidents en Espagne, une « 10% Reward Card » se retire à l'International Desk (à Madrid : Paseo de la Castellana 71 et Serrano 47) : 10 % de la valeur du premier achat sont rendus en crédit, à utiliser lors d'un achat suivant. La marque annonce un remboursement de TVA jusqu'à 15,7 % et aucun minimum d'achat en Espagne ; les conditions détaillées de la carte sont à demander au comptoir.",
+  "sources": [
+   {
+    "nom": "El Corte Inglés, Tax Free Lounge Global Blue",
+    "url": "https://www.elcorteingles.es/centroscomerciales/es/eci/servicios/tax-free-lounge",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "El Corte Inglés, services exclusifs (10% Reward Card, International Desk, Tax Refund)",
+    "url": "https://www.luxe.elcorteingles.com/exclusive-services",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "El Corte Inglés, Tax Free Shopping (aucun minimum en Espagne)",
+    "url": "https://www.luxe.elcorteingles.com/uk-tax-free-shopping",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ },
+ {
+  "id": "retours-zara-israel",
+  "titre": "Retours Zara en Israël",
+  "enBref": "Un achat Zara fait en Espagne ne se rend ni ne s’échange en Israël : essaie tout sur place.",
+  "fait": "Non : Zara Espagne et Zara Israël exigent tous les deux que le retour se fasse dans le même pays (« mercado/región ») que l'achat, sous 30 jours, avec le ticket ou le QR Zara. Zara Israël ne fait de toute façon aucun échange (seulement remboursement puis nouvel achat), et Zara Espagne impose aussi l'échange dans le pays d'achat. Essaie donc tout à Madrid et échange sur place avant le 22.",
+  "sources": [
+   {
+    "nom": "Zara Espagne, comment retourner",
+    "url": "https://www.zara.com/es/es/help-center/HowToReturn",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, comment échanger",
+    "url": "https://www.zara.com/es/es/help-center/HowToExchange",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Israël, How to return",
+    "url": "https://www.zara.com/il/en/help-center/HowToReturn",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Israël, How to exchange",
+    "url": "https://www.zara.com/il/en/help-center/HowToExchange",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ },
+ {
+  "id": "tailles-espagne-israel",
+  "titre": "Tailles Espagne et Israël",
+  "enBref": "Les tailles Zara sont les mêmes qu’en Israël.",
+  "fait": "Chez Zara, les tailles sont les mêmes en Espagne et en Israël : sur 3 articles comparés le 9 décembre (jean 36 à 48, pull S à XL, bottines 39 à 45), les étiquettes et les mesures en cm du guide « Medidas del producto » sont identiques. Garde ta taille habituelle ; en cas de doute, compare les cm du guide sur la fiche produit.",
+  "sources": [
+   {
+    "nom": "Zara Espagne, jean slim fit basique (guide des mesures)",
+    "url": "https://www.zara.com/es/es/jeans-slim-fit-basico-p00774333.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Israël, basic slim fit jeans (guide des mesures)",
+    "url": "https://www.zara.com/il/en/basic-slim-fit-jeans-p00774333.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, pull regular fit basique (guide des mesures)",
+    "url": "https://www.zara.com/es/es/jersey-regular-fit-basico-p02621302.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Israël, basic regular fit jumper (guide des mesures)",
+    "url": "https://www.zara.com/il/en/basic-regular-fit-jumper-p02621302.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, bottines chelsea cuir (guide des mesures)",
+    "url": "https://www.zara.com/es/es/bota-chelsea-piel-p12042820.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Israël, leather chelsea boots (guide des mesures)",
+    "url": "https://www.zara.com/il/en/leather-chelsea-boots-p12042820.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ },
+ {
+  "id": "detaxe-zara",
+  "titre": "Détaxe chez Zara",
+  "enBref": "Demande le document tax free en caisse, passeport en main ; la loi ne fixe pas de minimum.",
+  "fait": "En Espagne, c'est le magasin qui établit le document électronique de remboursement (DER) au moment de l'achat, après avoir vérifié ton passeport (identité et résidence hors UE) ; les articles doivent quitter l'UE dans les 3 mois. La loi espagnole ne fixe aucun montant minimum d'achat (El Corte Inglés l'écrit aussi). Zara ne décrit pas sa procédure de détaxe sur son site : demande en caisse, passeport en main, si le magasin émet le DER et par quel opérateur.",
+  "sources": [
+   {
+    "nom": "Agencia Tributaria, informations générales sur la détaxe (page mise à jour le 24/11/2026)",
+    "url": "https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "BOE, loi 37/1992 sur la TVA, article 21 (aucun seuil d'achat)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "El Corte Inglés, Tax Free Shopping (aucun minimum en Espagne)",
+    "url": "https://www.luxe.elcorteingles.com/uk-tax-free-shopping",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara Espagne, centre d'aide (aucune rubrique détaxe)",
+    "url": "https://www.zara.com/es/es/help-center",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": "Procédure propre à Zara et Inditex non publiée sur zara.com : savoir si chaque magasin émet le DER, et avec quel opérateur ou commission, reste à demander en caisse."
+ },
+ {
+  "id": "foule-sol-preciados",
+  "titre": "Foule à Sol et Preciados",
+  "enBref": "Jusqu’au 7 janvier, Preciados et Carmen peuvent passer en sens unique pour les piétons.",
+  "fait": "Du 21 novembre 2026 au 7 janvier 2027, la mairie applique un dispositif de contrôle des flux de piétons et de voitures dans le centre (Puerta del Sol, Preciados, Carmen, Celenque, Gran Vía). En cas de forte affluence, Preciados et Carmen passent en sens unique pour les piétons, et des drones surveillent les foules. La mairie conseille les transports en commun.",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid, mesures de Noël 2026-2027, informations générales",
+    "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Medidas-especiales-de-trafico-durante-la-Navidad-2026-2027/?vgnextfmt=default&vgnextoid=2114c4def05e1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD&idCapitulo=50487705",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Ayuntamiento de Madrid, questions fréquentes Noël 2026-2027 (sens unique piéton)",
+    "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Preguntas-frecuentes-sobre-las-medidas-especiales-de-trafico-y-seguridad-durante-las-Navidades-2026-2027/?vgnextfmt=default&vgnextoid=d933fcdb24fe1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": null
+ }
+];
 
-export const COMPARAISON: ComparaisonPrix | null = null;
+export const COMPARAISON: ComparaisonPrix | null = {
+ "articles": [
+  {
+   "nom": "Pull regular fit basique (Jersey regular fit básico)",
+   "reference": "2621/302/251",
+   "prixEspagne": 27.95,
+   "prixIsrael": 169.9,
+   "urlEs": "https://www.zara.com/es/es/jersey-regular-fit-basico-p02621302.html",
+   "urlIl": "https://www.zara.com/il/en/basic-regular-fit-jumper-p02621302.html"
+  },
+  {
+   "nom": "Jean slim fit basique (Jeans slim fit básico)",
+   "reference": "0774/333/400",
+   "prixEspagne": 25.95,
+   "prixIsrael": 169.9,
+   "urlEs": "https://www.zara.com/es/es/jeans-slim-fit-basico-p00774333.html",
+   "urlIl": "https://www.zara.com/il/en/basic-slim-fit-jeans-p00774333.html"
+  },
+  {
+   "nom": "Chemise soft regular fit (Camisa soft regular fit)",
+   "reference": "4519/047/044",
+   "prixEspagne": 29.95,
+   "prixIsrael": 199.9,
+   "urlEs": "https://www.zara.com/es/es/camisa-soft-regular-fit-p04519047.html",
+   "urlIl": "https://www.zara.com/il/en/soft-regular-fit-shirt-p04519047.html"
+  },
+  {
+   "nom": "Pull 100 % cachemire torsadé (Jersey 100% cashmere torzal)",
+   "reference": "3920/134/807",
+   "prixEspagne": 129,
+   "prixIsrael": 859,
+   "urlEs": "https://www.zara.com/es/es/jersey-100-cashmere-torzal-p03920134.html",
+   "urlIl": "https://www.zara.com/il/en/100-cashmere-twisted-yarn-jumper-p03920134.html"
+  },
+  {
+   "nom": "Manteau relaxed fit 100 % laine (Abrigo relaxed fit 100% lana)",
+   "reference": "9621/126/807",
+   "prixEspagne": 129,
+   "prixIsrael": 859,
+   "urlEs": "https://www.zara.com/es/es/abrigo-relaxed-fit-100-lana-p09621126.html",
+   "urlIl": "https://www.zara.com/il/en/100-wool-relaxed-fit-coat-p09621126.html"
+  },
+  {
+   "nom": "Bottines chelsea en cuir (Bota chelsea piel)",
+   "reference": "2042/820/800",
+   "prixEspagne": 69.95,
+   "prixIsrael": 459,
+   "urlEs": "https://www.zara.com/es/es/bota-chelsea-piel-p12042820.html",
+   "urlIl": "https://www.zara.com/il/en/leather-chelsea-boots-p12042820.html"
+  }
+ ],
+ "ecartMoyenPourcent": 84.2,
+ "taux": 3.5457,
+ "consulte": "2026-12-09",
+ "statut": "verifie",
+ "note": "Prix lus le 9 décembre 2026 sur les fiches produit officielles zara.com/es et zara.com/il : même référence et même couleur, prix normaux, aucun article en promotion. Écart = prix israélien ÷ (prix espagnol × 3,5457) - 1, soit pull regular fit basique +71,4 %, jean slim fit basique +84,7 %, chemise soft regular fit +88,2 %, pull 100 % cachemire torsadé +87,8 %, manteau relaxed fit 100 % laine +87,8 %, bottines chelsea en cuir +85,1 %. Les 6 articles coûtent 411,80 € en Espagne (environ 1460 ₪) contre 2716,70 ₪ en Israël (environ 766 €). La détaxe, non comptée ici, baisserait encore le prix espagnol. Taux BCE du 8 décembre vérifié sur le site de la BCE."
+};
 
 /** Relevés le 9 décembre 2026 sur les boutiques en ligne espagnoles (zara.com/es, bershka.com/es, shop.mango.com/es, emestudios.com/es) dans le navigateur de Victor. Les collections changent vite : une pièce peut disparaître ou changer de prix. */
 export const INDISPENSABLES: Indispensable[] = [

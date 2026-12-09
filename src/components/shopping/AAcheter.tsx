@@ -32,7 +32,7 @@ export function AAcheter() {
     .filter(({ pieces }) => filtre === 'Tout' || pieces.length);
   const buzz = BUZZ.filter((b) => garde(b.marque));
   const fiche = filtre === 'Emé Studios' ? EME_STUDIOS : null;
-  const marqueGuide = MARQUES.find((m) => m.nom === filtre);
+  const marqueGuide = MARQUES.find((m) => m.nom === filtre || m.nom.startsWith(`${filtre} (`));
 
   return (
     <div>

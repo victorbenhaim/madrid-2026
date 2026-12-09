@@ -156,7 +156,7 @@ function Comparateur({ taux }: { taux: number | null }) {
     const ici = e * taux;
     const ecart = Math.round(((i - ici) / i) * 100);
     verdict = Math.abs(ecart) < 2 ? `À peu près le même prix : ${shekels(ici)} ici.`
-      : ecart > 0 ? `Moins cher en Espagne : ${shekels(ici)} au lieu de ${shekels(i)}, ${ecart} % de moins.`
+      : ecart > 0 ? `Moins cher en Espagne : ${shekels(ici)} au lieu de ${shekels(i)}, ${ecart}\u00a0% de moins.`
         : `Plus cher en Espagne : ${shekels(ici)} contre ${shekels(i)}.`;
   }
   const tvaMax = e ? (e * TVA) / (1 + TVA) : null;
@@ -177,8 +177,8 @@ function Comparateur({ taux }: { taux: number | null }) {
       {!taux ? <p className="mt-2.5 text-note text-encre-2">Ouvre l’app une fois avec du réseau : elle garde le taux du jour.</p> : null}
       {verdict ? <p className="mt-3 text-legende font-semibold" aria-live="polite">{verdict}</p> : null}
       <p className="mt-2 text-note text-encre-2">
-        {tvaMax ? `Le prix espagnol comprend 21 % de TVA : avec la détaxe, jusqu’à ${euros(Math.round(tvaMax * 100) / 100)}${taux ? ` (${shekels(tvaMax * taux)})` : ''} peuvent te revenir sur cet article, moins la commission de l’organisme de remboursement. `
-          : 'Le prix espagnol comprend 21 % de TVA, que la détaxe peut te rendre en partie. '}
+        {tvaMax ? `Le prix espagnol comprend 21 % de TVA : avec la détaxe, jusqu’à ${euros(Math.round(tvaMax * 100) / 100)}${taux ? ` (${shekels(tvaMax * taux)})` : ''} peuvent te revenir sur cet article, moins la commission de l’organisme de remboursement. `
+          : 'Le prix espagnol comprend 21 % de TVA, que la détaxe peut te rendre en partie. '}
         <a href={SOURCE_TVA.url} target="_blank" rel="noopener" className="underline decoration-[var(--filet-fort)] underline-offset-2">{SOURCE_TVA.nom}</a>
       </p>
     </section>

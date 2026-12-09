@@ -109,7 +109,20 @@ const MARQUES = (guide.marques ?? []).map((m) => ({
   id: m.id, nom: m.nom, groupe: m.groupe ?? '', style: m.style ?? '', gamme: m.gamme ?? '', exemplePrix: m.exemplePrix ?? null, pourToi: m.pourToi ?? '',
   lieuIds: (m.lieuIds ?? []).filter((id) => lieux.some((l) => l.id === id)), adresse: m.adresse ?? null, sources: srcs(m.sources), statut: st(m.statut),
 }));
-const PRATIQUE_SHOPPING = (guide.pratique ?? []).map((f) => ({ id: f.id, titre: f.titre, fait: f.fait, sources: srcs(f.sources), statut: st(f.statut), aConfirmer: f.aConfirmer ?? null }));
+// L'essentiel en une phrase (résumé des faits sourcés, écrit ici), le fait complet s'ouvre d'un toucher.
+const EN_BREF = {
+  'ouverture-dimanche-feries': 'Le dimanche 20, chaque magasin choisit d’ouvrir ou non : regarde son horaire dans Boutiques.',
+  'soldes-hiver-2027': 'Pas encore de date ; l’an dernier, les soldes Inditex ont commencé le 7 janvier, après ton séjour.',
+  'promos-avant-noel': 'Déjà des réductions chez Springfield, Pedro del Hierro, Scalpers et Adolfo Domínguez.',
+  'el-corte-ingles-touristes': 'Détaxe Global Blue sur place (Preciados 3, 1er étage) et une carte qui rend 10 % aux non-résidents.',
+  'retours-zara-israel': 'Un achat Zara fait en Espagne ne se rend ni ne s’échange en Israël : essaie tout sur place.',
+  'tailles-espagne-israel': 'Les tailles Zara sont les mêmes qu’en Israël.',
+  'detaxe-zara': 'Demande le document tax free en caisse, passeport en main ; la loi ne fixe pas de minimum.',
+  'foule-sol-preciados': 'Jusqu’au 7 janvier, Preciados et Carmen peuvent passer en sens unique pour les piétons.',
+};
+const PRATIQUE_SHOPPING = (guide.pratique ?? []).map((f) => ({ id: f.id, titre: f.titre, enBref: EN_BREF[f.id] ?? null, fait: f.fait, sources: srcs(f.sources), statut: st(f.statut), aConfirmer: f.aConfirmer ?? null }));
+const sansBref = PRATIQUE_SHOPPING.filter((f) => !f.enBref).map((f) => f.id);
+if (sansBref.length) problemes.push(`faits shopping sans résumé : ${sansBref.join(', ')}`);
 const cp = guide.comparaisonPrix;
 const COMPARAISON = cp?.articles?.length ? { articles: cp.articles, ecartMoyenPourcent: cp.ecartMoyenPourcent ?? null, taux: cp.taux ?? 3.5457, consulte: cp.consulte ?? '2026-12-09', statut: st(cp.statut), note: cp.note ?? '' } : null;
 const ind = await lireSi('indispensables.json', { indispensables: [], note: '' });

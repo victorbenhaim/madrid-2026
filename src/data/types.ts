@@ -160,7 +160,7 @@ export interface Marque {
   id: string; nom: string; groupe: string; style: string; gamme: string; exemplePrix: string | null; pourToi: string;
   lieuIds: string[]; adresse: string | null; sources: Source[]; statut: Statut;
 }
-export interface FaitShopping { id: string; titre: string; fait: string; sources: Source[]; statut: Statut; aConfirmer: string | null }
+export interface FaitShopping { id: string; titre: string; enBref: string | null; fait: string; sources: Source[]; statut: Statut; aConfirmer: string | null }
 export interface ComparaisonPrix {
   articles: { nom: string; reference: string; prixEspagne: number; prixIsrael: number; urlEs: string; urlIl: string }[];
   ecartMoyenPourcent: number | null; taux: number; consulte: string; statut: Statut; note: string;
