@@ -58,7 +58,7 @@ const ORIGINE: Record<string, Record<string, unknown>> = {};
 const themeActuel = (): Theme => (document.documentElement.dataset.theme === 'sombre' ? 'sombre' : 'clair');
 const couleur = (nom: string, racine: Element) => getComputedStyle(racine).getPropertyValue(nom).trim() || '#e3368c';
 
-function habiller(carte: CarteML, conteneur: Element) {
+export function habiller(carte: CarteML, conteneur: Element) {
   const t = themeActuel();
   type Prop = Parameters<CarteML['setPaintProperty']>[1];
   // Première fois : on retient la peinture d'origine de chaque propriété qu'un thème touche.

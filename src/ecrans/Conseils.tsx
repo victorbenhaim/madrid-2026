@@ -229,8 +229,8 @@ function Checklist({ liste }: { liste: ElementChecklist[] }) {
 function Installer() {
   const etapes = [
     'Ouvre l’adresse de l’app dans Safari (pas dans une autre app).',
-    'Touche le bouton Partager, le carré avec une flèche vers le haut.',
-    'Fais défiler et touche « Sur l’écran d’accueil », puis « Ajouter ».',
+    'Touche Partager : le carré avec une flèche, ou « ••• » puis « Partager » sur les iOS récents.',
+    'Touche « Sur l’écran d’accueil » (sous « En voir plus » si besoin), laisse « Ouvrir comme app web » activé, puis « Ajouter ».',
     'Ouvre l’app une fois en Wi-Fi : elle garde alors tout pour fonctionner sans réseau.',
   ];
   return (

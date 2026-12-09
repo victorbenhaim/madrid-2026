@@ -12,6 +12,9 @@ import { Aujourdhui } from '../ecrans/Aujourdhui';
 // Seul « Aujourd'hui » part avec l'app ; les autres écrans se chargent à leur première ouverture
 // (ils sont tout de même gardés hors ligne par le service worker dès la première visite).
 const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
+// Développement seulement : ?maquette=a|b|c remplace Aujourd'hui par une maquette de la signature Línea.
+const MAQUETTE = import.meta.env.DEV && new URLSearchParams(location.search).has('maquette');
+const Maquettes = import.meta.env.DEV ? lazy(() => import('../maquettes/Maquettes').then((m) => ({ default: m.Maquettes }))) : null;
 const Explorer = lazy(() => import('../ecrans/Explorer').then((m) => ({ default: m.Explorer })));
 const Reservations = lazy(() => import('../ecrans/Reservations').then((m) => ({ default: m.Reservations })));
 const Conseils = lazy(() => import('../ecrans/Conseils').then((m) => ({ default: m.Conseils })));
@@ -19,7 +22,7 @@ const Conseils = lazy(() => import('../ecrans/Conseils').then((m) => ({ default:
 export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'reservations' | 'conseils';
 
 const ONGLETS: { id: Onglet; racine: string; nom: string; Icone: LucideIcon; Ecran: ComponentType<{ actif: boolean }> }[] = [
-  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: Aujourdhui },
+  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: MAQUETTE && Maquettes ? Maquettes : Aujourdhui },
   { id: 'programme', racine: '/programme', nom: 'Programme', Icone: Route, Ecran: Programme },
   { id: 'explorer', racine: '/explorer', nom: 'Explorer', Icone: Compass, Ecran: Explorer },
   { id: 'reservations', racine: '/reservations', nom: 'Réservations', Icone: Ticket, Ecran: Reservations },
@@ -60,6 +63,21 @@ export function Coque() {
     naviguer(dernieres.current[o.id]);
   };
 
+  // Clavier ouvert : la barre d'onglets se cache (sinon iOS la remonte entre le texte et le clavier).
+  useEffect(() => {
+    const champ = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]), textarea, select');
+    const entre = (e: FocusEvent) => { if (champ(e.target)) document.documentElement.dataset.clavier = '1'; };
+    const sort = () => { setTimeout(() => { if (!champ(document.activeElement)) delete document.documentElement.dataset.clavier; }, 60); };
+    document.addEventListener('focusin', entre);
+    document.addEventListener('focusout', sort);
+    return () => { document.removeEventListener('focusin', entre); document.removeEventListener('focusout', sort); };
+  }, []);
+  // Une fois l'app au calme, les autres écrans se chargent d'avance : le premier passage n'est plus blanc.
+  useEffect(() => {
+    const plusTard = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f) : setTimeout(f, 2500));
+    plusTard(() => { void import('../ecrans/Programme'); void import('../ecrans/Conseils'); void import('../ecrans/Reservations'); void import('../ecrans/Explorer'); });
+  }, []);
+
   return (
     <div className="relative h-dvh overflow-hidden isolate bg-fond" data-jour={jourCouleur}>
       <BarreEtat />
@@ -91,7 +109,7 @@ export function Coque() {
 
       <nav
         aria-label="Sections"
-        className="absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
+        className="barre-onglets absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
         style={{ paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
       >
         {ONGLETS.map((o) => {

@@ -141,11 +141,15 @@ console.log(`Shopping : ${TENDANCES.length} tendances, ${COULEURS.length} couleu
 const programme = await readFile(path.join(racine, 'src/data/programme.ts'), 'utf8');
 const cites = new Set([...programme.matchAll(/(?:lieuId|evenementId): '([^']+)'/g)].map((m) => m[1]));
 const reperes = {};
-for (const l of lieux) if (cites.has(l.id)) reperes[l.id] = { lat: l.lat, lon: l.lon, nom: l.nom, adresse: l.adresse };
+// Le copilote « Maintenant » a besoin, pour chaque étape, de ses horaires (ouvert à l'arrivée ?) et de deux idées sur place.
+for (const l of lieux) if (cites.has(l.id)) reperes[l.id] = { lat: l.lat, lon: l.lon, nom: l.nom, adresse: l.adresse, horaires: l.horaires, aFaire: l.aFaire.slice(0, 2) };
 for (const e of agenda) if (cites.has(e.id) && e.lat != null) reperes[e.id] = { lat: e.lat, lon: e.lon, nom: e.lieu, adresse: e.adresse ?? 'Madrid' };
 const manquants = [...cites].filter((id) => !reperes[id]);
 if (manquants.length) problemes.push(`programme : repères introuvables ${manquants.join(', ')}`);
-await writeFile(path.join(racine, 'src/data/reperes.ts'), `${entete('Repères du programme')}export const REPERES: Record<string, { lat: number; lon: number; nom: string; adresse: string }> = ${JSON.stringify(reperes, null, 1)};\n`);
+// Et, le soir, les bars et clubs ouverts autour de Victor : seulement les lieux vérifiés, avec leurs horaires.
+const nuit = lieux.filter((l) => l.statut === 'verifie' && l.horaires && l.categories.some((c) => ['bar', 'lgbt', 'soiree'].includes(c)))
+  .map((l) => ({ id: l.id, nom: l.nom, lat: l.lat, lon: l.lon, horaires: l.horaires, lgbt: l.categories.includes('lgbt') }));
+await writeFile(path.join(racine, 'src/data/reperes.ts'), `${entete('Repères du programme')}import type { Horaires } from './types';\n\nexport interface Repere { lat: number; lon: number; nom: string; adresse: string; horaires?: Horaires | null; aFaire?: string[] }\n\nexport const REPERES: Record<string, Repere> = ${JSON.stringify(reperes, null, 1)};\n\n/** Bars et clubs vérifiés, pour « ce soir autour de toi ». */\nexport const NUIT: { id: string; nom: string; lat: number; lon: number; horaires: Horaires; lgbt: boolean }[] = ${JSON.stringify(nuit, null, 1)};\n`);
 
 const compte = (cat) => lieux.filter((l) => l.categories.includes(cat)).length;
 console.log(`${lieux.length} lieux (${lieux.filter((l) => l.statut === 'verifie').length} vérifiés) :`,

@@ -34,6 +34,9 @@ const VUES = {
     'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true, detaxe: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true, detaxe: false }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false, detaxe: false }] } },
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
+  'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
+  'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
+  'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-toi': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'mes-tailles': { haut: 'M', bas: '40', chaussures: '43', manteau: '' } } },
 };
@@ -46,7 +49,7 @@ await mkdir(DOSSIER, { recursive: true });
 const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch(MOTEUR === 'chromium' ? { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] } : {});
 const ctx = await nav.newContext({ viewport: { width: 393, height: PLEIN ? 1700 : 852 }, deviceScaleFactor: 2, isMobile: MOTEUR === 'webkit', hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
 for (const v of vues) {
-  const { route, maintenant, stockage, clic } = VUES[v];
+  const { route, maintenant, stockage, clic, extra = '' } = VUES[v];
   for (const t of themes) {
     const page = await ctx.newPage();
     const erreurs = [];
@@ -61,9 +64,9 @@ for (const v of vues) {
         }
       }, stockage);
     }
-    await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}#${route}`, { waitUntil: 'load' });
+    await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}${extra}#${route}`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(route.startsWith('/explorer') ? 3500 : 700);
+    await page.waitForTimeout(route.startsWith('/explorer') || extra.includes('maquette=b') ? 3500 : 700);
     if (clic) { await page.getByRole('button', { name: clic }).first().click(); await page.waitForTimeout(600); }
     const mesure = await page.evaluate(() => {
       const ecran = document.querySelector('section[aria-hidden="false"]');

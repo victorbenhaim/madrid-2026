@@ -161,3 +161,6 @@ html.cadre { --haut: 59px; --bas: 34px; }
 
 /* Mode capture : rien ne bouge, tout est dans son état final. */
 html.fige *, html.fige *::before, html.fige *::after { transition: none !important; animation: none !important; }
+
+/* Clavier ouvert : pas de barre d'onglets coincée entre le texte et le clavier. */
+html[data-clavier] .barre-onglets { visibility: hidden; }
