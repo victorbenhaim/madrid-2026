@@ -21,7 +21,7 @@ import { Shopping } from '../components/shopping/Shopping';
 
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
 const SUJETS: Sujet[] = [
-  { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Ta liste, les boutiques, les tendances' },
+  { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Ta liste, les boutiques, les pièces à acheter' },
   { id: 'depart22', titre: 'Le matin du 22', Icone: PlaneTakeoff, resume: 'Réveil, taxi, terminal 1' },
   { id: 'transports', titre: 'Transports', Icone: TrainFront, resume: 'Les applis, le métro, l’aéroport' },
   { id: 'argent', titre: 'Euros et shekels', Icone: Banknote, resume: 'Le convertisseur, même sans réseau' },

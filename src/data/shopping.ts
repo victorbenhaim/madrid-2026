@@ -1,6 +1,6 @@
 // Shopping : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :
 // corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.
-import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source } from './types';
+import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque } from './types';
 
 export const TENDANCES: Tendance[] = [
  {
@@ -391,3 +391,231 @@ export const MARQUES: Marque[] = [];
 export const PRATIQUE_SHOPPING: FaitShopping[] = [];
 
 export const COMPARAISON: ComparaisonPrix | null = null;
+
+/** Relevés le 9 décembre 2026 sur les boutiques en ligne espagnoles (zara.com/es, bershka.com/es, shop.mango.com/es, emestudios.com/es) dans le navigateur de Victor. Les collections changent vite : une pièce peut disparaître ou changer de prix. */
+export const INDISPENSABLES: Indispensable[] = [
+ {
+  "id": "zara-1",
+  "marque": "Zara",
+  "nom": "Manteau ample 100 % laine",
+  "nomBoutique": "ABRIGO RELAXED FIT 100% LANA",
+  "prix": 129,
+  "url": "https://www.zara.com/es/es/abrigo-relaxed-fit-100-lana-p09621126.html",
+  "tendance": "grand-manteau",
+  "pourquoi": "La pièce clé de la saison, en pure laine.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "mango-2",
+  "marque": "Mango",
+  "nom": "Manteau croisé en laine",
+  "nomBoutique": "Abrigo lana cruzado botones",
+  "prix": 119.99,
+  "url": "https://shop.mango.com/es/es/p/hombre/abrigos/abrigos/abrigo-lana-cruzado-botones/37047884/57/00",
+  "tendance": "grand-manteau",
+  "pourquoi": "Le manteau long et croisé, plus habillé.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-3",
+  "marque": "Zara",
+  "nom": "Blouson court en cuir",
+  "nomBoutique": "CAZADORA CROPPED FIT PIEL",
+  "prix": 149,
+  "url": "https://www.zara.com/es/es/cazadora-cropped-fit-piel-p04720800.html",
+  "tendance": "cuir-partout",
+  "pourquoi": "Une seule pièce en cuir suffit à faire la tenue.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "bershka-4",
+  "marque": "Bershka",
+  "nom": "Blouson boxy effet cuir",
+  "nomBoutique": "CAZADORA BOXY EFECTO PIEL",
+  "prix": 39.99,
+  "url": "https://www.bershka.com/es/cazadora-boxy-efecto-piel-c0p252950180.html",
+  "tendance": "cuir-partout",
+  "pourquoi": "Le cuir de la saison, en version petit budget.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "eme-5",
+  "marque": "Emé Studios",
+  "nom": "Veste Sess, couleur fauve",
+  "nomBoutique": "Sess Fawn Leather Jacket",
+  "prix": 169,
+  "url": "https://emestudios.com/es/es/product/sess-fawn-leather-jacket",
+  "tendance": "cuir-partout",
+  "pourquoi": "Le fauve, la couleur qui remplace le noir cet hiver.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "mango-6",
+  "marque": "Mango",
+  "nom": "Blouson en cuir nappa, col façon mouton amovible",
+  "nomBoutique": "Cazadora piel napa cuello borreguito desmontable",
+  "prix": 199.99,
+  "url": "https://shop.mango.com/es/es/p/hombre/chaquetas/cazadoras/cazadora-piel-napa-cuello-borreguito-desmontable/47091346/30/00",
+  "tendance": "mouton-fausse-fourrure",
+  "pourquoi": "Le cuir et le col chaud de l’aviateur en une pièce.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-7",
+  "marque": "Zara",
+  "nom": "Blouson effet cuir doublé sherpa",
+  "nomBoutique": "CAZADORA EFECTO PIEL BORREGUILLO",
+  "prix": 45.95,
+  "url": "https://www.zara.com/es/es/cazadora-efecto-piel-borreguillo-p03548760.html",
+  "tendance": "mouton-fausse-fourrure",
+  "pourquoi": "L’esprit aviateur sans se ruiner.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "bershka-8",
+  "marque": "Bershka",
+  "nom": "Blouson effet cuir, capuche effet fourrure",
+  "nomBoutique": "CAZADORA EFECTO PIEL CAPUCHA PELO",
+  "prix": 59.99,
+  "url": "https://www.bershka.com/es/cazadora-efecto-piel-capucha-pelo-c0p226931763.html",
+  "tendance": "mouton-fausse-fourrure",
+  "pourquoi": "La fausse fourrure là où elle se voit : au col.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-9",
+  "marque": "Zara",
+  "nom": "Pull torsadé 100 % laine, Aaron Levine x Zara",
+  "nomBoutique": "JERSEY 100% LANA TRENZAS AARON LEVINE X ZARA",
+  "prix": 79.95,
+  "url": "https://www.zara.com/es/es/jersey-100-lana-trenzas-aaron-levine-x-zara-p05755374.html",
+  "tendance": "grosse-maille",
+  "pourquoi": "La grosse maille de la collection signée Aaron Levine.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "mango-10",
+  "marque": "Mango",
+  "nom": "Col roulé 100 % laine mérinos",
+  "nomBoutique": "Jersey 100% lana merino cuello alto",
+  "prix": 49.99,
+  "url": "https://shop.mango.com/es/es/p/hombre/jerseis-y-cardigans/100-lana/jersey-100-lana-merino-cuello-alto/47001384/99/00",
+  "tendance": "grosse-maille",
+  "pourquoi": "Le col roulé qui remplace la chemise sous une veste.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "bershka-11",
+  "marque": "Bershka",
+  "nom": "Pull jacquard col rond",
+  "nomBoutique": "JERSEY CUELLO REDONDO JACQUARD",
+  "prix": 35.99,
+  "url": "https://www.bershka.com/es/jersey-cuello-redondo-jacquard-c0p247653883.html",
+  "tendance": "grosse-maille",
+  "pourquoi": "Le motif jacquard de la saison, à petit prix.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "eme-12",
+  "marque": "Emé Studios",
+  "nom": "Pull en maille Selvedge, marine",
+  "nomBoutique": "Selvedge Navy Knit Sweater",
+  "prix": 85,
+  "url": "https://emestudios.com/es/es/product/selvedge-navy-knit-sweater",
+  "tendance": "grosse-maille",
+  "pourquoi": "Nouveauté de la marque madrilène, en marine.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-13",
+  "marque": "Zara",
+  "nom": "Écharpe à carreaux",
+  "nomBoutique": "BUFANDA CUADROS",
+  "prix": 22.95,
+  "url": "https://www.zara.com/es/es/bufanda-cuadros-p05875403.html",
+  "tendance": "tartan-carreaux",
+  "pourquoi": "Les carreaux autour du cou, sur un manteau uni.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "eme-14",
+  "marque": "Emé Studios",
+  "nom": "Blazer à carreaux Ernst",
+  "nomBoutique": "Ernst Plaid Blazer",
+  "prix": 129,
+  "url": "https://emestudios.com/es/es/product/ernst-plaid-blazer",
+  "tendance": "tartan-carreaux",
+  "pourquoi": "Le tartan sur une veste, la pièce forte de la tenue.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "bershka-15",
+  "marque": "Bershka",
+  "nom": "Blouson zippé à carreaux, à capuche",
+  "nomBoutique": "CAZADORA CAPUCHA CREMALLERA CUADROS",
+  "prix": 45.99,
+  "url": "https://www.bershka.com/es/cazadora-capucha-cremallera-cuadros-c0p247653533.html",
+  "tendance": "tartan-carreaux",
+  "pourquoi": "Les carreaux en version décontractée.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "mango-16",
+  "marque": "Mango",
+  "nom": "Veste de costume Turín, laine vierge, slim",
+  "nomBoutique": "Americana traje Turín 100% lana virgen slim fit",
+  "prix": 129.99,
+  "url": "https://shop.mango.com/es/es/p/hombre/americanas/traje/americana-traje-turin-100-lana-virgen-slim-fit/47021420/56/00",
+  "tendance": "costume-ajuste",
+  "pourquoi": "Le costume ajusté de la saison, avec son pantalon assorti.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "mango-17",
+  "marque": "Mango",
+  "nom": "Pantalon de costume Turín, laine vierge, slim",
+  "nomBoutique": "Pantalón traje Turín 100% lana virgen slim fit",
+  "prix": 69.99,
+  "url": "https://shop.mango.com/es/es/p/hombre/pantalones/slim-fit/pantalon-traje-turin-100-lana-virgen-slim-fit/47031420/56/00",
+  "tendance": "costume-ajuste",
+  "pourquoi": "Le pantalon de la veste Turín.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-18",
+  "marque": "Zara",
+  "nom": "Veste croisée 100 % laine, Aaron Levine x Zara",
+  "nomBoutique": "BLAZER CRUZADA TRAJE 100% LANA AARON LEVINE X ZARA",
+  "prix": 119,
+  "url": "https://www.zara.com/es/es/blazer-cruzada-traje-100-lana-aaron-levine-x-zara-p06410216.html",
+  "tendance": "costume-ajuste",
+  "pourquoi": "La veste croisée de la collaboration Aaron Levine.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-19",
+  "marque": "Zara",
+  "nom": "Cravate 100 % laine",
+  "nomBoutique": "CORBATA 100%  LANA",
+  "prix": 29.95,
+  "url": "https://www.zara.com/es/es/corbata-100--lana-p02241407.html",
+  "tendance": "cravate",
+  "pourquoi": "La cravate de l’hiver, en laine plutôt qu’en soie.",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-20",
+  "marque": "Zara",
+  "nom": "Casquette rigide 100 % laine",
+  "nomBoutique": "GORRA RÍGIDA LANA 100%",
+  "prix": 19.95,
+  "url": "https://www.zara.com/es/es/gorra-rigida-lana-100-p00653256.html",
+  "tendance": "chapeaux-casquettes",
+  "pourquoi": "La casquette en laine, pour les matins froids.",
+  "consulte": "2026-12-09"
+ }
+];
+
+export const BUZZ: Buzz[] = [];
+
+export const EME_STUDIOS: FicheMarque | null = null;

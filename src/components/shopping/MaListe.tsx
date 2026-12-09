@@ -1,7 +1,7 @@
 // « Ma liste » : le budget, la liste d'envies (cochée une fois achetée, détaxée d'un geste) et le comparateur
 // Espagne-Israël. Tout reste sur l'iPhone ; un achat détaxé rejoint le suivi de la détaxe de Conseils.
 import { useState, type FormEvent } from 'react';
-import { Check, X, Pencil } from 'lucide-react';
+import { ArrowUpRight, Check, X, Pencil } from 'lucide-react';
 import { useStockage } from '../../lib/stockage';
 import { useTaux } from '../../lib/taux';
 import type { AchatDetaxe } from '../../lib/detaxe';
@@ -70,6 +70,11 @@ export function MaListe() {
                   </span>
                 </span>
               </button>
+              {!a.achete && a.url ? (
+                <a href={a.url} target="_blank" rel="noopener" aria-label={`Voir ${a.nom} sur le site de ${a.magasin}`} className="grid h-11 w-11 shrink-0 place-items-center text-ligne-texte">
+                  <ArrowUpRight aria-hidden size={19} />
+                </a>
+              ) : null}
               {a.achete && a.prix ? (
                 <button type="button" aria-pressed={a.detaxe} onClick={() => basculerDetaxe(a)}
                   className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-note font-semibold ${a.detaxe ? 'bg-ok/15 text-ok' : 'text-encre-2 shadow-[inset_0_0_0_1px_var(--filet-fort)]'}`}>

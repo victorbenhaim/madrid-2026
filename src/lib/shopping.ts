@@ -1,5 +1,6 @@
 // Le shopping de Victor, gardé sur l'iPhone seulement : sa liste, son budget, ses tailles.
-export interface Article { id: string; nom: string; magasin: string; prix: number | null; achete: boolean; detaxe: boolean }
+/** url : la page de la pièce sur la boutique en ligne, quand elle vient d'« À acheter ». */
+export interface Article { id: string; nom: string; magasin: string; prix: number | null; achete: boolean; detaxe: boolean; url?: string }
 export interface Tailles { haut: string; bas: string; chaussures: string; manteau: string }
 
 export const CLE_LISTE = 'shopping-liste';
