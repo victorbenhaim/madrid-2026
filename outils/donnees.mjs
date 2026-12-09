@@ -1,5 +1,5 @@
 // Transforme la recherche (.recherche/*.json, sources et dates comprises) en fichiers typés de l'app :
-// src/data/lieux.ts, src/data/agenda.ts, src/data/pratique.ts. À relancer après chaque passe de vérification.
+// src/data/lieux.ts, agenda.ts, pratique.ts, applis.ts et reperes.ts. À relancer après chaque passe de vérification.
 // node outils/donnees.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,8 +7,9 @@ import path from 'node:path';
 const racine = path.resolve(import.meta.dirname, '..');
 const lire = async (f) => JSON.parse(await readFile(path.join(racine, '.recherche', f), 'utf8'));
 const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
-const CATEGORIES = new Set(['restaurant', 'tapas', 'cafe', 'bar', 'lgbt', 'soiree', 'shopping', 'visite']);
+const CATEGORIES = new Set(['restaurant', 'tapas', 'cafe', 'bar', 'lgbt', 'soiree', 'shopping', 'visite', 'photo', 'healthy', 'casher']);
 const problemes = [];
+const entete = (quoi) => `// ${quoi} : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :\n// corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.\n`;
 
 function lieu(x, fichier) {
   const cats = (x.categories ?? []).filter((c) => CATEGORIES.has(c));
@@ -22,6 +23,7 @@ function lieu(x, fichier) {
     horairesNote: x.horairesNote ?? null, bonHoraire: x.bonHoraire ?? null, prix: x.prix ?? null, site: x.site ?? null,
     sources: (x.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-08' })),
     statut: x.statut === 'verifie' ? 'verifie' : 'a-confirmer', aConfirmer: x.aConfirmer ?? [], pertinence: x.pertinence ?? 3,
+    ...(x.incontournable ? { incontournable: true } : {}),
   };
 }
 
@@ -30,7 +32,8 @@ const ALIAS = { 'azotea-circulo-bellas-artes': 'azotea-circulo-de-bellas-artes' 
 const lieux = [];
 const vus = new Set();
 const enAttente = [];
-for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json']) {
+for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', 'photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json']) {
+  if (!(await readFile(path.join(racine, '.recherche', f), 'utf8').then(() => true).catch(() => false))) continue;
   for (const x of await lire(f)) {
     if (ALIAS[x.id]) { enAttente.push(x); continue; }
     if (vus.has(x.id)) { problemes.push(`${f}:${x.id} en double`); continue; }
@@ -54,7 +57,40 @@ const agenda = (await lire('agenda.json')).map((x) => ({
 
 const pratique = await lire('pratique.json');
 
-const entete = (quoi) => `// ${quoi} : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :\n// corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.\n`;
+// Les applis de transport (Conseils › Transports) : textes raccourcis ici, faits et sources tels que la recherche les a notés.
+const AFFICHAGE_APPLIS = {
+  'Official Metro de Madrid': ['transports', 'Official Metro de Madrid', 'L’appli officielle du métro : plan, itinéraires, trafic en direct.'],
+  'EMT Madrid': ['transports', 'EMT Madrid', 'Les bus de la ville : arrêts proches et temps d’attente en direct.'],
+  'Madrid Mobility 360': ['transports', 'Madrid Mobility 360', 'L’appli de l’EMT qui combine bus, métro, train, vélo et taxi ; elle vend aussi le billet de bus.'],
+  'Renfe Cercanias': ['transports', 'Renfe Cercanías', 'Les trains de banlieue : horaires et trains en direct.'],
+  'bicimad': ['transports', 'BiciMAD', 'Les vélos électriques en libre-service : compte, déverrouillage, stations.'],
+  'Tarjeta Transporte': ['transports', 'Tarjeta Transporte', 'Lit le solde et recharge une carte de transport en plastique ; elle n’est plus mise à jour.'],
+  'Citymapper': ['itineraires', 'Citymapper', 'Itinéraires en transports en commun : métro, bus EMT et Cercanías.'],
+  'Moovit: Transporte Público': ['itineraires', 'Moovit', 'Itinéraires en transports en commun : métro, bus EMT et BiciMAD.'],
+  'Google Maps': ['itineraires', 'Google Maps', 'Itinéraires en transports avec horaires en direct.'],
+  'Plans (Apple Maps)': ['itineraires', 'Plans', 'Déjà sur ton iPhone, avec des itinéraires en transports en commun.'],
+  'TxMad': ['taxi', 'TxMad', 'L’appli officielle des taxis de la mairie : prix du trajet, suppléments, stations proches.'],
+  'Freenow by Lyft - taxi & more': ['taxi', 'FreeNow', 'Commander un taxi ou une course.'],
+  'Cabify, viaja como te mereces': ['taxi', 'Cabify', 'Taxi ou VTC, avec le prix estimé avant de partir.'],
+  'Uber - Viajes en taxi y más': ['taxi', 'Uber', 'VTC et Uber Taxi, prix affiché avant de confirmer.'],
+};
+const applis = [];
+for (const x of await lire('apps-transport.json')) {
+  const a = AFFICHAGE_APPLIS[x.nom];
+  if (!a) continue; // le paiement sans contact est déjà dans les faits ; « Mi Tarjeta Transporte » n'existe que sur Android
+  const id = x.appStore?.match(/id(\d+)/)?.[1];
+  applis.push({
+    nom: a[1], groupe: a[0], usage: a[2], editeur: x.editeur ?? '',
+    // Lien sans pays : l'App Store ouvre la fiche dans le pays du compte de Victor.
+    lien: id ? `https://apps.apple.com/app/id${id}` : null,
+    sources: (x.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-09' })),
+    statut: x.statut === 'verifie' ? 'verifie' : 'a-confirmer',
+  });
+}
+const manquantes = Object.keys(AFFICHAGE_APPLIS).filter((n) => !applis.some((a) => a.nom === AFFICHAGE_APPLIS[n][1]));
+if (manquantes.length) problemes.push(`applis introuvables dans la recherche : ${manquantes.join(', ')}`);
+await writeFile(path.join(racine, 'src/data/applis.ts'), `${entete('Applis de transport')}import type { Source, Statut } from './types';\n\nexport interface Appli { nom: string; groupe: 'transports' | 'itineraires' | 'taxi'; usage: string; editeur: string; lien: string | null; sources: Source[]; statut: Statut }\n\nexport const APPLIS: Appli[] = ${JSON.stringify(applis, null, 1)};\n`);
+
 await writeFile(path.join(racine, 'src/data/lieux.ts'), `${entete('Lieux')}import type { Lieu } from './types';\n\nexport const LIEUX: Lieu[] = ${JSON.stringify(lieux, null, 1)};\n\nexport const lieuParId = (id: string) => LIEUX.find((l) => l.id === id);\n`);
 await writeFile(path.join(racine, 'src/data/agenda.ts'), `${entete('Agenda')}import type { Evenement } from './types';\n\nexport const AGENDA: Evenement[] = ${JSON.stringify(agenda, null, 1)};\n\nexport const evenementParId = (id: string) => AGENDA.find((e) => e.id === id);\n`);
 await writeFile(path.join(racine, 'src/data/pratique.ts'), `${entete('Infos pratiques')}import type { Source, Statut } from './types';\n\nexport interface Fait { fait: string; sources: Source[]; statut: Statut }\n\nexport const PRATIQUE: Record<string, Fait[]> = ${JSON.stringify(pratique, null, 1)};\n`);
@@ -71,6 +107,6 @@ await writeFile(path.join(racine, 'src/data/reperes.ts'), `${entete('Repères du
 
 const compte = (cat) => lieux.filter((l) => l.categories.includes(cat)).length;
 console.log(`${lieux.length} lieux (${lieux.filter((l) => l.statut === 'verifie').length} vérifiés) :`,
-  ['restaurant', 'tapas', 'cafe', 'bar', 'lgbt', 'soiree', 'shopping', 'visite'].map((c) => `${c} ${compte(c)}`).join(', '));
+  ['restaurant', 'tapas', 'cafe', 'bar', 'lgbt', 'soiree', 'shopping', 'visite', 'photo', 'healthy', 'casher'].map((c) => `${c} ${compte(c)}`).join(', '));
 console.log(`${agenda.length} événements (${agenda.filter((e) => e.statut === 'verifie').length} vérifiés)`);
 if (problemes.length) console.log('À regarder :', problemes.join(' | '));

@@ -49,6 +49,87 @@ export const LIEUX: Lieu[] = [
   "pertinence": 5
  },
  {
+  "id": "calle-de-fuencarral",
+  "nom": "Calle de Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral, 28004 Madrid (de la Gran Vía à la glorieta de Bilbao et Quevedo)",
+  "lat": 40.42798,
+  "lon": -3.70183,
+  "pourquoi": "Rue piétonne en bas, limite entre Chueca et Malasaña : mode jeune et streetwear, très proche de l'hôtel côté Chueca.",
+  "aFaire": [
+   "Boutiques de la partie piétonne : New Balance, Puma, Levi's, Diesel, Adolfo Domínguez, Desigual, El Ganso, Aristocrazy",
+   "Zara (n° 126-128), Oysho (n° 124) et Sfera (n° 118) plus au nord, vers Bilbao et Quevedo",
+   "Mango (n° 70, selon Time Out)",
+   "Les créateurs de Triball (Triángulo de Ballesta) à côté"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Chueca-Malasaña-Fuencarral, compras",
+    "url": "https://www.madridcitytourism.com/en/editorial/chueca-malasana-fuencarral-compras",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid : Calle de Fuencarral",
+    "url": "https://www.timeout.es/madrid/es/lugares-de-interes/calle-de-fuencarral",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Pull&Bear, Massimo Dutti et Kling cités par une source secondaire pour le tronçon Bilbao-Quevedo : non confirmés."
+  ],
+  "pertinence": 5,
+  "incontournable": true
+ },
+ {
+  "id": "calle-de-preciados",
+  "nom": "Calle de Preciados",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol / Callao",
+  "adresse": "Calle de Preciados, 28013 Madrid (de la Puerta del Sol à la plaza de Callao)",
+  "lat": 40.4199,
+  "lon": -3.70748,
+  "pourquoi": "Rue piétonne entre Sol et Callao, l'axe le plus fréquenté du centre : y sont réunis Zara, Bershka, Sfera, Mango, Fnac et El Corte Inglés.",
+  "aFaire": [
+   "Zara (déjà dans l'app), Bershka (n° 13), Sfera (n° 4), Mango (n° 8 ou 10 selon la source)",
+   "Fnac Callao (n° 28) et El Corte Inglés Preciados-Callao",
+   "Finir place de Callao puis monter la Gran Vía"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Gran Vía et centre, compras",
+    "url": "https://www.esmadrid.com/en/gran-via-compras",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Modaes : Mango, macrotienda de Preciados",
+    "url": "https://www.modaes.com/empresas/mango-sube-la-persiana-de-una-macrotienda-en-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Numéro exact du Mango de Preciados (8 ou 10) non tranché ; point GPS placé à la hauteur du n° 44 de la rue, le milieu approximatif."
+  ],
+  "pertinence": 5,
+  "incontournable": true
+ },
+ {
   "id": "chocolateria-san-gines",
   "nom": "Chocolatería San Ginés",
   "categories": [
@@ -242,6 +323,62 @@ export const LIEUX: Lieu[] = [
   "pertinence": 5
  },
  {
+  "id": "centrocentro-mirador",
+  "nom": "Mirador du Palacio de Cibeles (CentroCentro)",
+  "categories": [
+   "visite",
+   "photo"
+  ],
+  "quartier": "Paseo del Prado / Retiro",
+  "adresse": "Plaza de Cibeles 1, 28014 Madrid",
+  "lat": 40.41885,
+  "lon": -3.69181,
+  "pourquoi": "Terrasse panoramique au sommet de l'ex-palais des postes, avec une vue à 360° sur Gran Vía, la Castellana et le Retiro. Accès par un escalier de 88 marches depuis le 6e étage.",
+  "aFaire": [
+   "Monter au mirador pour la vue sur Cibeles et la Gran Vía",
+   "Visiter les expositions gratuites de CentroCentro",
+   "Visite guidée gratuite proposée certains jours (mar. et jeu. 11:30, mer. et ven. 17:00 selon Madrid City Tourism)"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "10:00-20:00",
+   "dim": "10:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "4 € (Madrid City Tourism) ou 3 € (Time Out) ; +0,50 € en ligne ; réduits 2 € et 1 €",
+  "site": "https://www.centrocentro.org",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/CentroCentro/@40.4190383,-3.6920752,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287ceae21055:0x47ac9a234545f9b2!8m2!3d40.4190383!4d-3.6920752!16s%2Fg%2F1hm3wy716?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "esMadrid : Mirador Madrid",
+    "url": "https://www.esmadrid.com/informacion-turistica/mirador-madrid",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Time Out Madrid : CentroCentro",
+    "url": "https://www.timeout.es/madrid/es/museos-y-lugares-de-interes/centrocentro",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix 3 € ou 4 € selon la source",
+   "Escalier de 88 marches depuis le 6e étage, non accessible en fauteuil",
+   "Fermeture possible par mauvais temps"
+  ],
+  "pertinence": 5,
+  "incontournable": true
+ },
+ {
   "id": "museo-reina-sofia",
   "nom": "Museo Nacional Centro de Arte Reina Sofía",
   "categories": [
@@ -337,6 +474,46 @@ export const LIEUX: Lieu[] = [
    "Réservation en ligne conseillée ; prix à reconfirmer sur museodelprado.es (une source tierce donne 18 €, jugée obsolète)."
   ],
   "pertinence": 5
+ },
+ {
+  "id": "palacio-de-cibeles-cibeles",
+  "nom": "Plaza de Cibeles et Palacio de Cibeles (illuminations)",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Paseo del Prado / Retiro",
+  "adresse": "Plaza de Cibeles, 28014 Madrid",
+  "lat": 40.41885,
+  "lon": -3.69181,
+  "pourquoi": "Fontaine de Cibeles face au palais ; pour Noël 2026, grand sapin sur la place et nouvelle illumination en rideaux de microlampes LED sur la façade du palais. Le point de départ officiel de l'éclairage de la ville.",
+  "aFaire": [
+   "Photographier la fontaine avec la façade illuminée du palais à la nuit tombée",
+   "Cadrer le sapin de la place avec le palais",
+   "Monter ensuite au mirador du palais (voir fiche CentroCentro)"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": "https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid",
+  "sources": [
+   {
+    "nom": "Time Out Madrid : luces de Navidad 2026",
+    "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "esMadrid : luces de Navidad",
+    "url": "https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Heures d'allumage non trouvées ; lumières en place du 21 novembre au 6 janvier 2027."
+  ],
+  "pertinence": 5,
+  "incontournable": true
  },
  {
   "id": "salmon-guru",
@@ -770,6 +947,94 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "bershka-preciados-13",
+  "nom": "Bershka Preciados (flagship)",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol / Callao",
+  "adresse": "Calle de Preciados 13, 28013 Madrid",
+  "lat": 40.41867,
+  "lon": -3.70519,
+  "pourquoi": "Second Bershka du centre, flagship ouvert sur Preciados dans un immeuble du XIXe siècle, avec l'image de magasin la plus récente de la marque.",
+  "aFaire": [
+   "Collections jeune femme et homme",
+   "Le combiner avec Zara Preciados et Sfera, à quelques mètres"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.bershka.com/es/store-locator.html",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Bershka/@40.41866,-3.705204,17z/data=!3m1!4b1!4m6!3m5!1s0xd42293dcbd2b0cb:0x5347fbf5c9468717!8m2!3d40.41866!4d-3.705204!16s%2Fg%2F1tgnszb1?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Modaes : Bershka, flagship de Preciados",
+    "url": "https://www.modaes.com/empresas/inditex-sube-su-apuesta-por-el-retail-y-abre-un-flagship-de-bershka-en-preciados",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid : Bershka abrirá una gran flagship en Preciados",
+    "url": "https://www.timeout.es/madrid/es/noticias/bershka-abrira-una-gran-flagship-en-la-calle-preciados-030221",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4
+ },
+ {
+  "id": "calle-de-serrano",
+  "nom": "Calle de Serrano",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Serrano, 28001 Madrid (Milla de Oro)",
+  "lat": 40.42881,
+  "lon": -3.68688,
+  "pourquoi": "L'avenue du luxe de Madrid, dans le quartier de Salamanca, avec des marques espagnoles (Loewe, Bimba y Lola, Adolfo Domínguez, Tous) et Zara et Mango.",
+  "aFaire": [
+   "Zara (n° 23), Mango (n° 60), Bimba y Lola (n° 22), Loewe (n° 34), Adolfo Domínguez (n° 5)",
+   "Centre commercial El Corte Inglés Serrano 47 (Ferragamo, etc.)",
+   "Tous (n° 50) et Yusty (n° 54), marques espagnoles de bijoux et de chaussures"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid), Salamanca",
+    "url": "https://www.madridcitytourism.com/en/editorial/barrio-de-salamanca-compras",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism : Luxury shopping",
+    "url": "https://www.esmadrid.com/en/luxury-shopping-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Liste de numéros issue d'une page officielle mais non recoupée magasin par magasin."
+  ],
+  "pertinence": 4
+ },
+ {
   "id": "casa-alberto",
   "nom": "Casa Alberto",
   "categories": [
@@ -809,6 +1074,57 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [
    "Réservation seulement pour la salle"
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "casa-hernanz",
+  "nom": "Casa Hernanz (espadrilles)",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "La Latina",
+  "adresse": "Calle de Toledo 18, 28005 Madrid",
+  "lat": 40.41422,
+  "lon": -3.70765,
+  "pourquoi": "Boutique d'espadrilles (alpargatas) cousues à la main, adresse historique du quartier de La Latina, avec plus de 500 modèles selon Time Out.",
+  "aFaire": [
+   "Alpargatas classiques à semelle plate (meilleure vente)",
+   "Éviter le samedi, jour de forte affluence"
+  ],
+  "horaires": {
+   "lun": "9:30-13:30, 16:30-20:00",
+   "mar": "9:30-13:30, 16:30-20:00",
+   "mer": "9:30-13:30, 16:30-20:00",
+   "jeu": "9:30-13:30, 16:30-20:00",
+   "ven": "9:30-13:30, 16:30-20:00",
+   "sam": "10:00-14:00",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Casa+Hernanz/@40.4142266,-3.7076353,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287f3427b585:0xf25eb031c17ef8aa!8m2!3d40.4142266!4d-3.7076353!16s%2Fg%2F1tfqbjgv?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism : Casa Hernánz",
+    "url": "https://www.esmadrid.com/compras/casa-hernanz",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid : Casa Hernanz",
+    "url": "https://www.timeout.es/madrid/es/tiendas/casa-hernanz",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Année de fondation divergente selon les sources (1840, 1845 ou 1860) : ne pas l'afficher."
   ],
   "pertinence": 4
  },
@@ -1087,6 +1403,45 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "edificio-metropolis-gran-via",
+  "nom": "Edificio Metrópolis (carrefour Alcalá - Gran Vía)",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Centro / Gran Vía",
+  "adresse": "Calle de Alcalá 39, 28014 Madrid",
+  "lat": 40.41877,
+  "lon": -3.69739,
+  "pourquoi": "Immeuble d'angle surmonté d'une coupole dorée, au point de rencontre de la Gran Vía et de la Calle de Alcalá, deux grandes artères décorées pour Noël (Gran Vía et Alcalá citées parmi les principaux parcours lumineux).",
+  "aFaire": [
+   "Photographier la coupole avec les guirlandes de la Gran Vía de nuit",
+   "Marcher ensuite la Gran Vía jusqu'à Callao"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Time Out Madrid : luces de Navidad 2026",
+    "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "esMadrid : luces de Navidad",
+    "url": "https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Adresse exacte et nom de l'immeuble issus d'OpenStreetMap, pas d'une source touristique ; heures d'allumage non trouvées."
+  ],
+  "pertinence": 4,
+  "incontournable": true
+ },
+ {
   "id": "el-corte-ingles-callao-gourmet-experience",
   "nom": "El Corte Inglés Callao et Gourmet Experience",
   "categories": [
@@ -1134,6 +1489,58 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
+  "pertinence": 4
+ },
+ {
+  "id": "fuego-steakhouse-kosher",
+  "nom": "Fuego Steakhouse (viande casher)",
+  "categories": [
+   "casher",
+   "restaurant"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de San Lorenzo 9, 28004 Madrid",
+  "lat": 40.42514,
+  "lon": -3.69901,
+  "pourquoi": "Grill de viande casher (basarí) en plein Chueca, sur la liste de la Comunidad Judía de Madrid. Le site déclare toute sa viande « Jalak Bet Yosef ».",
+  "aFaire": [
+   "Viandes grillées casher",
+   "Réserver par téléphone, WhatsApp 658 63 02 95 ou sur le site"
+  ],
+  "horaires": {
+   "lun": "12:00-23:00",
+   "mar": "12:00-23:00",
+   "mer": "12:00-23:00",
+   "jeu": "12:00-23:00",
+   "ven": "fermé",
+   "sam": "20:00-22:30",
+   "dim": "12:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://fuegosteakhousemadrid.es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Fuego+Kosher+Steak+House+Madrid/@40.4251578,-3.6990328,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229592600f3f5:0x6433eecb2cea2a60!8m2!3d40.4251578!4d-3.6990328!16s%2Fg%2F11vjc7qym9?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Comunidad Judía de Madrid, Madrid Kosher",
+    "url": "https://www.cjmadrid.org/madrid-kosher?lang=en",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Fuego Steakhouse",
+    "url": "https://fuegosteakhousemadrid.es",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Supervision : « Jalak Bet Yosef » (site du restaurant) ; l'organisme certificateur n'est pas nommé, la liste de la CJM n'indique aucune supervision."
+  ],
   "pertinence": 4
  },
  {
@@ -1190,6 +1597,123 @@ export const LIEUX: Lieu[] = [
    "Prix non trouvés"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "luces-carretas-espoz-y-mina",
+  "nom": "Illuminations de Carretas et Espoz y Mina",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Sol / Centro",
+  "adresse": "Calle de Carretas / Calle de Espoz y Mina, 28012 Madrid",
+  "lat": 40.41564,
+  "lon": -3.70323,
+  "pourquoi": "Nouveauté 2026 : installation lumineuse signée Suma Cruz (structure de dix mètres, plus de 65 000 points de lumière selon une source), à deux pas de la Puerta del Sol.",
+  "aFaire": [
+   "Photographier la structure lumineuse de nuit",
+   "Combiner avec Puerta del Sol et la Plaza Mayor en une boucle de Noël"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Time Out Madrid : luces de Navidad 2026",
+    "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Heures d'allumage non trouvées ; le chiffre de 65 000 points de lumière vient d'un seul guide."
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "luces-plaza-de-chueca",
+  "nom": "Illuminations de la Plaza de Chueca",
+  "categories": [
+   "photo",
+   "lgbt"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Plaza de Chueca, 28004 Madrid",
+  "lat": 40.42271,
+  "lon": -3.69761,
+  "pourquoi": "Le cœur du quartier gay décoré pour Noël (motifs signés Pablo Erroz selon la presse), à quelques minutes de l'hôtel Regina.",
+  "aFaire": [
+   "Photographier la place illuminée en soirée",
+   "Finir la soirée en terrasse ou dans un bar des rues voisines"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Time Out Madrid : luces de Navidad 2026",
+    "url": "https://www.timeout.es/madrid/es/noticias/luces-de-navidad-2026-en-madrid-fechas-horarios-mapa-novedades-y-todo-lo-que-debes-saber-111826",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "esMadrid : luces de Navidad",
+    "url": "https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Impossible de confirmer si le motif 2026 est nouveau ; heures d'allumage non trouvées."
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "jardines-de-sabatini",
+  "nom": "Jardines de Sabatini",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Palacio / Oriente",
+  "adresse": "Calle de Bailén 2, 28013 Madrid",
+  "lat": 40.42056,
+  "lon": -3.71398,
+  "pourquoi": "Jardin néoclassique géométrique, à accès libre, juste au pied du Palais Royal, avec vue sur la façade nord du palais et sur la Casa de Campo.",
+  "aFaire": [
+   "Photographier le palais au-dessus des haies taillées et du bassin",
+   "Venir en fin de journée pour le coucher de soleil sur la Casa de Campo (mentionné par l'office de tourisme)"
+  ],
+  "horaires": {
+   "lun": "9:00-21:00",
+   "mar": "9:00-21:00",
+   "mer": "9:00-21:00",
+   "jeu": "9:00-21:00",
+   "ven": "9:00-21:00",
+   "sam": "9:00-21:00",
+   "dim": "9:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": "https://www.madridcitytourism.com/puntos-de-interes/jardines-de-sabatini",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Jardines+de+Sabatini/@40.420332,-3.7140039,17z/data=!4m6!3m5!1s0xd42287a7731addf:0xdae626504cda711!8m2!3d40.420332!4d-3.7140039!16zL20vMDh3OGNr?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Jardines de Sabatini",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/jardines-de-sabatini",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "incontournable": true
  },
  {
   "id": "juana-la-loca",
@@ -1420,6 +1944,57 @@ export const LIEUX: Lieu[] = [
    "Terrasse sans réservation"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "descalzas-reales",
+  "nom": "Monasterio de las Descalzas Reales",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Sol / Centro",
+  "adresse": "Plaza de las Descalzas s/n, 28013 Madrid",
+  "lat": 40.41866,
+  "lon": -3.70625,
+  "pourquoi": "Couvent royal du XVIe siècle (ancien palais de Charles Quint) : escalier Renaissance, fresques du XVIIe, tapisseries d'après Rubens. Visite uniquement guidée (environ 1 h).",
+  "aFaire": [
+   "Réserver la visite guidée à l'avance",
+   "Voir l'escalier et les tapisseries de Rubens",
+   "Visite en anglais mar.-dim. à 12:00"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-14:00, 16:00-18:30",
+   "mer": "10:00-14:00, 16:00-18:30",
+   "jeu": "10:00-14:00, 16:00-18:30",
+   "ven": "10:00-14:00, 16:00-18:30",
+   "sam": "10:00-14:00, 16:00-18:30",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "9 € tarif unique (Madrid City Tourism) ; gratuit mer. et jeu. 16:00-18:30 ; à reconfirmer sur la billetterie de Patrimonio Nacional",
+  "site": "https://www.patrimonionacional.es/real-sitio/monasterio-de-las-descalzas-reales",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Monasterio+de+las+Descalzas+Reales/@40.4183427,-3.7064715,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287e7e0c3871:0x21ef5c52f075c17a!8m2!3d40.4183427!4d-3.7064715!16zL20vMDkxODFm?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Monasterio de las Descalzas Reales",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/monasterio-de-las-descalzas-reales",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Patrimonio Nacional : billetterie",
+    "url": "https://tickets.patrimonionacional.es/en/tickets/monasterio-descalzas",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "incontournable": true
  },
  {
   "id": "museo-chicote",
@@ -1709,6 +2284,39 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "puerta-de-alcala",
+  "nom": "Puerta de Alcalá",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Retiro",
+  "adresse": "Plaza de la Independencia, 28001 Madrid",
+  "lat": 40.41998,
+  "lon": -3.68873,
+  "pourquoi": "Arc de triomphe néoclassique de 1778 voulu par Charles III, à l'entrée du Retiro, à 10 minutes à pied de l'hôtel Regina. Restauré (2022-2025, prix Europa Nostra 2025).",
+  "aFaire": [
+   "Photographier l'arc, de préférence de nuit éclairé",
+   "Marcher ensuite vers le Retiro",
+   "Voir les deux façades, différemment décorées"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Puerta de Alcalá",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/puerta-de-alcala",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "incontournable": true
+ },
+ {
   "id": "taberna-tempranillo",
   "nom": "Taberna El Tempranillo",
   "categories": [
@@ -1791,6 +2399,115 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "tour-bernabeu",
+  "nom": "Tour du stade Santiago Bernabéu",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Chamartín",
+  "adresse": "Avenida de Concha Espina 1, 28036 Madrid (entrée du tour : porte 84)",
+  "lat": 40.45304,
+  "lon": -3.6882,
+  "pourquoi": "Visite du stade rénové du Real Madrid : tribunes, vestiaires, pelouse, musée des trophées. Métro ligne 10 (Santiago Bernabéu).",
+  "aFaire": [
+   "Faire le parcours autoguidé (tribunes, vestiaires, tunnel)",
+   "Voir le musée et les trophées",
+   "Réserver en ligne un créneau"
+  ],
+  "horaires": {
+   "lun": "9:00-19:00",
+   "mar": "9:00-19:00",
+   "mer": "9:00-19:00",
+   "jeu": "9:00-19:00",
+   "ven": "9:00-19:00",
+   "sam": "9:00-19:00",
+   "dim": "10:00-18:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "Dès environ 35-39 € (tarif dynamique, sources tierces) ; non confirmé sur le site officiel",
+  "site": "https://www.realmadrid.com/es-ES/tour-bernabeu",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/search/?api=1&hl=es&query=Tour%20del%20Bernab%C3%A9u%2C%20Avenida%20de%20Concha%20Espina%201%2C%2028036%20Madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Real Madrid : Tour Bernabéu (page officielle, sans tarif lisible)",
+    "url": "https://www.realmadrid.com/es-ES/tour-bernabeu",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "esMadrid : Estadio Santiago Bernabéu",
+    "url": "https://www.esmadrid.com/en/tourist-information/santiago-bernabeu-stadium",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "incontournable": true
+ },
+ {
+  "id": "vega-luna",
+  "nom": "Vega (Govega Luna)",
+  "categories": [
+   "healthy",
+   "restaurant"
+  ],
+  "quartier": "Malasaña",
+  "adresse": "Calle de la Luna 9, 28004 Madrid",
+  "lat": 40.42234,
+  "lon": -3.70612,
+  "pourquoi": "Restaurant végétal (vegano) dont le garde-manger est annoncé 100 % ecológico et en kilomètre zéro (Guía Repsol) ; cité par Time Out et madridcitytourism.com. Une seconde adresse existe au Calle del Álamo 3.",
+  "aFaire": [
+   "Tacos de jackfruit (fruit du jaquier)",
+   "Burrata de noix de cajou",
+   "Tiramisu maison"
+  ],
+  "horaires": {
+   "lun": "13:00-23:00",
+   "mar": "13:00-23:00",
+   "mer": "13:00-23:00",
+   "jeu": "13:00-23:00",
+   "ven": "13:00-23:30",
+   "sam": "13:00-23:30",
+   "dim": "13:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.govega.es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/VEGA/@40.4222989,-3.7061463,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287ccff4d813:0xc8c032711c9f8214!8m2!3d40.4222989!4d-3.7061463!16s%2Fg%2F11b6zshgsq?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Govega",
+    "url": "https://www.govega.es",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "madridcitytourism.com, restaurants végétariens et véganos",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-vegetarianos-y-veganos-en-madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Guía Repsol",
+    "url": "https://www.guiarepsol.com/es/fichas/vega-61143/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Aucune certification bio nommée sur le site : la mention « ecológico » vient de madridcitytourism.com et de la Guía Repsol."
+  ],
+  "pertinence": 4
+ },
+ {
   "id": "why-not",
   "nom": "Why Not?",
   "categories": [
@@ -1840,6 +2557,96 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Prix d'entrée"
   ],
+  "pertinence": 4
+ },
+ {
+  "id": "zara-fuencarral-126",
+  "nom": "Zara Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral 126-128, 28010 Madrid",
+  "lat": 40.43034,
+  "lon": -3.70276,
+  "pourquoi": "Zara sur la grande rue commerçante de Malasaña, au nord de la Gran Vía, proche des autres enseignes d'Inditex de la rue.",
+  "aFaire": [
+   "Collections femme et homme",
+   "Poursuivre vers Oysho, Pull&Bear et les boutiques de Fuencarral"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "12:00-20:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.zara.com/es/en/stores-locator/zara-madrid-fuencarral-s55",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/ZARA/@40.4305193,-3.7027633,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288a7f069f8f:0x8fb2d906eb165969!8m2!3d40.4305193!4d-3.7027633!16s%2Fg%2F12qgfz87l?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Zara, localisateur de magasins : Madrid Fuencarral",
+    "url": "https://www.zara.com/es/en/stores-locator/zara-madrid-fuencarral-s55",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Coordonnées placées à la hauteur du n° 124 (le n° 126-128 n'a pas de point exact dans OpenStreetMap)."
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "zara-serrano-23",
+  "nom": "Zara Serrano 23",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Serrano 23, 28001 Madrid",
+  "lat": 40.42632,
+  "lon": -3.6879,
+  "pourquoi": "Zara de la Milla de Oro, sur la rue la plus chic de Madrid, à quelques pas de Loewe, Bimba y Lola et Adolfo Domínguez.",
+  "aFaire": [
+   "Collections femme, homme et enfant",
+   "Combiner avec la balade sur Serrano"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "12:00-21:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "12:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.zara.com/es/en/stores-locator/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/ZARA/@40.4263432,-3.6879775,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228912ba26585:0xf0de38f88ae4adf1!8m2!3d40.4263432!4d-3.6879775!16s%2Fg%2F1jkz8t7bv?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid), Salamanca",
+    "url": "https://www.madridcitytourism.com/en/editorial/barrio-de-salamanca-compras",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -1997,6 +2804,147 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "antigua-casa-talavera",
+  "nom": "Antigua Casa Talavera",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Austrias / Ópera",
+  "adresse": "Calle de Isabel la Católica 2, 28013 Madrid",
+  "lat": 40.42083,
+  "lon": -3.70891,
+  "pourquoi": "Boutique de céramiques peintes à la main de Talavera, Tolède, Séville et d'autres centres espagnols : azulejos, vaisselle, pièces décoratives. Ouverte depuis le début du XXe siècle.",
+  "aFaire": [
+   "Assiettes, bols et azulejos peints à la main",
+   "Petites pièces faciles à rapporter en valise"
+  ],
+  "horaires": {
+   "lun": "10:00-14:00, 17:00-19:45",
+   "mar": "10:00-14:00, 17:00-19:45",
+   "mer": "10:00-14:00, 17:00-19:45",
+   "jeu": "10:00-14:00, 17:00-19:45",
+   "ven": "10:00-14:00, 17:00-19:45",
+   "sam": "fermé",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.antiguacasatalavera.com/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Antigua+casa+Talavera/@40.4208026,-3.7089123,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287b73cdb0f1:0x5cfb2a62b548ed85!8m2!3d40.4208026!4d-3.7089123!16s%2Fg%2F1hd_brj3g?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism : Antigua Casa Talavera",
+    "url": "https://www.esmadrid.com/en/shopping/antigua-casa-talavera",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid : Antigua Casa Talavera",
+    "url": "https://www.timeout.es/madrid/es/tiendas/antigua-casa-talavera",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "barganzo-kosher",
+  "nom": "Barganzo (laitier casher, végétarien)",
+  "categories": [
+   "casher",
+   "restaurant"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Colmenares 13, 28004 Madrid",
+  "lat": 40.42103,
+  "lon": -3.69679,
+  "pourquoi": "Restaurant végétarien laitier (jalaví) sur la liste de la Comunidad Judía de Madrid, au cœur de Chueca. Option casher sans viande à deux pas de l'hôtel.",
+  "aFaire": [
+   "Menu végétarien casher laitier",
+   "Appeler le 910 443 233 pour confirmer"
+  ],
+  "horaires": {
+   "lun": "13:00-16:00, 19:30-24:00",
+   "mar": "13:00-16:00, 19:30-24:00",
+   "mer": "13:00-16:00, 19:30-24:00",
+   "jeu": "13:00-16:30, 19:30-24:00",
+   "ven": "13:00-17:00",
+   "sam": "fermé",
+   "dim": "13:00-17:30, 19:30-24:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://barganzo.es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Restaurante+Barganzo/@40.4210726,-3.6968127,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229f893b884c3:0xa44c538e276c75c3!8m2!3d40.4210726!4d-3.6968127!16s%2Fg%2F11j41sn6yt?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Comunidad Judía de Madrid, Madrid Kosher",
+    "url": "https://www.cjmadrid.org/madrid-kosher?lang=en",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Barganzo",
+    "url": "https://barganzo.es",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Aucune supervision nommée (ni sur la liste CJM ni sur le site)."
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "san-francisco-el-grande",
+  "nom": "Basílica de San Francisco el Grande",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "La Latina",
+  "adresse": "Calle de San Buenaventura 1, 28005 Madrid",
+  "lat": 40.41156,
+  "lon": -3.71497,
+  "pourquoi": "Basilique néoclassique à l'une des plus grandes coupoles d'Europe, avec des œuvres de Goya et Zurbarán ; rouverte le 17 février 2026 après restauration.",
+  "aFaire": [
+   "Voir la coupole",
+   "Admirer les chapelles et la peinture de Goya",
+   "Combiner avec une balade à La Latina (jour ouvré, fermé le dimanche)"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "6 € plein, 3,50 € réduit ; gratuit le jeudi (site du ministère des Affaires étrangères)",
+  "site": "https://www.exteriores.gob.es/es/Ministerio/Museo-Basilica-San-Francisco-el-Grande/Paginas/Entrada-y-horarios.aspx",
+  "sources": [
+   {
+    "nom": "Ministerio de Asuntos Exteriores : entrada y horarios",
+    "url": "https://www.exteriores.gob.es/es/Ministerio/Museo-Basilica-San-Francisco-el-Grande/Paginas/Entrada-y-horarios.aspx",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "esMadrid : San Francisco el Grande",
+    "url": "https://www.esmadrid.com/informacion-turistica/san-francisco-el-grande",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Fermé lundi, dimanche et jours fériés : à caser un jeudi (17 déc., gratuit) ou un autre jour ouvré ; adresse donnée par le ministère « San Buenaventura 1 » mais esMadrid indique Gran Vía de San Francisco 19 ; coordonnées approximatives (rue)."
+  ],
+  "pertinence": 3,
+  "incontournable": true
+ },
+ {
   "id": "bears-bar",
   "nom": "Bears Bar",
   "categories": [
@@ -2131,6 +3079,55 @@ export const LIEUX: Lieu[] = [
     "nom": "Time Out Madrid, Camper",
     "url": "https://www.timeout.es/madrid/es/tiendas/camper",
     "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "capas-sesena",
+  "nom": "Capas Seseña",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol / Barrio de las Letras",
+  "adresse": "Calle de la Cruz 23, 28012 Madrid",
+  "lat": 40.41535,
+  "lon": -3.70199,
+  "pourquoi": "Atelier-boutique centenaire de capes espagnoles (capas) taillées à la main, installé calle de la Cruz depuis 1927, avec un tissu de laine de Béjar.",
+  "aFaire": [
+   "Voir les capes sur mesure (prix indicatifs : 600 à 1 100 € selon un guide, à vérifier)",
+   "Chapeaux et accessoires de la maison"
+  ],
+  "horaires": {
+   "lun": "10:00-20:00",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "10:30-14:30",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "capes à partir d'environ 600 € (guide tiers, non confirmé)",
+  "site": "https://www.sesena.com/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Sese%C3%B1a/@40.415313,-3.702023,17z/data=!3m1!4b1!4m6!3m5!1s0xd422880622f84f5:0xcd139b6667e080d4!8m2!3d40.415313!4d-3.702023!16s%2Fg%2F1tznnngc?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism : Capas Seseña",
+    "url": "https://www.esmadrid.com/it/shopping/capas-sesena",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Cabana Magazine : les capes de Madrid",
+    "url": "https://cabanamagazine.com/blogs/atlas-of-craftsmanship/stories-of-craft-the-capes-of-madrid",
+    "consulte": "2026-12-09"
    }
   ],
   "statut": "verifie",
@@ -2276,6 +3273,55 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "cuesta-de-moyano",
+  "nom": "Cuesta de Moyano (bouquinistes)",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Retiro / Atocha",
+  "adresse": "Cuesta de Claudio Moyano, 28014 Madrid",
+  "lat": 40.40962,
+  "lon": -3.692,
+  "pourquoi": "Allée de cabanes de bouquinistes sur une pente le long du Jardín Botánico, classée Bien d'intérêt culturel immatériel en janvier 2026. Ouvert toute l'année.",
+  "aFaire": [
+   "Photographier la rangée de cabanes de livres",
+   "Chiner un livre ancien ou une affiche"
+  ],
+  "horaires": {
+   "lun": "9:30-13:30, 16:30-19:00",
+   "mar": "9:30-13:30, 16:30-19:00",
+   "mer": "9:30-13:30, 16:30-19:00",
+   "jeu": "9:30-13:30, 16:30-19:00",
+   "ven": "9:30-13:30, 16:30-19:00",
+   "sam": "9:30-13:30, 16:30-19:00",
+   "dim": "9:30-13:30, 16:30-19:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": "https://www.esmadrid.com/informacion-turistica/casetas-de-libros-cuesta-moyano",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Cuesta+de+Moyano/@40.4096964,-3.6903642,17z/data=!3m1!4b1!4m6!3m5!1s0xd4226263f7f3d39:0xfdbaea47f8e3ecdb!8m2!3d40.4096964!4d-3.6903642!16s%2Fg%2F12q4xwkz3?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "esMadrid : Cuesta de Moyano",
+    "url": "https://www.esmadrid.com/node/69751",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Time Out Madrid : Cuesta de Moyano",
+    "url": "https://www.timeout.es/madrid/es/que-hacer/cuesta-de-moyano",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "del-diego",
   "nom": "Del Diego Cocktail Bar",
   "categories": [
@@ -2363,6 +3409,47 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [
    "Ouverture le dimanche non précisée (la page officielle ne liste que lundi-samedi) ; coordonnées au niveau de la rue seulement."
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "ecocentro-esquilache",
+  "nom": "Ecocentro",
+  "categories": [
+   "healthy",
+   "restaurant",
+   "shopping"
+  ],
+  "quartier": "Chamberí (Ríos Rosas)",
+  "adresse": "Calle de Esquilache 2-12, 28003 Madrid",
+  "lat": 40.44297,
+  "lon": -3.70495,
+  "pourquoi": "Supermarché ecológico avec fruiterie bio, plats à emporter et deux restaurants (Bio-Bufé et GURMÉ). Ouvert tous les jours de l'année sauf les 25 décembre et 1er janvier (site officiel). Un peu au nord du centre (métro Ríos Rosas).",
+  "aFaire": [
+   "Bio-Bufé végétarien",
+   "Platos del día à emporter",
+   "Fruits et légumes bio, cosmétique certifiée"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.ecocentro.es",
+  "sources": [
+   {
+    "nom": "Site officiel Ecocentro",
+    "url": "https://www.ecocentro.es",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid",
+    "url": "https://www.timeout.es/madrid/es/restaurantes/ecocentro",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Le site ne nomme pas d'organisme de certification bio."
   ],
   "pertinence": 3
  },
@@ -2566,6 +3653,59 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "faro-de-moncloa",
+  "nom": "Faro de Moncloa (mirador)",
+  "categories": [
+   "photo",
+   "visite"
+  ],
+  "quartier": "Moncloa",
+  "adresse": "Avenida de la Memoria 2, 28040 Madrid",
+  "lat": 40.4373,
+  "lon": -3.72168,
+  "pourquoi": "Tour-phare de 92 m avec une plate-forme panoramique à 360° sur Madrid, la Sierra de Guadarrama et le Palais Royal.",
+  "aFaire": [
+   "Monter pour le panorama de fin d'après-midi sur la ville",
+   "Photographier l'Arco de la Victoria et la Sierra enneigée par temps clair"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-20:00",
+   "mer": "9:30-20:00",
+   "jeu": "9:30-20:00",
+   "ven": "9:30-20:00",
+   "sam": "9:30-20:00",
+   "dim": "9:30-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "4 € tarif général, 2 € réduit (Madrid City Tourism ; à reconfirmer sur la billetterie en ligne)",
+  "site": "https://www.madridcitytourism.com/puntos-de-interes/faro-de-moncloa",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Faro+de+Moncloa/@40.4374263,-3.7216787,17z/data=!3m1!4b1!4m6!3m5!1s0xd42284128a22407:0xe61af9922012da00!8m2!3d40.4374263!4d-3.7216787!16s%2Fg%2F1tjt37g0?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Faro de Moncloa",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/faro-de-moncloa",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Time Out Madrid : Faro de Moncloa (affiche « fermé »)",
+    "url": "https://www.timeout.es/madrid/es/que-hacer/faro-de-moncloa",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Time Out le disait fermé ; Google Maps affiche des horaires le 9 décembre 2026",
+   "Fermé par mauvais temps"
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "federal-cafe-comendadoras",
   "nom": "Federal Café (Comendadoras)",
   "categories": [
@@ -2602,6 +3742,104 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "fnac-callao",
+  "nom": "Fnac Callao",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol / Callao",
+  "adresse": "Calle de Preciados 28, 28013 Madrid",
+  "lat": 40.41925,
+  "lon": -3.70532,
+  "pourquoi": "Grand magasin culturel entre la calle de Preciados et la plaza de Callao : livres, musique, jeux vidéo, high-tech et billetterie. Les étages supérieurs abritent un marché gourmand, un espace restauration et des terrasses avec vue sur Madrid.",
+  "aFaire": [
+   "Livres et BD (rayon en espagnol, quelques titres en français)",
+   "Musique, vinyles et billets de spectacle",
+   "Monter aux terrasses des étages supérieurs"
+  ],
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "12:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.fnac.es/localiza-tiendas-fnac/w-4",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Fnac/@40.419134,-3.705197,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287dca53bd9b:0x3c02a2f38bf69e5f!8m2!3d40.419134!4d-3.705197!16s%2Fg%2F1thx5c5z?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism, fiche Fnac Callao",
+    "url": "https://www.madridcitytourism.com/en/points-of-interest/fnac-callao",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid Informa (réouverture 18 sept. 2025, surface réduite à environ 4 000 m²)",
+    "url": "https://madridinforma.es/?p=39645",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "honest-greens-fuencarral",
+  "nom": "Honest Greens Fuencarral",
+  "categories": [
+   "healthy",
+   "restaurant",
+   "cafe"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral 95, 28004 Madrid",
+  "lat": 40.42709,
+  "lon": -3.7017,
+  "pourquoi": "Chaîne de cuisine saine sans sucres ajoutés ni produits transformés (site officiel) ; café Honest Beans bio et commerce équitable. Option simple pour bowls et salades.",
+  "aFaire": [
+   "Bowl ou salade de saison",
+   "Café bio Honest Beans"
+  ],
+  "horaires": {
+   "lun": "8:30-23:00",
+   "mar": "8:30-23:00",
+   "mer": "8:30-23:00",
+   "jeu": "8:30-23:00",
+   "ven": "8:30-24:00",
+   "sam": "9:00-24:00",
+   "dim": "9:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.honestgreens.com/en/restaurants/fuencarral-en/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Honest+Greens/@40.4271062,-3.7017387,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229f4f7de47c3:0xf0952af0b4c0bda8!8m2!3d40.4271062!4d-3.7017387!16s%2Fg%2F11sf854_30?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Honest Greens",
+    "url": "https://www.honestgreens.com/en/restaurants/fuencarral-en/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Seul le café est annoncé bio ; pas de certification bio pour les plats."
+  ],
   "pertinence": 3
  },
  {
@@ -2653,6 +3891,60 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "kosher-sefarad-viriato",
+  "nom": "Kosher Sefarad (boucherie Elías)",
+  "categories": [
+   "casher",
+   "shopping"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Viriato 35, 28010 Madrid",
+  "lat": 40.43591,
+  "lon": -3.70011,
+  "pourquoi": "Épicerie et boucherie casher : viandes, vins, charcuterie, pain, produits laitiers, matzot. Utile pour des courses ou un repas à emporter.",
+  "aFaire": [
+   "Viandes et charcuterie casher",
+   "Vin casher",
+   "Commander par téléphone ou WhatsApp (914 467 847)"
+  ],
+  "horaires": {
+   "lun": "9:30-21:30",
+   "mar": "9:30-21:30",
+   "mer": "9:30-21:30",
+   "jeu": "9:30-21:30",
+   "ven": "9:30-14:30",
+   "sam": "fermé",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://koshersefarad.es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Kosher+Sefarad+Shop+and+Catering+Madrid/@40.4359382,-3.7004132,17z/data=!3m1!4b1!4m6!3m5!1s0xd422916562b7483:0xe6747fa53c6b4b87!8m2!3d40.4359382!4d-3.7004132!16s%2Fg%2F11h0zbgblh?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Kosher Sefarad",
+    "url": "https://koshersefarad.es",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Comunidad Judía de Madrid, Madrid Kosher",
+    "url": "https://www.cjmadrid.org/madrid-kosher?lang=en",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Supervision : le site indique la marque « Tehuda » sans nommer l'autorité ; la liste CJM n'indique aucune supervision.",
+   "Coordonnées proches de Rimmon (n° 37), voisin immédiat."
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "la-bicicleta-cafe",
   "nom": "La Bicicleta Café",
   "categories": [
@@ -2686,6 +3978,45 @@ export const LIEUX: Lieu[] = [
     "nom": "Mes Prestiges (mai 2026)",
     "url": "https://mesprestiges.com/en/madrid/places/la-bicicleta-cafe",
     "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "la-biotika",
+  "nom": "La Biotika",
+  "categories": [
+   "healthy",
+   "restaurant",
+   "shopping"
+  ],
+  "quartier": "Barrio de las Letras",
+  "adresse": "Calle de Amor de Dios 3, 28014 Madrid",
+  "lat": 40.4132,
+  "lon": -3.6982,
+  "pourquoi": "Restaurant végétarien et boutique bio (ecotienda), annoncés « 100 % ecológico » sur le site officiel ; cuisine macrobiotique. Proche d'Antón Martín et de l'hôtel.",
+  "aFaire": [
+   "Assiette macrobiotique",
+   "Desserts maison",
+   "Courses à l'ecotienda"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.labiotika.es",
+  "sources": [
+   {
+    "nom": "Site officiel La Biotika",
+    "url": "https://www.labiotika.es/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "madridcitytourism.com",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-vegetarianos-y-veganos-en-madrid",
+    "consulte": "2026-12-09"
    }
   ],
   "statut": "verifie",
@@ -2780,6 +4111,113 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Une seule source, non datée ; plats à vérifier sur place"
   ],
+  "pertinence": 3
+ },
+ {
+  "id": "las-rozas-village",
+  "nom": "Las Rozas Village (outlet)",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Las Rozas (banlieue ouest, environ 30 min)",
+  "adresse": "Calle Juan Ramón Jiménez 3, 28232 Las Rozas de Madrid",
+  "lat": 40.51831,
+  "lon": -3.90055,
+  "pourquoi": "Outlet à ciel ouvert de plus de 100 boutiques, marques de luxe et marques espagnoles avec remises permanentes. Demi-journée à prévoir : une option pour le lundi 21 ou le vendredi 18.",
+  "aFaire": [
+   "Prendre le bus interurbain 625, 628 ou 629 depuis l'échangeur de Moncloa (arrêt devant le village, environ 30 min)",
+   "Ou la navette Shopping Express depuis la plaza de Oriente (aller-retour adulte 16 à 18 € selon la source)",
+   "Ou Cercanías C8A, C8B, C10 jusqu'à El Pinar de Las Rozas, puis taxi (environ 25 min de train)"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "navette Shopping Express : 16 à 18 € l'aller-retour (sources divergentes)",
+  "site": "https://www.thebicestercollection.com/las-rozas-village/en/visit/getting-here",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Las+Rozas+Village/@40.5182696,-3.9010452,17z/data=!3m1!4b1!4m6!3m5!1s0xd41832c2d7d541d:0xbd00a7c2e00200f7!8m2!3d40.5182696!4d-3.9010452!16s%2Fg%2F11b7ypyfj3?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Las Rozas Village, page officielle « Getting here »",
+    "url": "https://www.thebicestercollection.com/las-rozas-village/en/visit/getting-here",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid Convention Bureau : Shopping Express",
+    "url": "https://www.esmadrid.com/mcb/en/news/las-rozas-village-shopping-express-premium-transport-service/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Visit Madrid : Las Rozas Village",
+    "url": "https://www.visitmadrid.es/rozas-village-outlet-lujo-madrid-experiencia-compras-unica",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Horaires et prix de la navette Shopping Express en décembre 2026 : deux sources divergent (départs 9:30, 11:30, 14:00 ou 11:00, 13:00, 15:00) ; point de départ plaza de Oriente selon la page officielle du service, à vérifier.",
+   "Tarif et horaires des bus 625, 628, 629 non relevés ; le village est ouvert de 10 h à 21 h selon la page officielle, à reconfirmer pour décembre."
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "lefties-montera-45",
+  "nom": "Lefties Digital Store Montera",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle de la Montera 25, 28013 Madrid",
+  "lat": 40.41944,
+  "lon": -3.70198,
+  "pourquoi": "Le plus grand Lefties au monde, la marque à petits prix d'Inditex : environ 4 000 m² sur 3 étages, concept « digital store » avec café et cabines connectées.",
+  "aFaire": [
+   "Mode et maison à petits prix",
+   "Regarder les cabines connectées et le café intégré"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "petits prix (marque discount d'Inditex)",
+  "site": "https://www.lefties.com/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Lefties/@40.4187742,-3.7023859,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229034ad64b35:0x41162708b65b7d1a!8m2!3d40.4187742!4d-3.7023859!16s%2Fg%2F11scr4sc1v?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Neo2 : nouvelle tienda Lefties Montera (calle Montera, 45)",
+    "url": "https://www.neo2.com/nueva-tienda-lefties-madrid-montera/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism, fiche Lefties Digital Store Montera",
+    "url": "https://www.esmadrid.com/compras/lefties-digital-store-montera-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -2926,6 +4364,55 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "mango-serrano-60",
+  "nom": "Mango Serrano 60 (flagship)",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Serrano 60, 28001 Madrid",
+  "lat": 40.42881,
+  "lon": -3.68688,
+  "pourquoi": "Flagship de la marque catalane Mango sur Serrano, environ 2 000 m² ; Mango a aussi ouvert en 2024 un flagship de plus de 1 500 m² plaza de España.",
+  "aFaire": [
+   "Prêt-à-porter femme, homme et accessoires",
+   "Comparer avec l'offre de Zara au numéro 23"
+  ],
+  "horaires": {
+   "lun": "10:00-20:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "12:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://shop.mango.com/es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/MANGO/@40.4288789,-3.686975,17z/data=!3m1!4b1!4m6!3m5!1s0xd422894973e0a4b:0x36c474e2b41fdd73!8m2!3d40.4288789!4d-3.686975!16s%2Fg%2F11btlzq7z0?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid), Salamanca",
+    "url": "https://www.madridcitytourism.com/en/editorial/barrio-de-salamanca-compras",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Mango Pressroom : flagship de plaza de España",
+    "url": "https://mangofashiongroup.com/en/w/mango-refuerza-su-presencia-en-madrid-con-una-flagship-en-plaza-de-espa%C3%B1a-de-m%C3%A1s-de-1.500-m%C2%B2-dise%C3%B1o-%C3%BAnico-y-certificaci%C3%B3n-sostenible",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "mercado-de-san-miguel",
   "nom": "Mercado de San Miguel",
   "categories": [
@@ -2974,6 +4461,84 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "palacio-de-cristal",
+  "nom": "Palacio de Cristal (vu de l'extérieur)",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Retiro",
+  "adresse": "Paseo de Julio Romero de Torres, Parque del Retiro, 28009 Madrid",
+  "lat": 40.4136,
+  "lon": -3.68206,
+  "pourquoi": "Pavillon de verre et de fer de 1887 au bord de l'étang du Retiro. Fermé pour travaux de restauration (réouverture annoncée vers 2027) : on ne le voit que de l'extérieur, parfois habillé d'une œuvre d'art du Reina Sofía.",
+  "aFaire": [
+   "Photographier la façade vitrée depuis l'étang, en lumière rasante",
+   "Voir l'habillage artistique posé sur l'édifice pendant les travaux",
+   "Ne pas compter entrer : intérieur fermé"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Extérieur libre (parc gratuit)",
+  "site": "https://www.museoreinasofia.es/en/visit/retiro-park-galleries",
+  "sources": [
+   {
+    "nom": "Time Out Madrid : Palacio de Cristal fermé jusqu'en 2027",
+    "url": "https://www.timeout.es/madrid/es/noticias/el-palacio-de-cristal-del-retiro-estara-cerrado-por-obras-hasta-2027-082124",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Visit Madrid : Palacio de Cristal",
+    "url": "https://www.visitmadrid.es/donde-ir-comunidad-madrid/ver-madrid-imprescindibles/parque-retiro/palacio-de-cristal",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Intérieur fermé pour travaux ; aucune date officielle de réouverture trouvée (2027 estimé). Habillage artistique en cours à vérifier sur place."
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "plaza-de-oriente",
+  "nom": "Plaza de Oriente",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Palacio / Oriente",
+  "adresse": "Plaza de Oriente, 28013 Madrid",
+  "lat": 40.41834,
+  "lon": -3.7132,
+  "pourquoi": "Place en demi-cercle entre le Palais Royal et le Teatro Real, bordée de statues de rois et centrée sur la statue équestre de Philippe IV.",
+  "aFaire": [
+   "Cadrer la statue équestre de Philippe IV avec le Palais Royal en fond",
+   "Photographier les rangées de statues de rois dans les jardins",
+   "Enchaîner avec les Jardines de Sabatini, à 5 minutes"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Time Out Madrid : Plaza de Oriente",
+    "url": "https://www.timeout.es/madrid/es/lugares-de-interes/plaza-de-oriente",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Spain.info : Plaza de Oriente",
+    "url": "https://www.spain.info/es/lugares-interes/plaza-oriente-madrid/",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Aucun avis de travaux trouvé ; non vérifié sur une source datée de décembre 2026."
+  ],
   "pertinence": 3
  },
  {
@@ -3063,6 +4628,56 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "real-jardin-botanico",
+  "nom": "Real Jardín Botánico",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Retiro / Paseo del Arte",
+  "adresse": "Plaza de Murillo 2, 28014 Madrid",
+  "lat": 40.41237,
+  "lon": -3.69215,
+  "pourquoi": "Jardin botanique du XVIIIe siècle de plus de 5 500 espèces, géré par le CSIC, à côté du Prado.",
+  "aFaire": [
+   "Parcourir les terrasses et les serres",
+   "Voir les expositions du pavillon Villanueva (supplément 2-5 €)"
+  ],
+  "horaires": {
+   "lun": "10:00-17:30",
+   "mar": "10:00-17:30",
+   "mer": "10:00-17:30",
+   "jeu": "10:00-17:30",
+   "ven": "10:00-17:30",
+   "sam": "10:00-17:30",
+   "dim": "10:00-17:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "4 € plein tarif (Madrid City Tourism) ; 1 € réduit ; gratuit le mardi 10:00-13:30 selon cette source (Time Out donne un autre créneau)",
+  "site": "https://www.rjb.csic.es",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Real+Jard%C3%ADn+Bot%C3%A1nico/@40.4111064,-3.6911267,17z/data=!3m1!4b1!4m6!3m5!1s0xd422627ee52f38b:0x297981d8a45ec12b!8m2!3d40.4111064!4d-3.6911267!16zL20vMGQzbGho?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Real Jardín Botánico",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/real-jardin-botanico",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Time Out Madrid : Real Jardín Botánico",
+    "url": "https://www.timeout.es/madrid/es/que-hacer/real-jardin-botanico",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "incontournable": true
  },
  {
   "id": "sala-de-despiece",
@@ -3208,6 +4823,46 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "synagogue-beth-yaacov-museo-judio",
+  "nom": "Synagogue Beth Yaacov et Musée d'histoire de la communauté juive de Madrid",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Balmes 3, 28010 Madrid",
+  "lat": 40.4353,
+  "lon": -3.69984,
+  "pourquoi": "Centre de la Comunidad Judía de Madrid : synagogue orthodoxe Beth Yaacov et petit musée (photos, objets rituels) sur la vie juive à Madrid.",
+  "aFaire": [
+   "Écrire à visitas@cjmadrid.org pour réserver (rendez-vous obligatoire)",
+   "Visiter hors Shabbat (vendredi soir et samedi) ; le musée seul se fait sur rendez-vous"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.cjmadrid.org",
+  "sources": [
+   {
+    "nom": "madridcitytourism.com, Musée d'histoire de la communauté juive",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/museo-de-historia-de-la-comunidad-judia-de-madrid",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid (résumé de recherche, page non lue)",
+    "url": "https://www.timeout.es/madrid/es/museos-e-instituciones/museo-de-historia-de-la-comunidad-judia-de-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Rendez-vous obligatoire par email (visitas@cjmadrid.org, tél. 91 591 31 31) ; la page ne donne ni horaires ni prix.",
+   "Conditions de visite de la synagogue elle-même non détaillées : à demander à la CJM.",
+   "Métro Iglesia (L1)."
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "taberna-angel-sierra",
   "nom": "Taberna de Ángel Sierra",
   "categories": [
@@ -3257,6 +4912,45 @@ export const LIEUX: Lieu[] = [
    "Prix non trouvés"
   ],
   "pertinence": 3
+ },
+ {
+  "id": "teatro-real-visite",
+  "nom": "Teatro Real (visite guidée)",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Palacio / Oriente",
+  "adresse": "Plaza de Isabel II s/n, 28013 Madrid",
+  "lat": 40.41822,
+  "lon": -3.71058,
+  "pourquoi": "Opéra de Madrid (1850) : visite guidée de la salle, de la scène et des coulisses, face au Palais Royal.",
+  "aFaire": [
+   "Réserver la visite guidée (espagnol tous les jours ; français le mardi à 10:15 selon Madrid City Tourism)",
+   "Combiner avec la Plaza de Oriente"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "13 € plein, 11 € réduit (Madrid City Tourism) ; un autre guide donne 10 € : à reconfirmer sur teatroreal.es",
+  "site": "https://www.teatroreal.es/es",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Teatro Real",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/teatro-real",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Billetterie des visites du Teatro Real",
+    "url": "https://visitas.teatroreal.es/list/otherProducts",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Tarif et créneaux de décembre 2026 non vus sur le site officiel ; le théâtre peut annuler selon les répétitions."
+  ],
+  "pertinence": 3,
+  "incontournable": true
  },
  {
   "id": "templo-de-debod",
@@ -3349,6 +5043,55 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [
    "Prix non trouvés"
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "toledo-juderia-excursion",
+  "nom": "Toledo : quartier juif (Sinagoga del Tránsito et Santa María la Blanca)",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Toledo (excursion depuis Madrid Atocha)",
+  "adresse": "Museo Sefardí, Calle Samuel Leví s/n, 45002 Toledo ; Santa María la Blanca, Calle de los Reyes Católicos 4, 45002 Toledo",
+  "lat": 39.85586,
+  "lon": -4.02945,
+  "pourquoi": "Excursion d'une journée : la Sinagoga del Tránsito (Museo Sefardí) et Santa María la Blanca, deux synagogues médiévales à quelques rues l'une de l'autre dans l'ancien quartier juif.",
+  "aFaire": [
+   "Train Avant depuis Madrid Atocha, direct, environ 33 minutes",
+   "Museo Sefardí : 3 € ; gratuit le dimanche toute la journée, le samedi dès 14 h (lamaletainquieta.com 2026)",
+   "Santa María la Blanca : 4 € d'après un guide 2026"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": "Train : tarif minimum de 9,90 à 12,39 € le trajet, moyenne autour de 16,40 € (Renfe Ocio) ; Tránsito 3 € ; Santa María la Blanca 4 €",
+  "site": "https://museosefardi.mcu.es",
+  "sources": [
+   {
+    "nom": "Renfe, route Madrid-Toledo",
+    "url": "https://www.renfe.com/es/es/inspirate/rutas/madrid-toledo",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "La Maleta Inquieta, Sinagoga del Tránsito 2026",
+    "url": "https://lamaletainquieta.com/sinagoga-del-transito/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "La Maleta Inquieta, Santa María la Blanca 2026",
+    "url": "https://lamaletainquieta.com/santa-maria-la-blanca/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Prix exact du train non lisible sur renfe.com : fourchette issue de pages Renfe Ocio, à vérifier sur le moteur de recherche pour la date.",
+   "Durée de 33 minutes déduite de tableaux horaires Renfe, pas indiquée comme durée officielle.",
+   "Horaires du Tránsito : mardi-samedi 9 h 30-20 h, dimanche 10 h-15 h, lundi fermé (source tierce, avec site officiel non lu) ; fermé le lundi 21 décembre.",
+   "Prix de Santa María la Blanca contradictoires (3 € ou 4 €), site officiel non lu.",
+   "Trajet de la gare de Toledo au quartier juif non vérifié.",
+   "Un 19 décembre (samedi) : le Tránsito est gratuit dès 14 h mais c'est Shabbat."
   ],
   "pertinence": 3
  },
@@ -3624,6 +5367,184 @@ export const LIEUX: Lieu[] = [
   "pertinence": 2
  },
  {
+  "id": "calle-de-ortega-y-gasset",
+  "nom": "Calle de José Ortega y Gasset",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de José Ortega y Gasset, 28006 Madrid",
+  "lat": 40.43046,
+  "lon": -3.68778,
+  "pourquoi": "Rue du luxe parallèle à Serrano : maisons de haute couture et joaillerie. Une rue à regarder plus qu'à acheter, sauf budget luxe.",
+  "aFaire": [
+   "Dior, Fendi (n° 6), Hermès (n° 12), Chanel et Céline (n° 16), Bulgari (n° 17)",
+   "Oriol Balaguer (n° 44), pâtissier catalan"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid), Salamanca",
+    "url": "https://www.madridcitytourism.com/en/editorial/barrio-de-salamanca-compras",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 2
+ },
+ {
+  "id": "el-invernadero",
+  "nom": "El Invernadero",
+  "categories": [
+   "healthy",
+   "restaurant"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Ponzano 85, 28003 Madrid",
+  "lat": 40.4446,
+  "lon": -3.69896,
+  "pourquoi": "Table gastrobotánique à une étoile Michelin ; la carte Vegetalia est végétarienne ou végane (Guía Michelin). Catégorie de prix €€€€, la table la plus chère de la liste.",
+  "aFaire": [
+   "Menu Vegetalia (végane)",
+   "Réserver bien à l'avance"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "18:30-23:30",
+   "mer": "18:30-23:30",
+   "jeu": "18:30-23:30",
+   "ven": "18:30-23:30",
+   "sam": "14:00-16:00, 18:30-23:30",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "€€€€ (Guía Michelin)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/El+Invernadero+Rodrigo+de+la+Calle/@40.4445498,-3.6989436,17z/data=!3m1!4b1!4m6!3m5!1s0xd42297a38b76717:0x6613201cc18f6033!8m2!3d40.4445498!4d-3.6989436!16s%2Fg%2F11ghnyt38d?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Guía Michelin",
+    "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/el-invernadero",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Pas de mention bio : cuisine végétale, pas certifiée."
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "fnac-goya",
+  "nom": "Fnac Goya",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Goya 42, 28001 Madrid",
+  "lat": 40.42484,
+  "lon": -3.67998,
+  "pourquoi": "Autre Fnac du centre, dans le quartier de Salamanca, pratique si vous faites Serrano et Goya (Massimo Dutti Goya 67 est tout près).",
+  "aFaire": [
+   "Livres, musique et high-tech",
+   "Cartes-cadeaux et petits cadeaux culturels"
+  ],
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "12:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.fnac.es/localiza-tiendas-fnac/w-4",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Fnac/@40.424865,-3.679323,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bcd9573205:0x605f3f108d448585!8m2!3d40.424865!4d-3.679323!16s%2Fg%2F11d_70gy4q?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Localisateur officiel Fnac Espagne (via recherche : Goya 42)",
+    "url": "https://www.fnac.es/localiza-tiendas-fnac/w-4",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "OpenStreetMap / Nominatim (nom FNAC, 42 Calle de Goya)",
+    "url": "https://nominatim.openstreetmap.org/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 2
+ },
+ {
+  "id": "guitarras-ramirez",
+  "nom": "Guitarras Ramírez",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle de la Paz 8, 28012 Madrid",
+  "lat": 40.41568,
+  "lon": -3.70393,
+  "pourquoi": "Maison de lutherie madrilène de référence : boutique-musée de guitares classiques et flamencas, installée calle de la Paz depuis 1995.",
+  "aFaire": [
+   "Voir et essayer des guitares",
+   "Pas d'envoi des commandes depuis la boutique (selon le blog de la maison) : y aller en personne"
+  ],
+  "horaires": {
+   "lun": "10:00-14:00, 16:30-20:00",
+   "mar": "10:00-14:00, 16:30-20:00",
+   "mer": "10:00-14:00, 16:30-20:00",
+   "jeu": "10:00-14:00, 16:30-20:00",
+   "ven": "10:00-14:00, 16:30-20:00",
+   "sam": "10:30-14:00",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://guitarrasramirez.com/en/",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Guitarras+Ram%C3%ADrez/@40.4150929,-3.7043905,17z/data=!3m1!4b1!4m6!3m5!1s0xd42290430fa680f:0x67784eb354b7541a!8m2!3d40.4150929!4d-3.7043905!16s%2Fg%2F1td3hb65?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Guitarras Ramírez, site officiel",
+    "url": "https://guitarrasramirez.com/en/?p=3275",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Time Out Madrid : Guitarras Ramírez",
+    "url": "https://www.timeout.es/madrid/es/tiendas/guitarras-ramirez",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Coordonnées au niveau de la rue (Paz 8 absent d'OpenStreetMap)."
+  ],
+  "pertinence": 2
+ },
+ {
   "id": "malva-serrano-12",
   "nom": "Malva (concept store latino-américain)",
   "categories": [
@@ -3722,6 +5643,89 @@ export const LIEUX: Lieu[] = [
   "pertinence": 2
  },
  {
+  "id": "naturaleza-encendida",
+  "nom": "Naturaleza Encendida (jardin illuminé « Alice »)",
+  "categories": [
+   "photo"
+  ],
+  "quartier": "Ciudad Universitaria",
+  "adresse": "Real Jardín Botánico Alfonso XIII (Universidad Complutense), Avenida Complutense, 28040 Madrid",
+  "lat": 40.44725,
+  "lon": -3.72614,
+  "pourquoi": "Parcours nocturne payant de lumières et d'installations dans un jardin botanique, thème Alice au pays des merveilles, jusqu'au 10 janvier 2027. Éloigné du centre (métro ligne 6, Ciudad Universitaria).",
+  "aFaire": [
+   "Suivre le parcours lumineux à la nuit tombée",
+   "Photographier les installations de lumière dans les arbres"
+  ],
+  "horaires": null,
+  "horairesNote": "Horaires non relevés (seront pris sur Google Maps).",
+  "bonHoraire": null,
+  "prix": "À partir de 18 € (général) + frais de gestion, Taquilla.com (billetterie tierce, pas le site officiel)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Time Out Madrid : Naturaleza Encendida",
+    "url": "https://www.timeout.es/madrid/es/noticias/naturaleza-encendida-el-mayor-espectaculo-de-luces-al-aire-libre-en-madrid-esta-de-vuelta-las-entradas-salen-ya-y-vuelan-100226",
+    "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Taquilla.com : Naturaleza Encendida",
+    "url": "https://www.taquilla.com/entradas/naturaleza-encendida-en-madrid?t10id=1133",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Adresse postale exacte non trouvée (arrêt « Avenida Complutense – Jardín Botánico » selon Taquilla) ; début donné le 24 ou le 25 novembre selon la source ; achat de billet à faire sur le site officiel ; billets à réserver."
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "parque-del-oeste",
+  "nom": "Parque del Oeste et Rosaleda",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Moncloa / Argüelles",
+  "adresse": "Paseo de Moret 2, 28008 Madrid",
+  "lat": 40.42957,
+  "lon": -3.726,
+  "pourquoi": "Grand parc à l'ouest du centre, sur la pente descendant du Templo de Debod, avec la roseraie Ramón Ortiz ; entrée libre.",
+  "aFaire": [
+   "Marcher du Templo de Debod vers la Rosaleda",
+   "Voir la roseraie (pas de floraison en hiver)"
+  ],
+  "horaires": {
+   "lun": "0:00-24:00",
+   "mar": "0:00-24:00",
+   "mer": "0:00-24:00",
+   "jeu": "0:00-24:00",
+   "ven": "0:00-24:00",
+   "sam": "0:00-24:00",
+   "dim": "0:00-24:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": "Gratuit",
+  "site": "https://www.madridcitytourism.com/puntos-de-interes/parque-del-oeste",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Parque+del+Oeste/@40.4307702,-3.7262232,17z/data=!3m1!4b1!4m6!3m5!1s0xd422814a947626d:0xef26c37465a04be4!8m2!3d40.4307702!4d-3.7262232!16s%2Fm%2F04gw0dj?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Madrid City Tourism (ex-esMadrid) : Parque del Oeste",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/parque-del-oeste",
+    "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 2,
+  "incontournable": true
+ },
+ {
   "id": "picalagartos-sky-bar",
   "nom": "Picalagartos Sky Bar (NH Collection Gran Vía)",
   "categories": [
@@ -3774,6 +5778,158 @@ export const LIEUX: Lieu[] = [
   "pertinence": 2
  },
  {
+  "id": "pizzeria-rimmon-kosher",
+  "nom": "Pizzería Rimmon (laitier casher)",
+  "categories": [
+   "casher",
+   "restaurant"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Viriato 37, 28010 Madrid",
+  "lat": 40.43591,
+  "lon": -3.70011,
+  "pourquoi": "Pizzeria laitière (jalaví) de la liste de la Comunidad Judía de Madrid ; le site cite une teuda (certificat) très stricte pour ses fromages.",
+  "aFaire": [
+   "Pizza casher laitière",
+   "Appeler le 917 554 277 pour confirmer l'ouverture"
+  ],
+  "horaires": {
+   "lun": "11:00-23:00",
+   "mar": "11:00-23:00",
+   "mer": "11:00-23:00",
+   "jeu": "11:00-23:00",
+   "ven": "fermé",
+   "sam": "fermé",
+   "dim": "11:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://pizzeriarimmon.com",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Rimmon+Pizzer%C3%ADa+Kosher/@40.4358699,-3.7000161,17z/data=!3m1!4b1!4m6!3m5!1s0xd42290e664a9acb:0xe8564511574ccbbe!8m2!3d40.4358699!4d-3.7000161!16s%2Fg%2F11h6msglt3?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Comunidad Judía de Madrid, Madrid Kosher",
+    "url": "https://www.cjmadrid.org/madrid-kosher?lang=en",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Site officiel Pizzería Rimmon",
+    "url": "https://pizzeriarimmon.com",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Organisme de supervision non nommé."
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "sfera-preciados-4",
+  "nom": "Sfera Preciados",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle de Preciados 4, 28013 Madrid",
+  "lat": 40.41749,
+  "lon": -3.70421,
+  "pourquoi": "Marque espagnole du groupe El Corte Inglés, flagship du centre sur Preciados ; la boutique de Gran Vía a fermé. Autre magasin sur Fuencarral 118.",
+  "aFaire": [
+   "Mode femme, homme et enfant à prix moyens",
+   "Enchaîner avec Zara et Bershka sur la même rue"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "11:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.elcorteingles.es/centroscomerciales/es/sfera/centros/sfera-madrid-preciados",
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Sfera/@40.4174952,-3.7042031,17z/data=!3m1!4b1!4m6!3m5!1s0xd42287e72e16e19:0x9be195c98cf46d66!8m2!3d40.4174952!4d-3.7042031!16s%2Fg%2F1th88f7l?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "El Corte Inglés : Sfera Madrid Preciados",
+    "url": "https://www.elcorteingles.es/centroscomerciales/es/sfera/centros/sfera-madrid-preciados",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Modaes : Sfera abandonne la Gran Vía",
+    "url": "https://www.modaes.com/empresas/sfera-retoca-su-red-comercial-en-madrid-y-abandona-la-gran-via",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Un agrégateur indique Preciados 3 ; la fiche d'El Corte Inglés et OpenStreetMap donnent le 4."
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "superchulo-virgen-peligros",
+  "nom": "Superchulo",
+  "categories": [
+   "healthy",
+   "cafe"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de la Virgen de los Peligros 10, 28013 Madrid",
+  "lat": 40.41891,
+  "lon": -3.69958,
+  "pourquoi": "Cuisine végétarienne et végane sans gluten (bowls « superfood », baos) ; cité par madridcitytourism.com. Un café Treehouse existe aussi Gran Vía 55.",
+  "aFaire": [
+   "Bowl superfood",
+   "Pad thai végétal",
+   "Brunch (un guide le recommande pour une option plus saine)"
+  ],
+  "horaires": {
+   "lun": "10:00-24:00",
+   "mar": "10:00-24:00",
+   "mer": "10:00-24:00",
+   "jeu": "10:00-24:00",
+   "ven": "10:00-0:30",
+   "sam": "10:00-0:30",
+   "dim": "10:00-24:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Superchulo+Canalejas+%7C+Brunch+%26+Comida+Sana/@40.4188437,-3.6995481,17z/data=!3m1!4b1!4m6!3m5!1s0xd422909693e7385:0x26d2a2a06b48c14c!8m2!3d40.4188437!4d-3.6995481!16s%2Fg%2F11m6rjsfb2?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "madridcitytourism.com",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-vegetarianos-y-veganos-en-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Site officiel introuvable (domaine superchulo.es injoignable).",
+   "Pas de mention bio."
+  ],
+  "pertinence": 2
+ },
+ {
   "id": "zara-home-plaza-de-espana",
   "nom": "Zara Home Plaza de España (Edificio España)",
   "categories": [
@@ -3815,6 +5971,45 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 2
+ },
+ {
+  "id": "juderia-medievale-madrid",
+  "nom": "Ancienne judería de Madrid (secteur Almudena et Colecciones Reales)",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Palacio / Madrid de los Austrias",
+  "adresse": "Plaza de la Armería, 28013 Madrid (zone de la cathédrale de l'Almudena)",
+  "lat": 40.41566,
+  "lon": -3.71533,
+  "pourquoi": "La judería médiévale se situait près du mur arabe, vers l'actuelle Almudena. Aucune structure visible : des fouilles près des Colecciones Reales ont livré une céramique à ménorah et un montant de porte de mezouza. Le Lavapiés populaire n'est pas la judería.",
+  "aFaire": [
+   "Passer devant l'Almudena et la Plaza de la Armería, sans rien à voir au sol",
+   "Se renseigner avant : site à lecture historique seulement"
+  ],
+  "horaires": null,
+  "horairesNote": null,
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Jewish Segovia, « Was there a Jewish quarter in Madrid? »",
+    "url": "https://jewishsegovia.com/2017/03/30/was-there-a-jewish-quarter-in-madrid/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Andreu et Paños, Historia Autónoma (UAM)",
+    "url": "https://revistas.uam.es/historiaautonoma/article/download/421/410/1494",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Emplacement exact disputé : l'esMadrid la place près du Teatro Real et de la Calle del Arenal, d'autres sources près de l'Almudena. Les coordonnées sont celles des Colecciones Reales (indicatif).",
+   "Pas de vestige visible attesté : à ne pas faire un détour."
+  ],
+  "pertinence": 1
  }
 ];
 

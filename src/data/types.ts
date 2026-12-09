@@ -10,7 +10,7 @@ export interface Source {
   consulte: string;
 }
 
-export type Categorie = 'restaurant' | 'tapas' | 'cafe' | 'bar' | 'lgbt' | 'soiree' | 'shopping' | 'visite';
+export type Categorie = 'restaurant' | 'tapas' | 'cafe' | 'bar' | 'lgbt' | 'soiree' | 'shopping' | 'visite' | 'photo' | 'healthy' | 'casher';
 
 export type CleJour = 'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim';
 
@@ -36,6 +36,8 @@ export interface Lieu {
   statut: Statut;
   aConfirmer: string[];
   pertinence: number;
+  /** À voir lors d'une première visite à Madrid. */
+  incontournable?: boolean;
 }
 
 export interface Evenement {
@@ -79,6 +81,10 @@ export interface Etape {
   fuseau?: 'Asia/Jerusalem';
   /** Étape pas encore vérifiée (horaire, lieu ou événement) : badge « à confirmer ». */
   aConfirmer?: boolean;
+  /** Ajoutée par Victor depuis Explorer (on peut la retirer). */
+  ajout?: boolean;
+  /** On y va pour le dehors (jardins, façade, vue) : les horaires du bâtiment ne comptent pas. */
+  exterieur?: boolean;
 }
 
 export interface Jour {
@@ -93,6 +99,20 @@ export interface Jour {
   changementFuseau?: { apres: string; texte: string };
   /** Une phrase pour finir la journée (rappel du lendemain, coucher tôt). */
   note?: string;
+  /** Le programme prévu porte ce nom ; les variantes proposent d'autres journées complètes. */
+  nomPrevu?: string;
+  variantes?: Variante[];
+  /** La journée commence avant 5 h (le départ) : ses heures du petit matin sont celles du jour même, pas de la nuit d'après. */
+  debutTot?: boolean;
+}
+
+/** Une autre façon de vivre la même journée : Victor choisit, rien n'est imposé. */
+export interface Variante {
+  id: string;
+  nom: string;
+  /** L'idée de la journée, en une phrase. */
+  idee: string;
+  etapes: Etape[];
 }
 
 export interface Vol {

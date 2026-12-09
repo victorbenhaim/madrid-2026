@@ -27,3 +27,25 @@ export function horaireLisible(brut: string | null | undefined): string | null {
 export function horaireDuJour(horaires: Horaires | null, dateISO: string): string | null {
   return horaires ? horaireLisible(horaires[cleJour(dateISO)]) : null;
 }
+
+const minutes = (hhmm: string) => { const [h = '0', m = '0'] = hhmm.trim().split(':'); return Number(h) * 60 + Number(m); };
+const JOURS_ORDRE: CleJour[] = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
+
+/** Ouvert à cet instant, à l'heure de Madrid ? Une plage qui passe minuit compte aussi pour le lendemain matin. */
+export function ouvertA(horaires: Horaires | null, jourSemaine: number, minuteDuJour: number): boolean | null {
+  if (!horaires) return null;
+  const dans = (plages: string | null | undefined, t: number, veille: boolean) => {
+    if (!plages || plages.trim().toLowerCase().startsWith('ferm')) return false;
+    return plages.split(',').some((p) => {
+      const [d, f] = p.split('-');
+      if (!d || !f) return false;
+      const a = minutes(d);
+      let b = minutes(f);
+      if (b <= a) b += 24 * 60;
+      return veille ? a <= t + 24 * 60 && t + 24 * 60 < b : a <= t && t < b;
+    });
+  };
+  const aujourdhui = horaires[JOURS_ORDRE[jourSemaine]!];
+  const hier = horaires[JOURS_ORDRE[(jourSemaine + 6) % 7]!];
+  return dans(aujourdhui, minuteDuJour, false) || dans(hier, minuteDuJour, true);
+}

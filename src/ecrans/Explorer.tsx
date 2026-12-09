@@ -3,7 +3,7 @@
 // Toucher un point ou une ligne ouvre la fiche du lieu ; l'adresse #/explorer/<lieu> y mène directement.
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Heart, Ticket, MapPin, BadgeCheck } from 'lucide-react';
+import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed } from 'lucide-react';
 import { Tiroir, type Cran } from '../explorer/Tiroir';
 import { Fiche } from '../explorer/Fiche';
 import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
@@ -18,7 +18,8 @@ import { useMaintenant } from '../lib/maintenant';
 import { phase, dateLongue, majuscule, heureFr } from '../lib/temps';
 import { JOURS_DU_SEJOUR } from '../data/sejour';
 import { metres, minutesAPied } from '../lib/distances';
-import { horaireDuJour } from '../lib/horaires';
+import { horaireDuJour, ouvertA } from '../lib/horaires';
+import { morceaux } from '../lib/temps';
 
 const Carte = lazy(() => import('../explorer/Carte'));
 type Vue = 'lieux' | 'agenda';
@@ -33,17 +34,38 @@ export function Explorer({ actif }: { actif: boolean }) {
   const [favoris, setFavoris] = useStockage<string[]>('favoris', []);
   const [filtres, setFiltres] = useState<Categorie[]>([]);
   const [seulementFavoris, setSeulementFavoris] = useState(false);
+  const [incontournables, setIncontournables] = useState(false);
+  const [ouvertsMaintenant, setOuvertsMaintenant] = useState(false);
+  const [position, setPosition] = useState<{ lat: number; lon: number } | null>(null);
+  const [messagePosition, setMessagePosition] = useState('');
+  const m = morceaux(maintenant);
+  const jourSemaine = new Date(Date.UTC(m.annee, m.mois - 1, m.jour, 12)).getUTCDay();
+  const autourDeMoi = () => {
+    if (position) { setPosition(null); return; }
+    if (!('geolocation' in navigator)) { setMessagePosition('Ta position n’est pas disponible sur cet appareil.'); return; }
+    setMessagePosition('Je cherche ta position…');
+    navigator.geolocation.getCurrentPosition(
+      (p2) => { setPosition({ lat: p2.coords.latitude, lon: p2.coords.longitude }); setMessagePosition(''); },
+      () => setMessagePosition('Position refusée ou introuvable : active la localisation pour Safari dans Réglages.'),
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
+    );
+  };
   const [vue, setVue] = useState<Vue>('lieux');
   const [cran, setCran] = useState<Cran>('milieu');
   const [masque, setMasque] = useState(380);
   const idChoisi = pathname.split('/')[2] ?? null;
   const choisi = idChoisi ? lieuParId(decodeURIComponent(idChoisi)) ?? null : null;
 
+  const minute = m.heure * 60 + m.minute;
   const lieux = useMemo(() => LIEUX
     .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
     .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
-    .map((l) => ({ l, m: metres(hotel, l) }))
-    .sort((a, b) => b.l.pertinence - a.l.pertinence || a.m - b.m), [filtres, seulementFavoris, favoris, hotel]);
+    .filter((l) => (incontournables ? l.incontournable : true))
+    .filter((l) => (ouvertsMaintenant ? ouvertA(l.horaires, jourSemaine, minute) === true : true))
+    .map((l) => ({ l, m: metres(position ?? hotel, l) }))
+    // Autour de moi : du plus proche au plus loin ; sinon les plus utiles d'abord.
+    .sort((a, b) => (position ? a.m - b.m : b.l.pertinence - a.l.pertinence || a.m - b.m)),
+  [filtres, seulementFavoris, incontournables, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
 
   const basculer = (c: Categorie) => setFiltres((f) => (f.includes(c) ? f.filter((x) => x !== c) : [...f, c]));
   const choisir = (id: string) => { naviguer(`/explorer/${id}`); setCran('milieu'); };
@@ -56,6 +78,15 @@ export function Explorer({ actif }: { actif: boolean }) {
       {vue === 'lieux' ? (
         // Une seule rangée qu'on fait glisser du doigt (voulu, et contenu dans la feuille : la page ne bouge pas).
         <div data-defile-h className="-mx-[var(--marge)] mt-3 flex gap-1.5 overflow-x-auto px-[var(--marge)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button type="button" aria-pressed={incontournables} onClick={() => setIncontournables((v) => !v)} className={puce(incontournables)}>
+            <Sparkles aria-hidden size={16} strokeWidth={2} /> Incontournables
+          </button>
+          <button type="button" aria-pressed={ouvertsMaintenant} onClick={() => setOuvertsMaintenant((v) => !v)} className={puce(ouvertsMaintenant)}>
+            <Clock aria-hidden size={16} strokeWidth={2} /> Ouvert maintenant
+          </button>
+          <button type="button" aria-pressed={Boolean(position)} onClick={autourDeMoi} className={puce(Boolean(position))}>
+            <LocateFixed aria-hidden size={16} strokeWidth={2} /> Autour de moi
+          </button>
           {CATEGORIES.map((c) => (
             <button key={c.id} type="button" aria-pressed={filtres.includes(c.id)} onClick={() => basculer(c.id)} className={puce(filtres.includes(c.id))}>
               <c.Icone aria-hidden size={16} strokeWidth={2} /> {c.nom}
@@ -81,10 +112,12 @@ export function Explorer({ actif }: { actif: boolean }) {
       </div>
       <Tiroir cran={cran} onCran={setCran} entete={entete} onHauteurVisible={setMasque}>
         {choisi ? (
-          <Fiche lieu={choisi} hotel={hotel} dateDuJour={dateDuJour} onRetour={() => naviguer('/explorer')} />
+          <Fiche lieu={choisi} hotel={hotel} dateDuJour={dateDuJour} onRetour={() => naviguer('/explorer')} jourParDefaut={p.nom === 'pendant' ? p.jour : 1} />
         ) : vue === 'lieux' ? (
           <ul aria-label="Lieux">
-            <li className="px-[var(--marge)] pb-1 text-note text-encre-2">{lieux.length} lieux, les plus utiles d’abord. Horaires du {dateLongue(dateDuJour).replace(' décembre', '')}.</li>
+            <li className="px-[var(--marge)] pb-1 text-note text-encre-2">
+              {messagePosition || (position ? `${lieux.length} lieux, du plus proche au plus loin de toi.` : `${lieux.length} lieux, les plus utiles d’abord. Horaires du ${dateLongue(dateDuJour).replace(' décembre', '')}.`)}
+            </li>
             {lieux.map(({ l, m }) => {
               const Icone = iconeDe(l);
               const horaire = horaireDuJour(l.horaires, dateDuJour);

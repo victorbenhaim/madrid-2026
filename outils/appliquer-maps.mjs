@@ -1,5 +1,5 @@
 // Reporte les fiches Google Maps lues (.recherche/verif/maps.jsonl) dans la recherche (.recherche/*.json).
-// - fiche « fermé définitivement » : le lieu est retiré (et listé) ;
+// - fiche « fermé définitivement » (ou « temporairement » pour un lieu de la 2e vague) : le lieu est retiré (et listé) ;
 // - semaine complète lue : horaires remplacés, source Google Maps datée, statut « verifie » si l'adresse concorde ;
 // - lecture partielle ou ambiguë : rien n'est changé, le lieu reste « à confirmer ».
 // node outils/appliquer-maps.mjs [--essai]
@@ -38,14 +38,18 @@ function concorde(notre, sienne) {
 }
 
 const bilan = { verifies: [], fermes: [], partiels: [], adresses: [] };
-for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json']) {
+// 2e vague (9 décembre) : ces lieux n'ont encore aucun horaire, même ceux que la recherche a déjà vérifiés par leur site.
+const VAGUE2 = new Set(['photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json']);
+for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', ...VAGUE2]) {
   const p = path.join(racine, '.recherche', f);
   const data = JSON.parse(await readFile(p, 'utf8'));
   const garde = [];
   for (const x of data) {
     const l = parId.get(x.id);
-    if (!l || x.statut === 'verifie') { garde.push(x); continue; }
+    const dejaLu = x.horaires && x.statut === 'verifie' && (x.sources ?? []).some((s) => s.nom.startsWith('Google Maps'));
+    if (!l || dejaLu || (x.statut === 'verifie' && !VAGUE2.has(f))) { garde.push(x); continue; }
     if (l.ferme) { bilan.fermes.push(`${x.nom} (${l.nom || 'fiche'})`); continue; }
+    if (l.fermeTemp && VAGUE2.has(f)) { bilan.fermes.push(`${x.nom} (${l.nom || 'fiche'}, fermé temporairement)`); continue; }
     const jours = Object.fromEntries((l.jours ?? []).map(jour).filter(Boolean));
     const complet = Object.keys(jours).length === 7;
     const ok = complet && !l.fermeTemp && concorde(x.adresse ?? '', l.adresse);
