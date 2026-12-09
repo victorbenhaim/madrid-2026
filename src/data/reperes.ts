@@ -277,12 +277,6 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Fnac Callao",
   "adresse": "Calle de Preciados 28, 28013 Madrid"
  },
- "kluster-rebel-club": {
-  "lat": 40.43168,
-  "lon": -3.69818,
-  "nom": "Kluster (au club Rebel)",
-  "adresse": "Calle de Covarrubias 42, 28010 Madrid"
- },
  "la-gloria-de-montera": {
   "lat": 40.41946,
   "lon": -3.70089,

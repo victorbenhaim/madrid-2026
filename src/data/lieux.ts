@@ -3843,54 +3843,6 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
-  "id": "kluster-rebel-club",
-  "nom": "Kluster (au club Rebel)",
-  "categories": [
-   "lgbt",
-   "soiree"
-  ],
-  "quartier": "Chamberí (au nord de Chueca)",
-  "adresse": "Calle de Covarrubias 42, 28010 Madrid",
-  "lat": 40.43168,
-  "lon": -3.69818,
-  "pourquoi": "Soirée gay du samedi soir, house et musique électronique, avec quatre bars ; la fiche est de juin 2025.",
-  "aFaire": [
-   "Soirée house du samedi 19 décembre",
-   "Entrée avec boisson incluse selon Wanderlog"
-  ],
-  "horaires": {
-   "lun": "fermé",
-   "mar": "fermé",
-   "mer": "fermé",
-   "jeu": "fermé",
-   "ven": "fermé",
-   "sam": "23:30-24:00",
-   "dim": "0:00-6:00"
-  },
-  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (ils remplacent ceux d’une source plus ancienne).",
-  "bonHoraire": "Soirée de minuit à 6 h (Gay Passport)",
-  "prix": "non publié (entrée avec boisson incluse selon Wanderlog, sans montant)",
-  "site": null,
-  "sources": [
-   {
-    "nom": "Google Maps, fiche de l’établissement",
-    "url": "https://www.google.com/maps/place/KLUSTER/@40.4316595,-3.6981632,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288b6479666f:0x1b4d1822bbc8e241!8m2!3d40.4316595!4d-3.6981632!16s%2Fg%2F11bccjk_07?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
-    "consulte": "2026-12-09"
-   },
-   {
-    "nom": "The Gay Passport",
-    "url": "https://thegaypassport.com/venue/kluster-rebel/",
-    "consulte": "2026-12-08"
-   }
-  ],
-  "statut": "verifie",
-  "aConfirmer": [
-   "Source de 2025 : confirmer que la soirée existe encore en décembre 2026",
-   "Prix d'entrée"
-  ],
-  "pertinence": 3
- },
- {
   "id": "kosher-sefarad-viriato",
   "nom": "Kosher Sefarad (boucherie Elías)",
   "categories": [

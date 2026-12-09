@@ -73,7 +73,7 @@ const J3_TOLEDE: Variante = {
     { id: 'j3t-pause', heure: '17:30', titre: 'Pause à l’hôtel', detail: 'Atocha est à 20 min à pied, ou ligne 1', vers: 'pied' },
     { id: 'j3t-diner', heure: '21:00', titre: 'Dîner à la Bodega de la Ardosa', detail: 'Tortilla et vermouth', lieuId: 'bodega-de-la-ardosa', vers: 'pied' },
     { id: 'j3t-barbanarama', heure: '23:30', titre: 'Barbanarama', detail: 'Bar gay pop, avec des shows de drag', lieuId: 'barbanarama', vers: 'pied' },
-    { id: 'j3t-kluster', heure: '01:00', titre: 'Kluster Rebel Club', detail: 'La soirée gay du samedi, house ; source de 2025', lieuId: 'kluster-rebel-club', vers: null, option: true, aConfirmer: true },
+    { id: 'j3t-escape', heure: '01:00', titre: 'Escape', detail: 'Club queer de Chueca, ouvert jusqu’à 6 h', lieuId: 'escape-fluide', vers: null, option: true },
   ],
 };
 
