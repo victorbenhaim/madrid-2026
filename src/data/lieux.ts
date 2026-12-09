@@ -4125,9 +4125,9 @@ export const LIEUX: Lieu[] = [
   "lon": -3.90055,
   "pourquoi": "Outlet à ciel ouvert de plus de 100 boutiques, marques de luxe et marques espagnoles avec remises permanentes. Demi-journée à prévoir : une option pour le lundi 21 ou le vendredi 18.",
   "aFaire": [
-   "Prendre le bus interurbain 625, 628 ou 629 depuis l'échangeur de Moncloa (arrêt devant le village, environ 30 min)",
-   "Ou la navette Shopping Express depuis la plaza de Oriente (aller-retour adulte 16 à 18 € selon la source)",
-   "Ou Cercanías C8A, C8B, C10 jusqu'à El Pinar de Las Rozas, puis taxi (environ 25 min de train)"
+   "Bus 625, 628 ou 629 depuis l'échangeur de Moncloa : environ 30 min, arrêt devant le village",
+   "Ou Cercanías C8A, C8B ou C10 depuis Atocha jusqu'à El Pinar de Las Rozas (25 min, toutes les 15 min), puis 3 km en taxi",
+   "Taxi depuis le centre : 30 à 40 min, environ 35 €"
   ],
   "horaires": {
    "lun": "10:00-22:00",
@@ -4138,11 +4138,21 @@ export const LIEUX: Lieu[] = [
    "sam": "10:00-22:00",
    "dim": "10:00-22:00"
   },
-  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026.",
+  "horairesNote": "Horaires de sa fiche Google Maps au 9 décembre 2026 (le site officiel affiche 10 h-21 h). La navette Shopping Express n'est plus proposée sur le site officiel.",
   "bonHoraire": null,
-  "prix": "navette Shopping Express : 16 à 18 € l'aller-retour (sources divergentes)",
+  "prix": null,
   "site": "https://www.thebicestercollection.com/las-rozas-village/en/visit/getting-here",
   "sources": [
+   {
+    "nom": "Las Rozas Village, comment venir (site officiel)",
+    "url": "https://www.thebicestercollection.com/las-rozas-village/es/visita/como-llegar/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Las Rozas Village, en train (site officiel)",
+    "url": "https://www.thebicestercollection.com/las-rozas-village/es/como-llegar/tren/",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "Google Maps, fiche de l’établissement",
     "url": "https://www.google.com/maps/place/Las+Rozas+Village/@40.5182696,-3.9010452,17z/data=!3m1!4b1!4m6!3m5!1s0xd41832c2d7d541d:0xbd00a7c2e00200f7!8m2!3d40.5182696!4d-3.9010452!16s%2Fg%2F11b7ypyfj3?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
@@ -4154,21 +4164,13 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-09"
    },
    {
-    "nom": "Madrid Convention Bureau : Shopping Express",
-    "url": "https://www.esmadrid.com/mcb/en/news/las-rozas-village-shopping-express-premium-transport-service/",
-    "consulte": "2026-12-09"
-   },
-   {
     "nom": "Visit Madrid : Las Rozas Village",
     "url": "https://www.visitmadrid.es/rozas-village-outlet-lujo-madrid-experiencia-compras-unica",
     "consulte": "2026-12-09"
    }
   ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Horaires et prix de la navette Shopping Express en décembre 2026 : deux sources divergent (départs 9:30, 11:30, 14:00 ou 11:00, 13:00, 15:00) ; point de départ plaza de Oriente selon la page officielle du service, à vérifier.",
-   "Tarif et horaires des bus 625, 628, 629 non relevés ; le village est ouvert de 10 h à 21 h selon la page officielle, à reconfirmer pour décembre."
-  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -4457,6 +4459,51 @@ export const LIEUX: Lieu[] = [
     "nom": "Madrid Informa (elDiario.es) : réouverture",
     "url": "https://madridinforma.eldiario.es/?p=48238",
     "consulte": "2026-12-08"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "museo-sefardi-toledo",
+  "nom": "Museo Sefardí (synagogue del Tránsito), Tolède",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Tolède, ancien quartier juif (train Avant depuis Atocha)",
+  "adresse": "Calle Samuel Leví s/n, 45002 Toledo",
+  "lat": 39.85586,
+  "lon": -4.02945,
+  "pourquoi": "Synagogue médiévale du XIVe siècle devenue le musée de la culture juive d'Espagne, au cœur de l'ancien quartier juif de Tolède.",
+  "aFaire": [
+   "Train Avant depuis Madrid-Atocha : 34 min, environ un départ par heure le samedi (renfe.com)",
+   "Gratuit le samedi dès 14 h et le dimanche",
+   "Santa María la Blanca est à 2 min à pied"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-20:00",
+   "mer": "9:30-20:00",
+   "jeu": "9:30-20:00",
+   "ven": "9:30-20:00",
+   "sam": "9:30-20:00",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Site officiel du musée (ministère de la Culture), relu le 9 décembre 2026 : fermé tous les lundis et les 24, 25 et 31 décembre ; la caisse ferme 15 min avant.",
+  "bonHoraire": "Samedi dès 14 h (gratuit)",
+  "prix": "3 € (réduit 1,50 €) ; gratuit le samedi dès 14 h et le dimanche ; abono Toledo 5 € avec le Museo del Greco (5 jours). Train Avant : dès 13,90 € l'aller (Renfe, samedi 19 décembre).",
+  "site": "https://www.cultura.gob.es/msefardi/",
+  "sources": [
+   {
+    "nom": "Museo Sefardí, horaires et tarifs (site officiel)",
+    "url": "https://www.cultura.gob.es/msefardi/visita/horario.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Renfe, trains Madrid-Toledo du 19 décembre 2026",
+    "url": "https://venta.renfe.com/vol/buscarTren.do",
+    "consulte": "2026-12-09"
    }
   ],
   "statut": "verifie",
@@ -4832,17 +4879,22 @@ export const LIEUX: Lieu[] = [
   "adresse": "Calle de Balmes 3, 28010 Madrid",
   "lat": 40.4353,
   "lon": -3.69984,
-  "pourquoi": "Centre de la Comunidad Judía de Madrid : synagogue orthodoxe Beth Yaacov et petit musée (photos, objets rituels) sur la vie juive à Madrid.",
+  "pourquoi": "Centre de la Comunidad Judía de Madrid : synagogue orthodoxe Beth Yaacov et petit musée (photos, objets rituels) sur la vie juive à Madrid. Seules les visites guidées programmées sont admises.",
   "aFaire": [
-   "Écrire à visitas@cjmadrid.org pour réserver (rendez-vous obligatoire)",
-   "Visiter hors Shabbat (vendredi soir et samedi) ; le musée seul se fait sur rendez-vous"
+   "Demander la visite par le formulaire de la communauté, au moins une semaine avant (pièces justificatives exigées)",
+   "Pour assister à un office, un autre formulaire existe ; horaires des offices sur le site"
   ],
   "horaires": null,
   "horairesNote": null,
   "bonHoraire": null,
-  "prix": null,
-  "site": "https://www.cjmadrid.org",
+  "prix": "Non publié (à voir avec la communauté)",
+  "site": "https://registro.cjmadrid.org/cjm-visitas",
   "sources": [
+   {
+    "nom": "Comunidad Judía de Madrid, questions fréquentes (Visitas y Servicios Religiosos)",
+    "url": "https://www.cjmadrid.org/preguntas-frecuentes",
+    "consulte": "2026-12-09"
+   },
    {
     "nom": "madridcitytourism.com, Musée d'histoire de la communauté juive",
     "url": "https://www.madridcitytourism.com/puntos-de-interes/museo-de-historia-de-la-comunidad-judia-de-madrid",
@@ -4854,12 +4906,54 @@ export const LIEUX: Lieu[] = [
     "consulte": "2026-12-09"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Rendez-vous obligatoire par email (visitas@cjmadrid.org, tél. 91 591 31 31) ; la page ne donne ni horaires ni prix.",
-   "Conditions de visite de la synagogue elle-même non détaillées : à demander à la CJM.",
-   "Métro Iglesia (L1)."
+   "Prix de la visite non publié"
   ],
+  "pertinence": 3
+ },
+ {
+  "id": "santa-maria-la-blanca-toledo",
+  "nom": "Synagogue Santa María la Blanca, Tolède",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Tolède, ancien quartier juif",
+  "adresse": "Calle de los Reyes Católicos 4, 45002 Toledo",
+  "lat": 39.8569584,
+  "lon": -4.0302862,
+  "pourquoi": "Synagogue du XIIe-XIIIe siècle aux arcs blancs et aux 32 chapiteaux sculptés, l'une des plus anciennes d'Europe encore debout.",
+  "aFaire": [
+   "Les 32 chapiteaux en pierre calcaire",
+   "Le Museo Sefardí est à 2 min à pied"
+  ],
+  "horaires": {
+   "lun": "10:00-17:45",
+   "mar": "10:00-17:45",
+   "mer": "10:00-17:45",
+   "jeu": "10:00-17:45",
+   "ven": "10:00-17:45",
+   "sam": "10:00-17:45",
+   "dim": "10:00-17:45"
+  },
+  "horairesNote": "Horaire d'hiver (16 octobre-28 février) du site officiel Toledo Monumental, relu le 9 décembre 2026 ; les 24 et 31 décembre, jusqu'à 13 h.",
+  "bonHoraire": null,
+  "prix": "4 € (étudiants 3 €)",
+  "site": "https://toledomonumental.com/sinagoga-de-santa-maria-la-blanca/",
+  "sources": [
+   {
+    "nom": "Toledo Monumental, Santa María la Blanca (site officiel)",
+    "url": "https://toledomonumental.com/sinagoga-de-santa-maria-la-blanca/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/way/150415814",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -5043,55 +5137,6 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [
    "Prix non trouvés"
-  ],
-  "pertinence": 3
- },
- {
-  "id": "toledo-juderia-excursion",
-  "nom": "Toledo : quartier juif (Sinagoga del Tránsito et Santa María la Blanca)",
-  "categories": [
-   "visite"
-  ],
-  "quartier": "Toledo (excursion depuis Madrid Atocha)",
-  "adresse": "Museo Sefardí, Calle Samuel Leví s/n, 45002 Toledo ; Santa María la Blanca, Calle de los Reyes Católicos 4, 45002 Toledo",
-  "lat": 39.85586,
-  "lon": -4.02945,
-  "pourquoi": "Excursion d'une journée : la Sinagoga del Tránsito (Museo Sefardí) et Santa María la Blanca, deux synagogues médiévales à quelques rues l'une de l'autre dans l'ancien quartier juif.",
-  "aFaire": [
-   "Train Avant depuis Madrid Atocha, direct, environ 33 minutes",
-   "Museo Sefardí : 3 € ; gratuit le dimanche toute la journée, le samedi dès 14 h (lamaletainquieta.com 2026)",
-   "Santa María la Blanca : 4 € d'après un guide 2026"
-  ],
-  "horaires": null,
-  "horairesNote": null,
-  "bonHoraire": null,
-  "prix": "Train : tarif minimum de 9,90 à 12,39 € le trajet, moyenne autour de 16,40 € (Renfe Ocio) ; Tránsito 3 € ; Santa María la Blanca 4 €",
-  "site": "https://museosefardi.mcu.es",
-  "sources": [
-   {
-    "nom": "Renfe, route Madrid-Toledo",
-    "url": "https://www.renfe.com/es/es/inspirate/rutas/madrid-toledo",
-    "consulte": "2026-12-09"
-   },
-   {
-    "nom": "La Maleta Inquieta, Sinagoga del Tránsito 2026",
-    "url": "https://lamaletainquieta.com/sinagoga-del-transito/",
-    "consulte": "2026-12-09"
-   },
-   {
-    "nom": "La Maleta Inquieta, Santa María la Blanca 2026",
-    "url": "https://lamaletainquieta.com/santa-maria-la-blanca/",
-    "consulte": "2026-12-09"
-   }
-  ],
-  "statut": "a-confirmer",
-  "aConfirmer": [
-   "Prix exact du train non lisible sur renfe.com : fourchette issue de pages Renfe Ocio, à vérifier sur le moteur de recherche pour la date.",
-   "Durée de 33 minutes déduite de tableaux horaires Renfe, pas indiquée comme durée officielle.",
-   "Horaires du Tránsito : mardi-samedi 9 h 30-20 h, dimanche 10 h-15 h, lundi fermé (source tierce, avec site officiel non lu) ; fermé le lundi 21 décembre.",
-   "Prix de Santa María la Blanca contradictoires (3 € ou 4 €), site officiel non lu.",
-   "Trajet de la gare de Toledo au quartier juif non vérifié.",
-   "Un 19 décembre (samedi) : le Tránsito est gratuit dès 14 h mais c'est Shabbat."
   ],
   "pertinence": 3
  },

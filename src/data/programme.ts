@@ -66,10 +66,11 @@ const J2_PHOTOS: Variante = {
 const J3_TOLEDE: Variante = {
   id: 'tolede', nom: 'Tolède', idee: 'L’ancien quartier juif de Tolède en train, puis la nuit à Chueca',
   etapes: [
-    { id: 'j3t-atocha', heure: '09:00', titre: 'Train pour Tolède', detail: 'Gare d’Atocha, environ 33 min ; billet sur renfe.com', vers: 'ligne', lien: maps('Estación de Madrid Puerta de Atocha'), aConfirmer: true },
-    { id: 'j3t-juderia', heure: '10:00', titre: 'La juiverie de Tolède', detail: 'Synagogue del Tránsito (Museo Sefardí, 3 €) et Santa María la Blanca (4 €)', lieuId: 'toledo-juderia-excursion', vers: 'ligne', aConfirmer: true },
-    { id: 'j3t-retour', heure: '16:30', titre: 'Train du retour', detail: 'Environ 33 min jusqu’à Atocha', vers: 'ligne', lien: maps('Estación de Toledo'), aConfirmer: true },
-    { id: 'j3t-pause', heure: '18:00', titre: 'Pause à l’hôtel', detail: 'Atocha est à 20 min à pied, ou ligne 1', vers: 'pied' },
+    { id: 'j3t-atocha', heure: '09:15', titre: 'Train Avant pour Tolède', detail: 'Gare d’Atocha à 9 h 15, à Tolède à 9 h 49 ; dès 13,90 € l’aller sur renfe.com', vers: 'ligne', lien: maps('Estación de Madrid Puerta de Atocha') },
+    { id: 'j3t-blanca', heure: '10:15', titre: 'Synagogue Santa María la Blanca', detail: 'Les arcs blancs et les 32 chapiteaux sculptés ; 4 €', lieuId: 'santa-maria-la-blanca-toledo', vers: 'pied' },
+    { id: 'j3t-sefardi', heure: '14:00', titre: 'Museo Sefardí, synagogue del Tránsito', detail: 'Gratuit le samedi dès 14 h ; déjeune avant dans la vieille ville', lieuId: 'museo-sefardi-toledo', vers: 'ligne' },
+    { id: 'j3t-retour', heure: '16:25', titre: 'Train du retour', detail: 'Départ de Tolède à 16 h 25, à Atocha à 16 h 59', vers: 'ligne', lien: maps('Estación de Toledo') },
+    { id: 'j3t-pause', heure: '17:30', titre: 'Pause à l’hôtel', detail: 'Atocha est à 20 min à pied, ou ligne 1', vers: 'pied' },
     { id: 'j3t-diner', heure: '21:00', titre: 'Dîner à la Bodega de la Ardosa', detail: 'Tortilla et vermouth', lieuId: 'bodega-de-la-ardosa', vers: 'pied' },
     { id: 'j3t-barbanarama', heure: '23:30', titre: 'Barbanarama', detail: 'Bar gay pop, avec des shows de drag', lieuId: 'barbanarama', vers: 'pied' },
     { id: 'j3t-kluster', heure: '01:00', titre: 'Kluster Rebel Club', detail: 'La soirée gay du samedi, house ; source de 2025', lieuId: 'kluster-rebel-club', vers: null, option: true, aConfirmer: true },
@@ -121,9 +122,9 @@ const J4_PARCS: Variante = {
 const J5_ROZAS: Variante = {
   id: 'las-rozas', nom: 'Las Rozas', idee: 'L’outlet Las Rozas Village le matin, Callao l’après-midi',
   etapes: [
-    { id: 'j5r-bus', heure: '09:45', titre: 'Bus depuis Moncloa', detail: 'Lignes 625, 628 ou 629, environ 30 min ; ou la navette Shopping Express', vers: 'ligne', lien: maps('Intercambiador de Moncloa, Madrid'), aConfirmer: true },
+    { id: 'j5r-bus', heure: '09:45', titre: 'Bus pour Las Rozas Village', detail: 'Lignes 625, 628 ou 629 depuis l’échangeur de Moncloa (ligne 3 depuis Sol), environ 30 min', vers: 'ligne', lien: maps('Intercambiador de Moncloa, Madrid') },
     { id: 'j5r-village', heure: '10:30', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet', lieuId: 'las-rozas-village', vers: 'ligne' },
-    { id: 'j5r-retour', heure: '14:30', titre: 'Retour vers Madrid', detail: 'Même bus jusqu’à Moncloa, puis ligne 3 jusqu’à Callao', vers: 'ligne', aConfirmer: true },
+    { id: 'j5r-retour', heure: '14:30', titre: 'Retour vers Madrid', detail: 'Bus 625, 628 ou 629 jusqu’à Moncloa, puis ligne 3 ; ou taxi, environ 35 €', vers: 'ligne' },
     { id: 'j5r-fnac', heure: '16:00', titre: 'Fnac Callao', detail: 'Livres, musique, high-tech', lieuId: 'fnac-callao', vers: 'pied' },
     { id: 'j5r-callao', heure: '17:15', titre: 'Coucher de soleil depuis El Corte Inglés de Callao', detail: 'La Gourmet Experience, vue sur la Gran Vía', lieuId: 'el-corte-ingles-callao-gourmet-experience', vers: 'pied' },
     { id: 'j5r-diner', heure: '20:30', titre: 'Dîner à la Casa Labra', detail: 'Morue panée et croquetas, au comptoir', lieuId: 'casa-labra', vers: null },

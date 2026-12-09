@@ -79,18 +79,18 @@ export function Programme(_: { actif: boolean }) {
       <Revele i={2} as="header" className="mx-[var(--marge)] mt-5">
         <p className="text-note font-semibold text-ligne-texte">{jour.ligne}</p>
         <h2 className="mt-0.5 text-titre-1 font-bold tracking-[-0.03em]">{majuscule(dateLongue(jour.date))}</h2>
-        <p className="mt-0.5 text-legende text-encre-2">{jour.titre}</p>
+        {/* L'idée du programme choisi (pour le prévu, le titre du jour) : elle suit le choix, sans se répéter plus bas. */}
+        <p className="mt-0.5 text-legende text-encre-2">{variante.idee}</p>
         {prevision ? (() => { const d = decrire(prevision.code); return (
           <p className="mt-2 flex items-center gap-1.5 text-note text-encre-2"><d.Icone aria-hidden size={17} strokeWidth={1.9} className="text-encre" />
             De {prevision.min}° à {prevision.max}°, {d.libelle.toLowerCase()}{prevision.pluie !== null && prevision.pluie >= 20 ? `, pluie ${prevision.pluie} %` : ''}
-          </p>); })() : null}
+          </p>); })() : <p aria-hidden className="mt-2 h-[18px]" /> /* la place de la météo, gardée : rien ne glisse quand elle arrive */}
       </Revele>
 
       {programmes.length > 1 ? (
         <Revele i={3} as="section" className="mx-[var(--marge)] mt-4" aria-label="Choisir le programme du jour">
           <Segments libelle="Programme du jour" valeur={variante.id} onChange={(id) => setChoix((c) => ({ ...c, [jour.date]: id }))}
             choix={programmes.map((v) => ({ id: v.id, nom: v.nom }))} />
-          <p className="mt-2 text-note text-encre-2">{variante.idee}</p>
         </Revele>
       ) : null}
 

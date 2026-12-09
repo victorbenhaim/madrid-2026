@@ -301,6 +301,12 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Mercado de San Miguel",
   "adresse": "Plaza de San Miguel s/n, 28005 Madrid"
  },
+ "museo-sefardi-toledo": {
+  "lat": 39.85586,
+  "lon": -4.02945,
+  "nom": "Museo Sefardí (synagogue del Tránsito), Tolède",
+  "adresse": "Calle Samuel Leví s/n, 45002 Toledo"
+ },
  "plaza-de-oriente": {
   "lat": 40.41834,
   "lon": -3.7132,
@@ -313,17 +319,17 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Real Jardín Botánico",
   "adresse": "Plaza de Murillo 2, 28014 Madrid"
  },
+ "santa-maria-la-blanca-toledo": {
+  "lat": 39.8569584,
+  "lon": -4.0302862,
+  "nom": "Synagogue Santa María la Blanca, Tolède",
+  "adresse": "Calle de los Reyes Católicos 4, 45002 Toledo"
+ },
  "templo-de-debod": {
   "lat": 40.42407,
   "lon": -3.71761,
   "nom": "Templo de Debod",
   "adresse": "Calle de Ferraz 1, 28008 Madrid"
- },
- "toledo-juderia-excursion": {
-  "lat": 39.85586,
-  "lon": -4.02945,
-  "nom": "Toledo : quartier juif (Sinagoga del Tránsito et Santa María la Blanca)",
-  "adresse": "Museo Sefardí, Calle Samuel Leví s/n, 45002 Toledo ; Santa María la Blanca, Calle de los Reyes Católicos 4, 45002 Toledo"
  },
  "toma-cafe": {
   "lat": 40.42648,
