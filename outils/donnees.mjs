@@ -95,6 +95,26 @@ await writeFile(path.join(racine, 'src/data/lieux.ts'), `${entete('Lieux')}impor
 await writeFile(path.join(racine, 'src/data/agenda.ts'), `${entete('Agenda')}import type { Evenement } from './types';\n\nexport const AGENDA: Evenement[] = ${JSON.stringify(agenda, null, 1)};\n\nexport const evenementParId = (id: string) => AGENDA.find((e) => e.id === id);\n`);
 await writeFile(path.join(racine, 'src/data/pratique.ts'), `${entete('Infos pratiques')}import type { Source, Statut } from './types';\n\nexport interface Fait { fait: string; sources: Source[]; statut: Statut }\n\nexport const PRATIQUE: Record<string, Fait[]> = ${JSON.stringify(pratique, null, 1)};\n`);
 
+// Le shopping (Conseils › Shopping) : tendances de la saison et guide pratique, s'ils ont été cherchés.
+const lireSi = async (f, defaut) => readFile(path.join(racine, '.recherche', f), 'utf8').then(JSON.parse).catch(() => defaut);
+const srcs = (l) => (l ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-09' }));
+const st = (s) => (s === 'verifie' ? 'verifie' : 'a-confirmer');
+const tend = await lireSi('tendances.json', { tendances: [], couleurs: [], couleurDeLAnnee: null });
+const guide = await lireSi('shopping-guide.json', { marques: [], pratique: [], comparaisonPrix: null });
+// « ouChercher » n'est pas repris : les sites des enseignes refusent la lecture, rien ne prouve que la pièce est en rayon à Madrid.
+const TENDANCES = (tend.tendances ?? []).map((t) => ({ id: t.id, titre: t.titre, quoi: t.quoi ?? '', commentLePorter: t.commentLePorter ?? '', pieces: t.pieces ?? [], ouChercher: [], sources: srcs(t.sources), statut: st(t.statut) }));
+const COULEURS = (tend.couleurs ?? []).filter((c) => /^#[0-9a-f]{6}$/i.test(c.hex ?? '')).map((c) => ({ nom: c.nom, hex: c.hex, sources: srcs(c.sources) }));
+const COULEUR_ANNEE = tend.couleurDeLAnnee?.nom ? { nom: tend.couleurDeLAnnee.nom, annee: tend.couleurDeLAnnee.annee ?? 2027, sources: srcs(tend.couleurDeLAnnee.sources) } : null;
+const MARQUES = (guide.marques ?? []).map((m) => ({
+  id: m.id, nom: m.nom, groupe: m.groupe ?? '', style: m.style ?? '', gamme: m.gamme ?? '', exemplePrix: m.exemplePrix ?? null, pourToi: m.pourToi ?? '',
+  lieuIds: (m.lieuIds ?? []).filter((id) => lieux.some((l) => l.id === id)), adresse: m.adresse ?? null, sources: srcs(m.sources), statut: st(m.statut),
+}));
+const PRATIQUE_SHOPPING = (guide.pratique ?? []).map((f) => ({ id: f.id, titre: f.titre, fait: f.fait, sources: srcs(f.sources), statut: st(f.statut), aConfirmer: f.aConfirmer ?? null }));
+const cp = guide.comparaisonPrix;
+const COMPARAISON = cp?.articles?.length ? { articles: cp.articles, ecartMoyenPourcent: cp.ecartMoyenPourcent ?? null, taux: cp.taux ?? 3.5457, consulte: cp.consulte ?? '2026-12-09', statut: st(cp.statut), note: cp.note ?? '' } : null;
+await writeFile(path.join(racine, 'src/data/shopping.ts'), `${entete('Shopping')}import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source } from './types';\n\nexport const TENDANCES: Tendance[] = ${JSON.stringify(TENDANCES, null, 1)};\n\nexport const COULEURS: CouleurSaison[] = ${JSON.stringify(COULEURS, null, 1)};\n\nexport const COULEUR_ANNEE: { nom: string; annee: number; sources: Source[] } | null = ${JSON.stringify(COULEUR_ANNEE, null, 1)};\n\nexport const MARQUES: Marque[] = ${JSON.stringify(MARQUES, null, 1)};\n\nexport const PRATIQUE_SHOPPING: FaitShopping[] = ${JSON.stringify(PRATIQUE_SHOPPING, null, 1)};\n\nexport const COMPARAISON: ComparaisonPrix | null = ${JSON.stringify(COMPARAISON, null, 1)};\n`);
+console.log(`Shopping : ${TENDANCES.length} tendances, ${COULEURS.length} couleurs, ${MARQUES.length} marques, ${PRATIQUE_SHOPPING.length} faits, comparaison ${COMPARAISON ? 'oui' : 'non'}`);
+
 // Repères légers pour l'écran « Aujourd'hui » : seulement les lieux et événements cités dans le programme.
 const programme = await readFile(path.join(racine, 'src/data/programme.ts'), 'utf8');
 const cites = new Set([...programme.matchAll(/(?:lieuId|evenementId): '([^']+)'/g)].map((m) => m[1]));

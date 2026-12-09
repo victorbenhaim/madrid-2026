@@ -20,11 +20,12 @@ await chrome.close();
 
 const nav = await webkit.launch();
 const ctx = await nav.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
-// La voix de l'iPhone : on note ce qui serait dit, sans le dire. Posé après le chargement
-// (posé par addInitScript, WebKit le perd parfois avant que la page ne s'en serve).
+// La voix de l'iPhone : on note ce qui serait dit, sans le dire. WebKit peut jeter l'enveloppe JavaScript
+// de speechSynthesis (et notre remplacement avec) si rien ne la retient : on la garde dans window.__voix.
 const espionnerVoix = (p) => p.evaluate(() => {
   window.__dits = [];
-  window.speechSynthesis.speak = (u) => window.__dits.push({ texte: u.text, langue: u.lang });
+  window.__voix = window.speechSynthesis;
+  window.__voix.speak = (u) => window.__dits.push({ texte: u.text, langue: u.lang });
 });
 const page = await ctx.newPage();
 const erreurs = [];
@@ -136,6 +137,41 @@ await espionnerVoix(page);
 await ecran().getByRole('button', { name: 'Écouter « Gracias »' }).click();
 const dit = await page.evaluate(() => window.__dits.at(-1));
 verifier(dit?.texte === 'Gracias' && dit.langue === 'es-ES', 'Phrases : « Gracias » est dit en espagnol d’Espagne');
+
+// 8. Shopping : budget, liste, détaxe d'un geste, comparateur, boutiques du dimanche, tailles gardées.
+await page.evaluate(() => localStorage.setItem('madrid26.v1.taux-eur-ils', JSON.stringify({ taux: 3.5457, date: '2026-12-08', releve: new Date().toISOString() })));
+await page.goto(url('/conseils/shopping', VEN));
+await page.waitForTimeout(700);
+await ecran().getByRole('tab', { name: 'Ma liste' }).click();
+await ecran().getByLabel('Budget en euros').fill('500');
+await ecran().getByRole('button', { name: 'Fixer' }).click();
+verifier(await ecran().getByText('sur 500 €').isVisible(), 'Shopping : le budget se fixe');
+await ecran().getByLabel('Article').fill('Pull col roulé');
+await ecran().getByLabel('Magasin').fill('Zara');
+await ecran().getByLabel('Prix en euros').fill('39,95');
+await ecran().getByRole('button', { name: 'Ajouter', exact: true }).click();
+await ecran().getByRole('checkbox', { name: /Pull col roulé/ }).click();
+verifier(await ecran().getByText('39,95 € sur 500 €').isVisible().catch(() => false) || /39,95\s€\s*sur\s500/.test((await ecran().innerText()).replace(/\s+/g, ' ')), 'Shopping : un article coché compte dans le budget');
+await ecran().getByRole('button', { name: 'Détaxe' }).click();
+await page.goto(url('/conseils/detaxe', VEN));
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('Zara', { exact: true }).isVisible(), 'Shopping : « Détaxe » ajoute l’achat au suivi de la détaxe');
+await page.goto(url('/conseils/shopping', VEN));
+await page.waitForTimeout(600);
+await ecran().getByLabel('Prix en Espagne, en euros').fill('39,95');
+await ecran().getByLabel('Prix en Israël, en shekels').fill('199');
+const verdict = (await ecran().innerText()).replace(/\s+/g, ' ');
+verifier(/Moins cher en Espagne : 142 ₪ au lieu de 199 ₪, 29 % de moins/.test(verdict), 'Shopping : le comparateur donne l’écart Espagne-Israël');
+verifier(/jusqu’à 6,93 €/.test(verdict), 'Shopping : la TVA récupérable est calculée (21/121 du prix)');
+await ecran().getByRole('tab', { name: 'Boutiques' }).click();
+await ecran().getByRole('radio', { name: /20/ }).click();
+const dimanche = (await ecran().innerText()).replace(/\s+/g, ' ');
+verifier(/Seseña Fermé/.test(dimanche) && /Zara Gran Vía 10 h à 22 h/.test(dimanche), 'Shopping : horaires du dimanche (Seseña fermé, Zara Gran Vía ouvert)');
+await ecran().getByRole('tab', { name: 'Pour toi' }).click();
+await ecran().getByRole('textbox').first().fill('M');
+await page.reload();
+await page.waitForTimeout(700);
+verifier((await ecran().getByRole('textbox').first().inputValue()) === 'M', 'Shopping : les tailles restent après rechargement');
 
 verifier(!erreurs.length, `Console sans erreur${erreurs.length ? ` (${erreurs.slice(0, 3).join(' | ')})` : ''}`);
 await nav.close();

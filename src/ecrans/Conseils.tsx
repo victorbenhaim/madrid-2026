@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
-  Smartphone, CloudSun, Phone, BadgeCheck, BadgeHelp, Check, Banknote, type LucideIcon,
+  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, type LucideIcon,
 } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
@@ -13,13 +13,15 @@ import { PHRASES, CHECKLIST_VALISE } from '../data/conseils';
 import { CHECKLIST_DEPART, type ElementChecklist } from '../data/checklists';
 import { useCoches } from '../lib/coches';
 import { APPLIS, type Appli } from '../data/applis';
-import type { Source, Statut } from '../data/types';
 import { Convertisseur } from '../components/Convertisseur';
 import { SuiviDetaxe } from '../components/SuiviDetaxe';
 import { BoutonEcouter } from '../components/BoutonEcouter';
+import { PiedSource } from '../components/PiedSource';
+import { Shopping } from '../components/shopping/Shopping';
 
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
 const SUJETS: Sujet[] = [
+  { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Ta liste, les boutiques, les tendances' },
   { id: 'depart22', titre: 'Le matin du 22', Icone: PlaneTakeoff, resume: 'Réveil, taxi, terminal 1' },
   { id: 'transports', titre: 'Transports', Icone: TrainFront, resume: 'Les applis, le métro, l’aéroport' },
   { id: 'argent', titre: 'Euros et shekels', Icone: Banknote, resume: 'Le convertisseur, même sans réseau' },
@@ -68,6 +70,7 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'depart22': contenu = <><Matin22 /><Faits faits={PRATIQUE.depart22 ?? []} /></>; break;
     case 'urgences': contenu = <><Numeros /><Faits faits={PRATIQUE.urgences ?? []} /></>; break;
     case 'phrases': contenu = <Phrases />; break;
+    case 'shopping': contenu = <Shopping />; break;
     case 'transports': contenu = <><Applis /><h2 className="mx-[var(--marge)] mt-7 text-titre-3 font-bold tracking-[-0.02em]">Billets et horaires</h2><Faits faits={PRATIQUE.transports ?? []} /></>; break;
     case 'argent': contenu = <Convertisseur />; break;
     case 'detaxe': contenu = <><SuiviDetaxe /><h2 className="mx-[var(--marge)] text-titre-3 font-bold tracking-[-0.02em]">La marche à suivre</h2><Faits faits={PRATIQUE.detaxe ?? []} /></>; break;
@@ -100,16 +103,6 @@ function Faits({ faits }: { faits: Fait[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function PiedSource({ statut, sources }: { statut: Statut; sources: Source[] }) {
-  return (
-    <p className={`mt-1.5 flex flex-wrap items-center gap-x-1.5 text-mini font-semibold ${statut === 'verifie' ? 'text-ok' : 'text-attention'}`}>
-      {statut === 'verifie' ? <BadgeCheck aria-hidden size={14} /> : <BadgeHelp aria-hidden size={14} />}
-      {statut === 'verifie' ? 'Vérifié' : 'À confirmer'}
-      {sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener" className="font-normal text-encre-2 underline decoration-[var(--filet-fort)] underline-offset-2">{s.nom}</a>)}
-    </p>
   );
 }
 

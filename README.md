@@ -5,7 +5,9 @@ pensée pour l'iPhone, qui marche sans réseau. Direction artistique « Línea �
 de sa couleur, chaque étape une station, tout est posé sur le vrai plan de Madrid.
 
 Chaque jour propose deux ou trois programmes au choix (le prévu et des variantes), et chaque lieu d'Explorer
-peut s'ajouter à un jour, à l'heure voulue. Dans Conseils : les applis de transport, un convertisseur
+peut s'ajouter à un jour, à l'heure voulue. Dans Conseils : un guide Shopping (liste et budget, comparateur
+Espagne-Israël avec la TVA récupérable, boutiques par quartier et par jour, tendances de l'hiver, marques
+espagnoles, tailles gardées), les applis de transport, un convertisseur
 euros-shekels (taux de la BCE, gardé pour le hors-ligne), le suivi de la détaxe et 30 phrases à écouter.
 
 En ligne : https://victorbenhaim.github.io/madrid-2026/

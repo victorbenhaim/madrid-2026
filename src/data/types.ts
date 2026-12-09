@@ -152,3 +152,17 @@ export interface Avantage {
   action?: { libelle: string; url: string };
   aFaireAvantDepart: boolean;
 }
+
+/** Shopping (Conseils › Shopping) : tendances de la saison, marques espagnoles, faits pratiques, prix comparés. */
+export interface Tendance { id: string; titre: string; quoi: string; commentLePorter: string; pieces: string[]; ouChercher: string[]; sources: Source[]; statut: Statut }
+export interface CouleurSaison { nom: string; hex: string; sources: Source[] }
+export interface Marque {
+  id: string; nom: string; groupe: string; style: string; gamme: string; exemplePrix: string | null; pourToi: string;
+  lieuIds: string[]; adresse: string | null; sources: Source[]; statut: Statut;
+}
+export interface FaitShopping { id: string; titre: string; fait: string; sources: Source[]; statut: Statut; aConfirmer: string | null }
+export interface ComparaisonPrix {
+  articles: { nom: string; reference: string; prixEspagne: number; prixIsrael: number; urlEs: string; urlIl: string }[];
+  ecartMoyenPourcent: number | null; taux: number; consulte: string; statut: Statut; note: string;
+}
+

@@ -3,7 +3,7 @@
 // Toucher un point ou une ligne ouvre la fiche du lieu ; l'adresse #/explorer/<lieu> y mène directement.
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed } from 'lucide-react';
+import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed, ChevronRight } from 'lucide-react';
 import { Tiroir, type Cran } from '../explorer/Tiroir';
 import { Fiche } from '../explorer/Fiche';
 import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
@@ -118,6 +118,15 @@ export function Explorer({ actif }: { actif: boolean }) {
             <li className="px-[var(--marge)] pb-1 text-note text-encre-2">
               {messagePosition || (position ? `${lieux.length} lieux, du plus proche au plus loin de toi.` : `${lieux.length} lieux, les plus utiles d’abord. Horaires du ${dateLongue(dateDuJour).replace(' décembre', '')}.`)}
             </li>
+            {/* Le filtre Shopping mène aussi au guide (liste, budget, tendances), pour ne pas le cacher dans Conseils. */}
+            {filtres.includes('shopping') ? (
+              <li className="px-[var(--marge)] pb-2 pt-1">
+                <button type="button" onClick={() => naviguer('/conseils/shopping')}
+                  className="flex min-h-11 w-full items-center justify-between rounded-bouton bg-surface-2 px-3.5 text-legende font-semibold text-ligne-texte shadow-[inset_0_0_0_1px_var(--filet)]">
+                  Ton guide shopping : liste, budget, tendances <ChevronRight aria-hidden size={17} />
+                </button>
+              </li>
+            ) : null}
             {lieux.map(({ l, m }) => {
               const Icone = iconeDe(l);
               const horaire = horaireDuJour(l.horaires, dateDuJour);

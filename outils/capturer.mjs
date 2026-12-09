@@ -30,6 +30,11 @@ const VUES = {
   'aujourdhui-taxi': { route: '/', maintenant: '2026-12-19T23:40:00+01:00', clic: 'Pour le taxi' },
   'aujourdhui-veille': { route: '/', maintenant: '2026-12-21T20:00:00+01:00', stockage: { detaxe: [{ id: 'a', magasin: 'Zara Gran Vía', montant: 89.95, der: true }] } },
   'lieu-casher': { route: '/explorer/fuego-steakhouse-kosher', maintenant: '2026-12-20T19:00:00+01:00' },
+  'shopping-liste': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'liste', 'taux-eur-ils': 'TAUX', 'shopping-budget': 600,
+    'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true, detaxe: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true, detaxe: false }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false, detaxe: false }] } },
+  'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
+  'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances' } },
+  'shopping-toi': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'mes-tailles': { haut: 'M', bas: '40', chaussures: '43', manteau: '' } } },
 };
 const vues = arg('vues', Object.keys(VUES).join(',')).split(',');
 const themes = arg('themes', 'sombre,clair').split(',');
