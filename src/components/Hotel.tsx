@@ -9,6 +9,7 @@ import { useStockage } from '../lib/stockage';
 import { Feuille } from './Feuille';
 import { Segments } from './Segments';
 import { LigneCoffre } from './Coffre';
+import { useCarteTaxi } from './RentrerHotel';
 
 export function useHotel() {
   return useStockage<H>('hotel', HOTEL_PAR_DEFAUT);
@@ -31,6 +32,7 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
   useEffect(() => { if (editionDemandee) setEdition(true); }, [editionDemandee]);
   const fermer = () => { setEdition(false); if (editionDemandee) naviguer('/reservations/hotel', { replace: true }); };
   const reserve = hotel.statut === 'reserve';
+  const taxi = useCarteTaxi();
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.nom}, ${hotel.adresse}`)}`;
   return (
     <article className="overflow-hidden rounded-billet bg-surface shadow-carte">
@@ -49,7 +51,9 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
           {hotel.petitDejeuner ? <li className="flex items-center gap-2.5"><Coffee aria-hidden size={19} className="text-encre-2" /> Petit-déjeuner inclus</li> : null}
           <li className="flex items-center gap-2.5"><Luggage aria-hidden size={19} className="text-encre-2" /> {hotel.bagagerie}</li>
         </ul>
-        <div className="mt-5 grid grid-cols-2 gap-2 pb-4">
+        <button type="button" onClick={taxi.ouvrir} className="mt-5 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-bouton bg-surface-2 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]">Adresse à montrer au taxi</button>
+        {taxi.carte}
+        <div className="mt-2 grid grid-cols-2 gap-2 pb-4">
           <a href={maps} target="_blank" rel="noopener" className="flex min-h-[50px] items-center justify-center gap-2 rounded-bouton bg-ligne-fonce text-legende font-semibold text-white active:scale-[0.97]"><Navigation aria-hidden size={18} /> Itinéraire</a>
           <button type="button" onClick={() => setEdition(true)} className="flex min-h-[50px] items-center justify-center gap-2 rounded-bouton bg-surface-2 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]"><Pencil aria-hidden size={17} /> Modifier</button>
         </div>

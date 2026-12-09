@@ -1,5 +1,5 @@
 // Écran « Réservations » : un billet ou l'hôtel à la fois (contrôle segmenté), les avantages de la carte,
-// et le Coffre en bas, toujours visible.
+// les billets gardés hors ligne (QR codes), et le Coffre en bas, toujours visible.
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Lock, ShieldCheck, PlaneTakeoff, BadgePercent, Check } from 'lucide-react';
@@ -9,6 +9,7 @@ import { Segments } from '../components/Segments';
 import { Billet } from '../components/Billet';
 import { CarteHotel } from '../components/Hotel';
 import { LigneCoffre } from '../components/Coffre';
+import { Billets } from '../components/Billets';
 import { useMaintenant } from '../lib/maintenant';
 import { useStockage } from '../lib/stockage';
 import { VOLS, AVANTAGES } from '../data/sejour';
@@ -74,7 +75,11 @@ export function Reservations(_: { actif: boolean }) {
         ) : null}
       </Revele>
 
-      <Revele i={3} as="section" className="mx-[var(--marge)] mt-7">
+      <Revele i={3} className="mx-[var(--marge)] mt-7">
+        <Billets />
+      </Revele>
+
+      <Revele i={4} as="section" className="mx-[var(--marge)] mt-7">
         <h2 className="mb-2 ml-1 flex items-center gap-1.5 text-note font-semibold text-encre-2"><Lock aria-hidden size={15} strokeWidth={2} /> Coffre</h2>
         <div className="overflow-hidden rounded-liste bg-surface shadow-carte">
           <LigneCoffre cle="flyall" /><LigneCoffre cle="pnr" /><LigneCoffre cle="billet" /><LigneCoffre cle="hotel" />

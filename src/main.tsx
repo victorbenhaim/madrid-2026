@@ -20,7 +20,11 @@ if (params.get('fige') === '1') document.documentElement.classList.add('fige');
 // Une fois l'app affichée et au calme : garder le plan du centre pour le hors ligne.
 if (!params.has('cadre')) {
   const plusTard = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f) : setTimeout(f, 4000));
-  addEventListener('load', () => plusTard(() => { void import('./lib/horsLigne').then((m) => m.preparerHorsLigne()); }));
+  addEventListener('load', () => plusTard(() => {
+    void import('./lib/horsLigne').then((m) => m.preparerHorsLigne());
+    // Le taux euro-shekel du jour, gardé pour le convertisseur sans réseau.
+    void import('./lib/taux').then((m) => m.rafraichirTaux());
+  }));
 }
 
 createRoot(document.getElementById('racine')!).render(

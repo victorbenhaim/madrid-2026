@@ -21,7 +21,14 @@ const VUES = {
   conseils: { route: '/conseils', maintenant: '2026-12-08T19:30:00+02:00' },
   'conseils-22': { route: '/conseils/depart22', maintenant: '2026-12-08T19:30:00+02:00' },
   'conseils-phrases': { route: '/conseils/phrases', maintenant: '2026-12-08T19:30:00+02:00' },
-  'conseils-detaxe': { route: '/conseils/detaxe', maintenant: '2026-12-08T19:30:00+02:00' },
+  'conseils-detaxe': { route: '/conseils/detaxe', maintenant: '2026-12-08T19:30:00+02:00',
+    stockage: { detaxe: [{ id: 'a', magasin: 'Zara Gran Vía', montant: 89.95, der: true }, { id: 'b', magasin: 'Loewe Serrano', montant: 450, der: false }] } },
+  'conseils-transports': { route: '/conseils/transports', maintenant: '2026-12-08T19:30:00+02:00' },
+  'conseils-argent': { route: '/conseils/argent', maintenant: '2026-12-08T19:30:00+02:00', stockage: { 'taux-eur-ils': 'TAUX' } },
+  'programme-variante': { route: '/programme/2', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'choix-programme': { '2026-12-18': 'photos' } } },
+  'aujourdhui-taxi': { route: '/', maintenant: '2026-12-19T23:40:00+01:00', clic: 'Pour le taxi' },
+  'aujourdhui-veille': { route: '/', maintenant: '2026-12-21T20:00:00+01:00', stockage: { detaxe: [{ id: 'a', magasin: 'Zara Gran Vía', montant: 89.95, der: true }] } },
+  'lieu-casher': { route: '/explorer/fuego-steakhouse-kosher', maintenant: '2026-12-20T19:00:00+01:00' },
 };
 const vues = arg('vues', Object.keys(VUES).join(',')).split(',');
 const themes = arg('themes', 'sombre,clair').split(',');
@@ -32,15 +39,25 @@ await mkdir(DOSSIER, { recursive: true });
 const nav = await (MOTEUR === 'chromium' ? chromium : webkit).launch(MOTEUR === 'chromium' ? { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] } : {});
 const ctx = await nav.newContext({ viewport: { width: 393, height: PLEIN ? 1700 : 852 }, deviceScaleFactor: 2, isMobile: MOTEUR === 'webkit', hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
 for (const v of vues) {
-  const { route, maintenant } = VUES[v];
+  const { route, maintenant, stockage, clic } = VUES[v];
   for (const t of themes) {
     const page = await ctx.newPage();
     const erreurs = [];
     page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
     page.on('pageerror', (e) => erreurs.push(e.message));
+    // Données gardées sur l'iPhone, posées avant le chargement (« TAUX » : un taux relevé à l'instant).
+    if (stockage) {
+      await page.addInitScript((s) => {
+        for (const [cle, val] of Object.entries(s)) {
+          const v = val === 'TAUX' ? { taux: 3.5457, date: '2026-12-08', releve: new Date().toISOString() } : val;
+          localStorage.setItem(`madrid26.v1.${cle}`, JSON.stringify(v));
+        }
+      }, stockage);
+    }
     await page.goto(`${BASE}?theme=${t}&cadre=1&fige=1&maintenant=${encodeURIComponent(maintenant)}#${route}`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(route.startsWith('/explorer') ? 3500 : 700);
+    if (clic) { await page.getByRole('button', { name: clic }).first().click(); await page.waitForTimeout(600); }
     const mesure = await page.evaluate(() => {
       const ecran = document.querySelector('section[aria-hidden="false"]');
       const L = innerWidth;

@@ -1,28 +1,162 @@
 // Le programme jour par jour. Chaque jour prend la couleur de la ligne de métro qui le sert.
 // Horaires des lieux et des événements : voir data/lieux.ts et data/agenda.ts (sources et dates).
 // Une étape « aConfirmer » attend encore une source actuelle ; l'app l'affiche comme telle.
-import type { Jour } from './types';
+import type { Etape, Jour, Variante } from './types';
 
 const maps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const trajet = (de: string, a: string, mode: 'transit' | 'driving') =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(de)}&destination=${encodeURIComponent(a)}&travelmode=${mode}`;
 const NBSP = ' ';
 
+// Les quatre étapes du voyage aller, communes aux deux soirées du 17.
+const ARRIVEE: Etape[] = [
+  { id: 'j1-ben-gurion', heure: '13:05', fuseau: 'Asia/Jerusalem', titre: 'Ben Gurion, terminal 3', detail: '3 h avant le décollage, comme le conseille l’aéroport', vers: 'ligne', lien: maps('Ben Gurion Airport Terminal 3') },
+  { id: 'j1-decollage', heure: '16:05', fuseau: 'Asia/Jerusalem', titre: 'Décollage du vol UX1302', detail: `5${NBSP}h${NBSP}25 de vol, direct`, vers: 'vol' },
+  { id: 'j1-barajas', heure: '20:30', titre: 'Madrid-Barajas, terminal 1', detail: 'Contrôle des passeports, puis bagages', vers: 'ligne', lien: maps('Aeropuerto Adolfo Suárez Madrid-Barajas Terminal 1') },
+  { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
+];
+
+// La YASS du vendredi, commune aux trois journées du 18 (cochée dans l'une, cochée dans les autres).
+const YASS: Etape = { id: 'j2-yass', heure: '00:15', titre: 'YASS! Party', detail: 'Sala But, de 0 h 15 à 6 h, dès 14 € en prévente', evenementId: 'yass-party-sala-but', vers: null };
+
+// Les autres journées possibles. Chaque lieu est ouvert à l'heure dite (contrôle : node outils/controle-programme.mjs).
+const J1_TOUT_PRES: Variante = {
+  id: 'tout-pres', nom: 'Tout près', idee: 'Un premier soir doux : tapas, Plaza Mayor la nuit et churros, à pied de l’hôtel',
+  etapes: [
+    ...ARRIVEE,
+    { id: 'j1t-san-miguel', heure: '22:30', titre: 'Tapas au Mercado de San Miguel', detail: 'Ouvert jusqu’à minuit le jeudi, à 15 min à pied de l’hôtel', lieuId: 'mercado-de-san-miguel', vers: 'pied' },
+    { id: 'j1t-plaza-mayor', heure: '23:30', titre: 'La Plaza Mayor la nuit', detail: 'Juste à côté du marché', lieuId: 'plaza-mayor', vers: 'pied' },
+    { id: 'j1t-churros', heure: '23:45', titre: 'Churros à la Chocolatería San Ginés', detail: 'Ouverte toute la nuit du jeudi au dimanche, à 5 min de l’hôtel', lieuId: 'chocolateria-san-gines', vers: null },
+  ],
+};
+
+const J2_MALASANA: Variante = {
+  id: 'malasana', nom: 'Malasaña', idee: 'Cafés, créateurs et cuisine saine, puis la YASS',
+  etapes: [
+    { id: 'j2m-toma', heure: '10:00', titre: 'Café chez Toma Café', detail: 'Café de spécialité et brunch', lieuId: 'toma-cafe', vers: 'pied' },
+    { id: 'j2m-fuencarral', heure: '11:00', titre: 'Rue de Fuencarral', detail: 'Du Zara au 126, en descendant vers la Gran Vía', lieuId: 'zara-fuencarral-126', vers: 'pied' },
+    { id: 'j2m-moderno', heure: '12:30', titre: 'El Moderno, concept store', detail: 'Déco, papeterie et cadeaux de créateurs locaux', lieuId: 'el-moderno-concept-store', vers: 'pied' },
+    { id: 'j2m-dejeuner', heure: '13:30', titre: 'Déjeuner végétal chez Vega', detail: 'Produits annoncés 100 % ecológico, à 3 min d’El Moderno', lieuId: 'vega-luna', vers: 'pied' },
+    { id: 'j2m-fnac', heure: '15:30', titre: 'Fnac Callao', detail: 'Livres, musique, high-tech, et des terrasses en haut', lieuId: 'fnac-callao', vers: 'pied' },
+    { id: 'j2m-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'À 10 min à pied', vers: 'pied' },
+    { id: 'j2m-lumieres', heure: '18:00', titre: 'Les illuminations de Carretas', detail: 'La nouveauté de 2026, à deux pas de Sol ; allumage à 18 h', lieuId: 'luces-carretas-espoz-y-mina', vers: 'pied' },
+    { id: 'j2m-diner', heure: '21:00', titre: 'Dîner à la Casa Macareno', detail: 'Malasaña, cuisine tard', lieuId: 'casa-macareno', vers: 'pied' },
+    { id: 'j2m-verre', heure: '23:00', titre: 'Cocktail au 1862 Dry Bar', detail: 'Les grands classiques, à 10 min de la YASS', lieuId: '1862-dry-bar', vers: 'pied' },
+    YASS,
+  ],
+};
+
+const J2_PHOTOS: Variante = {
+  id: 'photos', nom: 'Photos', idee: 'Les plus belles images de Madrid, du palais aux illuminations, puis la YASS',
+  etapes: [
+    { id: 'j2p-debod', heure: '10:00', titre: 'Templo de Debod', detail: 'Le temple égyptien, calme le matin', lieuId: 'templo-de-debod', vers: 'pied' },
+    { id: 'j2p-sabatini', heure: '11:00', titre: 'Jardins de Sabatini', detail: 'La façade nord du Palais royal', lieuId: 'jardines-de-sabatini', vers: 'pied' },
+    { id: 'j2p-oriente', heure: '11:30', titre: 'Plaza de Oriente', detail: 'Le palais et les statues des rois', lieuId: 'plaza-de-oriente', vers: 'pied' },
+    { id: 'j2p-dejeuner', heure: '12:30', titre: 'Déjeuner au Mercado de San Miguel', detail: 'Tapas au comptoir', lieuId: 'mercado-de-san-miguel', vers: 'pied' },
+    { id: 'j2p-metropolis', heure: '14:30', titre: 'L’Edificio Metrópolis', detail: 'La coupole dorée, à l’angle de la Gran Vía et d’Alcalá', lieuId: 'edificio-metropolis-gran-via', vers: 'pied' },
+    { id: 'j2p-centrocentro', heure: '15:15', titre: 'Mirador de CentroCentro', detail: 'La vue à 360° sur Cibeles ; 88 marches depuis le 6e étage', lieuId: 'centrocentro-mirador', vers: 'pied' },
+    { id: 'j2p-callao', heure: '17:15', titre: 'Coucher de soleil depuis El Corte Inglés de Callao', detail: 'La Gourmet Experience, vue sur la Gran Vía et le Palais royal', lieuId: 'el-corte-ingles-callao-gourmet-experience', vers: 'pied' },
+    { id: 'j2p-cibeles', heure: '18:15', titre: 'Cibeles illuminée', detail: 'Le grand sapin et la façade du palais en lumières', lieuId: 'palacio-de-cibeles-cibeles', vers: 'pied' },
+    { id: 'j2p-pause', heure: '18:45', titre: 'Pause à l’hôtel', detail: 'À 7 min à pied de Cibeles', vers: 'pied' },
+    { id: 'j2p-diner', heure: '21:00', titre: 'Dîner à la Sidrería El Tigre', detail: 'Chaque boisson arrive avec des tapas', lieuId: 'sidreria-el-tigre', vers: 'pied' },
+    YASS,
+  ],
+};
+
+const J3_TOLEDE: Variante = {
+  id: 'tolede', nom: 'Tolède', idee: 'L’ancien quartier juif de Tolède en train, puis la nuit à Chueca',
+  etapes: [
+    { id: 'j3t-atocha', heure: '09:00', titre: 'Train pour Tolède', detail: 'Gare d’Atocha, environ 33 min ; billet sur renfe.com', vers: 'ligne', lien: maps('Estación de Madrid Puerta de Atocha'), aConfirmer: true },
+    { id: 'j3t-juderia', heure: '10:00', titre: 'La juiverie de Tolède', detail: 'Synagogue del Tránsito (Museo Sefardí, 3 €) et Santa María la Blanca (4 €)', lieuId: 'toledo-juderia-excursion', vers: 'ligne', aConfirmer: true },
+    { id: 'j3t-retour', heure: '16:30', titre: 'Train du retour', detail: 'Environ 33 min jusqu’à Atocha', vers: 'ligne', lien: maps('Estación de Toledo'), aConfirmer: true },
+    { id: 'j3t-pause', heure: '18:00', titre: 'Pause à l’hôtel', detail: 'Atocha est à 20 min à pied, ou ligne 1', vers: 'pied' },
+    { id: 'j3t-diner', heure: '21:00', titre: 'Dîner à la Bodega de la Ardosa', detail: 'Tortilla et vermouth', lieuId: 'bodega-de-la-ardosa', vers: 'pied' },
+    { id: 'j3t-barbanarama', heure: '23:30', titre: 'Barbanarama', detail: 'Bar gay pop, avec des shows de drag', lieuId: 'barbanarama', vers: 'pied' },
+    { id: 'j3t-kluster', heure: '01:00', titre: 'Kluster Rebel Club', detail: 'La soirée gay du samedi, house ; source de 2025', lieuId: 'kluster-rebel-club', vers: null, option: true, aConfirmer: true },
+  ],
+};
+
+const J3_MUSEES: Variante = {
+  id: 'musees', nom: 'Musées', idee: 'Reina Sofía, le Botánico, puis le Thyssen gratuit du samedi soir',
+  etapes: [
+    { id: 'j3m-reina', heure: '10:00', titre: 'Museo Reina Sofía', detail: 'Guernica en salle 206 ; 12 €', lieuId: 'museo-reina-sofia', vers: 'pied' },
+    { id: 'j3m-dejeuner', heure: '13:00', titre: 'Déjeuner chez Casa Alberto', detail: 'Taverne de 1827, connue pour son rabo de toro', lieuId: 'casa-alberto', vers: 'pied' },
+    { id: 'j3m-botanico', heure: '15:00', titre: 'Real Jardín Botánico', detail: 'Le jardin du XVIIIe siècle, à côté du Prado', lieuId: 'real-jardin-botanico', vers: 'pied' },
+    { id: 'j3m-moyano', heure: '16:30', titre: 'Les bouquinistes de la Cuesta de Moyano', detail: 'Le long du Botánico, rouverts à 16 h 30', lieuId: 'cuesta-de-moyano', vers: 'pied' },
+    { id: 'j3m-centrocentro', heure: '17:15', titre: 'Coucher de soleil au mirador de CentroCentro', detail: 'Vue à 360° sur Cibeles, soleil couché vers 17 h 50', lieuId: 'centrocentro-mirador', vers: 'pied' },
+    { id: 'j3m-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'À 7 min à pied', vers: 'pied' },
+    { id: 'j3m-thyssen', heure: '21:00', titre: 'Le Thyssen la nuit', detail: 'Gratuit de 21 h à 23 h le samedi', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
+    { id: 'j3m-salmon', heure: '23:15', titre: 'Cocktail au Salmon Guru', detail: 'Dans la liste des 50 meilleurs bars du monde', lieuId: 'salmon-guru', vers: 'pied' },
+    { id: 'j3m-escape', heure: '00:45', titre: 'Escape', detail: 'Club queer de Chueca', lieuId: 'escape-fluide', vers: null, option: true },
+  ],
+};
+
+const J4_ART: Variante = {
+  id: 'art-gratuit', nom: 'Art gratuit', idee: 'Le Reina Sofía et le Prado gratuits du dimanche, puis les illuminations',
+  etapes: [
+    { id: 'j4a-rastro', heure: '09:30', titre: 'El Rastro', detail: 'Un tour avant les musées ; sac devant toi', lieuId: 'el-rastro', vers: 'pied' },
+    { id: 'j4a-reina', heure: '12:30', titre: 'Museo Reina Sofía, gratuit', detail: 'De 12 h 30 à 14 h 30 ; billet gratuit à réserver en ligne', lieuId: 'museo-reina-sofia', vers: 'pied' },
+    { id: 'j4a-dejeuner', heure: '14:45', titre: 'Déjeuner à la Taberna Tempranillo', detail: 'Vins et tapas sur la Cava Baja', lieuId: 'taberna-tempranillo', vers: 'pied' },
+    { id: 'j4a-prado', heure: '16:45', titre: 'Museo del Prado, gratuit', detail: 'De 17 h à 19 h : arrive avant, la file est longue', lieuId: 'museo-del-prado', vers: 'pied' },
+    { id: 'j4a-navibus', heure: '19:15', titre: 'Navibus, les illuminations en bus', detail: 'Départ face au Retiro, toutes les 15 min', evenementId: 'navibus-bus-luces-navidad', vers: 'pied' },
+    { id: 'j4a-diner', heure: '21:00', titre: 'Dîner à la Taberna La Carmencita', detail: 'Chueca, ouverte le dimanche soir', lieuId: 'taberna-la-carmencita', vers: 'pied' },
+    { id: 'j4a-verre', heure: '23:00', titre: 'Un verre au You & Me', detail: 'Bar pop de Chueca avec DJ', lieuId: 'you-and-me', vers: null },
+  ],
+};
+
+const J4_PARCS: Variante = {
+  id: 'parcs', nom: 'Parcs', idee: 'Brunch, Templo de Debod, jardins du palais, et un dîner casher',
+  etapes: [
+    { id: 'j4p-brunch', heure: '10:30', titre: 'Brunch au Federal Café', detail: 'Malasaña, brunch le week-end', lieuId: 'federal-cafe-comendadoras', vers: 'pied' },
+    { id: 'j4p-debod', heure: '12:00', titre: 'Templo de Debod', detail: 'Le temple égyptien et la vue sur la Casa de Campo', lieuId: 'templo-de-debod', vers: 'pied' },
+    { id: 'j4p-sabatini', heure: '13:00', titre: 'Jardins de Sabatini', detail: 'La façade nord du Palais royal', lieuId: 'jardines-de-sabatini', vers: 'pied' },
+    { id: 'j4p-dejeuner', heure: '14:00', titre: 'Huevos rotos chez Casa Lucio', detail: 'Cava Baja ; réservation conseillée le week-end', lieuId: 'casa-lucio', vers: 'ligne' },
+    { id: 'j4p-retiro', heure: '16:30', titre: 'Parc du Retiro', detail: 'Le Palacio de Cristal se voit de dehors (travaux jusqu’en 2027)', lieuId: 'parque-del-retiro', vers: 'pied' },
+    { id: 'j4p-cibeles', heure: '18:00', titre: 'Cibeles illuminée', detail: 'Le grand sapin et la façade du palais en lumières', lieuId: 'palacio-de-cibeles-cibeles', vers: 'pied' },
+    { id: 'j4p-diner', heure: '21:00', titre: 'Dîner casher au Fuego', detail: 'Grill de viande casher, en plein Chueca', lieuId: 'fuego-steakhouse-kosher', vers: 'pied' },
+    { id: 'j4p-verre', heure: '23:00', titre: 'Un verre au Why Not', detail: 'Lieu historique de Chueca, pop et disco', lieuId: 'why-not', vers: null },
+  ],
+};
+
+const J5_ROZAS: Variante = {
+  id: 'las-rozas', nom: 'Las Rozas', idee: 'L’outlet Las Rozas Village le matin, Callao l’après-midi',
+  etapes: [
+    { id: 'j5r-bus', heure: '09:45', titre: 'Bus depuis Moncloa', detail: 'Lignes 625, 628 ou 629, environ 30 min ; ou la navette Shopping Express', vers: 'ligne', lien: maps('Intercambiador de Moncloa, Madrid'), aConfirmer: true },
+    { id: 'j5r-village', heure: '10:30', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet', lieuId: 'las-rozas-village', vers: 'ligne' },
+    { id: 'j5r-retour', heure: '14:30', titre: 'Retour vers Madrid', detail: 'Même bus jusqu’à Moncloa, puis ligne 3 jusqu’à Callao', vers: 'ligne', aConfirmer: true },
+    { id: 'j5r-fnac', heure: '16:00', titre: 'Fnac Callao', detail: 'Livres, musique, high-tech', lieuId: 'fnac-callao', vers: 'pied' },
+    { id: 'j5r-callao', heure: '17:15', titre: 'Coucher de soleil depuis El Corte Inglés de Callao', detail: 'La Gourmet Experience, vue sur la Gran Vía', lieuId: 'el-corte-ingles-callao-gourmet-experience', vers: 'pied' },
+    { id: 'j5r-diner', heure: '20:30', titre: 'Dîner à la Casa Labra', detail: 'Morue panée et croquetas, au comptoir', lieuId: 'casa-labra', vers: null },
+  ],
+};
+
+const J5_CLASSIQUES: Variante = {
+  id: 'classiques', nom: 'Classiques', idee: 'Si tu n’as pas encore vu le palais et le Prado',
+  etapes: [
+    { id: 'j5c-palais', heure: '10:00', titre: 'Palacio Real', detail: '18 €, compter 1 h 30', lieuId: 'palacio-real-de-madrid', vers: 'pied' },
+    { id: 'j5c-almudena', heure: '11:45', titre: 'Catedral de la Almudena', detail: 'En face du palais, entrée libre', lieuId: 'catedral-de-la-almudena', vers: 'pied' },
+    { id: 'j5c-sabatini', heure: '12:30', titre: 'Jardins de Sabatini', detail: 'La façade nord du palais', lieuId: 'jardines-de-sabatini', vers: 'pied' },
+    { id: 'j5c-calamares', heure: '13:15', titre: 'Bocadillo de calamares à La Campana', detail: 'Le sandwich aux calmars, près de la Plaza Mayor', lieuId: 'la-campana-calamares', vers: 'pied' },
+    { id: 'j5c-prado', heure: '14:30', titre: 'Museo del Prado', detail: '15 €, ou gratuit de 18 h à 20 h', lieuId: 'museo-del-prado', vers: 'pied' },
+    { id: 'j5c-azotea', heure: '17:15', titre: 'Coucher de soleil sur la terrasse du Círculo', detail: 'Soleil couché vers 17 h 50, 6 €', lieuId: 'azotea-circulo-de-bellas-artes', vers: 'pied' },
+    { id: 'j5c-diner', heure: '20:30', titre: 'Huevos rotos chez Casa Lucio', detail: 'Cava Baja', lieuId: 'casa-lucio', vers: null },
+  ],
+};
+
 export const PROGRAMME: Jour[] = [
   {
     numero: 1, date: '2026-12-17', titre: 'Arrivée et premier soir à Chueca', ligne: 'Ligne 8, celle de l’aéroport',
+    nomPrevu: 'Chueca', variantes: [J1_TOUT_PRES],
     changementFuseau: { apres: 'j1-decollage', texte: 'À Madrid, une heure de moins' },
     etapes: [
-      { id: 'j1-ben-gurion', heure: '13:05', fuseau: 'Asia/Jerusalem', titre: 'Ben Gurion, terminal 3', detail: '3 h avant le décollage, comme le conseille l’aéroport', vers: 'ligne', lien: maps('Ben Gurion Airport Terminal 3') },
-      { id: 'j1-decollage', heure: '16:05', fuseau: 'Asia/Jerusalem', titre: 'Décollage du vol UX1302', detail: `5${NBSP}h${NBSP}25 de vol, direct`, vers: 'vol' },
-      { id: 'j1-barajas', heure: '20:30', titre: 'Madrid-Barajas, terminal 1', detail: 'Contrôle des passeports, puis bagages', vers: 'ligne', lien: maps('Aeropuerto Adolfo Suárez Madrid-Barajas Terminal 1') },
-      { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
+      ...ARRIVEE,
       { id: 'j1-diner', heure: '22:30', titre: 'Dîner à la Bodega de la Ardosa', detail: 'Tortilla et vermouth, ouvert jusqu’à 2 h', lieuId: 'bodega-de-la-ardosa', vers: 'pied' },
       { id: 'j1-verre', heure: '00:30', titre: 'Premier verre au LL Show Bar', detail: 'Chueca, spectacle drag chaque soir', lieuId: 'll-show-bar', vers: null },
     ],
   },
   {
     numero: 2, date: '2026-12-18', titre: 'Gran Vía, Zahara, puis YASS!', ligne: 'Ligne 1, Gran Vía',
+    nomPrevu: 'Gran Vía', variantes: [J2_MALASANA, J2_PHOTOS],
     etapes: [
       { id: 'j2-zara', heure: '10:30', titre: 'Zara, Gran Vía 34', detail: 'Le grand Zara de la Gran Vía, de 10 h à 22 h', lieuId: 'zara-gran-via-34', vers: 'pied' },
       { id: 'j2-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', vers: 'pied' },
@@ -32,11 +166,12 @@ export const PROGRAMME: Jour[] = [
       { id: 'j2-lumieres', heure: '18:00', titre: 'Illuminations et marché de Noël', detail: 'Plaza Mayor, marché ouvert jusqu’à 22 h le vendredi', evenementId: 'mercado-navidad-plaza-mayor', vers: 'pied' },
       { id: 'j2-zahara', heure: '20:30', titre: 'Zahara, ZAHARAVE:lite', detail: 'Sala Villanos, portes à 20 h, dès 27,50 €', evenementId: 'zahara-zaharavelite-sala-villanos', vers: 'ligne' },
       { id: 'j2-diner', heure: '22:45', titre: 'Dîner à la Taberna La Carmencita', detail: 'Chueca, cuisine jusqu’à 1 h le vendredi', lieuId: 'taberna-la-carmencita', vers: 'pied' },
-      { id: 'j2-yass', heure: '00:15', titre: 'YASS! Party', detail: 'Sala But, de 0 h 15 à 6 h, dès 14 € en prévente', evenementId: 'yass-party-sala-but', vers: null },
+      YASS,
     ],
   },
   {
     numero: 3, date: '2026-12-19', titre: 'Les grandes visites', ligne: 'Ligne 2, Prado et Palacio Real',
+    nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES],
     etapes: [
       { id: 'j3-palais', heure: '10:00', titre: 'Palacio Real', detail: '18 €, compter 1 h 30', lieuId: 'palacio-real-de-madrid', vers: 'pied' },
       { id: 'j3-almudena', heure: '11:45', titre: 'Catedral de la Almudena', detail: 'En face du palais, entrée libre', lieuId: 'catedral-de-la-almudena', vers: 'pied' },
@@ -51,6 +186,7 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 4, date: '2026-12-20', titre: 'Rastro, cocido, Retiro', ligne: 'Ligne 5, La Latina',
+    nomPrevu: 'Rastro', variantes: [J4_ART, J4_PARCS],
     etapes: [
       { id: 'j4-rastro', heure: '09:30', titre: 'El Rastro', detail: 'Le marché du dimanche, de 9 h à 15 h. Sac devant toi', lieuId: 'el-rastro', vers: 'pied' },
       { id: 'j4-cocido', heure: '13:00', titre: 'Cocido madrileño chez Malacatín', detail: 'La Latina, à deux rues du Rastro', lieuId: 'malacatin', vers: 'ligne' },
@@ -62,18 +198,20 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 5, date: '2026-12-21', titre: 'Thyssen, Serrano, coucher tôt', ligne: 'Ligne 4, Serrano',
+    nomPrevu: 'Serrano', variantes: [J5_ROZAS, J5_CLASSIQUES],
     note: 'Demain, réveil à 4 h 15 : dernière soirée raisonnable.',
     etapes: [
       { id: 'j5-thyssen', heure: '12:00', titre: 'Museo Thyssen-Bornemisza', detail: 'Gratuit le lundi de 12 h à 16 h', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
       { id: 'j5-dejeuner', heure: '14:00', titre: 'Déjeuner à La Gloria de Montera', detail: 'Près de la Gran Vía', lieuId: 'la-gloria-de-montera', vers: 'ligne' },
       { id: 'j5-serrano', heure: '15:30', titre: 'Shopping rue Serrano', detail: 'Bimba y Lola au 22, Camper au 24, Loewe au 34', lieuId: 'bimba-y-lola-serrano-22', vers: 'ligne' },
-      { id: 'j5-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'Ligne 4 de Serrano à Argüelles ; intérieur fermé le lundi', lieuId: 'templo-de-debod', vers: 'ligne' },
+      { id: 'j5-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'Ligne 4 de Serrano à Argüelles ; intérieur fermé le lundi, jardins libres', lieuId: 'templo-de-debod', vers: 'ligne', exterieur: true },
       { id: 'j5-melendi', heure: '20:30', titre: 'Melendi', detail: 'Movistar Arena, dès 44 €, peut-être complet', evenementId: 'melendi-movistar-arena', vers: null, option: true },
     ],
   },
   {
     numero: 6, date: '2026-12-22', titre: 'Retour à Tel Aviv', ligne: 'Ligne 8, celle de l’aéroport',
     changementFuseau: { apres: 'j6-decollage', texte: 'En Israël, une heure de plus' },
+    debutTot: true,
     note: 'Demain 23 décembre à 8 h : excursion de travail à Jérusalem.',
     etapes: [
       { id: 'j6-reveil', heure: '04:15', titre: 'Réveil', detail: 'Dernière valise ; le métro n’ouvre qu’à 6 h', vers: 'ligne' },

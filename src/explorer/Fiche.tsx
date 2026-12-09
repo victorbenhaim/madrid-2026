@@ -11,8 +11,9 @@ import { horaireLisible, cleJour } from '../lib/horaires';
 import { JOURS_DU_SEJOUR } from '../data/sejour';
 import { dateLongue } from '../lib/temps';
 import { genreDe, titreAFaire } from './categories';
+import { AjouterProgramme } from './AjouterProgramme';
 
-export function Fiche({ lieu: l, hotel, dateDuJour, onRetour }: { lieu: Lieu; hotel: { lat: number; lon: number }; dateDuJour: string; onRetour: () => void }) {
+export function Fiche({ lieu: l, hotel, dateDuJour, onRetour, jourParDefaut = 1 }: { lieu: Lieu; hotel: { lat: number; lon: number }; dateDuJour: string; onRetour: () => void; jourParDefaut?: number }) {
   const [favoris, setFavoris] = useStockage<string[]>('favoris', []);
   const [notes, setNotes] = useStockage<Record<string, string>>('notes', {});
   const favori = favoris.includes(l.id);
@@ -48,6 +49,7 @@ export function Fiche({ lieu: l, hotel, dateDuJour, onRetour }: { lieu: Lieu; ho
         </button>
         <button type="button" onClick={partager} className={bouton}><Share aria-hidden size={19} /> Partager</button>
       </div>
+      <AjouterProgramme lieu={l} jourParDefaut={jourParDefaut} />
 
       <div className="mt-4 grid grid-cols-3 border-y border-[var(--filet)] py-3.5">
         <div><span className="block text-mini text-encre-2">De l’hôtel</span><b className="num text-corps font-semibold">{minutesAPied(m)}{' '}min</b><span className="block text-mini text-encre-3">{kmLibelle(m)}</span></div>

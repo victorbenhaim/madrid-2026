@@ -11,11 +11,12 @@ export interface Rappel {
   priorite: number;
 }
 
-interface Contexte { maintenant: Date; hotel: Hotel; coches: string[] }
+/** derAValider : documents tax free notés dans Conseils › Détaxe, à valider aux bornes DIVA avant le vol retour. */
+interface Contexte { maintenant: Date; hotel: Hotel; coches: string[]; derAValider?: number }
 
 const t = (iso: string) => new Date(iso).getTime();
 
-export function rappelsDu({ maintenant, hotel, coches }: Contexte): Rappel[] {
+export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contexte): Rappel[] {
   const n = maintenant.getTime();
   const [aller, retour] = VOLS;
   const liste: Rappel[] = [];
@@ -32,6 +33,11 @@ export function rappelsDu({ maintenant, hotel, coches }: Contexte): Rappel[] {
   }
   if (retour && n >= t(retour.enregistrement) && n < t(retour.depart.iso)) {
     liste.push({ id: 'enregistrement-retour', titre: 'Enregistrement du retour ouvert', detail: 'Vol UX1301, mardi 8 h 30', action: { libelle: 'S’enregistrer', url: 'https://www.aireuropa.com/' }, priorite: 1 });
+  }
+  // La veille au soir et le matin du départ : les documents tax free à valider avant l'enregistrement.
+  if (retour && derAValider > 0 && n >= t(retour.depart.iso) - 16 * 3600000 && n < t(retour.depart.iso)) {
+    const s = derAValider > 1 ? 's' : '';
+    liste.push({ id: 'detaxe', titre: `Détaxe : ${derAValider} document${s} à valider`, detail: 'Aux bornes DIVA du terminal 1, avant d’enregistrer la valise', action: { libelle: 'Voir', vers: '/conseils/detaxe' }, priorite: 1 });
   }
   return liste.sort((a, b) => a.priorite - b.priorite);
 }

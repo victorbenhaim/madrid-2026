@@ -7,6 +7,12 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Bodega de la Ardosa",
   "adresse": "Calle de Colón 13, 28004 Madrid"
  },
+ "chocolateria-san-gines": {
+  "lat": 40.41677,
+  "lon": -3.7068,
+  "nom": "Chocolatería San Ginés",
+  "adresse": "Pasadizo de San Ginés 5, 28013 Madrid"
+ },
  "el-rastro": {
   "lat": 40.41058,
   "lon": -3.70732,
@@ -25,11 +31,35 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Malacatín",
   "adresse": "Calle de la Ruda 5, 28005 Madrid"
  },
+ "centrocentro-mirador": {
+  "lat": 40.41885,
+  "lon": -3.69181,
+  "nom": "Mirador du Palacio de Cibeles (CentroCentro)",
+  "adresse": "Plaza de Cibeles 1, 28014 Madrid"
+ },
+ "museo-reina-sofia": {
+  "lat": 40.40805,
+  "lon": -3.69442,
+  "nom": "Museo Nacional Centro de Arte Reina Sofía",
+  "adresse": "Calle de Santa Isabel 52, 28012 Madrid"
+ },
  "museo-del-prado": {
   "lat": 40.41379,
   "lon": -3.69204,
   "nom": "Museo Nacional del Prado",
   "adresse": "Paseo del Prado s/n, 28014 Madrid"
+ },
+ "palacio-de-cibeles-cibeles": {
+  "lat": 40.41885,
+  "lon": -3.69181,
+  "nom": "Plaza de Cibeles et Palacio de Cibeles (illuminations)",
+  "adresse": "Plaza de Cibeles, 28014 Madrid"
+ },
+ "salmon-guru": {
+  "lat": 40.4149,
+  "lon": -3.69953,
+  "nom": "Salmon Guru",
+  "adresse": "Calle de Echegaray 21, 28014 Madrid"
  },
  "taberna-la-carmencita": {
   "lat": 40.42116,
@@ -61,6 +91,30 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Azotea del Círculo de Bellas Artes",
   "adresse": "Calle de Alcalá 42, 28014 Madrid"
  },
+ "barbanarama": {
+  "lat": 40.42173,
+  "lon": -3.69849,
+  "nom": "Barbanarama",
+  "adresse": "Calle de San Bartolomé 8, 28004 Madrid"
+ },
+ "casa-alberto": {
+  "lat": 40.41382,
+  "lon": -3.70009,
+  "nom": "Casa Alberto",
+  "adresse": "Calle de las Huertas 18, 28014 Madrid"
+ },
+ "casa-labra": {
+  "lat": 40.41716,
+  "lon": -3.70461,
+  "nom": "Casa Labra",
+  "adresse": "Calle de Tetuán 12, 28013 Madrid"
+ },
+ "casa-lucio": {
+  "lat": 40.41209,
+  "lon": -3.70967,
+  "nom": "Casa Lucio",
+  "adresse": "Calle de la Cava Baja 35, 28005 Madrid"
+ },
  "casa-macareno": {
   "lat": 40.4259,
   "lon": -3.70488,
@@ -73,11 +127,41 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Cervecería La Campana",
   "adresse": "Calle de las Botoneras 6, 28012 Madrid"
  },
+ "edificio-metropolis-gran-via": {
+  "lat": 40.41877,
+  "lon": -3.69739,
+  "nom": "Edificio Metrópolis (carrefour Alcalá - Gran Vía)",
+  "adresse": "Calle de Alcalá 39, 28014 Madrid"
+ },
+ "el-corte-ingles-callao-gourmet-experience": {
+  "lat": 40.4196,
+  "lon": -3.70511,
+  "nom": "El Corte Inglés Callao et Gourmet Experience",
+  "adresse": "Plaza de Callao s/n, 28013 Madrid"
+ },
+ "fuego-steakhouse-kosher": {
+  "lat": 40.42514,
+  "lon": -3.69901,
+  "nom": "Fuego Steakhouse (viande casher)",
+  "adresse": "Calle de San Lorenzo 9, 28004 Madrid"
+ },
  "fulanita-de-tal": {
   "lat": 40.42465,
   "lon": -3.69647,
   "nom": "Fulanita de Tal",
   "adresse": "Calle de Regueros 9, 28004 Madrid"
+ },
+ "luces-carretas-espoz-y-mina": {
+  "lat": 40.41564,
+  "lon": -3.70323,
+  "nom": "Illuminations de Carretas et Espoz y Mina",
+  "adresse": "Calle de Carretas / Calle de Espoz y Mina, 28012 Madrid"
+ },
+ "jardines-de-sabatini": {
+  "lat": 40.42056,
+  "lon": -3.71398,
+  "nom": "Jardines de Sabatini",
+  "adresse": "Calle de Bailén 2, 28013 Madrid"
  },
  "la-casa-del-abuelo": {
   "lat": 40.41574,
@@ -121,11 +205,83 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "Primark Gran Vía",
   "adresse": "Gran Vía 32, 28013 Madrid"
  },
+ "taberna-tempranillo": {
+  "lat": 40.41198,
+  "lon": -3.71015,
+  "nom": "Taberna El Tempranillo",
+  "adresse": "Calle de la Cava Baja 38, 28005 Madrid"
+ },
+ "vega-luna": {
+  "lat": 40.42234,
+  "lon": -3.70612,
+  "nom": "Vega (Govega Luna)",
+  "adresse": "Calle de la Luna 9, 28004 Madrid"
+ },
+ "why-not": {
+  "lat": 40.42171,
+  "lon": -3.69862,
+  "nom": "Why Not?",
+  "adresse": "Calle de San Bartolomé 7, 28004 Madrid"
+ },
+ "zara-fuencarral-126": {
+  "lat": 40.43034,
+  "lon": -3.70276,
+  "nom": "Zara Fuencarral",
+  "adresse": "Calle de Fuencarral 126-128, 28010 Madrid"
+ },
+ "1862-dry-bar": {
+  "lat": 40.42414,
+  "lon": -3.70651,
+  "nom": "1862 Dry Bar",
+  "adresse": "Calle del Pez 27, 28004 Madrid"
+ },
  "catedral-de-la-almudena": {
   "lat": 40.41571,
   "lon": -3.71459,
   "nom": "Catedral de la Almudena",
   "adresse": "Calle de Bailén 10, 28013 Madrid"
+ },
+ "cuesta-de-moyano": {
+  "lat": 40.40962,
+  "lon": -3.692,
+  "nom": "Cuesta de Moyano (bouquinistes)",
+  "adresse": "Cuesta de Claudio Moyano, 28014 Madrid"
+ },
+ "el-moderno-concept-store": {
+  "lat": 40.4223,
+  "lon": -3.7042,
+  "nom": "El Moderno Concept Store",
+  "adresse": "Calle Corredera Baja de San Pablo 19, 28004 Madrid"
+ },
+ "sidreria-el-tigre": {
+  "lat": 40.42036,
+  "lon": -3.69785,
+  "nom": "El Tigre",
+  "adresse": "Calle de las Infantas 23, 28004 Madrid"
+ },
+ "escape-fluide": {
+  "lat": 40.42296,
+  "lon": -3.69725,
+  "nom": "Escape (Fluide Escape)",
+  "adresse": "Calle de Gravina 13, 28004 Madrid"
+ },
+ "federal-cafe-comendadoras": {
+  "lat": 40.42705,
+  "lon": -3.70924,
+  "nom": "Federal Café (Comendadoras)",
+  "adresse": "Plaza de las Comendadoras 9, 28015 Madrid"
+ },
+ "fnac-callao": {
+  "lat": 40.41925,
+  "lon": -3.70532,
+  "nom": "Fnac Callao",
+  "adresse": "Calle de Preciados 28, 28013 Madrid"
+ },
+ "kluster-rebel-club": {
+  "lat": 40.43168,
+  "lon": -3.69818,
+  "nom": "Kluster (au club Rebel)",
+  "adresse": "Calle de Covarrubias 42, 28010 Madrid"
  },
  "la-gloria-de-montera": {
   "lat": 40.41946,
@@ -133,11 +289,53 @@ export const REPERES: Record<string, { lat: number; lon: number; nom: string; ad
   "nom": "La Gloria de Montera",
   "adresse": "Calle de Caballero de Gracia 10, 28013 Madrid"
  },
+ "las-rozas-village": {
+  "lat": 40.51831,
+  "lon": -3.90055,
+  "nom": "Las Rozas Village (outlet)",
+  "adresse": "Calle Juan Ramón Jiménez 3, 28232 Las Rozas de Madrid"
+ },
+ "mercado-de-san-miguel": {
+  "lat": 40.41537,
+  "lon": -3.70902,
+  "nom": "Mercado de San Miguel",
+  "adresse": "Plaza de San Miguel s/n, 28005 Madrid"
+ },
+ "plaza-de-oriente": {
+  "lat": 40.41834,
+  "lon": -3.7132,
+  "nom": "Plaza de Oriente",
+  "adresse": "Plaza de Oriente, 28013 Madrid"
+ },
+ "real-jardin-botanico": {
+  "lat": 40.41237,
+  "lon": -3.69215,
+  "nom": "Real Jardín Botánico",
+  "adresse": "Plaza de Murillo 2, 28014 Madrid"
+ },
  "templo-de-debod": {
   "lat": 40.42407,
   "lon": -3.71761,
   "nom": "Templo de Debod",
   "adresse": "Calle de Ferraz 1, 28008 Madrid"
+ },
+ "toledo-juderia-excursion": {
+  "lat": 39.85586,
+  "lon": -4.02945,
+  "nom": "Toledo : quartier juif (Sinagoga del Tránsito et Santa María la Blanca)",
+  "adresse": "Museo Sefardí, Calle Samuel Leví s/n, 45002 Toledo ; Santa María la Blanca, Calle de los Reyes Católicos 4, 45002 Toledo"
+ },
+ "toma-cafe": {
+  "lat": 40.42648,
+  "lon": -3.70581,
+  "nom": "Toma Café",
+  "adresse": "Calle de la Palma 49, 28004 Madrid"
+ },
+ "you-and-me": {
+  "lat": 40.42158,
+  "lon": -3.69858,
+  "nom": "You&Me",
+  "adresse": "Calle de San Bartolomé 6, 28004 Madrid"
  },
  "bimba-y-lola-serrano-22": {
   "lat": 40.42351,

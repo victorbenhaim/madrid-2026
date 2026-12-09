@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
-  Smartphone, CloudSun, Phone, BadgeCheck, BadgeHelp, Check, type LucideIcon,
+  Smartphone, CloudSun, Phone, BadgeCheck, BadgeHelp, Check, Banknote, type LucideIcon,
 } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
@@ -12,18 +12,24 @@ import { PRATIQUE, type Fait } from '../data/pratique';
 import { PHRASES, CHECKLIST_VALISE } from '../data/conseils';
 import { CHECKLIST_DEPART, type ElementChecklist } from '../data/checklists';
 import { useCoches } from '../lib/coches';
+import { APPLIS, type Appli } from '../data/applis';
+import type { Source, Statut } from '../data/types';
+import { Convertisseur } from '../components/Convertisseur';
+import { SuiviDetaxe } from '../components/SuiviDetaxe';
+import { BoutonEcouter } from '../components/BoutonEcouter';
 
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
 const SUJETS: Sujet[] = [
   { id: 'depart22', titre: 'Le matin du 22', Icone: PlaneTakeoff, resume: 'Réveil, taxi, terminal 1' },
-  { id: 'transports', titre: 'Transports', Icone: TrainFront, resume: 'Métro, billets, aéroport' },
+  { id: 'transports', titre: 'Transports', Icone: TrainFront, resume: 'Les applis, le métro, l’aéroport' },
+  { id: 'argent', titre: 'Euros et shekels', Icone: Banknote, resume: 'Le convertisseur, même sans réseau' },
   { id: 'rythme', titre: 'Rythme espagnol', Icone: Clock, resume: 'Repas tardifs, magasins, dimanche' },
-  { id: 'detaxe', titre: 'Détaxe', Icone: Receipt, resume: 'Résident hors UE : la marche à suivre' },
+  { id: 'detaxe', titre: 'Détaxe', Icone: Receipt, resume: 'Tes achats et la marche à suivre' },
   { id: 'pourboires', titre: 'Pourboires', Icone: Coins, resume: 'Facultatifs, quelques euros' },
   { id: 'securite', titre: 'Sécurité', Icone: ShieldAlert, resume: 'Pickpockets à Sol et dans le métro' },
   { id: 'urgences', titre: 'Urgences', Icone: Siren, resume: '112, police, ambassades' },
   { id: 'meteo', titre: 'Le climat en décembre', Icone: CloudSun, resume: 'Normales, coucher du soleil' },
-  { id: 'phrases', titre: '30 phrases d’espagnol', Icone: Languages, resume: 'Avec la prononciation' },
+  { id: 'phrases', titre: '30 phrases d’espagnol', Icone: Languages, resume: 'À lire ou à écouter' },
   { id: 'valise', titre: 'La valise', Icone: Luggage, resume: 'Checklist' },
   { id: 'avant', titre: 'Avant le départ', Icone: ListChecks, resume: 'Checklist' },
   { id: 'installer', titre: 'Installer l’app', Icone: Smartphone, resume: 'Sur l’écran d’accueil de l’iPhone' },
@@ -62,6 +68,9 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'depart22': contenu = <><Matin22 /><Faits faits={PRATIQUE.depart22 ?? []} /></>; break;
     case 'urgences': contenu = <><Numeros /><Faits faits={PRATIQUE.urgences ?? []} /></>; break;
     case 'phrases': contenu = <Phrases />; break;
+    case 'transports': contenu = <><Applis /><h2 className="mx-[var(--marge)] mt-7 text-titre-3 font-bold tracking-[-0.02em]">Billets et horaires</h2><Faits faits={PRATIQUE.transports ?? []} /></>; break;
+    case 'argent': contenu = <Convertisseur />; break;
+    case 'detaxe': contenu = <><SuiviDetaxe /><h2 className="mx-[var(--marge)] text-titre-3 font-bold tracking-[-0.02em]">La marche à suivre</h2><Faits faits={PRATIQUE.detaxe ?? []} /></>; break;
     case 'valise': contenu = <Checklist liste={CHECKLIST_VALISE} />; break;
     case 'avant': contenu = <Checklist liste={CHECKLIST_DEPART} />; break;
     case 'installer': contenu = <Installer />; break;
@@ -87,14 +96,50 @@ function Faits({ faits }: { faits: Fait[] }) {
       {faits.map((f) => (
         <li key={f.fait.slice(0, 40)} className="px-4 py-3.5 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
           <p className="text-legende leading-[1.45]">{f.fait}</p>
-          <p className={`mt-1.5 flex flex-wrap items-center gap-x-1.5 text-mini font-semibold ${f.statut === 'verifie' ? 'text-ok' : 'text-attention'}`}>
-            {f.statut === 'verifie' ? <BadgeCheck aria-hidden size={14} /> : <BadgeHelp aria-hidden size={14} />}
-            {f.statut === 'verifie' ? 'Vérifié' : 'À confirmer'}
-            {f.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener" className="font-normal text-encre-2 underline decoration-[var(--filet-fort)] underline-offset-2">{s.nom}</a>)}
-          </p>
+          <PiedSource statut={f.statut} sources={f.sources} />
         </li>
       ))}
     </ul>
+  );
+}
+
+function PiedSource({ statut, sources }: { statut: Statut; sources: Source[] }) {
+  return (
+    <p className={`mt-1.5 flex flex-wrap items-center gap-x-1.5 text-mini font-semibold ${statut === 'verifie' ? 'text-ok' : 'text-attention'}`}>
+      {statut === 'verifie' ? <BadgeCheck aria-hidden size={14} /> : <BadgeHelp aria-hidden size={14} />}
+      {statut === 'verifie' ? 'Vérifié' : 'À confirmer'}
+      {sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener" className="font-normal text-encre-2 underline decoration-[var(--filet-fort)] underline-offset-2">{s.nom}</a>)}
+    </p>
+  );
+}
+
+const GROUPES_APPLIS: [Appli['groupe'], string][] = [['transports', 'Métro, bus, train'], ['itineraires', 'Itinéraires'], ['taxi', 'Taxi et VTC']];
+
+function Applis() {
+  return (
+    <div className="mx-[var(--marge)]">
+      {GROUPES_APPLIS.map(([groupe, titre]) => (
+        <section key={groupe} className="mt-6 first:mt-0">
+          <h2 className="mb-2 text-titre-3 font-bold tracking-[-0.02em]">{titre}</h2>
+          <ul className="overflow-hidden rounded-liste bg-surface shadow-carte">
+            {APPLIS.filter((a) => a.groupe === groupe).map((a) => (
+              <li key={a.nom} className="flex items-start gap-3 px-4 py-3.5 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+                <div className="min-w-0 flex-1">
+                  <p className="text-corps font-semibold">{a.nom}</p>
+                  <p className="mt-0.5 text-legende leading-[1.4] text-encre-2">{a.usage}</p>
+                  <PiedSource statut={a.statut} sources={a.sources} />
+                </div>
+                {a.lien ? (
+                  <a href={a.lien} target="_blank" rel="noopener" aria-label={`Obtenir ${a.nom} sur l’App Store`}
+                    className="flex min-h-11 shrink-0 items-center rounded-full bg-surface-2 px-4 text-legende font-bold text-ligne-texte shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]">Obtenir</a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          {groupe === 'transports' ? <p className="mx-1 mt-2 text-note text-encre-2">La carte de transport dans le téléphone (« Mi Tarjeta Transporte ») n’existe que sur Android : sur iPhone, on paie le métro par carte bancaire sans contact.</p> : null}
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -137,16 +182,19 @@ function Numeros() {
 function Phrases() {
   return (
     <div className="mx-[var(--marge)]">
-      <p className="text-note text-encre-2">Prononciation : « th » comme en anglais, « kh » pour la jota (un r raclé), « é » toujours fermé.</p>
+      <p className="text-note text-encre-2">Prononciation : « th » comme en anglais, « kh » pour la jota (un r raclé), « é » toujours fermé. Le haut-parleur fait entendre la phrase avec la voix espagnole de l’iPhone.</p>
       {PHRASES.map((g) => (
         <section key={g.theme} className="mt-5">
           <h2 className="mb-2 text-titre-3 font-bold tracking-[-0.02em]">{g.theme}</h2>
           <ul className="overflow-hidden rounded-liste bg-surface shadow-carte">
             {g.phrases.map((p) => (
-              <li key={p.es} lang="es" className="px-4 py-3 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
-                <p className="text-corps font-semibold">{p.es}</p>
-                <p lang="fr" className="text-legende text-ligne-texte">{p.prononciation}</p>
-                <p lang="fr" className="text-note text-encre-2">{p.fr}</p>
+              <li key={p.es} className="flex items-center gap-2 py-3 pl-4 pr-1.5 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+                <div className="min-w-0 flex-1">
+                  <p lang="es" className="text-corps font-semibold">{p.es}</p>
+                  <p className="text-legende text-ligne-texte">{p.prononciation}</p>
+                  <p className="text-note text-encre-2">{p.fr}</p>
+                </div>
+                <BoutonEcouter texte={p.es} />
               </li>
             ))}
           </ul>

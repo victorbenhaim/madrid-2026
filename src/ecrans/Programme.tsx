@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { Reorder, useDragControls, AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { GripVertical, Navigation, MapPin, Ticket, Clock, ArrowUpDown, RotateCcw, Info } from 'lucide-react';
+import { GripVertical, Navigation, MapPin, Ticket, Clock, ArrowUpDown, RotateCcw, Info, X } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
 import { Station } from '../components/Station';
+import { Segments } from '../components/Segments';
 import { BadgeVerif } from '../components/BadgeVerif';
 import { PROGRAMME } from '../data/programme';
 import { lieuParId } from '../data/lieux';
@@ -15,7 +16,7 @@ import type { Etape, Jour } from '../data/types';
 import { useStockage } from '../lib/stockage';
 import { useMaintenant } from '../lib/maintenant';
 import { phase, dateLongue, majuscule, heureFr } from '../lib/temps';
-import { ordonner, prochaine } from '../lib/programme';
+import { ordonner, prochaine, etapesDuJour, programmesDu, cleOrdre, type Ajout } from '../lib/programme';
 import { lienEtape, trajetVers } from '../lib/etapes';
 import { horaireDuJour } from '../lib/horaires';
 import { useMeteo, previsionDu, decrire } from '../lib/meteo';
@@ -35,16 +36,22 @@ export function Programme(_: { actif: boolean }) {
   const [ordres, setOrdres] = useStockage<Record<string, string[]>>('ordre', {});
   const [coches, setCoches] = useStockage<string[]>('coches', []);
   const [reordonner, setReordonner] = useState(false);
-  const etapes = useMemo(() => ordonner(jour, ordres[jour.date]), [jour, ordres]);
+  const [choix, setChoix] = useStockage<Record<string, string>>('choix-programme', {});
+  const [ajouts, setAjouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
+  const programmes = programmesDu(jour);
+  const { variante, etapes: duJour } = etapesDuJour(jour, choix[jour.date], ajouts[jour.date]);
+  const cle = cleOrdre(jour.date, variante.id);
+  const etapes = useMemo(() => ordonner(duJour, ordres[cle]), [duJour, ordres, cle]);
+  const retirer = (id: string) => setAjouts((a) => ({ ...a, [jour.date]: (a[jour.date] ?? []).filter((x) => x.id !== id) }));
   const suivante = p.nom === 'pendant' && p.jour === numero ? prochaine(jour, etapes, maintenant, coches) : null;
   const { meteo } = useMeteo();
   const prevision = previsionDu(meteo, jour.date);
-  const evenements = AGENDA.filter((ev) => ev.date === jour.date && !jour.etapes.some((e) => e.evenementId === ev.id));
+  const evenements = AGENDA.filter((ev) => ev.date === jour.date && !etapes.some((e) => e.evenementId === ev.id));
   useEffect(() => setReordonner(false), [numero]);
 
   const cocher = (id: string) => setCoches((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
-  const changerOrdre = (ids: string[]) => setOrdres((o) => ({ ...o, [jour.date]: ids }));
-  const ordrePerso = Boolean(ordres[jour.date]?.length);
+  const changerOrdre = (ids: string[]) => setOrdres((o) => ({ ...o, [cle]: ids }));
+  const ordrePerso = Boolean(ordres[cle]?.length);
 
   return (
     <div data-jour={numero}>
@@ -79,13 +86,21 @@ export function Programme(_: { actif: boolean }) {
           </p>); })() : null}
       </Revele>
 
+      {programmes.length > 1 ? (
+        <Revele i={3} as="section" className="mx-[var(--marge)] mt-4" aria-label="Choisir le programme du jour">
+          <Segments libelle="Programme du jour" valeur={variante.id} onChange={(id) => setChoix((c) => ({ ...c, [jour.date]: id }))}
+            choix={programmes.map((v) => ({ id: v.id, nom: v.nom }))} />
+          <p className="mt-2 text-note text-encre-2">{variante.idee}</p>
+        </Revele>
+      ) : null}
+
       <Revele i={3} className="mx-[var(--marge)] mt-4 flex items-center gap-2">
         <button type="button" onClick={() => setReordonner((r) => !r)} aria-pressed={reordonner}
           className={`inline-flex min-h-11 items-center gap-1.5 rounded-bouton px-3.5 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] transition-colors ${reordonner ? 'bg-ligne-fonce text-white' : 'bg-surface'}`}>
           <ArrowUpDown aria-hidden size={17} strokeWidth={2} /> {reordonner ? 'Terminé' : 'Réordonner'}
         </button>
         {ordrePerso ? (
-          <button type="button" onClick={() => setOrdres((o) => { const n = { ...o }; delete n[jour.date]; return n; })}
+          <button type="button" onClick={() => setOrdres((o) => { const n = { ...o }; delete n[cle]; return n; })}
             className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton px-3 text-legende font-semibold text-encre-2">
             <RotateCcw aria-hidden size={16} strokeWidth={2} /> Ordre d’origine
           </button>
@@ -96,7 +111,7 @@ export function Programme(_: { actif: boolean }) {
         <Reorder.Group as="ol" axis="y" values={etapes.map((e) => e.id)} onReorder={changerOrdre}>
           {etapes.map((e, i) => (
             <Ligne key={e.id} jour={jour} etape={e} precedent={etapes[i - 1]} suivanteEtape={etapes[i + 1]} faite={coches.includes(e.id)}
-              estSuivante={e.id === suivante?.id} onCocher={() => cocher(e.id)} reordonner={reordonner} />
+              estSuivante={e.id === suivante?.id} onCocher={() => cocher(e.id)} reordonner={reordonner} onRetirer={e.ajout ? () => retirer(e.id) : undefined} />
           ))}
         </Reorder.Group>
         {ordrePerso ? <p className="mt-1 text-note text-encre-2">Ordre personnalisé : les heures restent celles suggérées.</p> : null}
@@ -128,8 +143,8 @@ export function Programme(_: { actif: boolean }) {
   );
 }
 
-function Ligne({ jour, etape: e, precedent, suivanteEtape, faite, estSuivante, onCocher, reordonner }: {
-  jour: Jour; etape: Etape; precedent?: Etape; suivanteEtape?: Etape; faite: boolean; estSuivante: boolean; onCocher: () => void; reordonner: boolean;
+function Ligne({ jour, etape: e, precedent, suivanteEtape, faite, estSuivante, onCocher, reordonner, onRetirer }: {
+  jour: Jour; etape: Etape; precedent?: Etape; suivanteEtape?: Etape; faite: boolean; estSuivante: boolean; onCocher: () => void; reordonner: boolean; onRetirer?: () => void;
 }) {
   const controles = useDragControls();
   const reduit = useReducedMotion();
@@ -158,6 +173,7 @@ function Ligne({ jour, etape: e, precedent, suivanteEtape, faite, estSuivante, o
           </h3>
           {e.detail ? <p className="mt-0.5 text-[14px] leading-[19px] text-encre-2">{e.detail}</p> : null}
           {e.aConfirmer ? <p className="mt-1 text-mini font-semibold text-attention">À confirmer</p> : null}
+          {e.ajout ? <p className="mt-1 text-mini font-semibold text-ligne-texte">Ajouté par toi</p> : null}
         </button>
         <AnimatePresence initial={false}>
           {ouvert && !reordonner ? (
@@ -166,7 +182,7 @@ function Ligne({ jour, etape: e, precedent, suivanteEtape, faite, estSuivante, o
               {lieu ? (
                 <>
                   <p className="flex items-start gap-1.5 text-note text-encre-2"><MapPin aria-hidden size={15} className="mt-px shrink-0" /> {lieu.quartier}, {lieu.adresse}</p>
-                  {horaire ? <p className="mt-1 flex items-center gap-1.5 text-note text-encre-2"><Clock aria-hidden size={15} /> Ce jour-là : {horaire}</p> : null}
+                  {horaire ? <p className="mt-1 flex items-center gap-1.5 text-note text-encre-2"><Clock aria-hidden size={15} /> {e.exterieur ? 'Intérieur ce jour-là' : 'Ce jour-là'} : {horaire}</p> : null}
                   {lieu.prix ? <p className="mt-1 text-note text-encre-2">{lieu.prix}</p> : null}
                   <p className="mt-1.5"><BadgeVerif statut={lieu.statut} sources={lieu.sources} /></p>
                 </>
@@ -183,6 +199,7 @@ function Ligne({ jour, etape: e, precedent, suivanteEtape, faite, estSuivante, o
                 {lien ? <a href={lien} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton bg-ligne-fonce px-3.5 text-legende font-semibold text-white"><Navigation aria-hidden size={17} /> Itinéraire</a> : null}
                 {lieu ? <button type="button" onClick={() => naviguer(`/explorer/${lieu.id}`)} className="inline-flex min-h-11 items-center rounded-bouton bg-surface-2 px-3.5 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)]">Voir la fiche</button> : null}
                 {ev?.billetterie ? <a href={ev.billetterie} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton bg-surface-2 px-3.5 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)]"><Ticket aria-hidden size={17} /> Billets</a> : null}
+                {onRetirer ? <button type="button" onClick={onRetirer} className="inline-flex min-h-11 items-center gap-1.5 rounded-bouton px-3 text-legende font-semibold text-encre-2"><X aria-hidden size={17} /> Retirer</button> : null}
               </div>
             </motion.div>
           ) : null}

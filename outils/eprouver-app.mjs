@@ -1,0 +1,143 @@
+// Éprouve les fonctions de l'app comme Victor s'en servirait, dans le moteur de Safari (WebKit) :
+// programmes au choix, ajout depuis Explorer, billets hors ligne, détaxe et son rappel, convertisseur,
+// carte taxi, phrases à écouter. Chaque contrôle affiche OK ou ÉCHEC ; code de sortie 1 s'il y a un échec.
+// node outils/eprouver-app.mjs [--base http://localhost:5321/madrid-2026/]
+import { webkit, chromium } from 'playwright';
+
+const arg = (nom, defaut) => { const i = process.argv.indexOf(`--${nom}`); return i > -1 ? process.argv[i + 1] : defaut; };
+const BASE = arg('base', 'http://localhost:5321/madrid-2026/');
+const echecs = [];
+const verifier = (ok, quoi) => { console.log(`${ok ? 'OK    ' : 'ÉCHEC '} ${quoi}`); if (!ok) echecs.push(quoi); };
+const url = (route, maintenant, extra = '') => `${BASE}?fige=1${extra}&maintenant=${encodeURIComponent(maintenant)}#${route}`;
+const VEN = '2026-12-18T11:20:00+01:00';
+
+// Un vrai PDF d'une page (pour vérifier que Safari l'affiche dans une image), fabriqué par Chromium.
+const chrome = await chromium.launch();
+const pagePdf = await chrome.newPage();
+await pagePdf.setContent('<h1 style="font:48px sans-serif;margin:80px">Billet de test</h1>');
+const octetsPdf = await pagePdf.pdf({ width: '400px', height: '300px' });
+await chrome.close();
+
+const nav = await webkit.launch();
+const ctx = await nav.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' });
+// La voix de l'iPhone : on note ce qui serait dit, sans le dire. Posé après le chargement
+// (posé par addInitScript, WebKit le perd parfois avant que la page ne s'en serve).
+const espionnerVoix = (p) => p.evaluate(() => {
+  window.__dits = [];
+  window.speechSynthesis.speak = (u) => window.__dits.push({ texte: u.text, langue: u.lang });
+});
+const page = await ctx.newPage();
+const erreurs = [];
+page.on('pageerror', (e) => erreurs.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+const ecran = () => page.locator('section[aria-hidden="false"]');
+
+// 1. Programme : choisir une autre journée, la retrouver après rechargement et sur Aujourd'hui.
+await page.goto(url('/programme/2', VEN));
+await page.getByRole('tab', { name: 'Photos' }).click();
+await page.waitForTimeout(400);
+verifier(await ecran().getByText('Jardins de Sabatini').first().isVisible(), 'Programme : la journée « Photos » affiche ses étapes');
+await page.reload();
+await page.waitForTimeout(600);
+verifier((await page.getByRole('tab', { name: 'Photos' }).getAttribute('aria-selected')) === 'true', 'Programme : le choix « Photos » reste après rechargement');
+await page.goto(url('/', VEN));
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('Programme « Photos », ou 2 autres au choix').isVisible(), 'Aujourd’hui : le programme choisi est nommé');
+verifier(await ecran().getByText('Templo de Debod').first().isVisible(), 'Aujourd’hui : la ligne du jour suit le programme choisi');
+
+// 2. Explorer : ajouter un lieu au vendredi, le voir dans la journée choisie, puis le retirer.
+await page.goto(url('/explorer/vega-luna', VEN));
+await page.waitForTimeout(1500);
+await page.getByRole('button', { name: 'Ajouter à mon programme' }).click();
+const feuille = page.getByRole('dialog', { name: 'Ajouter à mon programme' });
+await feuille.getByRole('button', { name: /^J2/ }).click();
+await feuille.locator('input[type=time]').fill('19:30');
+await feuille.getByRole('button', { name: 'Ajouter', exact: true }).click();
+const confirmation = (await feuille.innerText()).replace(/\s+/g, ' ');
+verifier(/ajouté au vendredi 18 décembre à 19 h 30/.test(confirmation), `Explorer : confirmation de l’ajout au vendredi (« ${confirmation.slice(0, 90)} »)`);
+await feuille.getByRole('button', { name: 'Voir le jour' }).click();
+await page.waitForTimeout(700);
+verifier(await ecran().getByText('Ajouté par toi').isVisible(), 'Programme : le lieu ajouté apparaît dans la journée « Photos »');
+await ecran().getByText('Ajouté par toi').click(); // ouvre le détail de l'étape, où se trouve « Retirer »
+await ecran().getByRole('button', { name: 'Retirer', exact: true }).click();
+await page.waitForTimeout(400);
+verifier(!(await ecran().getByText('Ajouté par toi').isVisible().catch(() => false)), 'Programme : le lieu ajouté se retire');
+
+// 3. Billets : une capture (PNG) puis un PDF, gardés hors ligne, renommés, retirés.
+const capture = await page.screenshot();
+await page.goto(url('/reservations', VEN));
+await page.waitForTimeout(700);
+const champ = ecran().locator('input[type=file]');
+await champ.setInputFiles({ name: 'IMG_2041.png', mimeType: 'image/png', buffer: capture });
+await page.waitForTimeout(600);
+verifier(await ecran().getByText('À nommer').isVisible(), 'Billets : une capture d’écran s’ajoute (à nommer)');
+await ecran().getByText('À nommer').click();
+const vue = page.getByRole('dialog');
+await page.waitForTimeout(500);
+const largeurImage = await vue.locator('img').evaluate((i) => i.naturalWidth);
+verifier(largeurImage > 0, `Billets : l’image s’affiche en grand (${largeurImage} px)`);
+await vue.getByRole('textbox').fill('YASS');
+await vue.getByRole('textbox').press('Enter');
+await page.waitForTimeout(300);
+await vue.getByRole('button', { name: 'Fermer' }).last().click();
+await page.waitForTimeout(500);
+await page.reload();
+await page.waitForTimeout(900);
+verifier(await ecran().getByText('YASS', { exact: true }).isVisible(), 'Billets : le nom reste après rechargement (gardé dans IndexedDB)');
+await ecran().locator('input[type=file]').setInputFiles({ name: 'billet-prado.pdf', mimeType: 'application/pdf', buffer: octetsPdf });
+await page.waitForTimeout(700);
+verifier(await ecran().getByText('billet-prado').isVisible(), 'Billets : un PDF s’ajoute avec son nom de fichier');
+await ecran().getByText('billet-prado').click();
+await page.waitForTimeout(800);
+const largeurPdf = await page.getByRole('dialog').locator('img').evaluate((i) => i.naturalWidth);
+verifier(largeurPdf > 0, `Billets : Safari dessine le PDF dans l’image (${largeurPdf} px)`);
+await page.getByRole('dialog').getByRole('button', { name: 'Retirer ce billet' }).click();
+await page.getByRole('dialog').getByRole('button', { name: 'Oui, retirer' }).click();
+await page.waitForTimeout(500);
+verifier(!(await ecran().getByText('billet-prado').isVisible().catch(() => false)), 'Billets : un billet se retire après confirmation');
+
+// 4. Détaxe : noter un achat, puis le rappel du 21 au soir sur Aujourd'hui.
+await page.goto(url('/conseils/detaxe', VEN));
+await page.waitForTimeout(600);
+await ecran().getByLabel('Magasin').fill('Zara Gran Vía');
+await ecran().getByLabel('Montant en euros').fill('49,90');
+await ecran().getByRole('button', { name: 'Ajouter' }).click();
+verifier(await ecran().getByText('49,90 €').first().isVisible(), 'Détaxe : l’achat s’ajoute avec son montant');
+verifier(await ecran().getByText(/1 document à valider le 22/).isVisible(), 'Détaxe : le résumé compte le document à valider');
+await page.goto(url('/', '2026-12-21T20:00:00+01:00'));
+await page.waitForTimeout(700);
+verifier(await ecran().getByText('Détaxe : 1 document à valider').isVisible(), 'Aujourd’hui : rappel de la détaxe la veille du départ');
+await page.goto(url('/', VEN));
+await page.waitForTimeout(600);
+verifier(!(await ecran().getByText(/Détaxe : /).isVisible().catch(() => false)), 'Aujourd’hui : pas de rappel de détaxe le 18');
+
+// 5. Convertisseur : du shekel à l'euro, avec un taux connu.
+await page.evaluate(() => localStorage.setItem('madrid26.v1.taux-eur-ils', JSON.stringify({ taux: 3.5457, date: '2026-12-08', releve: new Date().toISOString() })));
+await page.goto(url('/conseils/argent', VEN));
+await page.waitForTimeout(600);
+await ecran().getByLabel(/Shekels/).fill('100');
+verifier((await ecran().getByLabel(/Euros/).inputValue()) === '28,20', 'Convertisseur : 100 ₪ donnent 28,20 €');
+
+// 6. Taxi : la carte à montrer au chauffeur, et la phrase à faire écouter.
+await page.goto(url('/', '2026-12-19T23:40:00+01:00'));
+await page.waitForTimeout(600);
+await espionnerVoix(page);
+await ecran().getByRole('button', { name: 'Pour le taxi' }).click();
+const taxi = page.getByRole('dialog', { name: 'À montrer au taxi' });
+verifier(await taxi.getByText('Calle de Alcalá 19').isVisible(), 'Taxi : l’adresse de l’hôtel en grand');
+await taxi.getByRole('button', { name: 'Faire écouter la phrase au chauffeur' }).click();
+const ditTaxi = await page.evaluate(() => window.__dits.at(-1));
+verifier(ditTaxi?.langue === 'es-ES' && /Alcalá 19/.test(ditTaxi.texte), `Taxi : phrase dite en espagnol d’Espagne (« ${ditTaxi?.texte} »)`);
+
+// 7. Phrases : le haut-parleur dit la phrase en es-ES.
+await page.goto(url('/conseils/phrases', VEN));
+await page.waitForTimeout(600);
+await espionnerVoix(page);
+await ecran().getByRole('button', { name: 'Écouter « Gracias »' }).click();
+const dit = await page.evaluate(() => window.__dits.at(-1));
+verifier(dit?.texte === 'Gracias' && dit.langue === 'es-ES', 'Phrases : « Gracias » est dit en espagnol d’Espagne');
+
+verifier(!erreurs.length, `Console sans erreur${erreurs.length ? ` (${erreurs.slice(0, 3).join(' | ')})` : ''}`);
+await nav.close();
+console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nTout fonctionne.');
+process.exit(echecs.length ? 1 : 0);

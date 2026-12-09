@@ -4,11 +4,12 @@ import { useNavigate } from 'react-router';
 import type { Rappel as R } from '../data/rappels';
 import { Revele } from './Revele';
 
-export function Rappel({ rappel, i = 0 }: { rappel: R; i?: number }) {
+/** suite : un deuxième rappel, collé au premier. */
+export function Rappel({ rappel, i = 0, suite = false }: { rappel: R; i?: number; suite?: boolean }) {
   const naviguer = useNavigate();
   const bouton = 'inline-flex min-h-11 shrink-0 items-center rounded-bouton bg-ligne-fonce px-3.5 text-legende font-semibold text-white transition-transform duration-150 active:scale-[0.97]';
   return (
-    <Revele as="aside" i={i} className="mx-[var(--marge)] mt-5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-[18px] bg-surface py-3 pl-3.5 pr-3 shadow-carte">
+    <Revele as="aside" i={i} className={`mx-[var(--marge)] ${suite ? 'mt-2.5' : 'mt-5'} grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-[18px] bg-surface py-3 pl-3.5 pr-3 shadow-carte`}>
       <Bell aria-hidden size={22} strokeWidth={1.85} className="text-ligne-texte" />
       <p className="text-legende font-semibold leading-[1.3]">
         {rappel.titre}
