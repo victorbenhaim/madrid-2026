@@ -34,6 +34,10 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
   if (retour && n >= t(retour.enregistrement) && n < t(retour.depart.iso)) {
     liste.push({ id: 'enregistrement-retour', titre: 'Enregistrement du retour ouvert', detail: 'Vol UX1301, mardi 8 h 30', action: { libelle: 'S’enregistrer', url: 'https://www.aireuropa.com/' }, priorite: 1 });
   }
+  // Le 21, la veille du départ : le taxi de 5 h et le petit-déjeuner, à régler à la réception dans la journée.
+  if (retour && n >= t('2026-12-21T09:00:00+01:00') && n < t(retour.depart.iso) - 4 * 3600000) {
+    liste.push({ id: 'depart-5h', titre: 'Départ demain à 5 h', detail: 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception', priorite: 2 });
+  }
   // La veille au soir et le matin du départ : les documents tax free à valider avant l'enregistrement.
   if (retour && derAValider > 0 && n >= t(retour.depart.iso) - 16 * 3600000 && n < t(retour.depart.iso)) {
     const s = derAValider > 1 ? 's' : '';

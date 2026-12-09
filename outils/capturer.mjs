@@ -26,6 +26,8 @@ const VUES = {
   'conseils-transports': { route: '/conseils/transports', maintenant: '2026-12-08T19:30:00+02:00' },
   'conseils-argent': { route: '/conseils/argent', maintenant: '2026-12-08T19:30:00+02:00', stockage: { 'taux-eur-ils': 'TAUX' } },
   'programme-variante': { route: '/programme/2', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'choix-programme': { '2026-12-18': 'photos' } } },
+  'programme-guide': { route: '/programme/3', maintenant: '2026-12-19T08:30:00+01:00', stockage: { 'choix-programme': { '2026-12-19': 'guide' } } },
+  'lieu-juana': { route: '/explorer/juana-la-loca', maintenant: '2026-12-18T11:20:00+01:00' },
   'programme-tolede': { route: '/programme/3', maintenant: '2026-12-19T08:30:00+01:00', stockage: { 'choix-programme': { '2026-12-19': 'tolede' } } },
   'aujourdhui-taxi': { route: '/', maintenant: '2026-12-19T23:40:00+01:00', clic: 'Pour le taxi' },
   'aujourdhui-veille': { route: '/', maintenant: '2026-12-21T20:00:00+01:00', stockage: { detaxe: [{ id: 'a', magasin: 'Zara Gran Vía', montant: 89.95, der: true }] } },

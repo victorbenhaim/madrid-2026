@@ -837,6 +837,21 @@ export const MARQUES: Marque[] = [
 
 export const PRATIQUE_SHOPPING: FaitShopping[] = [
  {
+  "id": "cal-travel-bons",
+  "titre": "Tes bons Cal.Travel",
+  "enBref": "Achète ton bon juste avant d’entrer : 10 % chez Primark, H&M, Sephora, Adidas, Nike… mais pas chez Zara.",
+  "fait": "Avec ta carte Cal, Cal.Travel vend des bons d’achat en euros 10 % moins cher, valables dans les magasins d’Espagne de Primark, H&M, Sephora, Adidas, Nike, Foot Locker, Decathlon, Pandora, Tezenis, Calzedonia et Intimissimi, et cumulables avec leurs promotions. Exemple pour Primark : un bon de 100 € coûte 90 €, de 5 à 200 € par bon, sans date d’expiration, envoyé par e-mail, WhatsApp ou SMS après paiement, à montrer en caisse. Achète le bon juste avant d’entrer dans le magasin. Zara, Bershka et le reste d’Inditex ne sont pas couverts en Espagne. Bolt (taxi du 22) a aussi ses bons. Offre valable jusqu’au 31 décembre 2026 ou jusqu’à épuisement de 300 bons, pour les cartes de crédit Cal non bancaires.",
+  "sources": [
+   {
+    "nom": "Ton compte Cal.Travel, pages Espagne et Madrid, lu le 9 décembre pour ton guide du séjour",
+    "url": "https://www.cal-travel.co.il/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": "Lu dans ton compte pour ton guide, pas relu ici (page réservée aux clients). À demander en caisse : plusieurs bons sur un même achat, et la détaxe sur la part payée en bon."
+ },
+ {
   "id": "ouverture-dimanche-feries",
   "titre": "Dimanches et jours fériés",
   "enBref": "Le dimanche 20, chaque magasin choisit d’ouvrir ou non : regarde son horaire dans Boutiques.",
@@ -1004,8 +1019,8 @@ export const PRATIQUE_SHOPPING: FaitShopping[] = [
  {
   "id": "detaxe-zara",
   "titre": "Détaxe chez Zara",
-  "enBref": "Demande le document tax free en caisse, passeport en main ; la loi ne fixe pas de minimum.",
-  "fait": "En Espagne, c'est le magasin qui établit le document électronique de remboursement (DER) au moment de l'achat, après avoir vérifié ton passeport (identité et résidence hors UE) ; les articles doivent quitter l'UE dans les 3 mois. La loi espagnole ne fixe aucun montant minimum d'achat (El Corte Inglés l'écrit aussi). Zara ne décrit pas sa procédure de détaxe sur son site : demande en caisse, passeport en main, si le magasin émet le DER et par quel opérateur.",
+  "enBref": "Demande le document tax free en caisse, passeport et carte d’identité israéliens en main ; pas de minimum.",
+  "fait": "En Espagne, c'est le magasin qui établit le document électronique de remboursement (DER) au moment de l'achat, après avoir vérifié ton identité et ta résidence hors UE (pour toi : passeport israélien et carte d’identité israélienne, voir Conseils › Détaxe) ; les articles doivent quitter l'UE dans les 3 mois. La loi espagnole ne fixe aucun montant minimum d'achat (El Corte Inglés l'écrit aussi). Zara ne décrit pas sa procédure de détaxe sur son site : demande en caisse, documents israéliens en main, si le magasin émet le DER et par quel opérateur.",
   "sources": [
    {
     "nom": "Agencia Tributaria, informations générales sur la détaxe (page mise à jour le 24/11/2026)",

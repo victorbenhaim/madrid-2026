@@ -117,7 +117,8 @@ const EN_BREF = {
   'el-corte-ingles-touristes': 'Détaxe Global Blue sur place (Preciados 3, 1er étage) et une carte qui rend 10 % aux non-résidents.',
   'retours-zara-israel': 'Un achat Zara fait en Espagne ne se rend ni ne s’échange en Israël : essaie tout sur place.',
   'tailles-espagne-israel': 'Les tailles Zara sont les mêmes qu’en Israël.',
-  'detaxe-zara': 'Demande le document tax free en caisse, passeport en main ; la loi ne fixe pas de minimum.',
+  'detaxe-zara': 'Demande le document tax free en caisse, passeport et carte d’identité israéliens en main ; pas de minimum.',
+  'cal-travel-bons': 'Achète ton bon juste avant d’entrer : 10 % chez Primark, H&M, Sephora, Adidas, Nike… mais pas chez Zara.',
   'foule-sol-preciados': 'Jusqu’au 7 janvier, Preciados et Carmen peuvent passer en sens unique pour les piétons.',
 };
 const PRATIQUE_SHOPPING = (guide.pratique ?? []).map((f) => ({ id: f.id, titre: f.titre, enBref: EN_BREF[f.id] ?? null, fait: f.fait, sources: srcs(f.sources), statut: st(f.statut), aConfirmer: f.aConfirmer ?? null }));

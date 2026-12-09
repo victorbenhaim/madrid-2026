@@ -43,7 +43,7 @@ await page.waitForTimeout(600);
 verifier((await page.getByRole('tab', { name: 'Photos' }).getAttribute('aria-selected')) === 'true', 'Programme : le choix « Photos » reste après rechargement');
 await page.goto(url('/', VEN));
 await page.waitForTimeout(600);
-verifier(await ecran().getByText('Programme « Photos », ou 2 autres au choix').isVisible(), 'Aujourd’hui : le programme choisi est nommé');
+verifier(await ecran().getByText('Programme « Photos », ou 3 autres au choix').isVisible(), 'Aujourd’hui : le programme choisi est nommé');
 verifier(await ecran().getByText('Templo de Debod').first().isVisible(), 'Aujourd’hui : la ligne du jour suit le programme choisi');
 
 // 2. Explorer : ajouter un lieu au vendredi, le voir dans la journée choisie, puis le retirer.
@@ -224,6 +224,28 @@ verifier(await ecran().getByText('Décollage dans').isVisible() && !(await ecran
 await page.goto(url('/', '2026-12-19T01:00:00+01:00'));
 await page.waitForTimeout(600);
 verifier(await ecran().getByText('Vendredi 18 décembre').first().isVisible(), 'À 1 h du matin : toujours la journée du vendredi (la YASS)');
+
+// 10. Le guide Word du 9 décembre : ses journées au choix, et ses corrections vérifiées.
+await page.goto(url('/programme/2', VEN));
+await page.waitForTimeout(500);
+await ecran().getByRole('tab', { name: 'Guide' }).click();
+await page.waitForTimeout(400);
+verifier(await ecran().getByText('Shows drag au LL Show Bar').isVisible(), 'Programme : la journée « Guide » du vendredi (Prado, drag, YASS)');
+await page.goto(url('/explorer/juana-la-loca', VEN));
+await page.waitForTimeout(1200);
+const juana = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+verifier(/Calle de Recoletos 10/.test(juana) && !/Puerta de Moros/.test(juana), 'Explorer : Juana la Loca à sa nouvelle adresse (Recoletos 10)');
+await page.goto(url('/', '2026-12-21T10:00:00+01:00'));
+await page.waitForTimeout(700);
+verifier(await ecran().getByText('Départ demain à 5 h').isVisible(), 'Aujourd’hui, le 21 : rappel du taxi de 5 h et du petit-déjeuner');
+await page.goto(url('/conseils/detaxe', VEN));
+await page.waitForTimeout(700);
+verifier(/passeport israélien et ta carte d’identité israélienne/.test(await ecran().innerText()), 'Détaxe : montrer les documents israéliens (résidence hors UE)');
+await page.goto(url('/conseils/shopping', VEN));
+await page.waitForTimeout(600);
+await ecran().getByRole('tab', { name: 'Pour toi' }).click();
+await page.waitForTimeout(400);
+verifier(await ecran().getByText('Tes bons Cal.Travel').isVisible(), 'Shopping : les bons Cal.Travel (pas Zara)');
 
 verifier(!erreurs.length, `Console sans erreur${erreurs.length ? ` (${erreurs.slice(0, 3).join(' | ')})` : ''}`);
 await nav.close();

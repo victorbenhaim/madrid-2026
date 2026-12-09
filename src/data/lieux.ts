@@ -1492,6 +1492,62 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "fismuler",
+  "nom": "Fismuler",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Sagasta 29, 28004 Madrid",
+  "lat": 40.42816,
+  "lon": -3.69736,
+  "pourquoi": "Cuisine madrilène traditionnelle revisitée, au Guide Michelin et avec un Soleil de la Guía Repsol ; souvent complet, à réserver tôt.",
+  "aFaire": [
+   "Escalope San Román",
+   "Tarta de queso (au bleu et à l’Idiazábal)"
+  ],
+  "horaires": {
+   "lun": "13:30-16:00, 20:00-23:00",
+   "mar": "13:30-16:00, 20:00-23:00",
+   "mer": "13:30-16:00, 20:00-23:00",
+   "jeu": "13:30-16:00, 20:00-23:00",
+   "ven": "13:30-16:00, 20:00-23:30",
+   "sam": "13:00-16:00, 20:00-23:30",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "€€ (Guide Michelin)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Fismuler+%7C+Madrid/@40.4281598,-3.6973626,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288ea97a3a43:0xa5512eefb2c6c0e4!8m2!3d40.4281598!4d-3.6973626!16s%2Fg%2F11cncny089?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Guide Michelin : Fismuler",
+    "url": "https://guide.michelin.com/kr/en/comunidad-de-madrid/madrid/restaurant/fismuler",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Guía Repsol : Fismuler (1 Soleil)",
+    "url": "https://www.guiarepsol.com/es/fichas/restaurante/fismuler-15579/",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Infobae (19 mars 2026) : sa tarta de queso",
+    "url": "https://www.infobae.com/espana/2026/03/19/la-tarta-de-queso-madrilena-que-ha-conquistado-a-la-guia-michelin-utilizamos-un-toque-de-azul-y-de-idiazabal-tiene-poco-azucar-y-no-empalaga/",
+    "consulte": "2026-12-10"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Réserver plusieurs jours à l’avance : souvent complet"
+  ],
+  "pertinence": 4
+ },
+ {
   "id": "fuego-steakhouse-kosher",
   "nom": "Fuego Steakhouse (viande casher)",
   "categories": [
@@ -1721,38 +1777,53 @@ export const LIEUX: Lieu[] = [
   "categories": [
    "tapas"
   ],
-  "quartier": "La Latina",
-  "adresse": "Plaza de la Puerta de Moros 4, 28005 Madrid",
-  "lat": 40.41137,
-  "lon": -3.71105,
-  "pourquoi": "Bar à pintxos de La Latina, connu pour sa tortilla ; ouvert le dimanche midi.",
+  "quartier": "Salamanca",
+  "adresse": "Calle de Recoletos 10, 28001 Madrid",
+  "lat": 40.42178,
+  "lon": -3.69032,
+  "pourquoi": "Bar à tapas connu pour sa tortilla, qui a quitté La Latina pour la Calle de Recoletos (son ancien local est devenu Alto Bardero) ; ouvert le dimanche midi.",
   "aFaire": [
    "Tortilla de patatas",
    "Pintxos"
   ],
   "horaires": {
    "lun": "fermé",
-   "mar": "13:00-17:00, 20:00-0:30",
-   "mer": "13:00-17:00, 20:00-0:30",
-   "jeu": "13:00-17:00, 20:00-0:30",
-   "ven": "13:00-17:00, 20:00-0:30",
-   "sam": "13:00-17:00, 20:00-0:30",
+   "mar": "13:00-17:00",
+   "mer": "fermé",
+   "jeu": "13:00-17:00, 20:00-24:00",
+   "ven": "13:00-17:00, 20:00-24:00",
+   "sam": "13:00-17:00, 20:00-24:00",
    "dim": "13:00-17:00"
   },
-  "horairesNote": "Time Out ; une autre source donne des horaires différents",
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026, à sa nouvelle adresse.",
   "bonHoraire": null,
   "prix": null,
   "site": null,
   "sources": [
    {
-    "nom": "Time Out Madrid",
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Restaurante+Juana+La+Loca+Recoletos/@40.4217767,-3.6903157,17z/data=!3m1!4b1!4m6!3m5!1s0xd4227d7c81df91d:0xb5b5dce8394aa14d!8m2!3d40.4217767!4d-3.6903157!16s%2Fg%2F1tvtcn9p?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Forbes España (Europa Press) : Juana la Loca quitte La Latina pour Salamanca",
+    "url": "https://forbes.es/?p=644774",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Tapas Magazine : fermeture du local de La Latina, remplacé par Alto Bardero",
+    "url": "https://www.tapasmagazine.es/en/?p=277169",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Time Out Madrid (adresse de Recoletos)",
     "url": "https://www.timeout.es/madrid/es/bares-y-pubs/juana-la-loca",
-    "consulte": "2026-12-08"
+    "consulte": "2026-12-10"
    }
   ],
-  "statut": "a-confirmer",
+  "statut": "verifie",
   "aConfirmer": [
-   "Horaires divergents entre sources"
+   "Mardi midi seulement et mercredi fermé sur la fiche Google, alors que d’autres sources donnent midi et soir du mardi au samedi : à confirmer en réservant"
   ],
   "pertinence": 4
  },
@@ -1796,6 +1867,55 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Fermeture du soir : 23:00 ou 0:00 selon les sources"
   ],
+  "pertinence": 4
+ },
+ {
+  "id": "la-lulu-showbar",
+  "nom": "La Lulú Showbar",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Pelayo 4, 28004 Madrid",
+  "lat": 40.42195,
+  "lon": -3.69902,
+  "pourquoi": "Bar à spectacles drag de la rue Pelayo (l’ancien Kavu), recommandé par Nomadic Boys pour les shows ; au même numéro que le Bears Bar.",
+  "aFaire": [
+   "Spectacle drag"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "21:30-3:00",
+   "jeu": "21:30-3:00",
+   "ven": "21:30-3:30",
+   "sam": "21:30-3:30",
+   "dim": "21:30-3:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Lul%C3%BA+Showbar/@40.4219522,-3.699018,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228861549259d:0x2220a80a89a50638!8m2!3d40.4219522!4d-3.699018!16s%2Fg%2F11cns8t1zq?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Nomadic Boys, guide gay de Madrid (9 décembre 2026)",
+    "url": "https://nomadicboys.com/gay-madrid/",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 4
  },
  {
@@ -1895,6 +2015,50 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Prix non trouvés",
    "Pas de source datée de décembre 2026"
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "long-play",
+  "nom": "Long Play",
+  "categories": [
+   "lgbt",
+   "soiree"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Plaza de Pedro Zerolo 2, 28004 Madrid",
+  "lat": 40.42115,
+  "lon": -3.69982,
+  "pourquoi": "Discothèque de la Plaza de Pedro Zerolo, au cœur de Chueca, ouverte la nuit du vendredi au lundi.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "23:00-6:00",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "23:00-6:00",
+   "sam": "23:00-6:00",
+   "dim": "23:00-6:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les clubs se remplissent après 1 h 30 (GayOut, cité par ton guide)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Long+Play+Madrid+-+Discoteca+en+chueca/@40.4211492,-3.6998159,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288650c6a7d7:0x7587197317eb3a91!8m2!3d40.4211492!4d-3.6998159!16s%2Fg%2F1tfkxm5p?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
   ],
   "pertinence": 4
  },
@@ -2945,6 +3109,44 @@ export const LIEUX: Lieu[] = [
   "incontournable": true
  },
  {
+  "id": "bazaar",
+  "nom": "Bazaar",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de la Libertad 21, 28004 Madrid",
+  "lat": 40.42136,
+  "lon": -3.69745,
+  "pourquoi": "Restaurant de cuisine européenne en plein Chueca, ouvert tous les jours midi et soir, à moins de 10 min à pied de l’hôtel.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "13:00-23:00",
+   "mar": "13:00-23:00",
+   "mer": "13:00-23:00",
+   "jeu": "13:00-23:00",
+   "ven": "13:00-23:30",
+   "sam": "13:00-23:30",
+   "dim": "13:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Restaurante+Bazaar/@40.4213581,-3.697452,17z/data=!3m1!4b1!4m6!3m5!1s0xd422885d0984387:0x4924ef90837ff745!8m2!3d40.4213581!4d-3.697452!16s%2Fg%2F1tdsl2h9?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relus : ton guide donne 16 à 30 € par personne d’après esMadrid"
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "bears-bar",
   "nom": "Bears Bar",
   "categories": [
@@ -3373,6 +3575,55 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "diverzo",
+  "nom": "Diverzo",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Gravina 4, 28004 Madrid",
+  "lat": 40.42324,
+  "lon": -3.69841,
+  "pourquoi": "Bar à cocktails de la rue Gravina, recommandé par Nomadic Boys pour boire un verre avant de sortir à Chueca.",
+  "aFaire": [
+   "Cocktails"
+  ],
+  "horaires": {
+   "lun": "21:00-3:00",
+   "mar": "20:00-3:00",
+   "mer": "20:00-3:00",
+   "jeu": "20:00-3:00",
+   "ven": "16:00-3:30",
+   "sam": "16:00-3:30",
+   "dim": "20:00-3:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Diverzo+Cocktail+Bar/@40.4232448,-3.6984074,17z/data=!3m1!4b1!4m6!3m5!1s0xd422888a81edf5b:0xe4858d43f696e23!8m2!3d40.4232448!4d-3.6984074!16s%2Fg%2F1yhbl8z7l?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Nomadic Boys, guide gay de Madrid (9 décembre 2026)",
+    "url": "https://nomadicboys.com/gay-madrid/",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "ecoalf-flagship-santa-barbara",
   "nom": "Ecoalf flagship (Santa Bárbara Palace)",
   "categories": [
@@ -3451,6 +3702,48 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Le site ne nomme pas d'organisme de certification bio."
   ],
+  "pertinence": 3
+ },
+ {
+  "id": "el-12-club",
+  "nom": "El 12 Club",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de las Infantas 12, 28004 Madrid",
+  "lat": 40.42078,
+  "lon": -3.70017,
+  "pourquoi": "Bar gay de la rue Infantas (classé « bar gay » sur sa fiche Google), ouvert tous les soirs ; GayOut le décrit comme un bar musical avec DJ.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "19:00-3:00",
+   "mar": "19:00-3:00",
+   "mer": "19:00-3:00",
+   "jeu": "19:00-3:00",
+   "ven": "18:00-3:00",
+   "sam": "18:00-3:00",
+   "dim": "18:00-3:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/El+12+CLUB/@40.420784,-3.7001705,17z/data=!3m1!4b1!4m6!3m5!1s0xd42299c0748285b:0x83d1b8b46b4fd53!8m2!3d40.420784!4d-3.7001705!16s%2Fg%2F11h7c_8ryj?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -4069,6 +4362,94 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "la-kama-cafe",
+  "nom": "La Kama Café",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Augusto Figueroa 17, 28004 Madrid",
+  "lat": 40.42278,
+  "lon": -3.69936,
+  "pourquoi": "Bar à cocktails ouvert dès le matin, à deux pas du Mercado de San Antón ; GayOut en fait le pré-club classique de Chueca.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "9:00-2:00",
+   "mar": "9:00-2:00",
+   "mer": "9:00-2:00",
+   "jeu": "9:00-2:30",
+   "ven": "9:00-2:30",
+   "sam": "9:00-2:30",
+   "dim": "9:00-2:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Kama+Caf%C3%A9+(Tropical+Fresh+Cocktail+Bar)/@40.4227792,-3.6993621,17z/data=!3m1!4b1!4m6!3m5!1s0xd42288624181231:0xe49afa1671191a2e!8m2!3d40.4227792!4d-3.6993621!16s%2Fg%2F11gcj9vpgr?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "la-mari-queen",
+  "nom": "La Mari Queen",
+  "categories": [
+   "lgbt",
+   "soiree"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Barbieri 10, 28004 Madrid",
+  "lat": 40.42095,
+  "lon": -3.6981,
+  "pourquoi": "Petite discothèque de Chueca, du mercredi au dimanche ; GayOut la décrit comme une disco drag, shows après minuit.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "23:00-4:00",
+   "jeu": "23:00-4:00",
+   "ven": "23:00-5:00",
+   "sam": "23:00-5:00",
+   "dim": "23:00-4:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les clubs se remplissent après 1 h 30 (GayOut, cité par ton guide)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Mari+Queen/@40.4209521,-3.6981038,17z/data=!3m1!4b1!4m6!3m5!1s0xd42290011dc6927:0x6824131d61e6ef1!8m2!3d40.4209521!4d-3.6981038!16s%2Fg%2F11x77w59hd?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "la-perejila",
   "nom": "La Perejila",
   "categories": [
@@ -4112,6 +4493,48 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Une seule source, non datée ; plats à vérifier sur place"
   ],
+  "pertinence": 3
+ },
+ {
+  "id": "la-sastreria",
+  "nom": "La Sastrería",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Hortaleza 43, 28004 Madrid",
+  "lat": 40.42265,
+  "lon": -3.69947,
+  "pourquoi": "Bar gay de la rue Hortaleza (classé « bar gay » sur sa fiche Google), ouvert tous les soirs ; GayOut le date de mars 2026, avec des shows drag.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "18:00-3:00",
+   "mar": "18:00-3:00",
+   "mer": "18:00-4:00",
+   "jeu": "18:00-6:00",
+   "ven": "17:30-6:00",
+   "sam": "17:30-6:00",
+   "dim": "15:00-4:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Sastrer%C3%ADa+%7C+Bar+gay+Madrid/@40.4226539,-3.6994697,17z/data=!3m1!4b1!4m6!3m5!1s0xd42292a6eb96ab9:0xf28707a93dc3ca04!8m2!3d40.4226539!4d-3.6994697!16s%2Fg%2F11n9cc3brl?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 3
  },
  {
@@ -5365,6 +5788,50 @@ export const LIEUX: Lieu[] = [
   "pertinence": 2
  },
  {
+  "id": "baranoa",
+  "nom": "Baranoa",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Pelayo 31, 28004 Madrid",
+  "lat": 40.42304,
+  "lon": -3.69834,
+  "pourquoi": "Bar à cocktails de la rue Pelayo ; GayOut décrit un public jeune et mixte.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "21:00-3:00",
+   "mar": "21:00-3:00",
+   "mer": "21:00-3:00",
+   "jeu": "19:00-3:30",
+   "ven": "19:00-3:30",
+   "sam": "19:00-3:30",
+   "dim": "19:00-3:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Baranoa+Bar/@40.4230426,-3.6983431,17z/data=!3m1!4b1!4m6!3m5!1s0xd422886031d294d:0x8c081cccf2868485!8m2!3d40.4230426!4d-3.6983431!16s%2Fg%2F11c0pzxrg8?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
+  ],
+  "pertinence": 2
+ },
+ {
   "id": "bimba-y-lola-serrano-22",
   "nom": "Bimba y Lola Serrano",
   "categories": [
@@ -5588,6 +6055,92 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Coordonnées au niveau de la rue (Paz 8 absent d'OpenStreetMap)."
   ],
+  "pertinence": 2
+ },
+ {
+  "id": "la-sixta",
+  "nom": "La Sixta",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "La Latina",
+  "adresse": "Calle de Calatrava 15, 28005 Madrid",
+  "lat": 40.40919,
+  "lon": -3.71139,
+  "pourquoi": "Bar de La Latina, mixte selon GayOut, connu pour ses dimanches ; ouvre à 17 h le dimanche.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "21:00-3:00",
+   "ven": "21:00-3:30",
+   "sam": "20:00-3:30",
+   "dim": "17:00-24:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/La+Sixta+Bar/@40.409191,-3.7113892,17z/data=!3m1!4b1!4m6!3m5!1s0xd4227d711404019:0x70b5c95df36cf31b!8m2!3d40.409191!4d-3.7113892!16s%2Fg%2F11b8twsks8?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "las-primas",
+  "nom": "Las Primas",
+  "categories": [
+   "lgbt",
+   "bar"
+  ],
+  "quartier": "Malasaña",
+  "adresse": "Calle de Manuela Malasaña 29, 28004 Madrid",
+  "lat": 40.42874,
+  "lon": -3.70459,
+  "pourquoi": "Bar gay de Malasaña (classé « bar gay » sur sa fiche Google), du mercredi au dimanche soir.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "22:30-3:00",
+   "jeu": "22:30-3:00",
+   "ven": "21:30-4:00",
+   "sam": "21:30-4:00",
+   "dim": "21:30-3:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les bars de Chueca se remplissent entre 22 h et minuit (madridtourism.org, guide général)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Las+Primas/@40.4287373,-3.7045947,17z/data=!3m1!4b1!4m6!3m5!1s0xd422943316e5193:0xdc963f41e10bc2e4!8m2!3d40.4287373!4d-3.7045947!16s%2Fg%2F11jrz4r062?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {
@@ -5923,6 +6476,50 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [
    "Un agrégateur indique Preciados 3 ; la fiche d'El Corte Inglés et OpenStreetMap donnent le 4."
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "studio-54",
+  "nom": "Studio 54",
+  "categories": [
+   "lgbt",
+   "soiree"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de Barbieri 7, 28004 Madrid",
+  "lat": 40.42101,
+  "lon": -3.69827,
+  "pourquoi": "Petit club de la rue Barbieri, du mercredi au dimanche ; GayOut le conseille en début de semaine.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "19:30-3:30",
+   "jeu": "19:30-3:30",
+   "ven": "19:30-3:30",
+   "sam": "19:30-3:30",
+   "dim": "19:30-3:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026.",
+  "bonHoraire": "Les clubs se remplissent après 1 h 30 (GayOut, cité par ton guide)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement",
+    "url": "https://www.google.com/maps/place/Studio+54+Madrid/@40.4210146,-3.6982655,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228867b8a1c03:0x572f48d302e46f0a!8m2!3d40.4210146!4d-3.6982655!16s%2Fg%2F11crzsbx_r?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Classement LGBT d’après GayOut, cité par ton guide ; la page de GayOut refuse la lecture automatique"
   ],
   "pertinence": 2
  },

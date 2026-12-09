@@ -149,6 +149,22 @@ export const PRATIQUE: Record<string, Fait[]> = {
    "statut": "verifie"
   },
   {
+   "fait": "Comptoirs d’Air Europa pour les vols hors Schengen, dont Tel Aviv : terminal 1, étage 1 (départs), comptoirs 206 à 222 selon Aena. Air Europa indique que ses comptoirs du terminal 1 ouvrent à 5 h 30. Le comptoir exact s’affiche sur la carte d’embarquement et dans l’appli Air Europa le jour même.",
+   "sources": [
+    {
+     "nom": "Aena, Air Europa à Madrid-Barajas (comptoirs 206 à 222)",
+     "url": "https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/air-europa.html",
+     "consulte": "2026-12-10"
+    },
+    {
+     "nom": "Air Europa, mobilité à l’aéroport de Madrid-Barajas (ouverture des comptoirs à 5 h 30)",
+     "url": "https://www.aireuropa.com/es/en/aea/press-releases/mobility-madrid-airport.html",
+     "consulte": "2026-12-10"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
    "fait": "Détaxe : l'Agencia Tributaria recommande d'arriver au moins 3 heures avant un vol pour valider le document de remboursement aux bornes DIVA, qui doit être fait avant d'enregistrer les bagages et avec les articles en main. Une croix rouge à la borne impose un passage au bureau de scellement ou de douane, ce qui allonge le délai.",
    "sources": [
     {
@@ -292,6 +308,27 @@ export const PRATIQUE: Record<string, Fait[]> = {
      "nom": "Agencia Tributaria, informations générales sur la devolución del IVA a viajeros",
      "url": "https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html",
      "consulte": "2026-12-08"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Ton cas, français résidant en Israël : c’est la résidence habituelle hors de l’UE qui ouvre droit à la détaxe, pas la nationalité, et le vendeur la vérifie au moment de l’achat. Le règlement admet le passeport, un document d’identité ou toute autre preuve admise en droit. Ton passeport français ne montre pas que tu vis en Israël : présente ton passeport israélien et ta carte d’identité israélienne, qui porte ton adresse. Avec le seul passeport français, la détaxe peut être refusée.",
+   "sources": [
+    {
+     "nom": "Agencia Tributaria, informations générales sur la détaxe des voyageurs",
+     "url": "https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html",
+     "consulte": "2026-12-10"
+    },
+    {
+     "nom": "Agencia Tributaria, note NI GA 14/2022 (preuves admises : passeport, document d’identité, tout autre moyen)",
+     "url": "https://www3.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Notas_info/NI_2022/NIGA1422.pdf",
+     "consulte": "2026-12-10"
+    },
+    {
+     "nom": "Aena, devolución del IVA (passeport en cours de validité ou autre preuve admise)",
+     "url": "https://www.aena.es/es/pasajeros/equipajes-controles/aduanas-devolucion-iva/devolucion-iva.html",
+     "consulte": "2026-12-10"
     }
    ],
    "statut": "verifie"

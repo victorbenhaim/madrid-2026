@@ -13,7 +13,7 @@ const ARRIVEE: Etape[] = [
   { id: 'j1-ben-gurion', heure: '13:05', fuseau: 'Asia/Jerusalem', titre: 'Ben Gurion, terminal 3', detail: '3 h avant le décollage, comme le conseille l’aéroport', vers: 'ligne', lien: maps('Ben Gurion Airport Terminal 3') },
   { id: 'j1-decollage', heure: '16:05', fuseau: 'Asia/Jerusalem', titre: 'Décollage du vol UX1302', detail: `5${NBSP}h${NBSP}25 de vol, direct`, vers: 'vol' },
   { id: 'j1-barajas', heure: '20:30', titre: 'Madrid-Barajas, terminal 1', detail: 'Contrôle des passeports, puis bagages', vers: 'ligne', lien: maps('Aeropuerto Adolfo Suárez Madrid-Barajas Terminal 1') },
-  { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
+  { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5,10${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
 ];
 
 // La YASS du vendredi, commune aux trois journées du 18 (cochée dans l'une, cochée dans les autres).
@@ -144,6 +144,60 @@ const J5_CLASSIQUES: Variante = {
   ],
 };
 
+// Les journées du guide Word du 9 décembre (vérifiées le 10 : lieux ouverts, horaires, adresses), au choix comme les autres.
+const J2_GUIDE: Variante = {
+  id: 'guide', nom: 'Guide', idee: 'Le programme de ton guide : shopping à l’ouverture, le Prado, puis drag et YASS',
+  etapes: [
+    { id: 'j2g-gran-via', heure: '10:00', titre: 'Shopping Gran Vía, Callao, Preciados', detail: 'À l’ouverture, le créneau le plus calme du séjour', lieuId: 'primark-gran-via-32', vers: 'pied' },
+    { id: 'j2g-eme', heure: '12:30', titre: 'EME Studios, Fuencarral 47', detail: 'Puis tu remontes la rue de Fuencarral', lieuId: 'eme-studios-fuencarral-47', vers: 'pied' },
+    { id: 'j2g-dejeuner', heure: '13:30', titre: 'Déjeuner chez Honest Greens', detail: 'Fuencarral 95, bols à composer', lieuId: 'honest-greens-fuencarral', vers: 'pied' },
+    { id: 'j2g-pause', heure: '15:00', titre: 'Pause à l’hôtel', detail: 'Le temps de déposer les sacs', vers: 'pied' },
+    { id: 'j2g-prado', heure: '16:00', titre: 'Museo del Prado', detail: '15 €, ou gratuit de 18 h à 20 h (files longues)', lieuId: 'museo-del-prado', vers: 'pied' },
+    { id: 'j2g-diner', heure: '21:00', titre: 'Dîner chez Angelita', detail: 'Calle de la Reina 4, réserver', lieuId: 'angelita', vers: 'pied' },
+    { id: 'j2g-ll', heure: '23:30', titre: 'Shows drag au LL Show Bar', detail: 'Rue Pelayo 11, les shows commencent vers 23 h 30', lieuId: 'll-show-bar', vers: 'pied' },
+    YASS,
+  ],
+};
+
+const J3_GUIDE: Variante = {
+  id: 'guide', nom: 'Guide', idee: 'Le programme de ton guide : Madrid royal, cocido, sieste, puis la grosse nuit du samedi',
+  etapes: [
+    { id: 'j3g-palais', heure: '10:00', titre: 'Palacio Real', detail: '18 €, billet en ligne sur Patrimonio Nacional', lieuId: 'palacio-real-de-madrid', vers: 'pied' },
+    { id: 'j3g-plaza-mayor', heure: '12:15', titre: 'Plaza Mayor et son marché de Noël', detail: 'Marché ouvert jusqu’à 22 h le samedi', lieuId: 'plaza-mayor', vers: 'pied' },
+    { id: 'j3g-bola', heure: '13:30', titre: 'Cocido à la Taberna La Bola', detail: 'Calle de la Bola 5, réserver', lieuId: 'taberna-la-bola', vers: 'pied' },
+    { id: 'j3g-sieste', heure: '15:30', titre: 'Sieste à l’hôtel', detail: 'Vu la nuit qui suit, ce n’est pas du luxe', vers: 'pied' },
+    { id: 'j3g-azotea', heure: '17:30', titre: 'Coucher de soleil à l’Azotea del Círculo', detail: '6 €, à 5 min de l’hôtel ; les illuminations s’allument à 18 h', lieuId: 'azotea-circulo-de-bellas-artes', vers: 'pied' },
+    { id: 'j3g-labra', heure: '20:30', titre: 'Tapas à la Casa Labra', detail: 'Bacalao et croquetas au comptoir, ferme à 22 h 30', lieuId: 'casa-labra', vers: 'pied' },
+    { id: 'j3g-venencia', heure: '21:45', titre: 'Un jerez à La Venencia', detail: 'Pas de photos, pas de réservation', lieuId: 'la-venencia', vers: 'pied' },
+    { id: 'j3g-chueca', heure: '23:00', titre: 'Les bars de Chueca', detail: 'La nuit la plus chargée de la semaine ; on commence au Diverzo', lieuId: 'diverzo', vers: 'pied' },
+    { id: 'j3g-club', heure: '01:30', titre: 'Long Play', detail: 'Le club de la Plaza de Pedro Zerolo, jusqu’à 6 h', lieuId: 'long-play', vers: null },
+  ],
+};
+
+const J4_GUIDE: Variante = {
+  id: 'guide', nom: 'Guide', idee: 'Le programme de ton guide : le Rastro, Casa Lucio, puis un dimanche tranquille à Chueca',
+  etapes: [
+    { id: 'j4g-rastro', heure: '09:30', titre: 'El Rastro', detail: 'Arrive avant 10 h, avant la foule ; sac devant toi', lieuId: 'el-rastro', vers: 'pied' },
+    { id: 'j4g-lucio', heure: '13:30', titre: 'Huevos estrellados chez Casa Lucio', detail: 'Cava Baja 35, réserver', lieuId: 'casa-lucio', vers: 'pied' },
+    { id: 'j4g-sixta', heure: '17:00', titre: 'Un verre à La Sixta', detail: 'Le bar du dimanche de La Latina, ouvert à 17 h', lieuId: 'la-sixta', vers: 'pied' },
+    { id: 'j4g-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'Ou du shopping : à Madrid, chaque magasin choisit d’ouvrir le dimanche (voir Boutiques)', vers: 'pied' },
+    { id: 'j4g-bazaar', heure: '21:00', titre: 'Dîner chez Bazaar', detail: 'Chueca, ouvert jusqu’à 23 h le dimanche', lieuId: 'bazaar', vers: 'pied' },
+    { id: 'j4g-sastreria', heure: '23:00', titre: 'Un verre à La Sastrería', detail: 'Bar gay de la rue Hortaleza, ouvert jusqu’à 4 h', lieuId: 'la-sastreria', vers: null },
+  ],
+};
+
+const J5_GUIDE: Variante = {
+  id: 'guide', nom: 'Guide', idee: 'Le programme de ton guide : Salamanca au calme, Fismuler, le Guernica, puis une soirée courte',
+  etapes: [
+    { id: 'j5g-serrano', heure: '10:00', titre: 'Shopping à Salamanca', detail: 'Rue Serrano et alentours, en semaine avant la ruée de Noël', lieuId: 'bimba-y-lola-serrano-22', vers: 'pied' },
+    { id: 'j5g-fismuler', heure: '13:30', titre: 'Déjeuner chez Fismuler', detail: 'Escalope San Román et tarta de queso ; réserver au plus tôt', lieuId: 'fismuler', vers: 'ligne' },
+    { id: 'j5g-reina', heure: '16:00', titre: 'Museo Reina Sofía', detail: 'Le Guernica ; 12 €, ouvert le lundi jusqu’à 21 h', lieuId: 'museo-reina-sofia', vers: 'pied' },
+    { id: 'j5g-marche', heure: '18:30', titre: 'Derniers achats au marché de Noël', detail: 'Plaza Mayor, ouvert jusqu’à 21 h le lundi', evenementId: 'mercado-navidad-plaza-mayor', vers: 'pied' },
+    { id: 'j5g-diner', heure: '20:30', titre: 'Dîner chez Angelita', detail: 'Ou chez Bazaar, Libertad 21 : les deux ouvrent le lundi', lieuId: 'angelita', vers: 'pied' },
+    { id: 'j5g-hotel', heure: '22:30', titre: 'Retour à l’hôtel', detail: 'Valise et documents de détaxe prêts ; réveil à 4 h 15', vers: null },
+  ],
+};
+
 export const PROGRAMME: Jour[] = [
   {
     numero: 1, date: '2026-12-17', titre: 'Arrivée et premier soir à Chueca', ligne: 'Ligne 8, celle de l’aéroport',
@@ -157,7 +211,7 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 2, date: '2026-12-18', titre: 'Gran Vía, Zahara, puis YASS!', ligne: 'Ligne 1, Gran Vía',
-    nomPrevu: 'Gran Vía', variantes: [J2_MALASANA, J2_PHOTOS],
+    nomPrevu: 'Gran Vía', variantes: [J2_MALASANA, J2_PHOTOS, J2_GUIDE],
     etapes: [
       { id: 'j2-zara', heure: '10:30', titre: 'Zara, Gran Vía 34', detail: 'Le grand Zara de la Gran Vía, de 10 h à 22 h', lieuId: 'zara-gran-via-34', vers: 'pied' },
       { id: 'j2-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', vers: 'pied' },
@@ -172,7 +226,7 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 3, date: '2026-12-19', titre: 'Les grandes visites', ligne: 'Ligne 2, Prado et Palacio Real',
-    nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES],
+    nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES, J3_GUIDE],
     etapes: [
       { id: 'j3-palais', heure: '10:00', titre: 'Palacio Real', detail: '18 €, compter 1 h 30', lieuId: 'palacio-real-de-madrid', vers: 'pied' },
       { id: 'j3-almudena', heure: '11:45', titre: 'Catedral de la Almudena', detail: 'En face du palais, entrée libre', lieuId: 'catedral-de-la-almudena', vers: 'pied' },
@@ -187,7 +241,7 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 4, date: '2026-12-20', titre: 'Rastro, cocido, Retiro', ligne: 'Ligne 5, La Latina',
-    nomPrevu: 'Rastro', variantes: [J4_ART, J4_PARCS],
+    nomPrevu: 'Rastro', variantes: [J4_ART, J4_PARCS, J4_GUIDE],
     etapes: [
       { id: 'j4-rastro', heure: '09:30', titre: 'El Rastro', detail: 'Le marché du dimanche, de 9 h à 15 h. Sac devant toi', lieuId: 'el-rastro', vers: 'pied' },
       { id: 'j4-cocido', heure: '13:00', titre: 'Cocido madrileño chez Malacatín', detail: 'La Latina, à deux rues du Rastro', lieuId: 'malacatin', vers: 'ligne' },
@@ -199,8 +253,8 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 5, date: '2026-12-21', titre: 'Thyssen, Serrano, coucher tôt', ligne: 'Ligne 4, Serrano',
-    nomPrevu: 'Serrano', variantes: [J5_ROZAS, J5_CLASSIQUES],
-    note: 'Demain, réveil à 4 h 15 : dernière soirée raisonnable.',
+    nomPrevu: 'Serrano', variantes: [J5_ROZAS, J5_CLASSIQUES, J5_GUIDE],
+    note: 'Demain, réveil à 4 h 15 : dernière soirée raisonnable. Réserve le taxi de 5 h et demande un petit-déjeuner à emporter à la réception.',
     etapes: [
       { id: 'j5-thyssen', heure: '12:00', titre: 'Museo Thyssen-Bornemisza', detail: 'Gratuit le lundi de 12 h à 16 h', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
       { id: 'j5-dejeuner', heure: '14:00', titre: 'Déjeuner à La Gloria de Montera', detail: 'Près de la Gran Vía', lieuId: 'la-gloria-de-montera', vers: 'ligne' },
@@ -217,7 +271,7 @@ export const PROGRAMME: Jour[] = [
     etapes: [
       { id: 'j6-reveil', heure: '04:15', titre: 'Réveil', detail: 'Dernière valise ; le métro n’ouvre qu’à 6 h', vers: 'ligne' },
       { id: 'j6-taxi', heure: '05:00', titre: 'Taxi pour le terminal 1', detail: '33 € fixe, jour et nuit ; environ 20 min sans trafic', vers: 'ligne', lien: trajet('Calle de Alcalá 19, Madrid', 'Aeropuerto Madrid-Barajas Terminal 1', 'driving') },
-      { id: 'j6-terminal', heure: '05:20', titre: 'Terminal 1', detail: 'Bagages, détaxe aux bornes DIVA si achats, puis passeports', vers: 'ligne' },
+      { id: 'j6-terminal', heure: '05:20', titre: 'Terminal 1', detail: 'Détaxe aux bornes DIVA si achats, puis Air Europa, comptoirs 206 à 222 à l’étage 1 (ouverts dès 5 h 30), puis passeports', vers: 'ligne' },
       { id: 'j6-decollage', heure: '08:30', titre: 'Décollage du vol UX1301', detail: 'Direct, 4 h 50 de vol', vers: 'vol' },
       { id: 'j6-arrivee', heure: '14:20', fuseau: 'Asia/Jerusalem', titre: 'Atterrissage à Tel Aviv', detail: 'Ben Gurion, terminal 3', vers: null },
     ],

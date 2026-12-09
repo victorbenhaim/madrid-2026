@@ -413,6 +413,25 @@ export const REPERES: Record<string, Repere> = {
    "Pintxos à Imanol, huîtres et cocktails au Juanillo Club, glace Amorino"
   ]
  },
+ "fismuler": {
+  "lat": 40.42816,
+  "lon": -3.69736,
+  "nom": "Fismuler",
+  "adresse": "Calle de Sagasta 29, 28004 Madrid",
+  "horaires": {
+   "lun": "13:30-16:00, 20:00-23:00",
+   "mar": "13:30-16:00, 20:00-23:00",
+   "mer": "13:30-16:00, 20:00-23:00",
+   "jeu": "13:30-16:00, 20:00-23:00",
+   "ven": "13:30-16:00, 20:00-23:30",
+   "sam": "13:00-16:00, 20:00-23:30",
+   "dim": "fermé"
+  },
+  "aFaire": [
+   "Escalope San Román",
+   "Tarta de queso (au bleu et à l’Idiazábal)"
+  ]
+ },
  "fuego-steakhouse-kosher": {
   "lat": 40.42514,
   "lon": -3.69901,
@@ -499,6 +518,41 @@ export const REPERES: Record<string, Repere> = {
    "Gambas al ajillo",
    "Gambas a la plancha"
   ]
+ },
+ "la-venencia": {
+  "lat": 40.41579,
+  "lon": -3.69957,
+  "nom": "La Venencia",
+  "adresse": "Calle de Echegaray 7, 28014 Madrid",
+  "horaires": {
+   "lun": "12:30-15:30, 19:30-24:00",
+   "mar": "12:30-15:30, 19:30-24:00",
+   "mer": "12:30-15:30, 19:30-24:00",
+   "jeu": "12:30-15:30, 19:30-24:00",
+   "ven": "12:30-15:30, 19:30-24:00",
+   "sam": "12:30-15:30, 19:30-24:00",
+   "dim": "12:30-15:30, 19:30-24:00"
+  },
+  "aFaire": [
+   "Fino ou manzanilla au verre",
+   "Amontillado"
+  ]
+ },
+ "long-play": {
+  "lat": 40.42115,
+  "lon": -3.69982,
+  "nom": "Long Play",
+  "adresse": "Plaza de Pedro Zerolo 2, 28004 Madrid",
+  "horaires": {
+   "lun": "23:00-6:00",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "23:00-6:00",
+   "sam": "23:00-6:00",
+   "dim": "23:00-6:00"
+  },
+  "aFaire": []
  },
  "mercado-de-san-anton": {
   "lat": 40.42194,
@@ -633,6 +687,25 @@ export const REPERES: Record<string, Repere> = {
    "Jamón (jambon)"
   ]
  },
+ "taberna-la-bola": {
+  "lat": 40.42,
+  "lon": -3.71051,
+  "nom": "Taberna La Bola",
+  "adresse": "Calle de la Bola 5, 28013 Madrid",
+  "horaires": {
+   "lun": "13:00-16:00",
+   "mar": "13:00-16:00",
+   "mer": "13:00-16:00",
+   "jeu": "12:00-20:30",
+   "ven": "12:00-20:30",
+   "sam": "12:00-20:30",
+   "dim": "13:00-16:00"
+  },
+  "aFaire": [
+   "Cocido madrileño",
+   "Callos a la madrileña"
+  ]
+ },
  "vega-luna": {
   "lat": 40.42234,
   "lon": -3.70612,
@@ -709,6 +782,41 @@ export const REPERES: Record<string, Repere> = {
    "Voisin de la rue du Pez : enchaîner avec un bar de Malasaña"
   ]
  },
+ "angelita": {
+  "lat": 40.42035,
+  "lon": -3.70037,
+  "nom": "Angelita (bar à cocktails du sous-sol)",
+  "adresse": "Calle de la Reina 4, 28004 Madrid",
+  "horaires": {
+   "lun": "17:30-2:00",
+   "mar": "17:30-2:00",
+   "mer": "17:30-2:00",
+   "jeu": "17:30-2:00",
+   "ven": "17:30-2:30",
+   "sam": "fermé",
+   "dim": "fermé"
+  },
+  "aFaire": [
+   "Cocktail d'auteur",
+   "Dîner au restaurant à l'étage avant"
+  ]
+ },
+ "bazaar": {
+  "lat": 40.42136,
+  "lon": -3.69745,
+  "nom": "Bazaar",
+  "adresse": "Calle de la Libertad 21, 28004 Madrid",
+  "horaires": {
+   "lun": "13:00-23:00",
+   "mar": "13:00-23:00",
+   "mer": "13:00-23:00",
+   "jeu": "13:00-23:00",
+   "ven": "13:00-23:30",
+   "sam": "13:00-23:30",
+   "dim": "13:00-23:00"
+  },
+  "aFaire": []
+ },
  "catedral-de-la-almudena": {
   "lat": 40.41571,
   "lon": -3.71459,
@@ -747,6 +855,24 @@ export const REPERES: Record<string, Repere> = {
    "Chiner un livre ancien ou une affiche"
   ]
  },
+ "diverzo": {
+  "lat": 40.42324,
+  "lon": -3.69841,
+  "nom": "Diverzo",
+  "adresse": "Calle de Gravina 4, 28004 Madrid",
+  "horaires": {
+   "lun": "21:00-3:00",
+   "mar": "20:00-3:00",
+   "mer": "20:00-3:00",
+   "jeu": "20:00-3:00",
+   "ven": "16:00-3:30",
+   "sam": "16:00-3:30",
+   "dim": "20:00-3:00"
+  },
+  "aFaire": [
+   "Cocktails"
+  ]
+ },
  "el-moderno-concept-store": {
   "lat": 40.4223,
   "lon": -3.7042,
@@ -783,6 +909,25 @@ export const REPERES: Record<string, Repere> = {
   "aFaire": [
    "Sidra ou caña avec tapas incluses",
    "Racion de jamón ou de tortilla"
+  ]
+ },
+ "eme-studios-fuencarral-47": {
+  "lat": 40.423608,
+  "lon": -3.7008175,
+  "nom": "EME Studios Fuencarral",
+  "adresse": "Calle de Fuencarral 47, 28004 Madrid",
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "aFaire": [
+   "Les pulls en maille (Master, Sailor) et les vestes zippées",
+   "Pour le pull Master, la marque conseille une taille au-dessus pour un effet oversize"
   ]
  },
  "escape-fluide": {
@@ -842,6 +987,25 @@ export const REPERES: Record<string, Repere> = {
    "Musique, vinyles et billets de spectacle"
   ]
  },
+ "honest-greens-fuencarral": {
+  "lat": 40.42709,
+  "lon": -3.7017,
+  "nom": "Honest Greens Fuencarral",
+  "adresse": "Calle de Fuencarral 95, 28004 Madrid",
+  "horaires": {
+   "lun": "8:30-23:00",
+   "mar": "8:30-23:00",
+   "mer": "8:30-23:00",
+   "jeu": "8:30-23:00",
+   "ven": "8:30-24:00",
+   "sam": "9:00-24:00",
+   "dim": "9:00-23:00"
+  },
+  "aFaire": [
+   "Bowl ou salade de saison",
+   "Café bio Honest Beans"
+  ]
+ },
  "la-gloria-de-montera": {
   "lat": 40.41946,
   "lon": -3.70089,
@@ -860,6 +1024,22 @@ export const REPERES: Record<string, Repere> = {
    "Menu du jour (semaine)",
    "Menu du soir/week-end"
   ]
+ },
+ "la-sastreria": {
+  "lat": 40.42265,
+  "lon": -3.69947,
+  "nom": "La Sastrería",
+  "adresse": "Calle de Hortaleza 43, 28004 Madrid",
+  "horaires": {
+   "lun": "18:00-3:00",
+   "mar": "18:00-3:00",
+   "mer": "18:00-4:00",
+   "jeu": "18:00-6:00",
+   "ven": "17:30-6:00",
+   "sam": "17:30-6:00",
+   "dim": "15:00-4:00"
+  },
+  "aFaire": []
  },
  "las-rozas-village": {
   "lat": 40.51831,
@@ -1042,6 +1222,22 @@ export const REPERES: Record<string, Repere> = {
    "Sacs et accessoires de la marque"
   ]
  },
+ "la-sixta": {
+  "lat": 40.40919,
+  "lon": -3.71139,
+  "nom": "La Sixta",
+  "adresse": "Calle de Calatrava 15, 28005 Madrid",
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "21:00-3:00",
+   "ven": "21:00-3:30",
+   "sam": "20:00-3:30",
+   "dim": "17:00-24:00"
+  },
+  "aFaire": []
+ },
  "zahara-zaharavelite-sala-villanos": {
   "lat": 40.40394,
   "lon": -3.7,
@@ -1205,6 +1401,22 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
   "lgbt": true
  },
  {
+  "id": "la-lulu-showbar",
+  "nom": "La Lulú Showbar",
+  "lat": 40.42195,
+  "lon": -3.69902,
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "21:30-3:00",
+   "jeu": "21:30-3:00",
+   "ven": "21:30-3:30",
+   "sam": "21:30-3:30",
+   "dim": "21:30-3:00"
+  },
+  "lgbt": true
+ },
+ {
   "id": "la-venencia",
   "nom": "La Venencia",
   "lat": 40.41579,
@@ -1219,6 +1431,22 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
    "dim": "12:30-15:30, 19:30-24:00"
   },
   "lgbt": false
+ },
+ {
+  "id": "long-play",
+  "nom": "Long Play",
+  "lat": 40.42115,
+  "lon": -3.69982,
+  "horaires": {
+   "lun": "23:00-6:00",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "fermé",
+   "ven": "23:00-6:00",
+   "sam": "23:00-6:00",
+   "dim": "23:00-6:00"
+  },
+  "lgbt": true
  },
  {
   "id": "why-not",
@@ -1317,6 +1545,38 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
   "lgbt": false
  },
  {
+  "id": "diverzo",
+  "nom": "Diverzo",
+  "lat": 40.42324,
+  "lon": -3.69841,
+  "horaires": {
+   "lun": "21:00-3:00",
+   "mar": "20:00-3:00",
+   "mer": "20:00-3:00",
+   "jeu": "20:00-3:00",
+   "ven": "16:00-3:30",
+   "sam": "16:00-3:30",
+   "dim": "20:00-3:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "el-12-club",
+  "nom": "El 12 Club",
+  "lat": 40.42078,
+  "lon": -3.70017,
+  "horaires": {
+   "lun": "19:00-3:00",
+   "mar": "19:00-3:00",
+   "mer": "19:00-3:00",
+   "jeu": "19:00-3:00",
+   "ven": "18:00-3:00",
+   "sam": "18:00-3:00",
+   "dim": "18:00-3:00"
+  },
+  "lgbt": true
+ },
+ {
   "id": "escape-fluide",
   "nom": "Escape (Fluide Escape)",
   "lat": 40.42296,
@@ -1329,6 +1589,54 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
    "ven": "22:00-24:00",
    "sam": "0:00-6:00, 22:00-24:00",
    "dim": "0:00-6:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "la-kama-cafe",
+  "nom": "La Kama Café",
+  "lat": 40.42278,
+  "lon": -3.69936,
+  "horaires": {
+   "lun": "9:00-2:00",
+   "mar": "9:00-2:00",
+   "mer": "9:00-2:00",
+   "jeu": "9:00-2:30",
+   "ven": "9:00-2:30",
+   "sam": "9:00-2:30",
+   "dim": "9:00-2:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "la-mari-queen",
+  "nom": "La Mari Queen",
+  "lat": 40.42095,
+  "lon": -3.6981,
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "23:00-4:00",
+   "jeu": "23:00-4:00",
+   "ven": "23:00-5:00",
+   "sam": "23:00-5:00",
+   "dim": "23:00-4:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "la-sastreria",
+  "nom": "La Sastrería",
+  "lat": 40.42265,
+  "lon": -3.69947,
+  "horaires": {
+   "lun": "18:00-3:00",
+   "mar": "18:00-3:00",
+   "mer": "18:00-4:00",
+   "jeu": "18:00-6:00",
+   "ven": "17:30-6:00",
+   "sam": "17:30-6:00",
+   "dim": "15:00-4:00"
   },
   "lgbt": true
  },
@@ -1413,6 +1721,54 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
   "lgbt": true
  },
  {
+  "id": "baranoa",
+  "nom": "Baranoa",
+  "lat": 40.42304,
+  "lon": -3.69834,
+  "horaires": {
+   "lun": "21:00-3:00",
+   "mar": "21:00-3:00",
+   "mer": "21:00-3:00",
+   "jeu": "19:00-3:30",
+   "ven": "19:00-3:30",
+   "sam": "19:00-3:30",
+   "dim": "19:00-3:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "la-sixta",
+  "nom": "La Sixta",
+  "lat": 40.40919,
+  "lon": -3.71139,
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "fermé",
+   "jeu": "21:00-3:00",
+   "ven": "21:00-3:30",
+   "sam": "20:00-3:30",
+   "dim": "17:00-24:00"
+  },
+  "lgbt": true
+ },
+ {
+  "id": "las-primas",
+  "nom": "Las Primas",
+  "lat": 40.42874,
+  "lon": -3.70459,
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "22:30-3:00",
+   "jeu": "22:30-3:00",
+   "ven": "21:30-4:00",
+   "sam": "21:30-4:00",
+   "dim": "21:30-3:00"
+  },
+  "lgbt": true
+ },
+ {
   "id": "picalagartos-sky-bar",
   "nom": "Picalagartos Sky Bar (NH Collection Gran Vía)",
   "lat": 40.41975,
@@ -1427,5 +1783,21 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
    "dim": "10:00-0:30"
   },
   "lgbt": false
+ },
+ {
+  "id": "studio-54",
+  "nom": "Studio 54",
+  "lat": 40.42101,
+  "lon": -3.69827,
+  "horaires": {
+   "lun": "fermé",
+   "mar": "fermé",
+   "mer": "19:30-3:30",
+   "jeu": "19:30-3:30",
+   "ven": "19:30-3:30",
+   "sam": "19:30-3:30",
+   "dim": "19:30-3:30"
+  },
+  "lgbt": true
  }
 ];

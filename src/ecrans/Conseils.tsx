@@ -140,7 +140,7 @@ function Matin22() {
   const etapes: [string, string, string][] = [
     ['4 h 15', 'Réveil', 'Le métro n’ouvre qu’à 6 h : trop tard pour un vol à 8 h 30.'],
     ['5 h 00', 'Taxi devant l’hôtel', '33 € fixe jusqu’au terminal 1, jour et nuit. Environ 16 min sans trafic (calcul d’itinéraire OpenStreetMap).'],
-    ['5 h 20', 'Terminal 1', 'Détaxe aux bornes DIVA avant d’enregistrer la valise, puis contrôle des passeports (vol hors Schengen).'],
+    ['5 h 20', 'Terminal 1', 'Détaxe aux bornes DIVA avant d’enregistrer la valise ; Air Europa aux comptoirs 206 à 222, étage 1, ouverts dès 5 h 30 ; puis contrôle des passeports (vol hors Schengen).'],
     ['8 h 30', 'Décollage du vol UX1301', 'Arrivée à Tel Aviv à 14 h 20, heure d’Israël.'],
   ];
   return (
