@@ -27,6 +27,12 @@ const espionnerVoix = (p) => p.evaluate(() => {
   window.__voix = window.speechSynthesis;
   window.__voix.speak = (u) => window.__dits.push({ texte: u.text, langue: u.lang });
 });
+// Les erreurs que MapLibre écrit sous forme d'objet (« zn ») sont réécrites en clair, pour savoir ce qu'elles disent.
+await ctx.addInitScript(() => {
+  const ecrire = console.error.bind(console);
+  const texte = (x) => (x instanceof Error ? `${x.name}: ${x.message}` : x && typeof x === 'object' && x.error instanceof Error ? `${x.error.name}: ${x.error.message}` : x);
+  console.error = (...a) => ecrire(...a.map(texte));
+});
 const page = await ctx.newPage();
 const erreurs = [];
 page.on('pageerror', (e) => erreurs.push(e.message));
@@ -247,7 +253,15 @@ await ecran().getByRole('tab', { name: 'Pour toi' }).click();
 await page.waitForTimeout(400);
 verifier(await ecran().getByText('Tes bons Cal.Travel').isVisible(), 'Shopping : les bons Cal.Travel (pas Zara)');
 
-verifier(!erreurs.length, `Console sans erreur${erreurs.length ? ` (${erreurs.slice(0, 3).join(' | ')})` : ''}`);
+await page.goto(url('/explorer', VEN));
+await page.waitForTimeout(900);
+await ecran().getByRole('tab', { name: 'Agenda' }).click();
+await page.waitForTimeout(500);
+verifier(await ecran().getByText(/Miguel Poveda/).first().isVisible(), 'Agenda : Miguel Poveda le vendredi 18 au Movistar Arena');
+
+// Une tuile du plan interrompue parce que l'essai change de page (« Load failed (0) ») n'est pas une erreur de l'app.
+const vraies = erreurs.filter((e) => !/Load failed \(0\): https:\/\/tiles\.openfreemap\.org\//.test(e));
+verifier(!vraies.length, `Console sans erreur${vraies.length ? ` (${vraies.slice(0, 5).map((e) => e.slice(0, 200)).join(' | ')})` : ''}`);
 await nav.close();
 console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nTout fonctionne.');
 process.exit(echecs.length ? 1 : 0);

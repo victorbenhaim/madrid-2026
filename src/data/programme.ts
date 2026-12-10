@@ -182,7 +182,7 @@ const J4_GUIDE: Variante = {
     { id: 'j4g-sixta', heure: '17:00', titre: 'Un verre à La Sixta', detail: 'Le bar du dimanche de La Latina, ouvert à 17 h', lieuId: 'la-sixta', vers: 'pied' },
     { id: 'j4g-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'Ou du shopping : à Madrid, chaque magasin choisit d’ouvrir le dimanche (voir Boutiques)', vers: 'pied' },
     { id: 'j4g-bazaar', heure: '21:00', titre: 'Dîner chez Bazaar', detail: 'Chueca, ouvert jusqu’à 23 h le dimanche', lieuId: 'bazaar', vers: 'pied' },
-    { id: 'j4g-sastreria', heure: '23:00', titre: 'Un verre à La Sastrería', detail: 'Bar gay de la rue Hortaleza, ouvert jusqu’à 4 h', lieuId: 'la-sastreria', vers: null },
+    { id: 'j4g-sastreria', heure: '23:00', titre: 'Un verre à La Sastrería', detail: 'Bar gay de la rue Hortaleza, ouvert jusqu’à 4 h. Autre idée : Kabaret 3.0, la soirée du dimanche à la Sala Republik, si elle est annoncée pour le 20', lieuId: 'la-sastreria', vers: null },
   ],
 };
 

@@ -3199,6 +3199,57 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "black-and-white",
+  "nom": "Black & White",
+  "categories": [
+   "lgbt",
+   "soiree"
+  ],
+  "quartier": "Chueca",
+  "adresse": "Calle de la Libertad 34, 28004 Madrid",
+  "lat": 40.42262,
+  "lon": -3.69675,
+  "pourquoi": "Discothèque LGBT avec spectacles de drag queens, ouverte chaque nuit à partir de minuit. Annoncée fermée en 2017, elle fonctionne de nouveau : sa fiche Google a des avis d’il y a un mois.",
+  "aFaire": [
+   "Spectacle de drag queens"
+  ],
+  "horaires": {
+   "lun": "0:00-5:30",
+   "mar": "0:00-5:30",
+   "mer": "0:00-5:30",
+   "jeu": "0:00-5:30",
+   "ven": "0:00-6:00",
+   "sam": "0:00-6:00",
+   "dim": "0:00-5:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 10 décembre 2026 : ouverture à minuit, donc la nuit d’avant (le « samedi 0 h-6 h » est la nuit du vendredi).",
+  "bonHoraire": "Les clubs se remplissent après 1 h 30 (GayOut, cité par ton guide)",
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps, fiche de l’établissement (avis récents lus le 10 décembre)",
+    "url": "https://www.google.com/maps/place/Black+%26+White/@40.4226249,-3.6967549,17z/data=!3m1!4b1!4m6!3m5!1s0xd422885f26f7d83:0xc1cf8ae4368fe736!8m2!3d40.4226249!4d-3.6967549!16s%2Fg%2F1tkc7_3m?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Togayther (30 mars 2017) : l’annonce de sa fermeture, depuis démentie par sa réouverture",
+    "url": "https://www.togayther.es/noticias/visibilidad-lgtb/cierra-black-and-white-la-primera-discoteca-gay-chueca/",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "GayOut, bars et clubs gays de Madrid (vérifié en novembre 2026), cité par ton guide du 9 décembre ; page fermée à la lecture automatique",
+    "url": "https://www.gayout.com/europe/spain/madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Time Out le marque encore « fermé » (fermeture de 2017) ; la fiche Google montre des avis d’il y a un mois et GayOut le liste en novembre 2026"
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "cafe-comercial",
   "nom": "Café Comercial",
   "categories": [

@@ -1513,6 +1513,22 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
   "lgbt": true
  },
  {
+  "id": "black-and-white",
+  "nom": "Black & White",
+  "lat": 40.42262,
+  "lon": -3.69675,
+  "horaires": {
+   "lun": "0:00-5:30",
+   "mar": "0:00-5:30",
+   "mer": "0:00-5:30",
+   "jeu": "0:00-5:30",
+   "ven": "0:00-6:00",
+   "sam": "0:00-6:00",
+   "dim": "0:00-5:30"
+  },
+  "lgbt": true
+ },
+ {
   "id": "casa-camacho",
   "nom": "Casa Camacho",
   "lat": 40.42563,

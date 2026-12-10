@@ -381,6 +381,39 @@ export const AGENDA: Evenement[] = [
    "Séance du 17/12 à 20:00 : Victor n'atterrit qu'à 20:30, donc incompatible ; prochaines séances : sam. 19/12 à 17:00 et 20:00, dim. 20/12 à 12:30 et 17:00. Billetterie officielle non consultée."
   ],
   "pertinence": 2
+ },
+ {
+  "id": "miguel-poveda-movistar-arena",
+  "titre": "Miguel Poveda : Coplas del querer",
+  "date": "2026-12-18",
+  "du": null,
+  "au": null,
+  "heure": "20:30",
+  "lieu": "Movistar Arena",
+  "adresse": "Avenida de Felipe II s/n, 28009 Madrid",
+  "lat": 40.42386,
+  "lon": -3.67179,
+  "prixAPartirDe": "38,50 €",
+  "billetterie": "https://www.elcorteingles.es/entradas/conciertos/entradas-miguel-poveda-madrid/",
+  "description": "Le chanteur de flamenco et de copla avec son spectacle « Coplas del querer ». Même soir que Zahara à la Sala Villanos : il faut choisir.",
+  "sources": [
+   {
+    "nom": "La Ganzúa : Miguel Poveda, Madrid, 18/12/2026 (20 h 30, dès 38,50 €)",
+    "url": "https://www.laganzua.net/conciertos/miguel-poveda-madrid-1014837",
+    "consulte": "2026-12-10"
+   },
+   {
+    "nom": "Movistar Arena : annonce du concert du 18 décembre 2026 (publiée le 26/12/2025)",
+    "url": "http://www.movistararena.es/actualidad/2570/?id=2570&cat=Actualidad&tit=Miguel-Poveda-regresar%C3%A1-al-Movistar-Arena-de-Madrid-el-18-de-diciembre-de-2026-con-Coplas-del-querer",
+    "consulte": "2026-12-10"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Le Movistar Arena ne donne pas l’heure ; ton guide citait 21 h 30 chez Wegow : l’heure de ton billet fait foi.",
+   "Disponibilité des billets non vérifiée."
+  ],
+  "pertinence": 3
  }
 ];
 
