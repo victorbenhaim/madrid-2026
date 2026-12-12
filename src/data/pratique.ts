@@ -123,6 +123,17 @@ export const PRATIQUE: Record<string, Fait[]> = {
     }
    ],
    "statut": "verifie"
+  },
+  {
+   "fait": "Le billet touristique se vend aux distributeurs de toutes les stations de métro. Les bureaux de l’aéroport (terminaux 2 et 4) ferment à 20 h, et tu atterris à 20 h 30 : prends-le au distributeur.",
+   "sources": [
+    {
+     "nom": "CRTM : Billete Turístico (points de vente)",
+     "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+     "consulte": "2026-12-12"
+    }
+   ],
+   "statut": "verifie"
   }
  ],
  "depart22": [

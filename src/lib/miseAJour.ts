@@ -13,6 +13,11 @@ interface Outils {
 
 const ENTRE_DEUX_DEMANDES = 10 * 60_000;
 
+// Une nouvelle version a pris la main pendant que l'app tournait : les morceaux de l'ancienne n'existent plus.
+let remplacee = false;
+/** Vrai dès qu'une nouvelle version a pris la main : l'app passera sur elle au premier moment sans risque. */
+export const versionRemplacee = () => remplacee;
+
 export function installerMiseAJour({ sw, recharger, maintenant = Date.now }: Outils): () => void {
   // À la première visite, le service worker prend la main pour la première fois : ce n'est pas une nouvelle version.
   let uneVersionTournait = Boolean(sw.controller);
@@ -35,6 +40,7 @@ export function installerMiseAJour({ sw, recharger, maintenant = Date.now }: Out
   };
   const nouvelleVersion = () => {
     if (!uneVersionTournait) { uneVersionTournait = true; return; }
+    remplacee = true;
     enAttente = true;
     appliquer();
   };

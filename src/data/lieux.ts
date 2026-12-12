@@ -426,7 +426,19 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
-  "pertinence": 5
+  "pertinence": 5,
+  "audioguide": {
+   "texte": "Un appareil coûte 6 € ; le billet avec l’audioguide sur ton téléphone coûte 18 €, en ligne seulement. Le français existe pour l’étage 2.",
+   "lien": null,
+   "statut": "verifie",
+   "sources": [
+    {
+     "nom": "Museo Reina Sofía : audioguides",
+     "url": "https://www.museoreinasofia.es/en/visit/audioguides-radioguides",
+     "consulte": "2026-12-12"
+    }
+   ]
+  }
  },
  {
   "id": "museo-del-prado",
@@ -473,7 +485,19 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Réservation en ligne conseillée ; prix à reconfirmer sur museodelprado.es (une source tierce donne 18 €, jugée obsolète)."
   ],
-  "pertinence": 5
+  "pertinence": 5,
+  "audioguide": {
+   "texte": "L’app officielle « Museo Nacional del Prado » est gratuite et en français : parcours d’une, deux ou trois heures. Télécharge-la en Wi-Fi avant d’y aller, et prends des écouteurs.",
+   "lien": "https://apps.apple.com/app/id6504261994",
+   "statut": "verifie",
+   "sources": [
+    {
+     "nom": "App Store : Museo Nacional del Prado (audioguide officiel)",
+     "url": "https://apps.apple.com/es/app/museo-nacional-del-prado/id6504261994",
+     "consulte": "2026-12-12"
+    }
+   ]
+  }
  },
  {
   "id": "palacio-de-cibeles-cibeles",
@@ -2257,7 +2281,19 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Billet en ligne conseillé ; créneau horaire obligatoire seulement pour l'exposition temporaire à capacité limitée du rez-de-chaussée."
   ],
-  "pertinence": 4
+  "pertinence": 4,
+  "audioguide": {
+   "texte": "Sur ton téléphone : écouteurs au comptoir des audioguides, puis un QR code à scanner ; en français. Il se prend avec le billet, en ligne ou sur place.",
+   "lien": null,
+   "statut": "verifie",
+   "sources": [
+    {
+     "nom": "Museo Thyssen-Bornemisza : audioguide",
+     "url": "https://www.museothyssen.org/en/node/21670",
+     "consulte": "2026-12-12"
+    }
+   ]
+  }
  },
  {
   "id": "palacio-real-de-madrid",
@@ -2271,6 +2307,7 @@ export const LIEUX: Lieu[] = [
   "lon": -3.71362,
   "pourquoi": "Résidence officielle de la famille royale (utilisée pour les cérémonies d'État), avec salle du Trône, Armurerie royale et Pharmacie.",
   "aFaire": [
+   "Gratuit pour toi (passeport de l’UE) du lundi au jeudi de 16 h à 18 h : entre avant 17 h. Pendant ce créneau, ni la cuisine ni la pharmacie royales.",
    "Salle du Trône et Salon de Gasparini",
    "Armería Real (armures)",
    "Relève de la garde (gratuite, extérieur)"
@@ -2298,13 +2335,40 @@ export const LIEUX: Lieu[] = [
     "nom": "Madrid City Tourism : Palacio Real",
     "url": "https://www.madridcitytourism.com/puntos-de-interes/palacio-real",
     "consulte": "2026-12-08"
+   },
+   {
+    "nom": "Patrimonio Nacional : résolution sur les visites (16/12/2025)",
+    "url": "https://www.patrimonionacional.es/sites/default/files/documents/20251216_resolucion_regimen_visita_firmada_0_26.pdf",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Patrimonio Nacional : gratuité du Palais royal",
+    "url": "https://www.patrimonionacional.es/en/tarifa-gratuita-palacio-real-de-madrid",
+    "consulte": "2026-12-12"
    }
   ],
   "statut": "verifie",
   "aConfirmer": [
    "Vérifier la liste des fermetures pour actes officiels avant d'y aller ; billet en ligne conseillé (le week-end surtout)."
   ],
-  "pertinence": 4
+  "pertinence": 4,
+  "audioguide": {
+   "texte": "Un appareil se loue à la caisse (à retirer au comptoir GVAM après le contrôle), ou l’app gratuite « Palacio Real de Madrid » s’utilise avec le numéro de ton billet. Langues non confirmées : prends écouteurs et batterie.",
+   "lien": "https://apps.apple.com/app/id1106853838",
+   "statut": "a-confirmer",
+   "sources": [
+    {
+     "nom": "Patrimonio Nacional : billetterie du Palais royal",
+     "url": "https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid?city=MAD",
+     "consulte": "2026-12-12"
+    },
+    {
+     "nom": "App Store : Palacio Real de Madrid (GVAM)",
+     "url": "https://apps.apple.com/app/id1106853838",
+     "consulte": "2026-12-12"
+    }
+   ]
+  }
  },
  {
   "id": "parque-del-retiro",
@@ -4185,6 +4249,67 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "galeria-de-las-colecciones-reales",
+  "nom": "Galería de las Colecciones Reales",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Palacio (à côté du Palais royal)",
+  "adresse": "Calle de Bailén s/n, 28013 Madrid",
+  "lat": 40.41566,
+  "lon": -3.71533,
+  "pourquoi": "Le musée des collections royales de Patrimonio Nacional, juste à côté du Palais royal.",
+  "aFaire": [
+   "Gratuite pour toi (passeport de l’UE) du lundi au jeudi de 18 h à 20 h, hors jours fériés : entre avant 19 h 15",
+   "À enchaîner avec le Palais royal, gratuit de 16 h à 17 h (entrée) les mêmes jours"
+  ],
+  "horaires": {
+   "lun": "10:00-20:00",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "10:00-20:00",
+   "dim": "10:00-19:00"
+  },
+  "horairesNote": "Horaires de la résolution de Patrimonio Nacional (16/12/2025) et de la fiche Google Maps au 12 décembre 2026 ; accès fermé 45 minutes avant la fermeture.",
+  "bonHoraire": null,
+  "prix": "Gratuite lun-jeu 18:00-20:00 pour les citoyens de l’UE ; billet palais + Galería 24 € (prix du billet seul non trouvé)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Patrimonio Nacional : résolution sur les visites (16/12/2025)",
+    "url": "https://www.patrimonionacional.es/sites/default/files/documents/20251216_resolucion_regimen_visita_firmada_0_26.pdf",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Madrid City Tourism : gratuités",
+    "url": "https://www.madridcitytourism.com/editorial/gratis-temporal-madrid",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Patrimonio Nacional : billetterie du Palais royal",
+    "url": "https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid?city=MAD",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Google Maps, fiche Galería de las Colecciones Reales",
+    "url": "https://www.google.com/maps/search/?api=1&query=Galer%C3%ADa%20de%20las%20Colecciones%20Reales%20Madrid",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/search?query=Galer%C3%ADa%20de%20las%20Colecciones%20Reales",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix du billet seul : non trouvé."
+  ],
   "pertinence": 3
  },
  {

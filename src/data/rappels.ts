@@ -16,6 +16,9 @@ export interface Rappel {
 interface Contexte { maintenant: Date; hotel: Hotel; coches: string[]; derAValider?: number }
 
 const t = (iso: string) => new Date(iso).getTime();
+/** La veille du départ, le taxi de 5 h à réserver (repris par le fichier du Calendrier, src/lib/calendrier.ts). */
+export const DEBUT_RAPPEL_TAXI = '2026-12-21T09:00:00+01:00';
+export const DETAIL_RAPPEL_TAXI = 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception';
 
 export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contexte): Rappel[] {
   const n = maintenant.getTime();
@@ -40,9 +43,9 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
   }
   // Le 21, la veille du départ : le taxi de 5 h et le petit-déjeuner, à régler à la réception dans la journée.
   // Après minuit, le départ n'est plus « demain ».
-  if (retour && n >= t('2026-12-21T09:00:00+01:00') && n < t(retour.depart.iso) - 4 * 3600000) {
+  if (retour && n >= t(DEBUT_RAPPEL_TAXI) && n < t(retour.depart.iso) - 4 * 3600000) {
     const demain = n < t(`${retour.depart.iso.slice(0, 10)}T00:00:00+01:00`);
-    liste.push({ id: 'depart-5h', titre: demain ? 'Départ demain à 5 h' : 'Départ à 5 h', detail: 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception', priorite: 2 });
+    liste.push({ id: 'depart-5h', titre: demain ? 'Départ demain à 5 h' : 'Départ à 5 h', detail: DETAIL_RAPPEL_TAXI, priorite: 2 });
   }
   // La veille au soir et le matin du départ : les documents tax free à valider avant l'enregistrement.
   if (retour && derAValider > 0 && n >= t(retour.depart.iso) - 16 * 3600000 && n < t(retour.depart.iso)) {

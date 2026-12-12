@@ -607,8 +607,8 @@ export const REPERES: Record<string, Repere> = {
    "dim": "10:00-16:00"
   },
   "aFaire": [
-   "Salle du Trône et Salon de Gasparini",
-   "Armería Real (armures)"
+   "Gratuit pour toi (passeport de l’UE) du lundi au jeudi de 16 h à 18 h : entre avant 17 h. Pendant ce créneau, ni la cuisine ni la pharmacie royales.",
+   "Salle du Trône et Salon de Gasparini"
   ]
  },
  "parque-del-retiro": {

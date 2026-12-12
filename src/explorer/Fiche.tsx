@@ -1,10 +1,11 @@
 // La fiche d'un lieu, dans la feuille du plan : pourquoi y aller, quoi commander, horaires du séjour,
 // distance depuis l'hôtel, prix, source et date de vérification, et une note à soi.
-import { ChevronLeft, Navigation, Heart, Share, MapPin, Clock, ExternalLink } from 'lucide-react';
+import { ChevronLeft, Navigation, Heart, Share, MapPin, Clock, ExternalLink, Headphones } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { Lieu } from '../data/types';
 import { BadgeVerif, dateCourte } from '../components/BadgeVerif';
 import { BoutonCopier } from '../components/Coffre';
+import { PiedSource } from '../components/PiedSource';
 import { useStockage } from '../lib/stockage';
 import { metres, minutesAPied, kmLibelle } from '../lib/distances';
 import { horaireLisible, cleJour } from '../lib/horaires';
@@ -62,6 +63,18 @@ export function Fiche({ lieu: l, hotel, dateDuJour, onRetour, jourParDefaut = 1 
         <section className="mt-5">
           <h2 className="mb-1 text-titre-3 font-bold tracking-[-0.02em]">{titreAFaire(l)}</h2>
           <ul>{l.aFaire.map((a) => <li key={a} className="py-2.5 text-corps [&+&]:shadow-[inset_0_1px_0_var(--filet)]">{a}</li>)}</ul>
+        </section>
+      ) : null}
+      {l.audioguide ? (
+        <section className="mt-5" aria-label="Audioguide">
+          <h2 className="mb-1 text-titre-3 font-bold tracking-[-0.02em]">Audioguide</h2>
+          <p className="text-corps leading-[1.45]">{l.audioguide.texte}</p>
+          {l.audioguide.lien ? (
+            <a href={l.audioguide.lien} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-legende font-semibold text-ligne-texte">
+              <Headphones aria-hidden size={17} /> L’app sur l’App Store
+            </a>
+          ) : null}
+          <PiedSource statut={l.audioguide.statut} sources={l.audioguide.sources} />
         </section>
       ) : null}
       {l.bonHoraire ? <p className="mt-4 rounded-[14px] bg-surface-2 p-3.5 text-legende shadow-[inset_0_0_0_1px_var(--filet)]"><b className="font-semibold">Le bon moment : </b>{l.bonHoraire}</p> : null}

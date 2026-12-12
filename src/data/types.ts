@@ -38,6 +38,8 @@ export interface Lieu {
   pertinence: number;
   /** À voir lors d'une première visite à Madrid. */
   incontournable?: boolean;
+  /** L'audioguide (musées et monuments) : comment l'avoir, combien, en quelle langue. */
+  audioguide?: { texte: string; lien: string | null; sources: Source[]; statut: Statut };
 }
 
 export interface Evenement {

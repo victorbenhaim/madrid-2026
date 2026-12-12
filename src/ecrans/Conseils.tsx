@@ -4,13 +4,13 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
-  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, type LucideIcon,
+  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, type LucideIcon,
 } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
 import { PRATIQUE, type Fait } from '../data/pratique';
 import { PHRASES, CHECKLIST_VALISE } from '../data/conseils';
-import { CHECKLIST_DEPART, type ElementChecklist } from '../data/checklists';
+import { CHECKLIST_DEPART, APPS_A_PREPARER, type ElementChecklist } from '../data/checklists';
 import { useCoches } from '../lib/coches';
 import { APPLIS, type Appli } from '../data/applis';
 import { Convertisseur } from '../components/Convertisseur';
@@ -33,7 +33,7 @@ const SUJETS: Sujet[] = [
   { id: 'meteo', titre: 'Le climat en décembre', Icone: CloudSun, resume: 'Normales, coucher du soleil' },
   { id: 'phrases', titre: '30 phrases d’espagnol', Icone: Languages, resume: 'À lire ou à écouter' },
   { id: 'valise', titre: 'La valise', Icone: Luggage, resume: 'Checklist' },
-  { id: 'avant', titre: 'Avant le départ', Icone: ListChecks, resume: 'Checklist' },
+  { id: 'avant', titre: 'Avant le départ', Icone: ListChecks, resume: 'Checklist, rappels du Calendrier, apps' },
   { id: 'installer', titre: 'Installer l’app', Icone: Smartphone, resume: 'Sur l’écran d’accueil de l’iPhone' },
 ];
 
@@ -59,7 +59,7 @@ export function Conseils(_: { actif: boolean }) {
           </button>
         ))}
       </Revele>
-      <p className="mx-[var(--marge)] mt-3 text-note text-encre-2">Faits vérifiés le 8 décembre 2026 ; chaque page cite ses sources.</p>
+      <p className="mx-[var(--marge)] mt-3 text-note text-encre-2">Faits vérifiés du 8 au 12 décembre 2026 ; chaque page cite ses sources.</p>
     </div>
   );
 }
@@ -75,7 +75,7 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'argent': contenu = <Convertisseur />; break;
     case 'detaxe': contenu = <><SuiviDetaxe /><h2 className="mx-[var(--marge)] text-titre-3 font-bold tracking-[-0.02em]">La marche à suivre</h2><Faits faits={PRATIQUE.detaxe ?? []} /></>; break;
     case 'valise': contenu = <Checklist liste={CHECKLIST_VALISE} />; break;
-    case 'avant': contenu = <Checklist liste={CHECKLIST_DEPART} />; break;
+    case 'avant': contenu = <><Checklist liste={CHECKLIST_DEPART} /><RappelsCalendrier /><AppsAPreparer /></>; break;
     case 'installer': contenu = <Installer />; break;
     default: contenu = <Faits faits={PRATIQUE[sujet.id] ?? []} />;
   }
@@ -103,6 +103,51 @@ function Faits({ faits }: { faits: Fait[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Les rappels du voyage dans le Calendrier de l'iPhone : il préviendra à l'heure, même app fermée (fichier fait au build). */
+function RappelsCalendrier() {
+  return (
+    <section className="mx-[var(--marge)] mt-7" aria-label="Tes rappels dans le Calendrier">
+      <h2 className="mb-2 text-titre-3 font-bold tracking-[-0.02em]">Tes rappels dans le Calendrier</h2>
+      <div className="rounded-carte bg-surface p-4 shadow-carte">
+        <p className="text-legende leading-[1.45]">Les ouvertures d’enregistrement, tes deux vols, la réservation du taxi la veille, le réveil et le taxi de 5 h : le Calendrier de ton iPhone te préviendra, même app fermée.</p>
+        {/* Même fenêtre, jamais target="_blank" : depuis l'app installée sur l'écran d'accueil, un nouvel onglet
+            s'ouvre dans un navigateur intégré qui reste blanc. En même fenêtre, iOS montre « 8 évènements · Tout
+            ajouter » par-dessus l'app, qui ne bouge pas (vu sur le simulateur iOS 26.4, le 12/12/2026). */}
+        <a href={`${import.meta.env.BASE_URL}madrid-rappels.ics`}
+          className="mt-3 flex min-h-[50px] items-center justify-center gap-2 rounded-bouton bg-ligne-fonce text-legende font-semibold text-white active:scale-[0.97]">
+          <CalendarPlus aria-hidden size={19} /> Ajouter au Calendrier
+        </a>
+        <p className="mt-2 text-note text-encre-2">Ni ton hôtel ni tes références ne sont dans ce fichier.</p>
+      </div>
+    </section>
+  );
+}
+
+/** Ce que l'app ne fait pas en direct (sans serveur), d'autres apps le font : à installer en Wi-Fi avant de partir. */
+function AppsAPreparer() {
+  return (
+    <section className="mx-[var(--marge)] mt-7" aria-label="Les apps à préparer">
+      <h2 className="text-titre-3 font-bold tracking-[-0.02em]">Les apps à préparer</h2>
+      <p className="mb-2 mt-0.5 text-note text-encre-2">Ce que ton app ne peut pas faire en direct, celles-ci le font. À installer en Wi-Fi avant de partir.</p>
+      <ul className="overflow-hidden rounded-liste bg-surface shadow-carte">
+        {APPS_A_PREPARER.map((a) => (
+          <li key={a.nom} className="flex items-start gap-3 px-4 py-3.5 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+            <div className="min-w-0 flex-1">
+              <p className="text-corps font-semibold">{a.nom}</p>
+              <p className="mt-0.5 text-legende leading-[1.4] text-encre-2">{a.usage}</p>
+              <PiedSource statut={a.statut} sources={a.sources} />
+            </div>
+            {a.lien && a.appli ? (
+              <a href={a.lien} target="_blank" rel="noopener" aria-label={`Obtenir ${a.appli} sur l’App Store`}
+                className="flex min-h-11 shrink-0 items-center rounded-full bg-surface-2 px-4 text-legende font-bold text-ligne-texte shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]">Obtenir</a>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

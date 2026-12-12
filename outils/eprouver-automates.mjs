@@ -5,6 +5,7 @@
 // Il faut le serveur de dev (5321) et l'aperçu de production à jour (pnpm verifier, puis 5322).
 // node outils/eprouver-automates.mjs [--base http://localhost:5321/madrid-2026/] [--apercu http://localhost:5322/madrid-2026/]
 import { webkit, chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
 
 const arg = (nom, defaut) => { const i = process.argv.indexOf(`--${nom}`); return i > -1 ? process.argv[i + 1] : defaut; };
 const BASE = arg('base', 'http://localhost:5321/madrid-2026/');
@@ -735,6 +736,120 @@ if (doit(23)) {
   await ctx.close();
 }
 
+// ---------- 24. Explorer : un vrai champ de recherche, visible, qui ignore les accents ----------
+if (doit(24)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1500);
+  const champ = ecran.getByRole('searchbox', { name: 'Chercher un lieu' });
+  const present = await visible(champ);
+  verifier(present, '24. Explorer : le champ « Chercher un lieu » est visible d’emblée');
+  if (present) {
+    const lignes = () => ecran.getByRole('list', { name: 'Lieux' }).getByRole('listitem').filter({ has: page.getByRole('button') });
+    const tout = await lignes().count();
+    await champ.fill('reina sofia');
+    await page.waitForTimeout(400);
+    const trouves = await lignes().allInnerTexts();
+    verifier(trouves.length >= 1 && trouves.length <= 3 && trouves.some((t) => /Reina Sofía/.test(t)), `24. Recherche « reina sofia » (sans accent) : le Reina Sofía, et presque rien d’autre (${trouves.length} lieu)`);
+    await champ.fill('fuencarral');
+    await page.waitForTimeout(400);
+    const rue = (await lignes().allInnerTexts()).join(' | ');
+    verifier(/Scuffers Fuencarral/.test(rue) && /EME Studios Fuencarral/.test(rue), '24. Recherche par rue : « fuencarral » trouve les boutiques de la rue');
+    await champ.fill('retiro');
+    await page.waitForTimeout(400);
+    const premier = (await lignes().first().innerText()).split('\n')[0];
+    verifier(/Parque del Retiro/.test(premier), `24. Recherche « retiro » : le lieu qui porte ce nom passe devant ceux de la rue ou du quartier (« ${premier} »)`);
+    await champ.press('Enter');
+    const range = await champ.evaluate((c) => document.activeElement !== c);
+    verifier(range, '24. « Rechercher » sur le clavier : le champ lâche le focus (le clavier de l’iPhone se range)');
+    await ecran.getByRole('button', { name: 'Effacer la recherche' }).click();
+    await page.waitForTimeout(400);
+    const apres = await lignes().count();
+    verifier(apres === tout, `24. Effacer la recherche rend toute la liste (${apres} sur ${tout})`);
+  }
+  await ctx.close();
+}
+
+// ---------- 25. Les quatre grands musées : une ligne « Audioguide » sur leur fiche ----------
+if (doit(25)) {
+  const { ctx, page } = await iphoneNeuf();
+  const attendus = { 'museo-del-prado': /Museo Nacional del Prado/, 'palacio-real-de-madrid': /Palacio Real de Madrid/, 'museo-reina-sofia': /6 €/, 'museo-thyssen-bornemisza': /QR/ };
+  for (const [id, motif] of Object.entries(attendus)) {
+    await page.goto(url(`/explorer/${id}`, VEN));
+    await page.waitForTimeout(1300);
+    const section = page.getByRole('region', { name: 'Audioguide' });
+    const t = (await visible(section)) ? await texte(section) : '';
+    verifier(motif.test(t), `25. Fiche ${id} : une ligne « Audioguide » (« ${t.slice(0, 70)} »)`);
+  }
+  await ctx.close();
+}
+
+// ---------- 26. Avant le départ : les apps à préparer et le Calendrier ----------
+if (doit(26)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils/avant', VEN));
+  await page.waitForTimeout(900);
+  const t = await texte(ecran);
+  verifier(/Préparer les apps du voyage/.test(t) && /Mettre les rappels dans le Calendrier/.test(t), '26. Avant le départ : deux nouvelles lignes à cocher (apps, Calendrier)');
+  const flighty = await ecran.getByRole('link', { name: 'Obtenir Flighty sur l’App Store' }).getAttribute('href').catch(() => null);
+  verifier(/id1358823008/.test(flighty ?? ''), `26. Les apps à préparer : Flighty, avec son lien App Store (${flighty})`);
+  verifier(['AlertCops', 'Citymapper', 'Traduction hors ligne', 'Plans hors ligne', 'Partager ta position'].every((n) => t.includes(n)), '26. Les apps à préparer : AlertCops, Citymapper, traduction, Plans hors ligne, partage de position');
+  const cal = await ecran.getByRole('link', { name: /Ajouter au Calendrier/ }).getAttribute('href').catch(() => null);
+  verifier(/madrid-rappels\.ics$/.test(cal ?? ''), `26. Un lien « Ajouter au Calendrier » vers le fichier des rappels (${cal})`);
+  // L'app installée sur l'écran d'accueil ouvre un nouvel onglet dans un navigateur intégré qui reste blanc (simulateur, 12/12).
+  const cible = await ecran.getByRole('link', { name: /Ajouter au Calendrier/ }).getAttribute('target').catch(() => 'absent');
+  verifier(cible === null || cible === '_self', `26. Le lien du Calendrier s’ouvre dans la même fenêtre, pas dans un nouvel onglet (target : ${cible})`);
+  await page.goto(url('/conseils', VEN));
+  await page.waitForTimeout(600);
+  const resume = await texte(ecran);
+  verifier(/Avant le départ\s*Checklist, rappels du Calendrier, apps/.test(resume), '26. Conseils : la ligne « Avant le départ » annonce les rappels et les apps (une porte visible)');
+  await ctx.close();
+}
+
+// ---------- 27. Le fichier des rappels pour le Calendrier de l'iPhone ----------
+if (doit(27)) {
+  const r = await fetch(`${BASE}madrid-rappels.ics`).catch((e) => ({ ok: false, status: String(e), headers: new Headers(), text: async () => '' }));
+  const corps = await r.text();
+  const type = r.headers.get('content-type') ?? '';
+  verifier(r.ok && /text\/calendar/.test(type) && corps.startsWith('BEGIN:VCALENDAR\r\n'), `27. Calendrier : le fichier se télécharge (${r.status}, ${type})`);
+  const evenements = corps.split('BEGIN:VEVENT').length - 1;
+  verifier(evenements === 8, `27. Calendrier : 8 rendez-vous (enregistrements, vols, taxi à réserver, réveil, taxi, terminal) (${evenements})`);
+  verifier(/DTSTART:20261222T040000Z[\s\S]*?SUMMARY:Taxi pour le terminal 1/.test(corps) && /TRIGGER:-PT15M/.test(corps), '27. Calendrier : le taxi du 22 à 5 h de Madrid (4 h UTC), avec une alerte 15 min avant');
+  verifier(/SUMMARY:Vol UX1301 Madrid → Tel Aviv/.test(corps) && /DTSTART:20261222T073000Z/.test(corps), '27. Calendrier : le vol retour UX1301 à 8 h 30 de Madrid');
+  const longues = corps.split('\r\n').filter((l) => new TextEncoder().encode(l).length > 75).length;
+  verifier(!/[^\r]\n/.test(corps) && longues === 0, `27. Calendrier : lignes au format (fin CRLF, 75 octets au plus : ${longues} trop longue)`);
+  verifier(!/Alcal|Regina|PNR|FlyAll/i.test(corps), '27. Calendrier : ni l’hôtel ni une référence dans le fichier public');
+  // Le texte des rendez-vous : « ; » et « , » précédés d'une barre (RFC 5545, 3.3.11), lignes dépliées d'abord.
+  const deplie = corps.replace(/\r\n /g, '');
+  const textes = deplie.split('\r\n').filter((l) => /^(SUMMARY|DESCRIPTION|LOCATION):/.test(l)).map((l) => l.slice(l.indexOf(':') + 1));
+  const nus = textes.filter((v) => /(^|[^\\])[;,]/.test(v));
+  verifier(textes.length >= 16 && nus.length === 0, `27. Calendrier : points-virgules et virgules protégés dans les textes (${nus.length} sans barre${nus[0] ? ` : « ${nus[0]} »` : ''})`);
+  verifier(/DESCRIPTION:Dernière valise[^\r]*Horloge/.test(deplie), '27. Calendrier : le réveil rappelle de mettre aussi une alarme dans Horloge');
+}
+
+// ---------- 28. Les trouvailles de Madrid : l'Agenda, la Galería et le Palais royal ----------
+if (doit(28)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1200);
+  await ecran.getByRole('tab', { name: 'Agenda' }).click();
+  await page.waitForTimeout(500);
+  const agenda = await texte(ecran);
+  verifier(['Navidad en los Jerónimos', 'Madrid, Navidad de Encuentro', 'Nación Funk All-Stars'].every((x) => agenda.includes(x)), '28. Agenda : les Jerónimos, le Matadero et le concert des Jardines de Sabatini');
+  await page.goto(url('/explorer/galeria-de-las-colecciones-reales', VEN));
+  await page.waitForTimeout(1300);
+  const galerie = await texte(page.locator('body'));
+  verifier(/Galería de las Colecciones Reales/.test(galerie) && /19 h 15/.test(galerie), '28. Fiche de la Galería des collections royales : gratuite le soir, entrée jusqu’à 19 h 15');
+  await page.goto(url('/explorer/palacio-real-de-madrid', VEN));
+  await page.waitForTimeout(1300);
+  const palais = await texte(page.locator('body'));
+  verifier(/avant 17 h/.test(palais) && /cuisine/i.test(palais), '28. Fiche du Palais royal : gratuit pour toi en entrant avant 17 h, sans la cuisine ni la pharmacie');
+  await page.goto(url('/conseils/transports', VEN));
+  await page.waitForTimeout(800);
+  verifier(/ferment à 20 h/.test(await texte(ecran)), '28. Transports : les bureaux de l’aéroport ferment à 20 h, tu atterris à 20 h 30');
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
@@ -802,6 +917,24 @@ if (doit(18)) {
   const r = await page.evaluate(() => ({ apres: getComputedStyle(document.querySelector('.plan-vivant')).getPropertyValue('--ligne').trim(), peint: window.__couleursLigne }));
   const peint = r.peint ?? [];
   verifier(pret === true && avant !== r.apres && peint.includes(r.apres), `18. Plan vivant : à 5 h, la ligne prend la couleur du nouveau jour (${pret === true ? '' : `${pret} ; `}${avant} → ${r.apres}, peint : ${peint.join(', ') || 'rien'})`);
+  await ctx.close();
+}
+
+// ---------- 29. Version de production : le fichier du Calendrier s'ouvre, le service worker ne le remplace pas par l'app ----------
+if (doit(29)) {
+  const ctx = await chrome.newContext({ ...iphone, timezoneId: 'Europe/Madrid', acceptDownloads: true });
+  const page = await ctx.newPage();
+  const joignable = await page.goto(APERCU, { waitUntil: 'load' }).then(() => true, () => false);
+  if (joignable) {
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.reload({ waitUntil: 'load' });
+    const controle = await page.evaluate(() => Boolean(navigator.serviceWorker.controller));
+    const telechargement = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+    await page.goto(`${APERCU}madrid-rappels.ics`).catch(() => {});
+    const dl = await telechargement;
+    const corps = dl ? readFileSync(await dl.path(), 'utf8') : await page.evaluate(() => document.body?.innerText?.slice(0, 80) ?? '');
+    verifier(controle && corps.startsWith('BEGIN:VCALENDAR'), `29. Production : le fichier du Calendrier s’ouvre, service worker actif (${controle ? 'contrôlée' : 'pas de service worker'} ; « ${corps.slice(0, 30).replace(/\r?\n/g, ' ')} »)`);
+  } else verifier(false, `29. Aperçu de production joignable (${APERCU})`);
   await ctx.close();
 }
 

@@ -414,6 +414,100 @@ export const AGENDA: Evenement[] = [
    "Disponibilité des billets non vérifiée."
   ],
   "pertinence": 3
+ },
+ {
+  "id": "navidad-en-los-jeronimos",
+  "titre": "Navidad en los Jerónimos",
+  "date": null,
+  "du": "2026-12-21",
+  "au": "2026-12-23",
+  "heure": "18:30-24:00",
+  "lieu": "Parroquia de San Jerónimo el Real (Los Jerónimos)",
+  "adresse": "Calle de Ruiz de Alarcón, Madrid (derrière le Prado)",
+  "lat": 40.41446,
+  "lon": -3.69131,
+  "prixAPartirDe": null,
+  "billetterie": null,
+  "description": "Art visuel, concerts et patrimoine autour de l’église des Jerónimos, dans le programme de Noël de la ville. Le lundi 21 est ton seul soir.",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid : programme de Noël 2026",
+    "url": "https://www.navidadmadrid.com/programa",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/search?query=San%20Jer%C3%B3nimo%20el%20Real",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Gratuité : non indiquée sur la page du programme."
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "navidad-de-encuentro-matadero",
+  "titre": "Madrid, Navidad de Encuentro (Matadero)",
+  "date": null,
+  "du": "2026-12-19",
+  "au": "2027-01-04",
+  "heure": "11:30-20:30",
+  "lieu": "Matadero Madrid",
+  "adresse": "Paseo de la Chopera, Madrid (Legazpi)",
+  "lat": 40.39154,
+  "lon": -3.69766,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "Activités et spectacles de Noël au Matadero, centre de création contemporaine ; gratuits selon l’agenda officiel du tourisme.",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid : programme de Noël 2026",
+    "url": "https://www.navidadmadrid.com/programa",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Madrid City Tourism : agenda de Noël",
+    "url": "https://www.madridcitytourism.com/agenda-de-eventos/agenda-navidad-madrid",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/search?query=Matadero%20Madrid",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "nacion-funk-sabatini",
+  "titre": "Nación Funk All-Stars feat. Koko-Jean Davis",
+  "date": "2026-12-21",
+  "du": null,
+  "au": null,
+  "heure": "19:00",
+  "lieu": "Jardines de Sabatini",
+  "adresse": "Calle de Bailén 2, 28013 Madrid",
+  "lat": 40.42056,
+  "lon": -3.71398,
+  "prixAPartirDe": null,
+  "billetterie": null,
+  "description": "Concert funk en plein air dans les jardins à côté du Palais royal (série « Música en las plazas » du programme de Noël).",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid : programme de Noël 2026",
+    "url": "https://www.navidadmadrid.com/programa",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Gratuité : non indiquée sur la page du programme."
+  ],
+  "pertinence": 3
  }
 ];
 

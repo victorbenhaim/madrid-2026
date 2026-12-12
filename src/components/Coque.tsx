@@ -11,6 +11,7 @@ import { BarreEtat } from './BarreEtat';
 import { useMaintenant } from '../lib/maintenant';
 import { phase } from '../lib/temps';
 import { Aujourdhui } from '../ecrans/Aujourdhui';
+import { versionRemplacee } from '../lib/miseAJour';
 // Seul « Aujourd'hui » part avec l'app ; les autres écrans se chargent à leur première ouverture
 // (ils sont tout de même gardés hors ligne par le service worker dès la première visite).
 const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
@@ -103,7 +104,14 @@ export function Coque() {
   // l'ouverture : lancé tout de suite, ce préchargement (le plan d'Explorer pèse lourd) retardait l'affichage
   // d'une seconde (Lighthouse 97 → 88). On attend la fin du chargement, puis 6 s, puis un moment calme.
   useEffect(() => {
-    const precharger = () => { void import('../ecrans/Programme'); void import('../ecrans/Conseils'); void import('../ecrans/Reservations'); void import('../ecrans/Explorer'); };
+    const precharger = () => {
+      // Une nouvelle version a pris la main entre-temps : elle a effacé les morceaux de celle-ci (essai réel,
+      // outils/eprouver-mise-a-jour.mjs : le préchargement échouait et l'app se rechargeait sous ses yeux).
+      if (versionRemplacee()) return;
+      for (const morceau of [import('../ecrans/Programme'), import('../ecrans/Conseils'), import('../ecrans/Reservations'), import('../ecrans/Explorer')]) {
+        morceau.catch(() => undefined); // d'avance seulement : un échec ici n'empêche rien
+      }
+    };
     let minuteur = 0;
     const apresChargement = () => {
       minuteur = window.setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(precharger) : precharger()), 6000);

@@ -3,7 +3,7 @@
 // Toucher un point ou une ligne ouvre la fiche du lieu ; l'adresse #/explorer/<lieu> y mène directement.
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed, ChevronRight } from 'lucide-react';
+import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed, ChevronRight, Search, XCircle } from 'lucide-react';
 import { Tiroir, type Cran } from '../explorer/Tiroir';
 import { Fiche } from '../explorer/Fiche';
 import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
@@ -24,6 +24,8 @@ import { morceaux } from '../lib/temps';
 
 const Carte = lazy(() => import('../explorer/Carte'));
 type Vue = 'lieux' | 'agenda';
+/** « Sofía » et « sofia » se valent : sans accents ni majuscules. */
+const sansAccents = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 export function Explorer({ actif }: { actif: boolean }) {
   const { pathname } = useLocation();
@@ -37,6 +39,9 @@ export function Explorer({ actif }: { actif: boolean }) {
   const [seulementFavoris, setSeulementFavoris] = useState(false);
   const [incontournables, setIncontournables] = useState(false);
   const [ouvertsMaintenant, setOuvertsMaintenant] = useState(false);
+  // La recherche par nom, quartier ou rue : elle parcourt tous les lieux, filtres mis de côté le temps de chercher.
+  const [recherche, setRecherche] = useState('');
+  const mots = sansAccents(recherche).split(/\s+/).filter(Boolean);
   const [position, setPosition] = useState<{ lat: number; lon: number } | null>(null);
   const [messagePosition, setMessagePosition] = useState('');
   const m = morceaux(maintenant);
@@ -65,15 +70,21 @@ export function Explorer({ actif }: { actif: boolean }) {
 
   // L'heure ne compte que pour « Ouvert maintenant » : sinon la liste ne change pas quand l'horloge avance.
   const minute = ouvertsMaintenant ? m.heure * 60 + m.minute : -1;
-  const lieux = useMemo(() => LIEUX
-    .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
-    .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
-    .filter((l) => (incontournables ? l.incontournable : true))
-    .filter((l) => (ouvertsMaintenant ? ouvertA(l.horaires, jourSemaine, minute) === true : true))
-    .map((l) => ({ l, m: metres(position ?? hotel, l) }))
-    // Autour de moi : du plus proche au plus loin ; sinon les plus utiles d'abord.
-    .sort((a, b) => (position ? a.m - b.m : b.l.pertinence - a.l.pertinence || a.m - b.m)),
-  [filtres, seulementFavoris, incontournables, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
+  const cherche = mots.join(' ');
+  const lieux = useMemo(() => {
+    const termes = cherche ? cherche.split(' ') : [];
+    const trouve = (l: (typeof LIEUX)[number]) => { const t = sansAccents(`${l.nom} ${l.quartier} ${l.adresse}`); return termes.every((m) => t.includes(m)); };
+    // Pendant une recherche, les lieux dont le NOM répond passent devant ceux trouvés par leur rue ou leur quartier.
+    const parLeNom = (l: (typeof LIEUX)[number]) => (termes.length && termes.every((m) => sansAccents(l.nom).includes(m)) ? 0 : 1);
+    return (termes.length ? LIEUX.filter(trouve) : LIEUX
+      .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
+      .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
+      .filter((l) => (incontournables ? l.incontournable : true))
+      .filter((l) => (ouvertsMaintenant ? ouvertA(l.horaires, jourSemaine, minute) === true : true)))
+      .map((l) => ({ l, m: metres(position ?? hotel, l) }))
+      // Autour de moi : du plus proche au plus loin ; sinon les plus utiles d'abord.
+      .sort((a, b) => parLeNom(a.l) - parLeNom(b.l) || (position ? a.m - b.m : b.l.pertinence - a.l.pertinence || a.m - b.m));
+  }, [cherche, filtres, seulementFavoris, incontournables, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
   // Les points du plan : la même liste tant qu'elle ne change pas (le lieu choisi y est toujours, même filtré).
   const pointsDuPlan = useMemo(() => {
     const ls = lieux.map((x) => x.l);
@@ -87,8 +98,22 @@ export function Explorer({ actif }: { actif: boolean }) {
 
   const entete = choisi ? null : (
     <div className="px-[var(--marge)] pb-3">
+      {/* Un vrai champ, visible d'emblée (pas une loupe à toucher) : taper un nom, un quartier ou une rue. */}
+      <label className="relative mb-3 block">
+        <Search aria-hidden size={18} strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-encre-3" />
+        <input type="search" value={recherche} aria-label="Chercher un lieu" placeholder="Chercher un lieu, un quartier, une rue"
+          enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
+          onFocus={() => { setVue('lieux'); setCran('haut'); }} onChange={(e) => setRecherche(e.target.value)}
+          // « Rechercher » sur le clavier : il se range, la liste trouvée apparaît en entier.
+          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+          className="min-h-11 w-full rounded-[12px] bg-surface-2 py-2.5 pl-10 pr-11 text-corps text-encre outline-none shadow-[inset_0_0_0_1px_var(--filet)] placeholder:text-encre-3 focus:shadow-[inset_0_0_0_2px_var(--ligne)] [&::-webkit-search-cancel-button]:hidden" />
+        {recherche ? (
+          <button type="button" aria-label="Effacer la recherche" onClick={() => setRecherche('')}
+            className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-encre-3"><XCircle aria-hidden size={18} /></button>
+        ) : null}
+      </label>
       <Segments<Vue> libelle="Explorer" valeur={vue} onChange={setVue} choix={[{ id: 'lieux', nom: 'Lieux' }, { id: 'agenda', nom: 'Agenda' }]} />
-      {vue === 'lieux' ? (
+      {vue === 'lieux' && !mots.length ? (
         // Une seule rangée qu'on fait glisser du doigt (voulu, et contenu dans la feuille : la page ne bouge pas).
         <div data-defile-h className="-mx-[var(--marge)] mt-3 flex gap-1.5 overflow-x-auto px-[var(--marge)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button type="button" aria-pressed={incontournables} onClick={() => setIncontournables((v) => !v)} className={puce(incontournables)}>
@@ -131,7 +156,8 @@ export function Explorer({ actif }: { actif: boolean }) {
         ) : vue === 'lieux' ? (
           <ul aria-label="Lieux">
             <li className="px-[var(--marge)] pb-1 text-note text-encre-2">
-              {messagePosition || (position ? `${lieux.length} lieux, du plus proche au plus loin de toi.` : `${lieux.length} lieux, les plus utiles d’abord. Horaires du ${dateLongue(dateDuJour).replace(' décembre', '')}.`)}
+              {mots.length ? `${lieux.length} lieu${lieux.length > 1 ? 'x' : ''} pour « ${recherche.trim()} », dans tous les lieux.`
+                : messagePosition || (position ? `${lieux.length} lieux, du plus proche au plus loin de toi.` : `${lieux.length} lieux, les plus utiles d’abord. Horaires du ${dateLongue(dateDuJour).replace(' décembre', '')}.`)}
             </li>
             {/* Le filtre Shopping mène aussi au guide (liste, budget, tendances), pour ne pas le cacher dans Conseils. */}
             {filtres.includes('shopping') ? (
@@ -167,7 +193,7 @@ export function Explorer({ actif }: { actif: boolean }) {
                 </li>
               );
             })}
-            {!lieux.length ? <li className="px-[var(--marge)] py-6 text-legende text-encre-2">Aucun lieu pour ces filtres. Touche une catégorie pour la retirer.</li> : null}
+            {!lieux.length ? <li className="px-[var(--marge)] py-6 text-legende text-encre-2">{mots.length ? `Aucun lieu pour « ${recherche.trim()} ».` : 'Aucun lieu pour ces filtres. Touche une catégorie pour la retirer.'}</li> : null}
           </ul>
         ) : (
           <Agenda />

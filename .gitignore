@@ -10,3 +10,6 @@ mockups/captures/*
 !mockups/captures/signatures.mp4
 .recherche/
 /captures/
+# Recherches et rapports d’audit (outils de recherche), hors du dépôt public
+/research_notes/
+/reports/

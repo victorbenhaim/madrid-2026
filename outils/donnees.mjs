@@ -24,6 +24,11 @@ function lieu(x, fichier) {
     sources: (x.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-08' })),
     statut: x.statut === 'verifie' ? 'verifie' : 'a-confirmer', aConfirmer: x.aConfirmer ?? [], pertinence: x.pertinence ?? 3,
     ...(x.incontournable ? { incontournable: true } : {}),
+    // L'audioguide d'un musée ou d'un monument : comment, combien, en quelle langue, sources à l'appui.
+    ...(x.audioguide?.texte ? { audioguide: {
+      texte: x.audioguide.texte, lien: x.audioguide.lien ?? null, statut: x.audioguide.statut === 'verifie' ? 'verifie' : 'a-confirmer',
+      sources: (x.audioguide.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-12' })),
+    } } : {}),
   };
 }
 
