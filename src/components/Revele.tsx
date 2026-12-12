@@ -15,7 +15,9 @@ export function Revele({ i = 0, children, className, as = 'div' }: { i?: number;
     <Balise
       className={className}
       initial={reduit ? { opacity: 0 } : { opacity: 0, y: 8, filter: 'blur(4px)' }}
-      animate={reduit ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      // Une fois entré, le bloc redevient un bloc simple : un flou, même nul, enfermerait ce qui est « fixé à l'écran »
+      // à l'intérieur (la carte du taxi s'ouvrait au milieu de la page) et coûterait de la mémoire à l'iPhone.
+      animate={reduit ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
       transition={reduit ? { duration: 0.2, delay: Math.min(i, 8) * 0.03 } : { type: 'spring', bounce: 0, duration: 0.45, delay: Math.min(i, 8) * 0.06 }}
     >
       {children}

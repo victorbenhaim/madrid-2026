@@ -640,6 +640,34 @@ if (doit(21)) {
   await ctx.close();
 }
 
+// ---------- 22. La carte du taxi s'ouvre par-dessus tout, animations d'entrée comprises (comme sur l'iPhone) ----------
+// Les autres essais coupent les animations (?fige=1). Ici elles jouent : l'entrée des blocs laissait un flou nul
+// (filter: blur(0px)), qui enfermait la feuille du taxi dans la carte de l'hôtel, au milieu de la page (capture du 12/12).
+if (doit(22)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(`${BASE}?maintenant=${encodeURIComponent(VEN)}#/reservations`);
+  await page.waitForTimeout(1200);
+  await ecran.getByRole('tab', { name: 'Hôtel' }).click();
+  await page.waitForTimeout(1500); // l'entrée de la carte de l'hôtel se joue
+  const flous = await ecran.evaluate((el) => [...el.querySelectorAll('*')].filter((x) => {
+    const r = x.getBoundingClientRect();
+    return r.width > 100 && r.height > 100 && getComputedStyle(x).filter !== 'none';
+  }).length);
+  verifier(flous === 0, `22. Une fois entrés, les blocs ne gardent aucun flou (${flous} encore)`);
+  await ecran.getByRole('button', { name: 'Adresse à montrer au taxi' }).click();
+  await page.waitForTimeout(900);
+  const m = await page.evaluate(() => {
+    const d = document.querySelector('[role="dialog"][aria-label="À montrer au taxi"]');
+    const voile = d?.parentElement?.querySelector(':scope > button[aria-label="Fermer"]');
+    const enBas = document.elementFromPoint(innerWidth / 2, innerHeight - 20);
+    const enHaut = document.elementFromPoint(innerWidth / 2, 60);
+    return { bas: Math.round(d?.getBoundingClientRect().bottom ?? -1), hauteur: innerHeight, voileHaut: Math.round(voile?.getBoundingClientRect().top ?? -1), dessus: Boolean(d && enBas && d.contains(enBas)), voileDessus: Boolean(voile && enHaut === voile) };
+  });
+  verifier(m.voileHaut === 0 && m.bas === m.hauteur && m.dessus && m.voileDessus, `22. La carte du taxi s’ouvre par-dessus tout, voile compris (voile à ${m.voileHaut} px, bas à ${m.bas} sur ${m.hauteur}, feuille dessus ${m.dessus}, voile dessus ${m.voileDessus})`);
+  await page.screenshot({ path: '/private/tmp/claude-501/s/352518859364/scratchpad/taxi-anime.png' });
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
