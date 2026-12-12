@@ -1,6 +1,6 @@
 // « Billets » : captures de QR code et PDF (YASS, musées…) gardés sur cet iPhone, à montrer même sans réseau.
 // Ouvert en grand sur fond blanc (lisible par les lecteurs de QR code), l'écran reste allumé tant qu'il est affiché.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronRight, Plus, Ticket, Trash2 } from 'lucide-react';
 import { Feuille } from './Feuille';
 import { ajouterBillets, renommerBillet, retirerBillet, useBillets, type BilletGarde } from '../lib/billets';
@@ -73,18 +73,64 @@ function LigneBillet({ billet, onOuvrir }: { billet: BilletGarde; onOuvrir: () =
   );
 }
 
+type Verrou = { release: () => Promise<void>; addEventListener: (type: 'release', f: () => void) => void };
+
+/** L'écran reste allumé tant que le billet est montré (si l'iPhone le permet). L'iPhone relâche ce verrou
+ *  quand l'app passe en arrière-plan : on le redemande au retour, pour montrer le QR code à l'entrée. */
+function useEcranAllume() {
+  useEffect(() => {
+    const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<Verrou> } };
+    if (!nav.wakeLock) return;
+    let verrou: Verrou | null = null;
+    let enCours = false;
+    let fini = false;
+    const demander = () => {
+      if (fini || enCours || verrou || document.visibilityState !== 'visible') return;
+      enCours = true;
+      nav.wakeLock!.request('screen')
+        .then((v) => {
+          // Feuille déjà fermée pendant la demande : on rend aussitôt le verrou (sinon l'écran ne s'éteindrait plus).
+          if (fini) { void v.release().catch(() => undefined); return; }
+          verrou = v;
+          v.addEventListener('release', () => { if (verrou === v) verrou = null; });
+        })
+        .catch(() => undefined)
+        .finally(() => { enCours = false; });
+    };
+    demander();
+    document.addEventListener('visibilitychange', demander);
+    return () => {
+      fini = true;
+      document.removeEventListener('visibilitychange', demander);
+      void verrou?.release().catch(() => undefined);
+    };
+  }, []);
+}
+
 function VueBillet({ billet, onRetire }: { billet: BilletGarde; onRetire: () => void }) {
   const url = useAdresse(billet);
   const [nom, setNom] = useState(billet.nom);
   const [confirmer, setConfirmer] = useState(false);
-  // Écran allumé pendant qu'on montre le billet à l'entrée (si l'iPhone le permet).
+  useEcranAllume();
+  // Le nom se garde à la sortie du champ, mais aussi quand la feuille se ferme et quand l'app passe en
+  // arrière-plan (l'iPhone peut alors la fermer) : il n'est jamais perdu, même sans toucher « OK ».
+  const dernier = useRef({ billet, nom, garde: billet.nom, retire: false });
+  dernier.current.billet = billet;
+  dernier.current.nom = nom;
+  const garderNom = () => {
+    const d = dernier.current;
+    const n = d.nom.trim();
+    if (d.retire || n === d.garde) return;
+    d.garde = n;
+    void renommerBillet(d.billet, n);
+  };
+  const garder = useRef(garderNom);
+  garder.current = garderNom;
   useEffect(() => {
-    let verrou: { release: () => Promise<void> } | null = null;
-    const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request('screen').then((v) => { verrou = v; }).catch(() => undefined);
-    return () => { void verrou?.release().catch(() => undefined); };
+    const cache = () => { if (document.visibilityState === 'hidden') garder.current(); };
+    document.addEventListener('visibilitychange', cache);
+    return () => { document.removeEventListener('visibilitychange', cache); garder.current(); };
   }, []);
-  const garderNom = () => { if (nom.trim() !== billet.nom) void renommerBillet(billet, nom.trim()); };
   const bouton = 'flex min-h-[50px] items-center justify-center gap-2 rounded-bouton text-legende font-semibold';
   return (
     <div className="pb-1">
@@ -100,7 +146,7 @@ function VueBillet({ billet, onRetire }: { billet: BilletGarde; onRetire: () => 
       {confirmer ? (
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button type="button" onClick={() => setConfirmer(false)} className={`${bouton} bg-surface-2 shadow-[inset_0_0_0_1px_var(--filet)]`}>Garder</button>
-          <button type="button" onClick={() => { void retirerBillet(billet.id).then(onRetire); }} className={`${bouton} bg-danger text-white`}>Oui, retirer</button>
+          <button type="button" onClick={() => { dernier.current.retire = true; void retirerBillet(billet.id).then(onRetire); }} className={`${bouton} bg-danger text-white`}>Oui, retirer</button>
         </div>
       ) : (
         <button type="button" onClick={() => setConfirmer(true)} className={`${bouton} mt-3 w-full text-danger`}><Trash2 aria-hidden size={18} /> Retirer ce billet</button>

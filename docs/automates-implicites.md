@@ -29,7 +29,11 @@ Les 13 bugs sont corrigés. Chacun a son essai dans `outils/eprouver-automates.m
 12. **Rappels** : « Enregistrement ouvert » s'en va quand la case est cochée. Après minuit, on lit « Départ à 5 h ». Tous les rappels du moment s'affichent, trois au plus, le 21 au soir (`rappels.ts`).
 13. **Budget** : il se juge après l'arrondi, un 0 gardé vaut « pas de budget », et « Retirer le budget » existe (`MaListe.tsx`).
 
-Restent à vérifier sur l'iPhone les deux points de la fin de la partie 1. Les « fragiles » de la partie 2 n'ont pas été touchés.
+Les deux points « à vérifier sur l'iPhone » ont été examinés ensuite (essais 14 et 15) :
+- **Le nom d'un billet** : fermer la feuille le gardait déjà. Il se perdait seulement si l'app passait en arrière-plan pendant la saisie, puis que l'iPhone la fermait. Il est maintenant gardé à la fermeture et au passage en arrière-plan. Au passage, un **troisième bug** est apparu : retirer un billet juste après avoir tapé son nom le faisait revenir. C'est corrigé (`Billets.tsx`).
+- **L'écran du billet** : confirmé. Au retour dans l'app, l'écran pouvait s'éteindre, car le verrou relâché par l'iPhone n'était pas redemandé. Il l'est maintenant. Ouvrir puis fermer vite un billet laissait aussi un verrou en trop (l'écran ne s'éteignait plus), corrigé lui aussi.
+
+Les « fragiles » de la partie 2 n'ont pas été touchés.
 
 ---
 

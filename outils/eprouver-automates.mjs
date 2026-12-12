@@ -1,5 +1,5 @@
-// Éprouve les 13 bugs d'états trouvés le 12/12 (docs/automates-implicites.md). Chaque contrôle a d'abord
-// échoué sur l'ancien code, puis passé après la correction. L'app tourne dans le moteur de Safari (WebKit) ;
+// Éprouve les 13 bugs d'états trouvés le 12/12 (docs/automates-implicites.md), puis les billets (14 et 15).
+// Chaque contrôle a d'abord échoué sur l'ancien code (ou sur un sabotage), puis passé après la correction. L'app tourne dans le moteur de Safari (WebKit) ;
 // le plan d'Explorer et le service worker, dans Chromium. Code de sortie 1 s'il y a un échec.
 // Il faut le serveur de dev (5321) et l'aperçu de production à jour (pnpm verifier, puis 5322).
 // node outils/eprouver-automates.mjs [--base http://localhost:5321/madrid-2026/] [--apercu http://localhost:5322/madrid-2026/]
@@ -361,6 +361,115 @@ if (doit(13)) {
   verifier(!(await visible(ecran.getByText('sur 0 €'))) && (await visible(ecran.getByText('Ton budget shopping'))), '13. Budget : un 0 gardé vaut « pas de budget »');
   await ctx.close();
 }
+// L'app qui passe en arrière-plan puis revient, comme sur l'iPhone (visibilitychange, document caché).
+const fausseVisibilite = () => {
+  let visibleNow = true;
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (visibleNow ? 'visible' : 'hidden') });
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => !visibleNow });
+  window.__visibilite = (v) => { visibleNow = v; document.dispatchEvent(new Event('visibilitychange')); };
+  window.__visible = () => visibleNow;
+};
+
+// ---------- 14. Billets : le nom tapé reste, même si la feuille se ferme sans « OK » ----------
+// Le nom n'était gardé qu'à la sortie du champ. Sur l'iPhone, toucher un bouton ne fait pas toujours sortir du
+// champ : ces touchers sont simulés sans déplacer le focus (dispatchEvent), comme le ferait l'iPhone.
+const ajouterUnBillet = async (page, ecran) => {
+  await page.goto(url('/reservations', VEN));
+  await page.waitForTimeout(800);
+  await ecran.locator('input[type=file]').setInputFiles({ name: 'IMG_0001.png', mimeType: 'image/png', buffer: await page.screenshot() });
+  await page.waitForTimeout(700);
+  await ecran.getByText('À nommer').click();
+  await page.waitForTimeout(600);
+  return page.getByRole('dialog');
+};
+if (doit(14)) {
+  const { ctx, page, ecran } = await iphoneNeuf(fausseVisibilite);
+  // Le billet de la liste (une seule ligne), quel que soit son nom.
+  const ligne = () => ecran.getByRole('button').filter({ hasText: /(Image|PDF)$/ });
+  const nomGarde = async () => { await page.reload(); await page.waitForTimeout(900); return (await ligne().first().innerText().catch(() => '')).split('\n')[0]; };
+  const ouvrir = async () => { await ligne().first().click(); await page.waitForTimeout(600); return page.getByRole('dialog'); };
+  let vue = await ajouterUnBillet(page, ecran);
+  await vue.getByRole('textbox').fill('Prado');
+  await vue.getByRole('button', { name: 'Fermer' }).last().dispatchEvent('click'); // la croix, sans « OK »
+  await page.waitForTimeout(900);
+  let nom = await nomGarde();
+  verifier(nom === 'Prado', `14. Billets : le nom tapé reste quand on ferme par la croix, sans « OK » (${nom})`);
+  // Fermée sans que le champ perde le focus (touche Échap d'un clavier) : le nom reste aussi.
+  vue = await ouvrir();
+  await vue.getByRole('textbox').fill('Prado Échap');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(900);
+  nom = await nomGarde();
+  verifier(nom === 'Prado Échap', `14. Billets : le nom tapé reste quand la feuille se ferme sans quitter le champ (${nom})`);
+  // L'app passe en arrière-plan pendant la saisie, puis l'iPhone la ferme pour faire de la place.
+  vue = await ouvrir();
+  await vue.getByRole('textbox').fill('Prado Musée');
+  await page.evaluate(() => window.__visibilite(false));
+  await page.waitForTimeout(600);
+  nom = await nomGarde();
+  verifier(nom === 'Prado Musée', `14. Billets : le nom tapé reste si l’app passe en arrière-plan puis se ferme (${nom})`);
+  // Un billet retiré juste après avoir tapé son nom ne revient pas.
+  vue = await ouvrir();
+  await vue.getByRole('textbox').fill('Prado 2');
+  await vue.getByRole('button', { name: 'Retirer ce billet' }).dispatchEvent('click');
+  await vue.getByRole('button', { name: 'Oui, retirer' }).dispatchEvent('click');
+  await page.waitForTimeout(900);
+  await page.reload();
+  await page.waitForTimeout(900);
+  const restes = await ligne().count();
+  verifier(restes === 0, `14. Billets : un billet retiré ne revient pas (${restes} trouvé)`);
+  await ctx.close();
+}
+
+// ---------- 15. Billets : l'écran reste allumé au retour dans l'app ----------
+// Un verrou d'écran qu'on maîtrise, qui fait comme l'iPhone : quand l'app passe en arrière-plan, il est relâché.
+const fauxVerrou = () => {
+  const actifs = new Set();
+  let demandes = 0;
+  const wakeLock = {
+    async request(type) {
+      if (!window.__visible()) throw new DOMException('La page est cachée', 'NotAllowedError');
+      demandes += 1;
+      const s = new EventTarget();
+      s.type = type;
+      s.released = false;
+      s.release = async () => { if (s.released) return; s.released = true; actifs.delete(s); s.dispatchEvent(new Event('release')); };
+      actifs.add(s);
+      return s;
+    },
+  };
+  Object.defineProperty(Navigator.prototype, 'wakeLock', { get: () => wakeLock, configurable: true });
+  window.__verrou = {
+    actifs: () => actifs.size,
+    demandes: () => demandes,
+    arrierePlan: async () => {
+      window.__visibilite(false);
+      for (const s of [...actifs]) await s.release(); // l'iPhone relâche le verrou d'une app cachée
+    },
+    retour: () => window.__visibilite(true),
+  };
+};
+if (doit(15)) {
+  const ctx = await nav.newContext(iphone);
+  await ctx.addInitScript(fausseVisibilite);
+  await ctx.addInitScript(fauxVerrou);
+  const page = await ctx.newPage();
+  const ecran = page.locator('section[aria-hidden="false"]');
+  const vue = await ajouterUnBillet(page, ecran);
+  const ouvert = await page.evaluate(() => window.__verrou.actifs());
+  verifier(ouvert === 1, `15. Billets : l’écran reste allumé quand le billet est montré (${ouvert} verrou)`);
+  await page.evaluate(() => window.__verrou.arrierePlan());
+  await page.waitForTimeout(200);
+  await page.evaluate(() => window.__verrou.retour());
+  await page.waitForTimeout(500);
+  const retour = await page.evaluate(() => window.__verrou.actifs());
+  verifier(retour === 1, `15. Billets : de retour dans l’app, l’écran reste allumé (${retour} verrou)`);
+  await vue.getByRole('button', { name: 'Fermer' }).last().click();
+  await page.waitForTimeout(900);
+  const ferme = await page.evaluate(() => window.__verrou.actifs());
+  verifier(ferme === 0, `15. Billets : la feuille fermée, l’écran peut s’éteindre (${ferme} verrou)`);
+  await ctx.close();
+}
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
@@ -438,5 +547,5 @@ if (doit(11)) {
 }
 await chrome.close();
 
-console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nLes 13 automates tiennent.');
+console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nLes 13 automates et les billets tiennent.');
 process.exit(echecs.length ? 1 : 0);
