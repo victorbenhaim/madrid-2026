@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { rechargerUneFois } from './components/Barriere';
+import { installerMiseAJour } from './lib/miseAJour';
 import './styles.css';
 
 // Thème : celui de l'iPhone, et il suit ses changements. ?theme=clair|sombre le force (captures).
@@ -20,6 +21,8 @@ if (params.get('fige') === '1') document.documentElement.classList.add('fige');
 
 // Après une mise à jour, l'ancienne version peut demander un morceau qui n'existe plus : on recharge une fois.
 addEventListener('vite:preloadError', (e) => { if (rechargerUneFois()) e.preventDefault(); });
+// Les nouvelles versions s'installent seules, au premier moment sans risque (voir src/lib/miseAJour.ts).
+if (!import.meta.env.DEV && 'serviceWorker' in navigator) installerMiseAJour({ sw: navigator.serviceWorker, recharger: () => location.reload() });
 
 // Une fois l'app affichée et au calme : garder le plan du centre pour le hors ligne.
 if (!params.has('cadre')) {

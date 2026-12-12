@@ -668,6 +668,73 @@ if (doit(22)) {
   await ctx.close();
 }
 
+// ---------- 23. L'app se met à jour seule, au premier moment sans risque ----------
+// Le service worker et le rechargement sont remplacés par des doubles : on vérifie quand l'app décide de se recharger.
+if (doit(23)) {
+  const ctx = await nav.newContext(iphone);
+  await ctx.addInitScript(fausseVisibilite);
+  const page = await ctx.newPage();
+  await page.goto(url('/', VEN));
+  await page.waitForTimeout(600);
+  const cas = await page.evaluate(async (racine) => {
+    let module;
+    try { module = await import(`${racine}src/lib/miseAJour.ts`); } catch (e) { return { erreur: String(e) }; }
+    const { installerMiseAJour } = module;
+    const fauxSw = (controleur = {}) => {
+      const sw = new EventTarget();
+      sw.controller = controleur; // une version tourne déjà (null : première visite)
+      sw.demandes = 0;
+      sw.getRegistration = async () => ({ update: async () => { sw.demandes += 1; } });
+      return sw;
+    };
+    const attendre = () => new Promise((ok) => setTimeout(ok, 50));
+    const r = {};
+    { // Nouvelle version pendant que l'app est devant lui : rien tout de suite ; quand il la quitte, rechargée.
+      const sw = fauxSw(); let n = 0; const arreter = installerMiseAJour({ sw, recharger: () => { n += 1; } });
+      sw.dispatchEvent(new Event('controllerchange')); const devant = n;
+      window.__visibilite(false); const quittee = n; window.__visibilite(true); arreter();
+      r.devant = { devant, quittee };
+    }
+    { // Première visite : la première prise en main n'est pas une nouvelle version.
+      const sw = fauxSw(null); let n = 0; const arreter = installerMiseAJour({ sw, recharger: () => { n += 1; } });
+      sw.dispatchEvent(new Event('controllerchange')); window.__visibilite(false); window.__visibilite(true); arreter();
+      r.premiere = n;
+    }
+    { // Une saisie en cours : on attend qu'elle soit finie.
+      const sw = fauxSw(); let n = 0; const arreter = installerMiseAJour({ sw, recharger: () => { n += 1; } });
+      const champ = document.createElement('input'); document.body.append(champ); champ.focus();
+      sw.dispatchEvent(new Event('controllerchange')); window.__visibilite(false); const saisie = n;
+      window.__visibilite(true); champ.blur(); champ.remove(); window.__visibilite(false); const ensuite = n; window.__visibilite(true); arreter();
+      r.saisie = { saisie, ensuite };
+    }
+    { // Une feuille ouverte (un billet montré à l'entrée) n'est jamais fermée par une mise à jour.
+      const sw = fauxSw(); let n = 0; const arreter = installerMiseAJour({ sw, recharger: () => { n += 1; } });
+      const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.append(d);
+      sw.dispatchEvent(new Event('controllerchange')); window.__visibilite(false); const ouverte = n;
+      window.__visibilite(true); d.remove(); window.__visibilite(false); const fermee = n; window.__visibilite(true); arreter();
+      r.feuille = { ouverte, fermee };
+    }
+    { // Au retour dans l'app, on demande s'il y a une nouvelle version, pas plus d'une fois toutes les 10 min.
+      const sw = fauxSw(); let t = 20 * 60_000; const arreter = installerMiseAJour({ sw, recharger: () => {}, maintenant: () => t });
+      window.__visibilite(false); window.__visibilite(true); await attendre(); const une = sw.demandes;
+      window.__visibilite(false); window.__visibilite(true); await attendre(); const deux = sw.demandes;
+      t += 11 * 60_000; window.__visibilite(false); window.__visibilite(true); await attendre(); const trois = sw.demandes;
+      arreter();
+      r.demandes = { une, deux, trois };
+    }
+    return r;
+  }, RACINE);
+  if (cas.erreur) verifier(false, `23. Mise à jour : le module n’existe pas encore (${cas.erreur.slice(0, 80)})`);
+  else {
+    verifier(cas.devant.devant === 0 && cas.devant.quittee === 1, `23. Mise à jour : jamais sous ses yeux, appliquée quand il quitte l’app (${JSON.stringify(cas.devant)})`);
+    verifier(cas.premiere === 0, `23. Mise à jour : la première visite ne recharge pas (${cas.premiere})`);
+    verifier(cas.saisie.saisie === 0 && cas.saisie.ensuite === 1, `23. Mise à jour : une saisie en cours est attendue (${JSON.stringify(cas.saisie)})`);
+    verifier(cas.feuille.ouverte === 0 && cas.feuille.fermee === 1, `23. Mise à jour : une feuille ouverte (un billet montré) n’est jamais fermée (${JSON.stringify(cas.feuille)})`);
+    verifier(cas.demandes.une === 1 && cas.demandes.deux === 1 && cas.demandes.trois === 2, `23. Mise à jour : demandée au retour dans l’app, au plus toutes les 10 min (${JSON.stringify(cas.demandes)})`);
+  }
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
