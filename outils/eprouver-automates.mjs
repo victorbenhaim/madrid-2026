@@ -326,8 +326,7 @@ if (doit(12)) {
   const r = await page.evaluate(async (racine) => {
     const { rappelsDu } = await import(`${racine}src/data/rappels.ts`);
     const { HOTEL_PAR_DEFAUT } = await import(`${racine}src/data/sejour.ts`);
-    const hotel = { ...HOTEL_PAR_DEFAUT, statut: 'reserve' };
-    const titres = (iso, coches = []) => rappelsDu({ maintenant: new Date(iso), hotel, coches }).map((x) => x.titre);
+    const titres = (iso, coches = []) => rappelsDu({ maintenant: new Date(iso), hotel: HOTEL_PAR_DEFAUT, coches }).map((x) => x.titre);
     return { enregistre: titres('2026-12-16T10:00:00+02:00', ['avant-enregistrement', 'avant-assurance']), nuit: titres('2026-12-22T01:00:00+01:00') };
   }, RACINE);
   verifier(!r.enregistre.includes('Enregistrement ouvert'), `12. Rappels : « Enregistrement ouvert » s’en va une fois « S’enregistrer en ligne » coché (${r.enregistre.join(' | ') || 'aucun'})`);

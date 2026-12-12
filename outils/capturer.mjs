@@ -40,7 +40,7 @@ const VUES = {
   'shopping-budget': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier le budget' },
   // Une nouvelle adresse pas encore trouvée sur le plan : la carte de l'hôtel le dit.
   'reservations-hotel-introuvable': { route: '/reservations/hotel', maintenant: '2026-12-17T09:41:00+02:00',
-    stockage: { hotel: { statut: 'reserve', nom: 'Hotel Regina', adresse: 'Calle Imaginaria 999, Madrid', adressePlacee: 'Calle de Alcalá 19, 28014 Madrid', lat: 40.41795, lon: -3.69983, nuits: 5, petitDejeuner: true, arrivee: 'à partir de 14 h', depart: 'avant 12 h', bagagerie: 'Bagagerie 24 h/24', site: null } } },
+    stockage: { hotel: { statut: 'a-reserver', nom: 'Hotel Regina', adresse: 'Calle Imaginaria 999, Madrid', adressePlacee: 'Calle de Alcalá 19, 28014 Madrid', lat: 40.41795, lon: -3.69983, nuits: 5, petitDejeuner: true, arrivee: 'à partir de 14 h', depart: 'avant 12 h', bagagerie: 'Bagagerie 24 h/24', site: null } } },
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
   // Le plan vivant d'Aujourd'hui (à photographier avec --moteur chromium : WebKit sans écran ne dessine pas le plan).
