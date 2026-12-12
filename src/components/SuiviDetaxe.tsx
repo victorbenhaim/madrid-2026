@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react';
 import { Check, X } from 'lucide-react';
 import { useStockage } from '../lib/stockage';
 import { type AchatDetaxe, CLE_DETAXE, achatsDuSuivi } from '../lib/detaxe';
-import { type Article, CLE_LISTE } from '../lib/shopping';
+import { type Article, CLE_LISTE, nombre } from '../lib/shopping';
 
 const euros = (n: number) => `${n.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} €`;
 const ligne = '[&+&]:shadow-[inset_0_1px_0_var(--filet)]';
@@ -16,11 +16,12 @@ export function SuiviDetaxe() {
   const achats = achatsDuSuivi(notes, articles);
   const [magasin, setMagasin] = useState('');
   const [montant, setMontant] = useState('');
-  const valeur = Number(montant.replace(/\s/g, '').replace(',', '.'));
-  const valide = magasin.trim() !== '' && montant.trim() !== '' && Number.isFinite(valeur) && valeur > 0;
+  const valeur = nombre(montant);
+  const valide = magasin.trim() !== '' && valeur !== null && valeur > 0;
   const ajouter = (e: FormEvent) => {
     e.preventDefault();
     if (!valide) return;
+    if (valeur === null) return;
     setAchats((a) => [...a, { id: crypto.randomUUID(), magasin: magasin.trim(), montant: Math.round(valeur * 100) / 100, der: true }]);
     setMagasin('');
     setMontant('');

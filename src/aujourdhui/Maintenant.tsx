@@ -92,7 +92,7 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
         <Barriere repli={null}>
           <Suspense fallback={null}>
             <PlanVivant stations={stations} position={position} cible={cible} autour={autour} cadrage={cadrage.length ? cadrage : [centre]}
-              cleCadrage={`${cleMoment}-${position ? 'p' : 'n'}`} onLieu={ouvrir} />
+              cleCadrage={`${cleMoment}-${position ? 'p' : 'n'}`} jour={jour.numero} onLieu={ouvrir} />
           </Suspense>
         </Barriere>
         {/* Bord de défilement : l'heure et la batterie de l'iPhone restent lisibles au-dessus des rues. */}

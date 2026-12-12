@@ -125,7 +125,7 @@ export function Explorer({ actif }: { actif: boolean }) {
           </Barriere>
         ) : null}
       </div>
-      <Tiroir cran={cran} onCran={setCran} entete={entete} onHauteurVisible={setMasque}>
+      <Tiroir cran={cran} onCran={setCran} entete={entete} onHauteurVisible={setMasque} page={choisi ? `fiche:${choisi.id}` : vue}>
         {choisi ? (
           <Fiche lieu={choisi} hotel={hotel} dateDuJour={dateDuJour} onRetour={() => naviguer('/explorer')} jourParDefaut={p.nom === 'pendant' ? p.jour : 1} />
         ) : vue === 'lieux' ? (

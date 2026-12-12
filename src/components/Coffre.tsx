@@ -1,8 +1,8 @@
 // Le Coffre : références de réservation saisies une fois, gardées sur cet iPhone seulement (jamais dans le code,
 // le dépôt ou le site). Masquées par défaut ; on les affiche, on les copie, on les corrige.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Copy, Check, Eye, EyeOff, Plus } from 'lucide-react';
+import { Copy, Check, Eye, EyeOff, Plus, X } from 'lucide-react';
 import { useStockage } from '../lib/stockage';
 import { copier } from '../lib/copier';
 
@@ -19,25 +19,29 @@ export function useCoffre() {
 }
 
 export function BoutonCopier({ texte, libelle }: { texte: string; libelle: string }) {
-  const [copie, setCopie] = useState(false);
+  // « Copié » quand c'est fait, « Pas copié » quand l'iPhone refuse : jamais un geste qui semble marcher sans marcher.
+  const [etat, setEtat] = useState<'copie' | 'rate' | null>(null);
+  const minuteur = useRef(0);
+  useEffect(() => () => clearTimeout(minuteur.current), []);
+  const copie = etat === 'copie';
   return (
     <button
       type="button"
       aria-label={`Copier ${libelle}`}
       onClick={async () => {
-        if (await copier(texte)) {
-          setCopie(true);
-          setTimeout(() => setCopie(false), 1600);
-        }
+        const ok = await copier(texte);
+        clearTimeout(minuteur.current);
+        setEtat(ok ? 'copie' : 'rate');
+        minuteur.current = window.setTimeout(() => setEtat(null), ok ? 1600 : 2600);
       }}
       className="inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-semibold text-ligne-texte transition-transform duration-150 active:scale-95 active:bg-surface-2"
     >
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={copie ? 'ok' : 'copier'} className="inline-flex items-center gap-1.5"
+        <motion.span key={etat ?? 'copier'} className={`inline-flex items-center gap-1.5 ${etat === 'rate' ? 'text-danger' : ''}`}
           initial={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
           transition={{ type: 'spring', bounce: 0, duration: 0.3 }}>
-          {copie ? <Check aria-hidden size={18} strokeWidth={2.2} /> : <Copy aria-hidden size={18} strokeWidth={1.9} />}
-          <span aria-live="polite">{copie ? 'Copié' : 'Copier'}</span>
+          {copie ? <Check aria-hidden size={18} strokeWidth={2.2} /> : etat === 'rate' ? <X aria-hidden size={18} strokeWidth={2.2} /> : <Copy aria-hidden size={18} strokeWidth={1.9} />}
+          <span aria-live="polite">{copie ? 'Copié' : etat === 'rate' ? 'Pas copié' : 'Copier'}</span>
         </motion.span>
       </AnimatePresence>
     </button>
@@ -52,9 +56,16 @@ export function LigneCoffre({ cle, sansBordure = false }: { cle: CleCoffre; sans
   const [brouillon, setBrouillon] = useState('');
   const valeur = coffre[cle];
   const libelle = LIBELLES_COFFRE[cle];
+  const v = brouillon.trim();
+  // « OK » (ou la touche du clavier) enregistre ; un champ vidé n'efface rien par mégarde : effacer une référence
+  // passe par le bouton « Effacer », qui remplace « OK » quand le champ est vide. « Annuler » ne change rien.
   const enregistrer = () => {
-    const v = brouillon.trim();
-    setCoffre((c) => { const n = { ...c }; if (v) n[cle] = v; else delete n[cle]; return n; });
+    if (!v) return;
+    setCoffre((c) => ({ ...c, [cle]: v }));
+    setEdition(false);
+  };
+  const effacer = () => {
+    setCoffre((c) => { const n = { ...c }; delete n[cle]; return n; });
     setEdition(false);
   };
   const bord = sansBordure ? '' : '[&:not(:first-child)]:shadow-[inset_0_1px_0_var(--filet)]';
@@ -67,7 +78,12 @@ export function LigneCoffre({ cle, sansBordure = false }: { cle: CleCoffre; sans
           <input autoFocus value={brouillon} onChange={(e) => setBrouillon(e.target.value)} autoCapitalize="characters" autoComplete="off" spellCheck={false}
             className="num w-full bg-transparent text-corps tracking-[0.04em] outline-none placeholder:text-encre-3" placeholder="À saisir" />
         </label>
-        <button type="submit" className="min-h-11 rounded-bouton bg-ligne-fonce px-4 text-legende font-semibold text-white">OK</button>
+        <button type="button" onClick={() => setEdition(false)} className="min-h-11 px-2 text-[14px] font-semibold text-encre-2">Annuler</button>
+        {!v && valeur ? (
+          <button type="button" onClick={effacer} className="min-h-11 rounded-bouton bg-danger px-3.5 text-legende font-semibold text-white">Effacer</button>
+        ) : (
+          <button type="submit" disabled={!v} className="min-h-11 rounded-bouton bg-ligne-fonce px-4 text-legende font-semibold text-white disabled:opacity-40">OK</button>
+        )}
       </form>
     );
   }

@@ -10,16 +10,27 @@ function projeter(vitesse: number, freinage = 0.998) {
   return ((vitesse / 1000) * freinage) / (1 - freinage);
 }
 
-export function Tiroir({ cran, onCran, entete, children, onHauteurVisible }: {
+export function Tiroir({ cran, onCran, entete, children, onHauteurVisible, page }: {
   cran: Cran;
   onCran: (c: Cran) => void;
   entete: ReactNode;
   children: ReactNode;
+  /** Ce que montre la feuille (« lieux », « agenda », « fiche:<lieu> ») : chacun garde sa place de défilement. */
+  page: string;
   /** Hauteur de plan cachée par la feuille, pour que le plan centre ce qui reste visible. */
   onHauteurVisible?: (px: number) => void;
 }) {
   const boite = useRef<HTMLDivElement>(null);
+  const contenu = useRef<HTMLDivElement>(null);
   const [hauteur, setHauteur] = useState(800);
+  // Une fiche s'ouvre toujours en haut ; la liste se retrouve là où on l'a laissée (pas à la hauteur de la fiche).
+  const positions = useRef(new Map<string, number>());
+  const pageVue = useRef(page);
+  useLayoutEffect(() => {
+    if (pageVue.current === page) return;
+    pageVue.current = page;
+    if (contenu.current) contenu.current.scrollTop = page.startsWith('fiche:') ? 0 : positions.current.get(page) ?? 0;
+  }, [page]);
   const controles = useDragControls();
   const reduit = useReducedMotion();
   const y = useMotionValue(10_000);
@@ -82,7 +93,8 @@ export function Tiroir({ cran, onCran, entete, children, onHauteurVisible }: {
         </button>
         {entete}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]" style={{ paddingBottom: `calc(56px + ${bas}px + 24px)` }}>
+      <div ref={contenu} onScroll={(e) => positions.current.set(pageVue.current, e.currentTarget.scrollTop)}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]" style={{ paddingBottom: `calc(56px + ${bas}px + 24px)` }}>
         {children}
       </div>
     </motion.div>

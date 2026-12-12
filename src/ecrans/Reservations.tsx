@@ -21,9 +21,13 @@ const CASE_AVANTAGE: Record<string, string> = { assurance: 'avant-assurance', 'b
 export function Reservations(_: { actif: boolean }) {
   const maintenant = useMaintenant();
   const [aller, retour] = VOLS;
-  // Par défaut, le prochain vol : l'aller jusqu'à l'atterrissage à Madrid, puis le retour.
+  // Par défaut, le prochain vol : l'aller jusqu'à l'atterrissage à Madrid, puis le retour. Un choix de Victor tient
+  // tant que ce défaut ne change pas : l'écran resté ouvert passe de lui-même au retour une fois à Madrid.
   const { pathname } = useLocation();
-  const [vue, setVue] = useState<Vue>(() => (aller && maintenant < new Date(aller.arrivee.iso) ? 'aller' : 'retour'));
+  const parDefaut: Vue = aller && maintenant < new Date(aller.arrivee.iso) ? 'aller' : 'retour';
+  const [choix, setChoix] = useState<{ pour: Vue; vue: Vue } | null>(null);
+  const vue = choix && choix.pour === parDefaut ? choix.vue : parDefaut;
+  const setVue = (v: Vue) => setChoix({ pour: parDefaut, vue: v });
   // #/reservations/hotel ouvre la fiche de l'hôtel ; #/reservations/hotel/modifier ouvre aussi le formulaire.
   const demande = pathname.split('/')[2];
   const modifier = pathname.split('/')[3] === 'modifier';

@@ -33,7 +33,14 @@ Les deux points « à vérifier sur l'iPhone » ont été examinés ensuite (ess
 - **Le nom d'un billet** : fermer la feuille le gardait déjà. Il se perdait seulement si l'app passait en arrière-plan pendant la saisie, puis que l'iPhone la fermait. Il est maintenant gardé à la fermeture et au passage en arrière-plan. Au passage, un **troisième bug** est apparu : retirer un billet juste après avoir tapé son nom le faisait revenir. C'est corrigé (`Billets.tsx`).
 - **L'écran du billet** : confirmé. Au retour dans l'app, l'écran pouvait s'éteindre, car le verrou relâché par l'iPhone n'était pas redemandé. Il l'est maintenant. Ouvrir puis fermer vite un billet laissait aussi un verrou en trop (l'écran ne s'éteignait plus), corrigé lui aussi.
 
-Les « fragiles » de la partie 2 n'ont pas été touchés.
+Ensuite, les points **fragiles les plus utiles pour le voyage** ont été corrigés (essais 16 à 21) :
+- **Coffre** : « Annuler » existe. Un champ vidé puis « OK » n'efface plus rien : effacer passe par un bouton « Effacer ». Une copie refusée affiche « Pas copié ». Une référence affichée n'est pas masquée en arrière-plan, car la carte du vol la montre déjà en clair (c'était voulu).
+- **L'app restée ouverte d'un jour à l'autre** : Programme rouvre sur le jour même, Réservations passe au vol retour une fois à Madrid, Boutiques suit le jour, et la ligne du plan vivant prend la couleur du nouveau jour.
+- **Pages** : une autre page du même onglet s'ouvre en haut. Une fiche d'Explorer aussi, et la liste reprend là où on l'avait laissée.
+- **« Ajouter à mon programme »** : la feuille s'affiche sur toute l'app. Le voile couvre l'écran et la feuille passe au-dessus des onglets.
+- **Montants** : une seule lecture pour toute l'app. « 1.299 », « 1.299,90 » et « 1,299.90 » valent 1 299, et les nombres négatifs sont refusés, comparateur compris.
+
+Restent fragiles, sans effet sur le voyage prévu : les étapes du séjour recalculées à plusieurs endroits (un vol en retard), une horloge par écran, la météo entre minuit et 5 h, la feuille d'Explorer, le stockage sur l'iPhone, l'hôtel par défaut, les cases repérées par leur nom, le taux sans réseau, l'ajout de plusieurs billets, « Autour de moi » touché deux fois, la liste d'achats non modifiable et la détaxe comptée par ligne.
 
 ---
 

@@ -1,10 +1,17 @@
 // Une feuille modale qui monte du bas (ressort sans rebond), avec un voile qui assombrit l'écran derrière.
 // Elle se ferme d'un geste vers le bas, par le bouton, la touche Échap ou en touchant le voile.
-import { useEffect, useRef, type ReactNode } from 'react';
+// Elle se pose sur toute l'app (au-dessus des onglets), pas dans l'écran qui l'ouvre : dans une fiche d'Explorer,
+// décalée par la feuille du plan, elle était coupée en haut et passait sous la barre d'onglets.
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react';
 import { X } from 'lucide-react';
 
+/** Le calque de l'app (posé par la Coque) où s'affichent les feuilles. */
+export const ContexteCalque = createContext<HTMLElement | null>(null);
+
 export function Feuille({ ouverte, onFermer, titre, children }: { ouverte: boolean; onFermer: () => void; titre: string; children: ReactNode }) {
+  const calque = useContext(ContexteCalque);
   const reduit = useReducedMotion();
   const panneau = useRef<HTMLDivElement>(null);
   // La fonction de fermeture change à chaque affichage de l'écran (toutes les 30 s) : on garde la dernière,
@@ -22,7 +29,7 @@ export function Feuille({ ouverte, onFermer, titre, children }: { ouverte: boole
     // Un geste vif ou assez long vers le bas ferme la feuille ; sinon elle revient.
     if (info.velocity.y > 500 || info.offset.y > 140) onFermer();
   };
-  return (
+  const feuille = (
     <AnimatePresence>
       {ouverte ? (
         <div className="fixed inset-0 z-40">
@@ -50,4 +57,5 @@ export function Feuille({ ouverte, onFermer, titre, children }: { ouverte: boole
       ) : null}
     </AnimatePresence>
   );
+  return calque ? createPortal(feuille, calque) : feuille;
 }

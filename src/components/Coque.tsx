@@ -1,11 +1,12 @@
 // La coque de l'app : les cinq écrans restent montés (le plan d'Explorer ne se recharge pas, chaque écran
 // garde sa position de défilement), un seul est visible. La barre d'onglets reste en bas, toujours.
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
 import { Sunrise, Route, Compass, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
 import { ContexteEntree } from './Revele';
 import { Barriere } from './Barriere';
+import { ContexteCalque } from './Feuille';
 import { BarreEtat } from './BarreEtat';
 import { useMaintenant } from '../lib/maintenant';
 import { phase } from '../lib/temps';
@@ -47,12 +48,28 @@ export function Coque() {
   // Dernière adresse vue dans chaque onglet : y revenir retrouve l'écran tel qu'on l'a laissé.
   const dernieres = useRef<Record<Onglet, string>>({ aujourdhui: '/', programme: '/programme', explorer: '/explorer', reservations: '/reservations', conseils: '/conseils' });
   const [ouverts, setOuverts] = useState<Set<Onglet>>(() => new Set([actif]));
+  // Le calque où s'affichent les feuilles : la coque elle-même (elle porte la couleur du jour).
+  const [calque, setCalque] = useState<HTMLDivElement | null>(null);
   const sections = useRef<Partial<Record<Onglet, HTMLElement | null>>>({});
+
+  // Un nouveau jour : l'onglet Programme rouvre sur le jour même, plus sur le jour regardé la veille.
+  // (Déclaré avant l'effet suivant : à l'ouverture, une adresse #/programme/4 reste retenue.)
+  const cleJour = p.nom === 'pendant' ? `jour-${p.jour}` : p.nom;
+  useEffect(() => { dernieres.current.programme = '/programme'; }, [cleJour]);
 
   useEffect(() => {
     dernieres.current[actif] = pathname;
     setOuverts((s) => (s.has(actif) ? s : new Set(s).add(actif)));
   }, [actif, pathname]);
+
+  // Une autre page dans le même onglet (un sujet de Conseils, un autre jour du Programme) s'ouvre en haut,
+  // pas à la hauteur où l'on lisait la précédente. Avant l'affichage : rien ne saute.
+  const cheminVu = useRef(pathname);
+  useLayoutEffect(() => {
+    const avant = cheminVu.current;
+    cheminVu.current = pathname;
+    if (avant !== pathname && ongletDe(avant) === actif) sections.current[actif]?.scrollTo({ top: 0 });
+  }, [pathname, actif]);
 
   const toucher = (o: (typeof ONGLETS)[number]) => {
     if (o.id === actif) {
@@ -96,58 +113,60 @@ export function Coque() {
   }, []);
 
   return (
-    <div className="relative h-dvh overflow-hidden isolate bg-fond" data-jour={jourCouleur}>
-      <BarreEtat />
-      {ONGLETS.map(({ id, nom, Ecran }) => {
-        const visible = id === actif;
-        // Un écran jamais ouvert n'est pas monté ; un écran ouvert reste monté et caché.
-        if (!ouverts.has(id) && !visible) return null;
-        return (
-          <motion.section
-            key={id}
-            ref={(el) => { sections.current[id] = el; }}
-            aria-label={nom}
-            aria-hidden={!visible}
-            inert={!visible}
-            className="absolute inset-0 overflow-y-auto overflow-x-clip overscroll-contain [scrollbar-width:none]"
-            style={{ paddingTop: 'var(--haut)', paddingBottom: 'calc(var(--onglets) + var(--bas) + 24px)', visibility: visible ? 'visible' : 'hidden' }}
-            initial={false}
-            animate={{ opacity: visible ? 1 : 0 }}
-            transition={{ duration: visible ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ContexteEntree.Provider value={{ jouer: true }}>
-              {/* Un écran qui ne peut pas s'afficher ne fait pas tomber les autres, ni la barre d'onglets. */}
-              <Barriere>
-                <Suspense fallback={null}>
-                  <Ecran actif={visible} />
-                </Suspense>
-              </Barriere>
-            </ContexteEntree.Provider>
-          </motion.section>
-        );
-      })}
-
-      <nav
-        aria-label="Sections"
-        className="barre-onglets absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
-        style={{ paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
-      >
-        {ONGLETS.map((o) => {
-          const est = o.id === actif;
+    <div ref={setCalque} className="relative h-dvh overflow-hidden isolate bg-fond" data-jour={jourCouleur}>
+      <ContexteCalque.Provider value={calque}>
+        <BarreEtat />
+        {ONGLETS.map(({ id, nom, Ecran }) => {
+          const visible = id === actif;
+          // Un écran jamais ouvert n'est pas monté ; un écran ouvert reste monté et caché.
+          if (!ouverts.has(id) && !visible) return null;
           return (
-            <button
-              key={o.id}
-              type="button"
-              onClick={() => toucher(o)}
-              aria-current={est ? 'page' : undefined}
-              className={`flex min-h-[50px] flex-col items-center justify-center gap-[3px] text-[10px] font-medium leading-[1.1] tracking-normal transition-transform duration-150 active:scale-[0.94] ${est ? 'text-ligne-texte' : 'text-encre-3'}`}
+            <motion.section
+              key={id}
+              ref={(el) => { sections.current[id] = el; }}
+              aria-label={nom}
+              aria-hidden={!visible}
+              inert={!visible}
+              className="absolute inset-0 overflow-y-auto overflow-x-clip overscroll-contain [scrollbar-width:none]"
+              style={{ paddingTop: 'var(--haut)', paddingBottom: 'calc(var(--onglets) + var(--bas) + 24px)', visibility: visible ? 'visible' : 'hidden' }}
+              initial={false}
+              animate={{ opacity: visible ? 1 : 0 }}
+              transition={{ duration: visible ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
-              <o.Icone aria-hidden size={25} strokeWidth={est ? 2.2 : 1.8} />
-              {o.nom}
-            </button>
+              <ContexteEntree.Provider value={{ jouer: true }}>
+                {/* Un écran qui ne peut pas s'afficher ne fait pas tomber les autres, ni la barre d'onglets. */}
+                <Barriere>
+                  <Suspense fallback={null}>
+                    <Ecran actif={visible} />
+                  </Suspense>
+                </Barriere>
+              </ContexteEntree.Provider>
+            </motion.section>
           );
         })}
-      </nav>
+
+        <nav
+          aria-label="Sections"
+          className="barre-onglets absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
+          style={{ paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
+        >
+          {ONGLETS.map((o) => {
+            const est = o.id === actif;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                onClick={() => toucher(o)}
+                aria-current={est ? 'page' : undefined}
+                className={`flex min-h-[50px] flex-col items-center justify-center gap-[3px] text-[10px] font-medium leading-[1.1] tracking-normal transition-transform duration-150 active:scale-[0.94] ${est ? 'text-ligne-texte' : 'text-encre-3'}`}
+              >
+                <o.Icone aria-hidden size={25} strokeWidth={est ? 2.2 : 1.8} />
+                {o.nom}
+              </button>
+            );
+          })}
+        </nav>
+      </ContexteCalque.Provider>
     </div>
   );
 }

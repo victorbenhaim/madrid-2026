@@ -259,9 +259,13 @@ await ecran().getByRole('tab', { name: 'Agenda' }).click();
 await page.waitForTimeout(500);
 verifier(await ecran().getByText(/Miguel Poveda/).first().isVisible(), 'Agenda : Miguel Poveda le vendredi 18 au Movistar Arena');
 
-// Une tuile du plan interrompue parce que l'essai change de page n'est pas une erreur de l'app : MapLibre l'écrit
-// « Load failed (0) », le moteur de Safari « … due to access control checks » (le serveur autorise pourtant l'accès).
-const TUILE_COUPEE = /Load failed \(0\): https:\/\/tiles\.openfreemap\.org\/|^Fetch API cannot load https:\/\/tiles\.openfreemap\.org\/\S+ due to access control checks\.$/;
+// Une tuile ou une police du plan interrompue parce que l'essai change de page n'est pas une erreur de l'app :
+// MapLibre l'écrit « Load failed (0) », le moteur de Safari « …/tiles.openfreemap.org/… due to access control checks »
+// (le serveur autorise pourtant l'accès : en-tête access-control-allow-origin: *, vérifié le 12/12).
+// Le module de dessin du plan écrit aussi « Error: Load failed » tout court (sans adresse) quand l'essai quitte une
+// fiche d'Explorer pendant un téléchargement (vu sur #/explorer/juana-la-loca le 12/12). Une erreur de l'app, elle,
+// arrive comme erreur de page (« Load failed » sans « Error: ») et reste comptée.
+const TUILE_COUPEE = /Load failed \(0\): https:\/\/tiles\.openfreemap\.org\/|(^|https:\/)\/tiles\.openfreemap\.org\/\S+ due to access control checks\.$|^Error: Load failed$/;
 const vraies = erreurs.filter((e) => !TUILE_COUPEE.test(e));
 verifier(!vraies.length, `Console sans erreur${vraies.length ? ` (${vraies.slice(0, 5).map((e) => e.slice(0, 200)).join(' | ')})` : ''}`);
 await nav.close();

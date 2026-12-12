@@ -40,7 +40,10 @@ export function Boutiques() {
   const naviguer = useNavigate();
   const p = phase(maintenant);
   const parDefaut = p.nom === 'pendant' && p.jour <= 5 ? JOURS_DU_SEJOUR[p.jour - 1]! : JOURS_DU_SEJOUR[1];
-  const [jour, setJour] = useState<string>(parDefaut);
+  // Le jour d'aujourd'hui par défaut ; un autre jour choisi tient jusqu'au lendemain, où l'écran suit le nouveau jour.
+  const [choix, setChoix] = useState<{ pour: string; jour: string } | null>(null);
+  const jour = choix && choix.pour === parDefaut ? choix.jour : parDefaut;
+  const setJour = (d: string) => setChoix({ pour: parDefaut, jour: d });
   return (
     <div>
       <div className="mx-[var(--marge)]">

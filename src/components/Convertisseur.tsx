@@ -2,12 +2,9 @@
 import { useEffect, useState } from 'react';
 import { rafraichirTaux, useTaux } from '../lib/taux';
 import { dateLongue } from '../lib/temps';
+import { nombre } from '../lib/shopping';
 
 const fmt = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
-const nombre = (s: string) => {
-  const n = Number(s.replace(/\s/g, '').replace(',', '.'));
-  return s.trim() && Number.isFinite(n) ? n : null;
-};
 
 export function Convertisseur() {
   const taux = useTaux();

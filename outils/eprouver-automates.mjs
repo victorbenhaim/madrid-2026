@@ -1,4 +1,5 @@
-// Éprouve les 13 bugs d'états trouvés le 12/12 (docs/automates-implicites.md), puis les billets (14 et 15).
+// Éprouve les 13 bugs d'états trouvés le 12/12 (docs/automates-implicites.md), puis les billets (14 et 15)
+// et les points fragiles corrigés ensuite (16 à 21).
 // Chaque contrôle a d'abord échoué sur l'ancien code (ou sur un sabotage), puis passé après la correction. L'app tourne dans le moteur de Safari (WebKit) ;
 // le plan d'Explorer et le service worker, dans Chromium. Code de sortie 1 s'il y a un échec.
 // Il faut le serveur de dev (5321) et l'aperçu de production à jour (pnpm verifier, puis 5322).
@@ -470,6 +471,175 @@ if (doit(15)) {
   verifier(ferme === 0, `15. Billets : la feuille fermée, l’écran peut s’éteindre (${ferme} verrou)`);
   await ctx.close();
 }
+// ---------- 16. Coffre : rien ne s'efface par mégarde, et une copie ratée le dit ----------
+// Une copie refusée par l'iPhone (presse-papiers indisponible), pour voir ce que l'app en dit.
+const copieRefusee = () => {
+  Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => ({ writeText: () => Promise.reject(new DOMException('refus', 'NotAllowedError')) }) });
+  Document.prototype.execCommand = () => false;
+};
+if (doit(16)) {
+  const ctx = await nav.newContext(iphone);
+  await ctx.addInitScript(copieRefusee);
+  const page = await ctx.newPage();
+  const ecran = page.locator('section[aria-hidden="false"]');
+  const champ = () => ecran.getByRole('textbox', { name: 'PNR Air Europa' });
+  const pnr = () => page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coffre') ?? '{}').pnr ?? null);
+  // Chaque essai repart d'un Coffre connu.
+  const depart = async (valeur) => {
+    await page.evaluate((v) => localStorage.setItem('madrid26.v1.coffre', JSON.stringify({ pnr: v })), valeur);
+    await page.reload();
+    await page.waitForTimeout(900);
+  };
+  const modifier = async () => {
+    await ecran.getByRole('button', { name: 'Afficher PNR Air Europa' }).click();
+    await ecran.getByRole('button', { name: 'Modifier' }).click();
+    await page.waitForTimeout(300);
+  };
+  await page.goto(url('/reservations', VEN));
+  // Le champ vidé puis « OK » du clavier : le PNR ne doit pas disparaître.
+  await depart('ABC123');
+  await modifier();
+  await champ().fill('');
+  await champ().press('Enter');
+  await page.waitForTimeout(400);
+  verifier((await pnr()) === 'ABC123', `16. Coffre : un champ vidé puis « OK » n’efface pas le PNR (${await pnr()})`);
+  // « Annuler » ressort sans rien changer, même après avoir tapé autre chose.
+  await depart('ABC123');
+  await modifier();
+  await champ().fill('FAUX');
+  const annuler = ecran.getByRole('button', { name: 'Annuler' });
+  const aAnnuler = await visible(annuler);
+  if (aAnnuler) await annuler.click();
+  await page.waitForTimeout(300);
+  verifier(aAnnuler && (await pnr()) === 'ABC123' && !(await visible(champ())), `16. Coffre : « Annuler » sort de la saisie sans rien changer (bouton ${aAnnuler}, PNR ${await pnr()})`);
+  // Effacer reste possible, mais par un bouton qui le dit.
+  await depart('ABC123');
+  await modifier();
+  await champ().fill('');
+  const effacer = ecran.getByRole('button', { name: 'Effacer' });
+  const aEffacer = await visible(effacer);
+  if (aEffacer) await effacer.click();
+  await page.waitForTimeout(300);
+  verifier(aEffacer && (await pnr()) === null, `16. Coffre : effacer passe par un bouton « Effacer » (bouton ${aEffacer}, PNR ${await pnr()})`);
+  // Une copie refusée le dit, au lieu de rester muette.
+  await depart('XYZ789');
+  await ecran.getByRole('button', { name: 'Copier PNR Air Europa' }).first().click(); // celui de la carte du vol
+  await page.waitForTimeout(300);
+  verifier(await visible(ecran.getByText('Pas copié')), '16. Coffre : une copie refusée affiche « Pas copié »');
+  await ctx.close();
+}
+
+// ---------- 17. Changement de jour, l'app restée ouverte : les écrans suivent ----------
+if (doit(17)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  const passerA = async (iso) => { await page.clock.setFixedTime(new Date(iso)); await faireAvancerHorloge(page); await page.waitForTimeout(600); };
+  // Programme : le dimanche 20 regardé la veille au soir, l'onglet rouvre le lendemain sur le jour même.
+  await page.clock.setFixedTime(new Date('2026-12-18T23:00:00+01:00'));
+  await page.goto(`${BASE}?fige=1#/programme`);
+  await page.waitForTimeout(900);
+  await ecran.getByRole('button', { name: /^Jour 4,/ }).click();
+  await page.waitForTimeout(400);
+  await onglet(page, 'Aujourd\'hui');
+  await passerA('2026-12-19T09:00:00+01:00');
+  await onglet(page, 'Programme');
+  const jourVu = await ecran.getByRole('heading', { level: 2 }).first().innerText();
+  verifier(/Samedi 19 décembre/.test(jourVu), `17. Programme : le lendemain, l’onglet rouvre sur le jour même (« ${jourVu} »)`);
+  // Réservations : ouvert avant l'atterrissage sur l'aller, il passe au retour une fois à Madrid.
+  await page.clock.setFixedTime(new Date('2026-12-17T19:00:00+01:00'));
+  await page.goto(`${BASE}?fige=1#/reservations`);
+  await page.waitForTimeout(900);
+  const allerAvant = await ecran.getByRole('tab', { name: 'Aller' }).getAttribute('aria-selected');
+  await passerA('2026-12-17T21:00:00+01:00');
+  const retourApres = await ecran.getByRole('tab', { name: 'Retour' }).getAttribute('aria-selected');
+  verifier(allerAvant === 'true' && retourApres === 'true', `17. Réservations : l’aller avant l’atterrissage, puis le retour (${allerAvant}, ${retourApres})`);
+  // Boutiques : les horaires suivent le jour, sauf si Victor en a choisi un autre ce jour-là.
+  await page.clock.setFixedTime(new Date('2026-12-19T10:00:00+01:00'));
+  await page.goto(`${BASE}?fige=1#/conseils/shopping`);
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Boutiques' }).click();
+  const samedi = await ecran.getByRole('radio', { name: /19/ }).getAttribute('aria-checked');
+  await passerA('2026-12-20T10:00:00+01:00');
+  const dimanche = await ecran.getByRole('radio', { name: /20/ }).getAttribute('aria-checked');
+  verifier(samedi === 'true' && dimanche === 'true', `17. Boutiques : les horaires passent au jour suivant (${samedi}, ${dimanche})`);
+  await ctx.close();
+}
+
+// ---------- 19. Chaque page s'ouvre en haut ----------
+if (doit(19)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils', VEN));
+  await page.waitForTimeout(900);
+  await ecran.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(200);
+  const descendu = await ecran.evaluate((el) => el.scrollTop);
+  await ecran.getByRole('button', { name: /^Détaxe/ }).dispatchEvent('click'); // sans faire défiler jusqu'au bouton
+  await page.waitForTimeout(700);
+  const enHaut = await ecran.evaluate((el) => el.scrollTop);
+  verifier(descendu > 100 && enHaut === 0, `19. Conseils : la page Détaxe s’ouvre en haut (liste descendue à ${descendu} px, page à ${enHaut} px)`);
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1500);
+  const liste = ecran.locator('div.min-h-0.flex-1.overflow-y-auto');
+  await liste.evaluate((el) => { el.scrollTop = 1500; });
+  await page.waitForTimeout(200);
+  const listeDescendue = await liste.evaluate((el) => el.scrollTop);
+  await ecran.getByRole('list', { name: 'Lieux' }).getByRole('listitem').nth(12).getByRole('button').first().dispatchEvent('click');
+  await page.waitForTimeout(900);
+  const fiche = await liste.evaluate((el) => el.scrollTop);
+  verifier(listeDescendue > 100 && fiche === 0, `19. Explorer : la fiche d’un lieu s’ouvre en haut (liste à ${listeDescendue} px, fiche à ${fiche} px)`);
+  // Retour à la liste : elle se retrouve là où on l'avait laissée.
+  await ecran.getByRole('button', { name: 'Liste', exact: true }).dispatchEvent('click');
+  await page.waitForTimeout(900);
+  const retour = await liste.evaluate((el) => el.scrollTop);
+  verifier(Math.abs(retour - listeDescendue) <= 2, `19. Explorer : de retour à la liste, elle reprend là où on l’avait laissée (${retour} px au lieu de ${listeDescendue})`);
+  await ctx.close();
+}
+
+// ---------- 20. « Ajouter à mon programme » s'affiche en entier, même depuis une fiche à mi-hauteur ----------
+if (doit(20)) {
+  const { ctx, page } = await iphoneNeuf();
+  await page.goto(url('/explorer/vega-luna', VEN));
+  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Ajouter à mon programme' }).click();
+  await page.waitForTimeout(700);
+  const m = await page.evaluate(() => {
+    const d = document.querySelector('[role="dialog"][aria-label="Ajouter à mon programme"]');
+    const voile = d?.parentElement?.querySelector(':scope > button[aria-label="Fermer"]');
+    const r = d?.getBoundingClientRect();
+    // Ce qui est dessiné tout en bas de l'écran, au milieu : la feuille, pas la barre d'onglets.
+    const enBas = document.elementFromPoint(innerWidth / 2, innerHeight - 20);
+    return { bas: Math.round(r?.bottom ?? -1), voileHaut: Math.round(voile?.getBoundingClientRect().top ?? -1), hauteur: innerHeight, dessus: Boolean(d && enBas && d.contains(enBas)) };
+  });
+  verifier(m.voileHaut === 0 && m.bas <= m.hauteur && m.dessus, `20. La feuille « Ajouter à mon programme » : voile dès le haut, feuille entière et au-dessus de la barre d’onglets (voile à ${m.voileHaut} px, bas à ${m.bas} sur ${m.hauteur}, au-dessus ${m.dessus})`);
+  await ctx.close();
+}
+
+// ---------- 21. Montants : « 1.299 », « 1.299,90 », « 1,299.90 » se lisent partout comme 1 299 € ----------
+if (doit(21)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  const lus = await page.evaluate(async (racine) => {
+    const { nombre } = await import(`${racine}src/lib/shopping.ts`);
+    return Object.fromEntries(['49,90', '49.9', '1.299', '1.299,90', '1,299.90', '1 299', '1 299,90', '12.50', '0,5', '-20', 'abc', ''].map((t) => [t, nombre(t)]));
+  }, RACINE);
+  const attendus = { '49,90': 49.9, '49.9': 49.9, '1.299': 1299, '1.299,90': 1299.9, '1,299.90': 1299.9, '1 299': 1299, '1 299,90': 1299.9, '12.50': 12.5, '0,5': 0.5, '-20': null, abc: null, '': null };
+  const faux = Object.entries(attendus).filter(([t, v]) => lus[t] !== v).map(([t, v]) => `« ${t} » lu ${lus[t]} au lieu de ${v}`);
+  verifier(!faux.length, `21. Montants : tous les formats d’écriture sont bien lus${faux.length ? ` (${faux.join(' ; ')})` : ''}`);
+  await page.goto(url('/conseils/detaxe', VEN));
+  await page.waitForTimeout(700);
+  await ecran.getByLabel('Magasin').fill('Loewe Serrano');
+  await ecran.getByLabel('Montant en euros').fill('1.299,90');
+  const ajout = ecran.getByRole('button', { name: 'Ajouter' });
+  if (await ajout.isEnabled()) await ajout.click();
+  verifier(/1\s299,90\s€/.test(await texte(ecran)), '21. Détaxe : un achat de « 1.299,90 » est noté 1 299,90 €');
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.taux-eur-ils', JSON.stringify({ taux: 3.5457, date: '2026-12-08', releve: new Date().toISOString() })));
+  await page.goto(url('/conseils/argent', VEN));
+  await page.waitForTimeout(700);
+  await ecran.getByLabel(/Shekels/).fill('1,299');
+  const euros = await ecran.getByLabel(/Euros/).inputValue();
+  verifier(euros === '366,36', `21. Convertisseur : « 1,299 » ₪ (écrit à l’israélienne) donne 366,36 € (${euros})`);
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
@@ -504,6 +674,39 @@ if (doit(7)) {
   await page.waitForTimeout(1200);
   const retour = await page.evaluate(() => ({ meme: document.contains(window.__canevas), recadrages: window.__recadrages }));
   verifier(retour.meme && retour.recadrages === 0, `7. Plan d’Explorer : retrouvé tel quel après un tour par Programme (même plan ${retour.meme}, ${retour.recadrages} recadrage)`);
+  await ctx.close();
+}
+
+// ---------- 18. Plan vivant : les couleurs du nouveau jour, l'app restée ouverte (Chromium) ----------
+if (doit(18)) {
+  const ctx = await chrome.newContext({ ...iphone, timezoneId: 'Europe/Madrid' });
+  const page = await ctx.newPage();
+  // L'horloge figée cache le journal des ressources de la page : l'adresse de MapLibre est relevée côté essai.
+  let adresseML = null;
+  page.on('request', (q) => { if (!adresseML && /\/maplibre-gl\.js/.test(q.url())) adresseML = q.url(); });
+  await page.clock.setFixedTime(new Date('2026-12-19T04:59:00+01:00')); // encore la nuit du vendredi (J2)
+  await page.goto(`${BASE}?fige=1&position=hotel#/`);
+  await page.waitForFunction(() => document.querySelector('.plan-vivant .maplibregl-canvas'), null, { timeout: 20000 });
+  await page.waitForTimeout(2500);
+  const pret = await page.evaluate(async (adresse) => {
+    if (!adresse) return 'MapLibre introuvable';
+    const ml = await import(adresse);
+    const Carte = ml.Map ?? ml.default?.Map;
+    const origine = Carte.prototype.setPaintProperty;
+    window.__couleursLigne = [];
+    Carte.prototype.setPaintProperty = function (couche, prop, valeur, ...reste) {
+      if (couche === 'ligne' && prop === 'line-color') window.__couleursLigne.push(valeur);
+      return origine.call(this, couche, prop, valeur, ...reste);
+    };
+    return true;
+  }, adresseML);
+  const avant = await page.evaluate(() => getComputedStyle(document.querySelector('.plan-vivant')).getPropertyValue('--ligne').trim());
+  await page.clock.setFixedTime(new Date('2026-12-19T05:01:00+01:00')); // le samedi commence (J3)
+  await faireAvancerHorloge(page);
+  await page.waitForTimeout(1200);
+  const r = await page.evaluate(() => ({ apres: getComputedStyle(document.querySelector('.plan-vivant')).getPropertyValue('--ligne').trim(), peint: window.__couleursLigne }));
+  const peint = r.peint ?? [];
+  verifier(pret === true && avant !== r.apres && peint.includes(r.apres), `18. Plan vivant : à 5 h, la ligne prend la couleur du nouveau jour (${pret === true ? '' : `${pret} ; `}${avant} → ${r.apres}, peint : ${peint.join(', ') || 'rien'})`);
   await ctx.close();
 }
 
@@ -547,5 +750,5 @@ if (doit(11)) {
 }
 await chrome.close();
 
-console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nLes 13 automates et les billets tiennent.');
+console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nTout tient : les 13 automates, les billets et les points fragiles.');
 process.exit(echecs.length ? 1 : 0);

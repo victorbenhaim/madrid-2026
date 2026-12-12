@@ -24,6 +24,8 @@ export interface PropsPlan {
   /** Ce que le cadrage doit montrer ; il ne bouge que si cleCadrage change (pas à chaque pas de Victor). */
   cadrage: Point[];
   cleCadrage: string;
+  /** Le jour du séjour : sa couleur habille la ligne ; quand il change (à 5 h, l'app ouverte), le plan se repeint. */
+  jour: number;
   onLieu: (id: string) => void;
 }
 
@@ -40,6 +42,7 @@ export default function PlanVivant(props: PropsPlan) {
   const pret = useRef(false);
   const dernier = useRef(props);
   dernier.current = props;
+  const repeindre = useRef<() => void>(() => undefined);
 
   const peindre = () => {
     const c = carte.current;
@@ -89,6 +92,7 @@ export default function PlanVivant(props: PropsPlan) {
       c.setPaintProperty('autour', 'circle-color', couleur('--ligne-fonce', el));
       c.setPaintProperty('autour', 'circle-stroke-color', surface);
     };
+    repeindre.current = () => { if (pret.current) peinture(); };
     // Dès que le style est lu (sans attendre les tuiles) : le thème sombre est posé avant la première image, pas de flash clair.
     const installer = () => {
       for (const couche of c.getStyle().layers ?? []) if (couche.id.startsWith('label_city')) c.setLayoutProperty(couche.id, 'visibility', 'none');
@@ -123,6 +127,8 @@ export default function PlanVivant(props: PropsPlan) {
   // Les données suivent Victor ; le cadrage seulement quand le moment change.
   useEffect(() => { peindre(); });
   useEffect(() => { if (pret.current) cadrer(true); }, [props.cleCadrage]);
+  // Un nouveau jour, l'app restée ouverte : la ligne prend la couleur du jour (lue sur la page, déjà à jour ici).
+  useEffect(() => { repeindre.current(); }, [props.jour]);
 
   return (
     <>
