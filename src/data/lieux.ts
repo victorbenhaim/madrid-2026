@@ -5255,6 +5255,60 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "scuffers-fuencarral-74",
+  "nom": "Scuffers Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral 74, 28004 Madrid",
+  "lat": 40.42511,
+  "lon": -3.70074,
+  "pourquoi": "La boutique madrilène de Scuffers, marque espagnole de streetwear fondée en 2018 par Jaime Cruz et Javier López, ouverte ici en octobre 2024.",
+  "aFaire": [
+   "Les sweats à capuche et les mailles de la marque",
+   "Les accessoires : bonnets, casquettes, gants en cuir"
+  ],
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires du site officiel et de la fiche Google Maps au 12 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Sweats et pulls de 79 à 89 € (site officiel, 12 décembre 2026)",
+  "site": "https://scuffers.com/",
+  "sources": [
+   {
+    "nom": "Scuffers, page des boutiques (adresse et horaires)",
+    "url": "https://scuffers.com/pages/stores",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Google Maps, fiche Scuffers Madrid",
+    "url": "https://www.google.com/maps/search/?api=1&query=Scuffers%20Calle%20de%20Fuencarral%2074%20Madrid",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Modaes (7 octobre 2024)",
+    "url": "https://www.modaes.com/empresas/scuffer-abre-en-fuencarral-y-apunta-a-su-tercera-tienda-en-barcelona",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position",
+    "url": "https://www.openstreetmap.org/search?query=Calle%20de%20Fuencarral%2074%20Madrid",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "sobrino-de-botin",
   "nom": "Sobrino de Botín",
   "categories": [
@@ -6477,6 +6531,55 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Organisme de supervision non nommé."
   ],
+  "pertinence": 2
+ },
+ {
+  "id": "scuffers-las-rozas-village",
+  "nom": "Scuffers Las Rozas Village",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Las Rozas (banlieue ouest, environ 30 min)",
+  "adresse": "Calle Juan Ramón Jiménez 3, local 45A, 28232 Las Rozas de Madrid",
+  "lat": 40.51831,
+  "lon": -3.90055,
+  "pourquoi": "Le magasin de Scuffers dans le village de boutiques outlet de Las Rozas.",
+  "aFaire": [
+   "Les sweats à capuche, les mailles et les accessoires de la marque",
+   "À combiner avec les autres boutiques du village, le même jour"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 12 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://scuffers.com/pages/stores",
+  "sources": [
+   {
+    "nom": "Scuffers, page des boutiques (Las Rozas Village)",
+    "url": "https://scuffers.com/pages/stores",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Google Maps, fiche Scuffers Las Rozas Village",
+    "url": "https://www.google.com/maps/search/?api=1&query=Scuffers%20Las%20Rozas%20Village",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim), position du village",
+    "url": "https://www.openstreetmap.org/search?query=Calle%20Juan%20Ram%C3%B3n%20Jim%C3%A9nez%203%20Las%20Rozas",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {

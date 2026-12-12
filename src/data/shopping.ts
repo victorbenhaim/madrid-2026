@@ -832,6 +832,38 @@ export const MARQUES: Marque[] = [
    }
   ],
   "statut": "verifie"
+ },
+ {
+  "id": "scuffers",
+  "nom": "Scuffers",
+  "groupe": "Scuffers",
+  "style": "Streetwear espagnol fondé en 2018 par Jaime Cruz et Javier López : sweats à capuche, mailles, doudounes et accessoires.",
+  "gamme": "€€",
+  "exemplePrix": "Sweats à capuche 79 €, pulls 82 à 89 €, doudounes 159 à 189 € ; relevé sur scuffers.com (prix en euros) le 12 décembre 2026.",
+  "pourToi": "Sa boutique est au 74 de Fuencarral, dans la même rue qu’EME Studios (au 47) : les deux marques espagnoles de streetwear se font dans la même promenade.",
+  "lieuIds": [
+   "scuffers-fuencarral-74",
+   "scuffers-las-rozas-village"
+  ],
+  "adresse": "Calle de Fuencarral 74, 28004 Madrid",
+  "sources": [
+   {
+    "nom": "Scuffers, nouveautés homme (prix)",
+    "url": "https://scuffers.com/collections/new-arrivals-men",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Scuffers, page des boutiques",
+    "url": "https://scuffers.com/pages/stores",
+    "consulte": "2026-12-12"
+   },
+   {
+    "nom": "Modaes (7 octobre 2024)",
+    "url": "https://www.modaes.com/empresas/scuffer-abre-en-fuencarral-y-apunta-a-su-tercera-tienda-en-barcelona",
+    "consulte": "2026-12-12"
+   }
+  ],
+  "statut": "verifie"
  }
 ];
 
@@ -1347,6 +1379,39 @@ export const INDISPENSABLES: Indispensable[] = [
   "tendance": "chapeaux-casquettes",
   "pourquoi": "La casquette en laine, pour les matins froids.",
   "consulte": "2026-12-09"
+ },
+ {
+  "id": "scuffers-1",
+  "marque": "Scuffers",
+  "nom": "Gants en cuir marron",
+  "nomBoutique": "Rattler Brown Gloves",
+  "prix": 55,
+  "url": "https://scuffers.com/products/rattler-brown-gloves",
+  "tendance": "cuir-partout",
+  "pourquoi": "100 % cuir, doublés laine et acrylique : les gants en cuir de la saison.",
+  "consulte": "2026-12-12"
+ },
+ {
+  "id": "scuffers-2",
+  "marque": "Scuffers",
+  "nom": "Casquette noire",
+  "nomBoutique": "Manny Black Cap",
+  "prix": 45,
+  "url": "https://scuffers.com/products/manny-grey-cap",
+  "tendance": "chapeaux-casquettes",
+  "pourquoi": "Nylon et polyester, de la collection automne-hiver 2026 de la marque.",
+  "consulte": "2026-12-12"
+ },
+ {
+  "id": "scuffers-3",
+  "marque": "Scuffers",
+  "nom": "Bonnet noir en maille fine",
+  "nomBoutique": "Fog Black Beanie",
+  "prix": 35,
+  "url": "https://scuffers.com/products/fog-black-beanie",
+  "tendance": "chapeaux-casquettes",
+  "pourquoi": "100 % coton, porté ample, avec le logo de la marque en jacquard gris.",
+  "consulte": "2026-12-12"
  }
 ];
 

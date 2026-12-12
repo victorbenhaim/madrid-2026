@@ -10,7 +10,7 @@ import { useTaux } from '../../lib/taux';
 import { CLE_LISTE, type Article, euros, shekels } from '../../lib/shopping';
 import { PiedSource } from '../PiedSource';
 
-const ORDRE = ['Zara', 'Bershka', 'EME Studios', 'Mango', 'Massimo Dutti', 'Pull&Bear', 'Lefties', 'Springfield', 'Scalpers'];
+const ORDRE = ['Zara', 'Bershka', 'EME Studios', 'Scuffers', 'Mango', 'Massimo Dutti', 'Pull&Bear', 'Lefties', 'Springfield', 'Scalpers'];
 const presentes = new Set([...INDISPENSABLES.map((x) => x.marque), ...BUZZ.map((x) => x.marque)]);
 const FILTRES = ['Tout', ...ORDRE.filter((m) => presentes.has(m)), ...[...presentes].filter((m) => !ORDRE.includes(m))];
 const TON = { positif: ['Plutôt positif', 'text-ok'], mitige: ['Mitigé', 'text-attention'], negatif: ['Plutôt négatif', 'text-danger'] } as const;
