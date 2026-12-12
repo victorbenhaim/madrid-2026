@@ -1,4 +1,4 @@
-// Un rappel contextuel : une icône, une phrase, une action. Un seul à la fois sur l'écran.
+// Un rappel contextuel : une icône, une phrase, une action.
 import { Bell } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import type { Rappel as R } from '../data/rappels';

@@ -1,6 +1,9 @@
 // Le shopping de Victor, gardé sur l'iPhone seulement : sa liste, son budget, ses tailles.
-/** url : la page de la pièce sur la boutique en ligne, quand elle vient d'« À acheter ». */
-export interface Article { id: string; nom: string; magasin: string; prix: number | null; achete: boolean; detaxe: boolean; url?: string }
+/**
+ * url : la page de la pièce sur la boutique en ligne, quand elle vient d'« À acheter ».
+ * detaxe : ancien champ, plus lu. Le suivi de la détaxe fait foi (voir lib/detaxe.ts).
+ */
+export interface Article { id: string; nom: string; magasin: string; prix: number | null; achete: boolean; detaxe?: boolean; url?: string }
 export interface Tailles { haut: string; bas: string; chaussures: string; manteau: string }
 
 export const CLE_LISTE = 'shopping-liste';

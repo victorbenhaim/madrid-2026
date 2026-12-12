@@ -259,8 +259,10 @@ await ecran().getByRole('tab', { name: 'Agenda' }).click();
 await page.waitForTimeout(500);
 verifier(await ecran().getByText(/Miguel Poveda/).first().isVisible(), 'Agenda : Miguel Poveda le vendredi 18 au Movistar Arena');
 
-// Une tuile du plan interrompue parce que l'essai change de page (« Load failed (0) ») n'est pas une erreur de l'app.
-const vraies = erreurs.filter((e) => !/Load failed \(0\): https:\/\/tiles\.openfreemap\.org\//.test(e));
+// Une tuile du plan interrompue parce que l'essai change de page n'est pas une erreur de l'app : MapLibre l'écrit
+// « Load failed (0) », le moteur de Safari « … due to access control checks » (le serveur autorise pourtant l'accès).
+const TUILE_COUPEE = /Load failed \(0\): https:\/\/tiles\.openfreemap\.org\/|^Fetch API cannot load https:\/\/tiles\.openfreemap\.org\/\S+ due to access control checks\.$/;
+const vraies = erreurs.filter((e) => !TUILE_COUPEE.test(e));
 verifier(!vraies.length, `Console sans erreur${vraies.length ? ` (${vraies.slice(0, 5).map((e) => e.slice(0, 200)).join(' | ')})` : ''}`);
 await nav.close();
 console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nTout fonctionne.');

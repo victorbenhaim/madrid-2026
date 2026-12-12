@@ -5,12 +5,14 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Navigation, Check, Footprints, CircleCheck, CircleX, LocateFixed, ChevronRight, MoonStar } from 'lucide-react';
 import { Revele } from '../components/Revele';
+import { Barriere } from '../components/Barriere';
 import { copilote, type Moment, type Point } from '../lib/copilote';
 import { usePosition } from '../lib/position';
+import { useUnSeulToucher } from '../lib/geste';
 import { instantEtape } from '../lib/programme';
 import { metres } from '../lib/distances';
-import { heureFr, majuscule, dateLongue, minutesEntre, morceaux, dateLocale } from '../lib/temps';
-import { decrire, meteoDeLHeure, previsionDu, type Meteo } from '../lib/meteo';
+import { heureFr, majuscule, dateLongue, minutesEntre, dateLocale } from '../lib/temps';
+import { decrire, meteoDeLHeure, previsionDu, libelleReleve, type Meteo } from '../lib/meteo';
 import { REPERES, NUIT } from '../data/reperes';
 import type { Etape, Jour } from '../data/types';
 import type { StationPlan } from './PlanVivant';
@@ -50,6 +52,7 @@ interface Props {
 export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, meteo, releve, horsLigne, onCocher, demain, children }: Props) {
   const naviguer = useNavigate();
   const { position, etat, activer } = usePosition(hotel, actif);
+  const unSeul = useUnSeulToucher();
   const cp = copilote({ maintenant, jour, etapes, coches, position, reperes: REPERES, hotel, nuit: NUIT, meteo });
   const m = cp.moment;
   const ouvrir = (id: string) => naviguer(`/explorer/${id}`);
@@ -86,10 +89,12 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
   return (
     <div className="-mt-[var(--haut)]">
       <div className="relative isolate h-[min(52dvh,440px)] overflow-hidden bg-surface-2">
-        <Suspense fallback={null}>
-          <PlanVivant stations={stations} position={position} cible={cible} autour={autour} cadrage={cadrage.length ? cadrage : [centre]}
-            cleCadrage={`${cleMoment}-${position ? 'p' : 'n'}`} onLieu={ouvrir} />
-        </Suspense>
+        <Barriere repli={null}>
+          <Suspense fallback={null}>
+            <PlanVivant stations={stations} position={position} cible={cible} autour={autour} cadrage={cadrage.length ? cadrage : [centre]}
+              cleCadrage={`${cleMoment}-${position ? 'p' : 'n'}`} onLieu={ouvrir} />
+          </Suspense>
+        </Barriere>
         {/* Bord de défilement : l'heure et la batterie de l'iPhone restent lisibles au-dessus des rues. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[calc(var(--haut)+30px)]"
           style={{ background: 'linear-gradient(to bottom, color-mix(in srgb, var(--fond) 88%, transparent), transparent)' }} />
@@ -117,7 +122,7 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
         {m.type === 'en-route' || m.type === 'sur-place' ? (
           <Revele i={1} className="mx-[var(--marge)] mt-4 grid grid-cols-2 gap-2">
             {url ? <a href={url} target="_blank" rel="noopener" className={`${bouton} bg-ligne-fonce text-white`}><Navigation aria-hidden size={18} /> Itinéraire</a> : <span />}
-            <button type="button" onClick={() => onCocher(m.etape.id)} className={`${bouton} bg-surface shadow-carte`}>
+            <button type="button" onClick={() => unSeul(() => onCocher(m.etape.id))} className={`${bouton} bg-surface shadow-carte`}>
               <Check aria-hidden size={18} strokeWidth={2.6} /> {m.type === 'sur-place' ? 'Étape faite' : 'J’y suis'}
             </button>
           </Revele>
@@ -132,7 +137,11 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
             ) : null}
             {etat === 'recherche' ? <p className="flex min-h-11 items-center">Recherche de ta position…</p> : null}
             {etat === 'refusee' ? <p className="-mt-1">Position refusée : autorise-la dans les Réglages de l’iPhone, puis touche « Me situer ».</p> : null}
-            {etat === 'indisponible' ? <p className="flex min-h-11 items-center">Position indisponible pour l’instant.</p> : null}
+            {etat === 'indisponible' ? (
+              <button type="button" onClick={activer} className="inline-flex min-h-11 items-center gap-1.5 text-left">
+                Position indisponible pour l’instant. <span className="font-semibold text-ligne-texte">Réessayer</span>
+              </button>
+            ) : null}
           </div>
         ) : null}
 
@@ -148,7 +157,7 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
                   {cp.pluie
                     ? `${prevision ? ', p' : 'P'}luie probable vers ${heureFr(cp.pluie.heure)} (${cp.pluie.probabilite} %)`
                     : pluieDuJour !== null ? `, pluie ${pluieDuJour} %` : ''}
-                  {horsLigne && releve ? `, relevé à ${morceaux(releve).heure} h ${String(morceaux(releve).minute).padStart(2, '0')}` : ''}
+                  {horsLigne && releve ? `, ${libelleReleve(releve, maintenant)}` : ''}
                 </span>
               ) : null}
             </p>

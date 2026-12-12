@@ -143,6 +143,9 @@ export interface Hotel {
   depart: string;
   bagagerie: string;
   site: string | null;
+  /** L'adresse que les coordonnées (lat, lon) placent vraiment, si elle diffère de `adresse` : la nouvelle
+   *  adresse n'a pas encore été trouvée sur le plan, et le prochain enregistrement réessaie. */
+  adressePlacee?: string;
 }
 
 export interface Avantage {

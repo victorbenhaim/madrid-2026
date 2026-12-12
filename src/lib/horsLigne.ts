@@ -1,6 +1,7 @@
 // Prépare le hors ligne : une fois l'app installée et en ligne, on demande les tuiles du plan qui couvrent
 // le centre de Madrid et la route de l'aéroport, ses polices et ses pictogrammes. Le service worker les garde :
-// le plan s'affiche ensuite sans réseau. Refait au plus une fois par semaine.
+// le plan s'affiche ensuite sans réseau. Refait au plus une fois par semaine, une fois TOUT gardé : après un essai
+// raté (mauvais réseau), on recommence au lancement suivant (ce qui est déjà gardé revient du cache, sans réseau).
 import { lire, ecrire } from './stockage';
 
 const CLE = 'horsligne';
@@ -20,14 +21,20 @@ const tuile = (lon: number, lat: number, z: number) => {
   return [x, y] as const;
 };
 
-export async function preparerHorsLigne(): Promise<void> {
+/** Le service worker est là pour garder ce qu'on télécharge (sinon, rien à préparer). */
+async function serviceWorkerPret(): Promise<boolean> {
+  if (!navigator.onLine || !('serviceWorker' in navigator)) return false;
+  await navigator.serviceWorker.ready;
+  return Boolean(navigator.serviceWorker.controller); // première visite : il prendra la main au prochain lancement
+}
+
+/** pret et chercher se remplacent pour les essais (outils/eprouver-automates.mjs). */
+export async function preparerHorsLigne({ pret = serviceWorkerPret, chercher = (u: string) => fetch(u) }: { pret?: () => Promise<boolean>; chercher?: (u: string) => Promise<Response> } = {}): Promise<void> {
   const etat = lire<{ date: string } | null>(CLE, null);
   if (etat && Date.now() - new Date(etat.date).getTime() < 7 * 86400000) return;
-  if (!navigator.onLine || !('serviceWorker' in navigator)) return;
-  await navigator.serviceWorker.ready;
-  if (!navigator.serviceWorker.controller) return; // première visite : le service worker prendra la main au prochain lancement
+  if (!(await pret())) return;
   try {
-    const tj = await (await fetch('https://tiles.openfreemap.org/planet')).json();
+    const tj = await (await chercher('https://tiles.openfreemap.org/planet')).json();
     const modele: string = tj.tiles[0];
     const adresses = new Set<string>();
     for (const zone of ZONES) {
@@ -41,8 +48,12 @@ export async function preparerHorsLigne(): Promise<void> {
     for (const suffixe of ['.json', '.png', '@2x.json', '@2x.png']) adresses.add(`https://tiles.openfreemap.org/sprites/ofm_f384/ofm${suffixe}`);
     const liste = [...adresses];
     // Par petits paquets, pour ne pas saturer le réseau du téléphone.
-    for (let i = 0; i < liste.length; i += 6) await Promise.allSettled(liste.slice(i, i + 6).map((u) => fetch(u)));
-    ecrire(CLE, { date: new Date().toISOString(), adresses: liste.length });
+    let gardees = 0;
+    for (let i = 0; i < liste.length; i += 6) {
+      const paquet = await Promise.allSettled(liste.slice(i, i + 6).map((u) => chercher(u)));
+      gardees += paquet.filter((r) => r.status === 'fulfilled' && r.value.ok).length;
+    }
+    if (gardees === liste.length) ecrire(CLE, { date: new Date().toISOString(), adresses: liste.length });
   } catch {
     /* réseau absent ou coupé : on réessaiera au prochain lancement */
   }

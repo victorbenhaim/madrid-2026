@@ -1,10 +1,10 @@
 // « Ma liste » : le budget, la liste d'envies (cochée une fois achetée, détaxée d'un geste) et le comparateur
-// Espagne-Israël. Tout reste sur l'iPhone ; un achat détaxé rejoint le suivi de la détaxe de Conseils.
+// Espagne-Israël. Tout reste sur l'iPhone ; un achat détaxé rejoint le suivi de la détaxe de Conseils, qui fait foi.
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, X, Pencil } from 'lucide-react';
 import { useStockage } from '../../lib/stockage';
 import { useTaux } from '../../lib/taux';
-import type { AchatDetaxe } from '../../lib/detaxe';
+import { type AchatDetaxe, CLE_DETAXE, idDansLeSuivi } from '../../lib/detaxe';
 import { type Article, CLE_LISTE, CLE_BUDGET, TVA, SOURCE_TVA, euros, shekels, nombre } from '../../lib/shopping';
 import { LIEUX } from '../../data/lieux';
 
@@ -18,7 +18,7 @@ const MAGASINS = [...new Set(LIEUX.filter((l) => l.categories.includes('shopping
 export function MaListe() {
   const taux = useTaux()?.taux ?? null;
   const [articles, setArticles] = useStockage<Article[]>(CLE_LISTE, []);
-  const [, setDetaxe] = useStockage<AchatDetaxe[]>('detaxe', []);
+  const [suivi, setSuivi] = useStockage<AchatDetaxe[]>(CLE_DETAXE, []);
   const [nom, setNom] = useState('');
   const [magasin, setMagasin] = useState('');
   const [prix, setPrix] = useState('');
@@ -28,21 +28,26 @@ export function MaListe() {
   const ajouter = (e: FormEvent) => {
     e.preventDefault();
     if (!valide) return;
-    setArticles((l) => [...l, { id: crypto.randomUUID(), nom: nom.trim(), magasin: magasin.trim(), prix: valeur === null ? null : Math.round(valeur * 100) / 100, achete: false, detaxe: false }]);
+    setArticles((l) => [...l, { id: crypto.randomUUID(), nom: nom.trim(), magasin: magasin.trim(), prix: valeur === null ? null : Math.round(valeur * 100) / 100, achete: false }]);
     setNom('');
     setMagasin('');
     setPrix('');
   };
-  const changer = (id: string, f: (a: Article) => Article) => setArticles((l) => l.map((a) => (a.id === id ? f(a) : a)));
-  // Détaxer un achat l'inscrit dans le suivi de la détaxe (document reçu), le dé-détaxer l'en retire.
+  // Un article est détaxé quand son achat figure dans le suivi de la détaxe : une seule source, que les deux écrans lisent.
+  const detaxe = (a: Article) => suivi.some((x) => x.id === idDansLeSuivi(a.id));
+  const sortirDuSuivi = (a: Article) => setSuivi((d) => d.filter((x) => x.id !== idDansLeSuivi(a.id)));
+  // Détaxer un achat l'inscrit dans le suivi (document reçu) ; le dé-détaxer l'en retire.
   const basculerDetaxe = (a: Article) => {
-    const cle = `liste-${a.id}`;
-    if (a.detaxe) setDetaxe((d) => d.filter((x) => x.id !== cle));
-    else setDetaxe((d) => [...d.filter((x) => x.id !== cle), { id: cle, magasin: a.magasin || a.nom, montant: a.prix ?? 0, der: true }]);
-    changer(a.id, (x) => ({ ...x, detaxe: !x.detaxe }));
+    if (detaxe(a)) sortirDuSuivi(a);
+    else setSuivi((d) => [...d, { id: idDansLeSuivi(a.id), magasin: a.magasin || a.nom, montant: a.prix ?? 0, der: true }]);
+  };
+  // Décocher un achat (finalement pas acheté) le retire aussi du suivi : il n'y a plus de document à valider.
+  const basculerAchat = (a: Article) => {
+    if (a.achete) sortirDuSuivi(a);
+    setArticles((l) => l.map((x) => (x.id === a.id ? { ...x, achete: !x.achete } : x)));
   };
   const retirer = (a: Article) => {
-    if (a.detaxe) setDetaxe((d) => d.filter((x) => x.id !== `liste-${a.id}`));
+    sortirDuSuivi(a);
     setArticles((l) => l.filter((x) => x.id !== a.id));
   };
 
@@ -58,7 +63,7 @@ export function MaListe() {
         <div className="overflow-hidden rounded-liste bg-surface shadow-carte">
           {articles.map((a) => (
             <div key={a.id} className={`flex min-h-[60px] items-center gap-1 pl-4 pr-1 ${ligne}`}>
-              <button type="button" role="checkbox" aria-checked={a.achete} onClick={() => changer(a.id, (x) => ({ ...x, achete: !x.achete }))}
+              <button type="button" role="checkbox" aria-checked={a.achete} onClick={() => basculerAchat(a)}
                 className="flex min-w-0 flex-1 items-center gap-3 py-2 text-left">
                 <span aria-hidden className={`grid h-6 w-6 shrink-0 place-items-center rounded-full transition-colors duration-200 ${a.achete ? 'bg-ligne-fonce text-white' : 'shadow-[inset_0_0_0_2px_var(--filet-fort)]'}`}>
                   {a.achete ? <Check size={15} strokeWidth={3} /> : null}
@@ -76,9 +81,9 @@ export function MaListe() {
                 </a>
               ) : null}
               {a.achete && a.prix ? (
-                <button type="button" aria-pressed={a.detaxe} onClick={() => basculerDetaxe(a)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-note font-semibold ${a.detaxe ? 'bg-ok/15 text-ok' : 'text-encre-2 shadow-[inset_0_0_0_1px_var(--filet-fort)]'}`}>
-                  {a.detaxe ? <Check aria-hidden size={14} strokeWidth={3} /> : null} Détaxe
+                <button type="button" aria-pressed={detaxe(a)} onClick={() => basculerDetaxe(a)}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-note font-semibold ${detaxe(a) ? 'bg-ok/15 text-ok' : 'text-encre-2 shadow-[inset_0_0_0_1px_var(--filet-fort)]'}`}>
+                  {detaxe(a) ? <Check aria-hidden size={14} strokeWidth={3} /> : null} Détaxe
                 </button>
               ) : null}
               <button type="button" aria-label={`Retirer ${a.nom}`} onClick={() => retirer(a)} className="grid h-11 w-11 shrink-0 place-items-center text-encre-3">
@@ -108,22 +113,31 @@ function Budget({ depense, prevu, taux }: { depense: number; prevu: number; taux
   const [budget, setBudget] = useStockage<number | null>(CLE_BUDGET, null);
   const [modifier, setModifier] = useState(false);
   const [saisie, setSaisie] = useState('');
+  // Le budget est gardé en euros ronds : on juge la valeur arrondie (« 0,4 » ferait un budget de 0 €).
   const valeur = nombre(saisie);
+  const arrondi = valeur === null ? null : Math.round(valeur);
+  const valide = arrondi !== null && arrondi > 0;
   const fixer = (e: FormEvent) => {
     e.preventDefault();
-    if (valeur === null || valeur <= 0) return;
-    setBudget(Math.round(valeur));
+    if (!valide) return;
+    setBudget(arrondi);
     setModifier(false);
   };
-  if (budget === null || modifier) {
+  // Un budget nul ou négatif (gardé par une ancienne version) vaut « pas de budget ».
+  const aUnBudget = budget !== null && budget > 0;
+  if (!aUnBudget || modifier) {
     return (
       <form onSubmit={fixer} className="mx-[var(--marge)] rounded-carte bg-surface p-4 shadow-carte">
         <h2 className="text-corps font-semibold">Ton budget shopping</h2>
         <p className="mt-0.5 text-note text-encre-2">Pour savoir où tu en es à chaque achat coché.</p>
         <div className="mt-3 flex gap-2">
-          <input value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder={budget ? String(budget) : 'Montant en €'} aria-label="Budget en euros" inputMode="decimal" enterKeyHint="done" className={`num w-0 flex-1 ${champ}`} />
-          <button type="submit" disabled={valeur === null || valeur <= 0} className="min-h-11 shrink-0 rounded-[10px] bg-ligne-fonce px-4 text-legende font-semibold text-white disabled:opacity-40">Fixer</button>
+          <input value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder={aUnBudget ? String(budget) : 'Montant en €'} aria-label="Budget en euros" inputMode="decimal" enterKeyHint="done" className={`num w-0 flex-1 ${champ}`} />
+          <button type="submit" disabled={!valide} className="min-h-11 shrink-0 rounded-[10px] bg-ligne-fonce px-4 text-legende font-semibold text-white disabled:opacity-40">Fixer</button>
         </div>
+        {aUnBudget ? (
+          <button type="button" onClick={() => { setBudget(null); setSaisie(''); setModifier(false); }}
+            className="mt-1.5 inline-flex min-h-11 items-center text-note font-semibold text-encre-2">Retirer le budget</button>
+        ) : null}
       </form>
     );
   }

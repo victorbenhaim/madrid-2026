@@ -1,9 +1,10 @@
 // Météo de Madrid par Open-Meteo (gratuit, sans clé). Le dernier relevé est gardé sur l'iPhone avec son heure :
-// sans réseau, l'app montre ce relevé et dit de quand il date.
+// sans réseau, l'app montre ce relevé et dit de quand il date. Ce relevé est la seule copie : ni le service worker
+// ni le cache du navigateur ne doivent répondre à la place du réseau (un vieux relevé passerait pour frais).
 import { useEffect, useState } from 'react';
 import { Sun, Moon, CloudSun, CloudMoon, Cloud, CloudFog, CloudDrizzle, CloudRain, CloudSnow, CloudLightning, type LucideIcon } from 'lucide-react';
 import { lire, ecrire } from './stockage';
-import { morceaux, dateLocale } from './temps';
+import { morceaux, dateLocale, heureDe } from './temps';
 
 const ADRESSE =
   'https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038' +
@@ -23,7 +24,7 @@ const CLE = 'meteo';
 const FRAIS_MS = 30 * 60 * 1000;
 
 async function telecharger(): Promise<Meteo> {
-  const r = await fetch(ADRESSE);
+  const r = await fetch(ADRESSE, { cache: 'no-store' });
   if (!r.ok) throw new Error(`Open-Meteo ${r.status}`);
   const d = await r.json();
   return {
@@ -59,6 +60,13 @@ export function useMeteo(): { meteo: Meteo | null; releve: Date | null; horsLign
     return () => { annule = true; document.removeEventListener('visibilitychange', visible); };
   }, []);
   return { meteo: etat?.meteo ?? null, releve: etat ? new Date(etat.releve) : null, horsLigne };
+}
+
+/** « relevé à 14 h 05 », « relevé hier à 14 h 05 » ou « relevé le 18 à 14 h 05 » (heure de Madrid). */
+export function libelleReleve(releve: Date, maintenant: Date): string {
+  const jour = dateLocale(releve);
+  const quand = jour === dateLocale(maintenant) ? '' : jour === dateLocale(new Date(maintenant.getTime() - 86400000)) ? 'hier ' : `le ${Number(jour.slice(8))} `;
+  return `relevé ${quand}à ${heureDe(releve)}`;
 }
 
 /** Codes météo de l'OMM → libellé français et icône. */

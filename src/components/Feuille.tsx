@@ -7,13 +7,17 @@ import { X } from 'lucide-react';
 export function Feuille({ ouverte, onFermer, titre, children }: { ouverte: boolean; onFermer: () => void; titre: string; children: ReactNode }) {
   const reduit = useReducedMotion();
   const panneau = useRef<HTMLDivElement>(null);
+  // La fonction de fermeture change à chaque affichage de l'écran (toutes les 30 s) : on garde la dernière,
+  // pour que la feuille ne prenne le focus qu'à son ouverture, jamais au milieu d'une saisie.
+  const fermer = useRef(onFermer);
+  fermer.current = onFermer;
   useEffect(() => {
     if (!ouverte) return;
-    const echap = (e: KeyboardEvent) => { if (e.key === 'Escape') onFermer(); };
+    const echap = (e: KeyboardEvent) => { if (e.key === 'Escape') fermer.current(); };
     document.addEventListener('keydown', echap);
     panneau.current?.focus();
     return () => document.removeEventListener('keydown', echap);
-  }, [ouverte, onFermer]);
+  }, [ouverte]);
   const lacher = (_: unknown, info: PanInfo) => {
     // Un geste vif ou assez long vers le bas ferme la feuille ; sinon elle revient.
     if (info.velocity.y > 500 || info.offset.y > 140) onFermer();

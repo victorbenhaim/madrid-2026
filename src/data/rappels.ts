@@ -1,4 +1,5 @@
-// Rappels contextuels de l'écran « Aujourd'hui » : chacun sait quand il doit apparaître.
+// Rappels contextuels de l'écran « Aujourd'hui » : chacun sait quand il doit apparaître, et quand il est fait
+// (la case cochée qui lui correspond). Au plus trois peuvent être là ensemble (le 21 au soir) : tous s'affichent.
 import type { Hotel } from './types';
 import { VOLS } from './sejour';
 
@@ -20,10 +21,13 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
   const n = maintenant.getTime();
   const [aller, retour] = VOLS;
   const liste: Rappel[] = [];
-  if (aller && n >= t(aller.enregistrement) && n < t(aller.depart.iso)) {
-    liste.push({ id: 'enregistrement-aller', titre: 'Enregistrement ouvert', detail: 'Depuis mardi 16 h 05, choisis ta place', action: { libelle: 'S’enregistrer', url: 'https://www.aireuropa.com/' }, priorite: 1 });
-  } else if (aller && n < t(aller.enregistrement) && n >= t(aller.enregistrement) - 7 * 86400000) {
-    liste.push({ id: 'enregistrement-bientot', titre: 'Enregistrement en ligne', detail: 'Il ouvre mardi 15 décembre à 16 h 05', priorite: 3 });
+  // L'enregistrement de l'aller s'en va une fois « S'enregistrer en ligne » coché (Avant de partir).
+  if (aller && !coches.includes('avant-enregistrement')) {
+    if (n >= t(aller.enregistrement) && n < t(aller.depart.iso)) {
+      liste.push({ id: 'enregistrement-aller', titre: 'Enregistrement ouvert', detail: 'Depuis mardi 16 h 05, choisis ta place', action: { libelle: 'S’enregistrer', url: 'https://www.aireuropa.com/' }, priorite: 1 });
+    } else if (n < t(aller.enregistrement) && n >= t(aller.enregistrement) - 7 * 86400000) {
+      liste.push({ id: 'enregistrement-bientot', titre: 'Enregistrement en ligne', detail: 'Il ouvre mardi 15 décembre à 16 h 05', priorite: 3 });
+    }
   }
   if (hotel.statut === 'a-reserver' && aller && n < t(aller.depart.iso)) {
     liste.push({ id: 'hotel', titre: 'Hôtel à réserver', detail: 'Déjà fait ? Indique-le ici, ça reste sur ton iPhone', action: { libelle: 'C\u2019est réservé', vers: '/reservations/hotel/modifier' }, priorite: 2 });
@@ -35,8 +39,10 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
     liste.push({ id: 'enregistrement-retour', titre: 'Enregistrement du retour ouvert', detail: 'Vol UX1301, mardi 8 h 30', action: { libelle: 'S’enregistrer', url: 'https://www.aireuropa.com/' }, priorite: 1 });
   }
   // Le 21, la veille du départ : le taxi de 5 h et le petit-déjeuner, à régler à la réception dans la journée.
+  // Après minuit, le départ n'est plus « demain ».
   if (retour && n >= t('2026-12-21T09:00:00+01:00') && n < t(retour.depart.iso) - 4 * 3600000) {
-    liste.push({ id: 'depart-5h', titre: 'Départ demain à 5 h', detail: 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception', priorite: 2 });
+    const demain = n < t(`${retour.depart.iso.slice(0, 10)}T00:00:00+01:00`);
+    liste.push({ id: 'depart-5h', titre: demain ? 'Départ demain à 5 h' : 'Départ à 5 h', detail: 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception', priorite: 2 });
   }
   // La veille au soir et le matin du départ : les documents tax free à valider avant l'enregistrement.
   if (retour && derAValider > 0 && n >= t(retour.depart.iso) - 16 * 3600000 && n < t(retour.depart.iso)) {

@@ -26,7 +26,7 @@ export function AAcheter() {
   const garde = (m: string) => filtre === 'Tout' || m === filtre;
   const ajouter = (x: Indispensable) => {
     if (articles.some((a) => a.url === x.url)) return;
-    setArticles((l) => [...l, { id: crypto.randomUUID(), nom: x.nom, magasin: x.marque, prix: x.prix, achete: false, detaxe: false, url: x.url }]);
+    setArticles((l) => [...l, { id: crypto.randomUUID(), nom: x.nom, magasin: x.marque, prix: x.prix, achete: false, url: x.url }]);
   };
   const tendances = TENDANCES.map((t) => ({ t, pieces: INDISPENSABLES.filter((x) => x.tendance === t.id && garde(x.marque)) }))
     .filter(({ pieces }) => filtre === 'Tout' || pieces.length);

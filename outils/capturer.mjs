@@ -9,6 +9,9 @@ const arg = (nom, defaut) => { const i = process.argv.indexOf(`--${nom}`); retur
 const BASE = arg('base', 'http://localhost:5321/madrid-2026/');
 const MOTEUR = arg('moteur', 'webkit');
 const PLEIN = process.argv.includes('--plein');
+const LISTE = { 'shopping-vue': 'liste', 'taux-eur-ils': 'TAUX', 'shopping-budget': 600,
+  'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false }],
+  detaxe: [{ id: 'liste-a', magasin: 'Massimo Dutti', montant: 229, der: true }] };
 // Instants simulés : avant le départ (aujourd'hui), le matin du départ, et un jour à Madrid.
 const VUES = {
   'aujourdhui-avant': { route: '/', maintenant: '2026-12-08T19:30:00+02:00' },
@@ -32,8 +35,12 @@ const VUES = {
   'aujourdhui-taxi': { route: '/', maintenant: '2026-12-19T23:40:00+01:00', clic: 'Pour le taxi' },
   'aujourdhui-veille': { route: '/', maintenant: '2026-12-21T20:00:00+01:00', stockage: { detaxe: [{ id: 'a', magasin: 'Zara Gran Vía', montant: 89.95, der: true }] } },
   'lieu-casher': { route: '/explorer/fuego-steakhouse-kosher', maintenant: '2026-12-20T19:00:00+01:00' },
-  'shopping-liste': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'liste', 'taux-eur-ils': 'TAUX', 'shopping-budget': 600,
-    'shopping-liste': [{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true, detaxe: true }, { id: 'b', nom: 'Pull col roulé', magasin: 'Zara', prix: 39.95, achete: true, detaxe: false }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false, detaxe: false }] } },
+  // Le suivi de la détaxe fait foi : le manteau est détaxé parce que son achat (liste-a) y figure.
+  'shopping-liste': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-budget': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier le budget' },
+  // Une nouvelle adresse pas encore trouvée sur le plan : la carte de l'hôtel le dit.
+  'reservations-hotel-introuvable': { route: '/reservations/hotel', maintenant: '2026-12-17T09:41:00+02:00',
+    stockage: { hotel: { statut: 'reserve', nom: 'Hotel Regina', adresse: 'Calle Imaginaria 999, Madrid', adressePlacee: 'Calle de Alcalá 19, 28014 Madrid', lat: 40.41795, lon: -3.69983, nuits: 5, petitDejeuner: true, arrivee: 'à partir de 14 h', depart: 'avant 12 h', bagagerie: 'Bagagerie 24 h/24', site: null } } },
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
   // Le plan vivant d'Aujourd'hui (à photographier avec --moteur chromium : WebKit sans écran ne dessine pas le plan).

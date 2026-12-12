@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { rechargerUneFois } from './components/Barriere';
 import './styles.css';
 
 // Thème : celui de l'iPhone, et il suit ses changements. ?theme=clair|sombre le force (captures).
@@ -16,6 +17,9 @@ systeme.addEventListener('change', poserTheme);
 if (params.get('cadre') === '1') document.documentElement.classList.add('cadre');
 // Mode capture : tout est posé dans son état final, sans animation d'entrée.
 if (params.get('fige') === '1') document.documentElement.classList.add('fige');
+
+// Après une mise à jour, l'ancienne version peut demander un morceau qui n'existe plus : on recharge une fois.
+addEventListener('vite:preloadError', (e) => { if (rechargerUneFois()) e.preventDefault(); });
 
 // Une fois l'app affichée et au calme : garder le plan du centre pour le hors ligne.
 if (!params.has('cadre')) {

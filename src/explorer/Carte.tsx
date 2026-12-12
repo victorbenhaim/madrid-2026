@@ -13,7 +13,8 @@ import type { Lieu } from '../data/types';
 
 export interface PropsCarte {
   lieux: Lieu[];
-  selection: string | null;
+  /** Le lieu dont la fiche est ouverte : le plan s'y pose quand il change, jamais à chaque affichage de l'écran. */
+  choisi: Lieu | null;
   hotel: { lat: number; lon: number };
   favoris: string[];
   onChoisir: (id: string) => void;
@@ -97,7 +98,7 @@ const geojson = (lieux: Lieu[], favoris: string[]) => ({
   })),
 });
 
-export default function Carte({ lieux, selection, hotel, favoris, onChoisir, masqueBas }: PropsCarte) {
+export default function Carte({ lieux, choisi, hotel, favoris, onChoisir, masqueBas }: PropsCarte) {
   const boite = useRef<HTMLDivElement>(null);
   const carte = useRef<CarteML | null>(null);
   const pret = useRef(false);
@@ -148,18 +149,19 @@ export default function Carte({ lieux, selection, hotel, favoris, onChoisir, mas
     (c.getSource('lieux') as GeoJSONSource | undefined)?.setData(geojson(lieux, favoris));
   }, [lieux, favoris]);
 
+  // Le plan se pose sur le lieu choisi quand il change, ou quand la feuille change de hauteur : pas quand l'écran
+  // se rafraîchit (toutes les 30 s), ce qui défaisait ce que Victor avait déplacé du doigt.
   useEffect(() => {
     const c = carte.current;
     if (!c) return;
     const appliquer = () => {
-      c.setFilter('lieu-choisi', ['==', ['get', 'id'], selection ?? '']);
-      const l = lieux.find((x) => x.id === selection);
-      if (!l) return;
+      c.setFilter('lieu-choisi', ['==', ['get', 'id'], choisi?.id ?? '']);
+      if (!choisi) return;
       const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      c.easeTo({ center: [l.lon, l.lat], zoom: Math.max(c.getZoom(), 15), padding: { top: 60, bottom: masqueBas, left: 0, right: 0 }, duration: reduit ? 0 : 650 });
+      c.easeTo({ center: [choisi.lon, choisi.lat], zoom: Math.max(c.getZoom(), 15), padding: { top: 60, bottom: masqueBas, left: 0, right: 0 }, duration: reduit ? 0 : 650 });
     };
     if (pret.current) appliquer(); else c.once('load', appliquer);
-  }, [selection, lieux, masqueBas]);
+  }, [choisi, masqueBas]);
 
   useEffect(() => {
     const c = carte.current;

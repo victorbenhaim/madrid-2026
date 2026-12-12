@@ -12,11 +12,29 @@ export function instantEtape(jour: Jour, etape: Etape): Date {
   return base;
 }
 
-/** Les étapes dans l'ordre choisi par Victor (les nouvelles étapes se rangent à leur place d'origine). */
+/**
+ * Les étapes dans l'ordre choisi par Victor. Une étape absente de cet ordre (un lieu ajouté depuis Explorer après
+ * le réordonnancement) se range à son heure : juste avant la première étape qui venait après elle à l'origine.
+ * `etapes` arrive rangé par heure (voir etapesDuJour).
+ */
 export function ordonner(etapes: Etape[], ordre: string[] | undefined): Etape[] {
   if (!ordre?.length) return etapes;
-  const rang = new Map(ordre.map((id, i) => [id, i]));
-  return [...etapes].sort((a, b) => (rang.get(a.id) ?? etapes.indexOf(a) + 1000) - (rang.get(b.id) ?? etapes.indexOf(b) + 1000));
+  const origine = new Map(etapes.map((e, i) => [e.id, i]));
+  const range: Etape[] = [];
+  const places = new Set<string>();
+  for (const id of ordre) {
+    const i = origine.get(id);
+    if (i === undefined || places.has(id)) continue; // un ajout retiré depuis, ou un doublon
+    range.push(etapes[i]!);
+    places.add(id);
+  }
+  etapes.forEach((e, i) => {
+    if (places.has(e.id)) return;
+    const avant = range.findIndex((x) => origine.get(x.id)! > i);
+    range.splice(avant === -1 ? range.length : avant, 0, e);
+    places.add(e.id);
+  });
+  return range;
 }
 
 /** La clé d'ordre : un ordre par jour ET par programme choisi. */

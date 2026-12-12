@@ -8,6 +8,7 @@ import { Tiroir, type Cran } from '../explorer/Tiroir';
 import { Fiche } from '../explorer/Fiche';
 import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
 import { Segments } from '../components/Segments';
+import { Barriere } from '../components/Barriere';
 import { BadgeVerif } from '../components/BadgeVerif';
 import { LIEUX, lieuParId } from '../data/lieux';
 import { AGENDA } from '../data/agenda';
@@ -53,10 +54,17 @@ export function Explorer({ actif }: { actif: boolean }) {
   const [vue, setVue] = useState<Vue>('lieux');
   const [cran, setCran] = useState<Cran>('milieu');
   const [masque, setMasque] = useState(380);
-  const idChoisi = pathname.split('/')[2] ?? null;
+  // Quand un autre onglet est devant, Explorer garde son adresse (et sa fiche ouverte) : on le retrouve tel quel.
+  const [chemin, setChemin] = useState(pathname);
+  if (actif && pathname !== chemin) setChemin(pathname);
+  const idChoisi = (actif ? pathname : chemin).split('/')[2] ?? null;
   const choisi = idChoisi ? lieuParId(decodeURIComponent(idChoisi)) ?? null : null;
+  // Le plan, une fois ouvert, reste monté (caché avec l'écran) : il n'est pas reconstruit à chaque retour.
+  const [planVu, setPlanVu] = useState(false);
+  if (!planVu && (actif || choisi)) setPlanVu(true);
 
-  const minute = m.heure * 60 + m.minute;
+  // L'heure ne compte que pour « Ouvert maintenant » : sinon la liste ne change pas quand l'horloge avance.
+  const minute = ouvertsMaintenant ? m.heure * 60 + m.minute : -1;
   const lieux = useMemo(() => LIEUX
     .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
     .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
@@ -66,6 +74,11 @@ export function Explorer({ actif }: { actif: boolean }) {
     // Autour de moi : du plus proche au plus loin ; sinon les plus utiles d'abord.
     .sort((a, b) => (position ? a.m - b.m : b.l.pertinence - a.l.pertinence || a.m - b.m)),
   [filtres, seulementFavoris, incontournables, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
+  // Les points du plan : la même liste tant qu'elle ne change pas (le lieu choisi y est toujours, même filtré).
+  const pointsDuPlan = useMemo(() => {
+    const ls = lieux.map((x) => x.l);
+    return choisi && !ls.includes(choisi) ? [...ls, choisi] : ls;
+  }, [lieux, choisi]);
 
   const basculer = (c: Categorie) => setFiltres((f) => (f.includes(c) ? f.filter((x) => x !== c) : [...f, c]));
   const choisir = (id: string) => { naviguer(`/explorer/${id}`); setCran('milieu'); };
@@ -104,10 +117,12 @@ export function Explorer({ actif }: { actif: boolean }) {
     // La section qui porte l'écran a des marges pour l'heure et les onglets : le plan, lui, va jusqu'aux bords.
     <div className="absolute inset-0 overflow-hidden" style={{ top: 0 }}>
       <div className="absolute inset-0 bg-[var(--terres)]">
-        {actif || choisi ? (
-          <Suspense fallback={null}>
-            <Carte lieux={lieux.map((x) => x.l)} selection={choisi?.id ?? null} hotel={hotel} favoris={favoris} onChoisir={choisir} masqueBas={masque} />
-          </Suspense>
+        {planVu ? (
+          <Barriere repli={null}>
+            <Suspense fallback={null}>
+              <Carte lieux={pointsDuPlan} choisi={choisi} hotel={hotel} favoris={favoris} onChoisir={choisir} masqueBas={masque} />
+            </Suspense>
+          </Barriere>
         ) : null}
       </div>
       <Tiroir cran={cran} onCran={setCran} entete={entete} onHauteurVisible={setMasque}>

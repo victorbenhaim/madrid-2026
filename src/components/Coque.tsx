@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
 import { Sunrise, Route, Compass, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
 import { ContexteEntree } from './Revele';
+import { Barriere } from './Barriere';
 import { BarreEtat } from './BarreEtat';
 import { useMaintenant } from '../lib/maintenant';
 import { phase } from '../lib/temps';
@@ -64,13 +65,22 @@ export function Coque() {
   };
 
   // Clavier ouvert : la barre d'onglets se cache (sinon iOS la remonte entre le texte et le clavier).
+  // Elle revient quand plus aucun champ n'a le focus. Un champ retiré de la page pendant la saisie (le budget
+  // validé par « OK ») ne prévient pas : tant que le clavier est ouvert, on surveille aussi les changements de la page.
   useEffect(() => {
+    const racine = document.documentElement;
     const champ = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]), textarea, select');
-    const entre = (e: FocusEvent) => { if (champ(e.target)) document.documentElement.dataset.clavier = '1'; };
-    const sort = () => { setTimeout(() => { if (!champ(document.activeElement)) delete document.documentElement.dataset.clavier; }, 60); };
+    const verifier = () => { if (!champ(document.activeElement)) { delete racine.dataset.clavier; changements.disconnect(); } };
+    const changements = new MutationObserver(verifier);
+    const entre = (e: FocusEvent) => {
+      if (!champ(e.target)) return;
+      racine.dataset.clavier = '1';
+      changements.observe(document.body, { childList: true, subtree: true });
+    };
+    const sort = () => { setTimeout(verifier, 60); };
     document.addEventListener('focusin', entre);
     document.addEventListener('focusout', sort);
-    return () => { document.removeEventListener('focusin', entre); document.removeEventListener('focusout', sort); };
+    return () => { document.removeEventListener('focusin', entre); document.removeEventListener('focusout', sort); changements.disconnect(); };
   }, []);
   // Les autres écrans se chargent d'avance, pour que leur premier passage ne soit plus blanc. Pas pendant
   // l'ouverture : lancé tout de suite, ce préchargement (le plan d'Explorer pèse lourd) retardait l'affichage
@@ -106,9 +116,12 @@ export function Coque() {
             transition={{ duration: visible ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <ContexteEntree.Provider value={{ jouer: true }}>
-              <Suspense fallback={null}>
-                <Ecran actif={visible} />
-              </Suspense>
+              {/* Un écran qui ne peut pas s'afficher ne fait pas tomber les autres, ni la barre d'onglets. */}
+              <Barriere>
+                <Suspense fallback={null}>
+                  <Ecran actif={visible} />
+                </Suspense>
+              </Barriere>
             </ContexteEntree.Provider>
           </motion.section>
         );

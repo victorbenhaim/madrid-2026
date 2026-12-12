@@ -42,6 +42,7 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
         </span>
         <h2 className="mt-2.5 text-titre-1 font-bold tracking-[-0.03em]">{hotel.nom}</h2>
         <p className="mt-0.5 text-legende text-encre-2">{hotel.adresse}</p>
+        {pasPlacee(hotel) ? <p className="mt-1 text-note text-attention">Pas encore trouvée sur le plan : les distances partent de l’ancienne adresse. Enregistre-la à nouveau avec du réseau.</p> : null}
         <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] bg-[var(--filet)] text-legende">
           <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Arrivée</dt><dd className="font-semibold">Jeudi 17, {hotel.arrivee}</dd></div>
           <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Départ</dt><dd className="font-semibold">Mardi 22, {hotel.depart}</dd></div>
@@ -64,22 +65,33 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
   );
 }
 
+/** Les coordonnées gardées sont celles d'une ancienne adresse (la nouvelle n'a pas été trouvée sur le plan). */
+const pasPlacee = (h: H) => h.adressePlacee !== undefined && h.adressePlacee.trim() !== h.adresse.trim();
+
 function EditionHotel({ ouverte, onFermer, hotel, onEnregistrer, reserveParDefaut }: { ouverte: boolean; onFermer: () => void; hotel: H; onEnregistrer: (h: H) => void; reserveParDefaut: boolean }) {
   const [b, setB] = useState(hotel);
   const [attente, setAttente] = useState(false);
   const [message, setMessage] = useState('');
+  // Le formulaire repart de l'hôtel gardé à l'ouverture de la feuille seulement : enregistrer ne l'efface pas
+  // (sinon l'avertissement « adresse introuvable » disparaissait aussitôt).
   // Arrivé par « C'est réservé » : le statut est déjà sur « Réservé », il ne reste qu'à vérifier le nom et l'adresse.
-  useEffect(() => { if (ouverte) { setB(reserveParDefaut ? { ...hotel, statut: 'reserve' } : hotel); setMessage(''); } }, [ouverte, hotel, reserveParDefaut]);
+  const [ouverteAvant, setOuverteAvant] = useState(false);
+  if (ouverte !== ouverteAvant) {
+    setOuverteAvant(ouverte);
+    if (ouverte) { setB(reserveParDefaut ? { ...hotel, statut: 'reserve' } : hotel); setMessage(''); }
+  }
   const champ = 'mt-1 w-full rounded-[12px] bg-surface-2 px-3.5 py-3 text-corps outline-none shadow-[inset_0_0_0_1px_var(--filet)] focus:shadow-[inset_0_0_0_2px_var(--ligne)]';
   const enregistrer = async () => {
     let suivant = b;
     let introuvable = false;
-    if (b.adresse.trim() !== hotel.adresse.trim()) {
+    // L'adresse que les coordonnées placent vraiment : tant qu'elle diffère de celle saisie, on (re)cherche.
+    const placee = hotel.adressePlacee ?? hotel.adresse;
+    if (b.adresse.trim() !== placee.trim()) {
       setAttente(true);
       const lieu = await placer(b.adresse);
       setAttente(false);
-      if (lieu) suivant = { ...b, ...lieu };
-      else introuvable = true;
+      if (lieu) suivant = { ...b, ...lieu, adressePlacee: b.adresse };
+      else { suivant = { ...b, adressePlacee: placee }; introuvable = true; }
     }
     onEnregistrer(suivant);
     if (introuvable) setMessage('Enregistré, mais adresse introuvable sur le plan : les distances restent celles de l’ancienne adresse.');

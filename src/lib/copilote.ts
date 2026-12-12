@@ -1,7 +1,8 @@
 // Le copilote « Maintenant » : avec l'heure, la position (si Victor la partage) et la journée choisie,
 // une seule réponse à « je fais quoi, là ? ». Fonction pure ; éprouvée par outils/eprouver-copilote.mjs.
 //
-// - sur place : Victor est à moins de 150 m d'une étape du jour qui a commencé (ou commence dans 20 min) ;
+// - sur place : Victor est à moins de 150 m d'une étape du jour qui a commencé (ou commence dans 20 min)
+//   et n'est pas finie (elle dure jusqu'au début de la suivante) ;
 // - en route : la prochaine étape, le temps de marche depuis lui (ou depuis l'étape d'avant), l'heure de départ,
 //   et si le lieu sera ouvert à son arrivée ;
 // - le soir, la journée finie : les bars et clubs vérifiés ouverts à moins de 20 min à pied ;
@@ -106,12 +107,19 @@ export function copilote(e: EntreeCopilote): Copilote {
   const restantes = e.etapes.filter((x) => !e.coches.includes(x.id));
   const quand = (x: Etape) => instantEtape(e.jour, x).getTime();
   const suivanteDe = (x: Etape) => e.etapes.slice(e.etapes.indexOf(x) + 1).find((s) => !e.coches.includes(s.id)) ?? null;
+  // Une étape dure jusqu'au début de l'étape suivante (au moins 30 min) ; la dernière, jusqu'au bout de la nuit.
+  // Repasser le soir devant une étape sautée le matin n'est donc pas « Tu y es ».
+  const debuts = e.etapes.map(quand).sort((a, b) => a - b);
+  const finDe = (x: Etape) => {
+    const apres = debuts.find((d) => d > quand(x));
+    return apres === undefined ? Infinity : Math.max(quand(x) + 30 * MIN, apres);
+  };
 
-  // 1. Sur place : à moins de 150 m d'une étape non cochée, commencée ou qui commence dans 20 min.
+  // 1. Sur place : à moins de 150 m d'une étape non cochée, commencée (ou qui commence dans 20 min) et pas finie.
   if (e.position) {
     for (const x of restantes) {
       const ou = ouEst(x, e.reperes, e.hotel);
-      if (!ou?.repere || n < quand(x) - 20 * MIN) continue;
+      if (!ou?.repere || n < quand(x) - 20 * MIN || n >= finDe(x)) continue;
       if (metres(e.position, ou.point) > PRES_M) continue;
       const suivante = suivanteDe(x);
       return { pluie, moment: { type: 'sur-place', etape: x, repere: ou.repere, suivante, resteMinutes: suivante ? Math.round((quand(suivante) - n) / MIN) : null } };

@@ -1,0 +1,443 @@
+// Éprouve les 13 bugs d'états trouvés le 12/12 (docs/automates-implicites.md). Chaque contrôle a d'abord
+// échoué sur l'ancien code, puis passé après la correction. L'app tourne dans le moteur de Safari (WebKit) ;
+// le plan d'Explorer et le service worker, dans Chromium. Code de sortie 1 s'il y a un échec.
+// Il faut le serveur de dev (5321) et l'aperçu de production à jour (pnpm verifier, puis 5322).
+// node outils/eprouver-automates.mjs [--base http://localhost:5321/madrid-2026/] [--apercu http://localhost:5322/madrid-2026/]
+import { webkit, chromium } from 'playwright';
+
+const arg = (nom, defaut) => { const i = process.argv.indexOf(`--${nom}`); return i > -1 ? process.argv[i + 1] : defaut; };
+const BASE = arg('base', 'http://localhost:5321/madrid-2026/');
+const APERCU = arg('apercu', 'http://localhost:5322/madrid-2026/');
+const RACINE = new URL(BASE).pathname;
+const SEUL = arg('seul', '').split(',').filter(Boolean).map(Number);
+const doit = (n) => !SEUL.length || SEUL.includes(n);
+const echecs = [];
+const verifier = (ok, quoi) => { console.log(`${ok ? 'OK    ' : 'ÉCHEC '} ${quoi}`); if (!ok) echecs.push(quoi); };
+const url = (route, maintenant, extra = '') => `${BASE}?fige=1${extra}${maintenant ? `&maintenant=${encodeURIComponent(maintenant)}` : ''}#${route}`;
+const VEN = '2026-12-18T11:20:00+01:00';
+const texte = async (loc) => (await loc.innerText()).replace(/\s+/g, ' ');
+const visible = (loc) => loc.isVisible().catch(() => false);
+
+const nav = await webkit.launch();
+const iphone = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Jerusalem' };
+/** Un iPhone neuf (stockage vide) pour chaque scénario : aucun ne dépend d'un autre. */
+const iphoneNeuf = async (init) => {
+  const ctx = await nav.newContext(iphone);
+  if (init) await ctx.addInitScript(init);
+  const page = await ctx.newPage();
+  return { ctx, page, ecran: page.locator('section[aria-hidden="false"]') };
+};
+const onglet = async (page, nom) => { await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: nom }).click(); await page.waitForTimeout(500); };
+const barreVisible = (page) => page.evaluate(() => ({
+  clavier: document.documentElement.dataset.clavier ?? null,
+  barre: getComputedStyle(document.querySelector('nav.barre-onglets')).visibility,
+}));
+// L'horloge de l'app avance toutes les 30 s (et au retour dans l'app) : on la fait avancer tout de suite.
+const faireAvancerHorloge = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+// Les fonctions pures sont chargées telles quelles par le serveur de dev (le vrai code, sans copie).
+
+// ---------- 1. Une feuille ne reprend pas le focus quand l'écran se rafraîchit ----------
+if (doit(1)) {
+  const { ctx, page } = await iphoneNeuf();
+  await page.goto(`${BASE}?fige=1#/reservations/hotel/modifier`); // horloge réelle : elle doit pouvoir avancer
+  await page.waitForTimeout(1200);
+  const nom = page.getByRole('dialog', { name: 'Ton hôtel' }).getByLabel('Nom', { exact: true });
+  await nom.click();
+  await nom.press('End');
+  await nom.pressSequentially(' Madrid');
+  await faireAvancerHorloge(page);
+  await page.waitForTimeout(500);
+  const focus = await page.evaluate(() => document.activeElement?.tagName);
+  verifier(focus === 'INPUT', `1. Feuille : le clavier reste sur le champ quand l’horloge de l’app avance (focus sur ${focus})`);
+  await ctx.close();
+}
+
+// ---------- 2. La barre d'onglets revient quand le champ disparaît après « OK » ----------
+if (doit(2)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  const budget = ecran.getByLabel('Budget en euros');
+  await budget.fill('300');
+  await budget.press('Enter');
+  await page.waitForTimeout(400);
+  let e = await barreVisible(page);
+  verifier(e.clavier === null && e.barre === 'visible', `2. Barre d’onglets : revenue après « OK » sur le budget (clavier ${e.clavier}, barre ${e.barre})`);
+  // Ouverte par « Modifier » (sans changer d'adresse dans la barre : rien d'autre ne retire le focus).
+  await page.goto(url('/reservations/hotel', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('button', { name: 'Modifier' }).click();
+  await page.waitForTimeout(500);
+  const nom = page.getByRole('dialog', { name: 'Ton hôtel' }).getByLabel('Nom', { exact: true });
+  await nom.click();
+  await nom.press('Enter');
+  await page.waitForTimeout(600);
+  e = await barreVisible(page);
+  verifier(e.clavier === null && e.barre === 'visible', `2. Barre d’onglets : revenue après « OK » sur la fiche de l’hôtel (clavier ${e.clavier}, barre ${e.barre})`);
+  await ctx.close();
+}
+
+// ---------- 3. Copilote : « Tu y es » a une fin, et un double toucher ne coche qu'une étape ----------
+if (doit(3)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  const r = await page.evaluate(async (racine) => {
+    const { copilote } = await import(`${racine}src/lib/copilote.ts`);
+    const { REPERES, NUIT } = await import(`${racine}src/data/reperes.ts`);
+    const { PROGRAMME } = await import(`${racine}src/data/programme.ts`);
+    const { HOTEL_PAR_DEFAUT } = await import(`${racine}src/data/sejour.ts`);
+    const j3 = PROGRAMME.find((j) => j.numero === 3);
+    const pres = (id) => ({ lat: REPERES[id].lat + 0.0005, lon: REPERES[id].lon }); // à 55 m
+    const base = { reperes: REPERES, nuit: NUIT, hotel: { lat: HOTEL_PAR_DEFAUT.lat, lon: HOTEL_PAR_DEFAUT.lon }, meteo: null, jour: j3, etapes: j3.etapes };
+    const dire = (iso, coches, position) => { const m = copilote({ ...base, maintenant: new Date(iso), coches, position }).moment; return `${m.type} ${m.etape?.id ?? ''}`.trim(); };
+    const tout = j3.etapes.map((e) => e.id);
+    return {
+      // La cathédrale (11 h 45) sautée le matin ; il repasse devant à 19 h.
+      soir: dire('2026-12-19T19:00:00+01:00', ['j3-palais'], pres('catedral-de-la-almudena')),
+      // À 12 h 20, la Plaza Mayor (12 h 30) n'a pas commencé : il est encore à la cathédrale.
+      midi: dire('2026-12-19T12:20:00+01:00', ['j3-palais'], pres('catedral-de-la-almudena')),
+      // La dernière étape (Casa Macareno, 23 h) dure jusqu'au bout de la nuit.
+      nuit: dire('2026-12-20T01:30:00+01:00', tout.filter((id) => id !== 'j3-nuit'), pres('casa-macareno')),
+    };
+  }, RACINE);
+  verifier(r.soir !== 'sur-place j3-almudena', `3. Copilote : pas de « Tu y es » à 19 h devant la cathédrale sautée le matin (${r.soir})`);
+  verifier(r.midi === 'sur-place j3-almudena', `3. Copilote : « Tu y es » à la cathédrale à 12 h 20, avant la Plaza Mayor (${r.midi})`);
+  verifier(r.nuit === 'sur-place j3-nuit', `3. Copilote : « Tu y es » à 1 h 30 à la dernière étape de la nuit (${r.nuit})`);
+
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+  await page.goto(url('/', '2026-12-19T12:05:00+01:00', '&position=hotel'));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('region', { name: 'Maintenant' }).getByRole('button', { name: 'J’y suis' }).dblclick();
+  await page.waitForTimeout(500);
+  const cochees = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'));
+  verifier(cochees.join() === 'j3-palais,j3-almudena,j3-plaza-mayor', `3. Copilote : un double toucher sur « J’y suis » ne coche qu’une étape (${cochees.join(', ')})`);
+
+  await page.evaluate(() => { localStorage.removeItem('madrid26.v1.coches'); localStorage.removeItem('madrid26.v1.hotel'); });
+  await page.goto(url('/', '2026-12-12T10:00:00+02:00'));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('button', { name: 'Réserver l’hôtel' }).dblclick();
+  await page.waitForTimeout(500);
+  const avant = await page.evaluate(() => ({ coches: JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'), hotel: JSON.parse(localStorage.getItem('madrid26.v1.hotel') ?? 'null')?.statut }));
+  verifier(avant.hotel === 'reserve' && avant.coches.length === 0, `3. Avant de partir : un double toucher ne coche qu’une ligne (hôtel ${avant.hotel}, autres : ${avant.coches.join(', ') || 'aucune'})`);
+  await ctx.close();
+}
+
+// ---------- 4. Un lieu ajouté après un réordonnancement se range à son heure ----------
+if (doit(4)) {
+  const { ctx, page } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  const r = await page.evaluate(async (racine) => {
+    const { ordonner, etapesDuJour } = await import(`${racine}src/lib/programme.ts`);
+    const { copilote } = await import(`${racine}src/lib/copilote.ts`);
+    const { REPERES, NUIT } = await import(`${racine}src/data/reperes.ts`);
+    const { PROGRAMME } = await import(`${racine}src/data/programme.ts`);
+    const j3 = PROGRAMME.find((j) => j.numero === 3);
+    const ids = j3.etapes.map((e) => e.id);
+    // Victor a mis la Plaza Mayor avant la cathédrale, puis ajoute La Venencia à 14 h depuis Explorer.
+    const ordre = [ids[0], ids[2], ids[1], ...ids.slice(3)];
+    const { etapes } = etapesDuJour(j3, 'prevu', [{ id: 'ajout-venencia', lieuId: 'la-venencia', titre: 'La Venencia', heure: '14:00' }]);
+    const range = ordonner(etapes, ordre);
+    const m = copilote({ maintenant: new Date('2026-12-19T13:50:00+01:00'), jour: j3, etapes: range, coches: ['j3-palais', 'j3-almudena', 'j3-plaza-mayor', 'j3-calamares'], position: null, reperes: REPERES, hotel: null, nuit: NUIT, meteo: null }).moment;
+    return { ordre: range.map((e) => e.id), prochaine: m.etape?.id ?? m.type };
+  }, RACINE);
+  const i = r.ordre.indexOf('ajout-venencia');
+  verifier(r.ordre[i - 1] === 'j3-calamares' && r.ordre[i + 1] === 'j3-prado', `4. Programme : l’ajout de 14 h se range entre 13 h 15 et 14 h 30, ordre perso gardé (${r.ordre.slice(1, 6).join(', ')}…)`);
+  verifier(r.prochaine === 'ajout-venencia', `4. Copilote : à 13 h 50, la prochaine étape est l’ajout de 14 h (${r.prochaine})`);
+  await ctx.close();
+}
+
+// ---------- 5. Détaxe : la liste d'achats et le suivi disent la même chose ----------
+if (doit(5)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  const ajouter = async (article, magasin, prix) => {
+    await ecran.getByLabel('Article').fill(article);
+    await ecran.getByLabel('Magasin').fill(magasin);
+    await ecran.getByLabel('Prix en euros').fill(prix);
+    await ecran.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  };
+  const ligneDe = (article) => ecran.locator('div').filter({ has: page.getByRole('checkbox', { name: new RegExp(article) }) }).last();
+  await ajouter('Manteau', 'Zara', '89,95');
+  await ligneDe('Manteau').getByRole('checkbox').click(); // acheté
+  await ligneDe('Manteau').getByRole('button', { name: 'Détaxe' }).click(); // détaxé : il rejoint le suivi
+  await ligneDe('Manteau').getByRole('checkbox').click(); // finalement rendu : plus acheté
+  await page.goto(url('/conseils/detaxe', VEN));
+  await page.waitForTimeout(700);
+  const suivi = await texte(ecran);
+  verifier(!/document[s]? à valider le 22/.test(suivi) && !/Zara/.test(suivi), `5. Détaxe : un achat décoché dans la liste ne compte plus dans le suivi (« ${suivi.slice(suivi.indexOf('Mes achats'), suivi.indexOf('Mes achats') + 90)} »)`);
+  await page.goto(url('/', '2026-12-21T20:00:00+01:00'));
+  await page.waitForTimeout(800);
+  verifier(!(await visible(ecran.getByText(/Détaxe : \d+ document/))), '5. Détaxe : pas de rappel le 21 pour un achat décoché');
+
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(800);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  await ajouter('Pull', 'Mango', '29,99');
+  await ligneDe('Pull').getByRole('checkbox').click();
+  await ligneDe('Pull').getByRole('button', { name: 'Détaxe' }).click();
+  await page.goto(url('/conseils/detaxe', VEN));
+  await page.waitForTimeout(700);
+  await ecran.getByRole('button', { name: 'Retirer Mango' }).click(); // retiré du suivi
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(800);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  const presse = await ligneDe('Pull').getByRole('button', { name: 'Détaxe' }).getAttribute('aria-pressed');
+  verifier(presse === 'false', `5. Détaxe : retiré du suivi, l’article n’est plus marqué « Détaxe » dans la liste (aria-pressed ${presse})`);
+  await ctx.close();
+}
+
+// ---------- 6. Un écran qui ne charge pas (après une mise à jour) ne fait pas tomber l'app ----------
+if (doit(6)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  let chargements = 0;
+  page.on('load', () => { chargements += 1; });
+  // Comme après une mise à jour : le morceau de l'ancienne version n'existe plus sur le serveur.
+  await ctx.route('**/src/ecrans/Explorer.tsx*', (r) => r.fulfill({ status: 404, contentType: 'text/plain', body: 'introuvable' }));
+  await page.goto(url('/', VEN));
+  await page.waitForTimeout(900);
+  const avant = chargements;
+  await onglet(page, 'Explorer');
+  await page.waitForTimeout(3000);
+  const barre = await visible(page.getByRole('navigation', { name: 'Sections' }));
+  const bouton = await visible(page.getByRole('button', { name: /Recharger/ }));
+  verifier(barre && bouton, `6. Écran manquant : l’app tient debout, barre d’onglets et bouton « Recharger » (barre ${barre}, bouton ${bouton})`);
+  verifier(chargements - avant === 1, `6. Écran manquant : l’app s’est rechargée d’elle-même, une seule fois (${chargements - avant})`);
+  await ctx.unroute('**/src/ecrans/Explorer.tsx*');
+  if (bouton) await page.getByRole('button', { name: /Recharger/ }).click();
+  await page.waitForTimeout(2500);
+  verifier(await visible(ecran.getByRole('tab', { name: 'Agenda' })), '6. Écran manquant : « Recharger » ouvre Explorer une fois le morceau revenu');
+  await ctx.close();
+  // Quitter la page pendant qu'un morceau arrive coupe son téléchargement : ce n'est pas un morceau manquant,
+  // et recharger l'ancienne page détournerait la navigation demandée (3 fois sur 3 avant la correction).
+  let detournees = 0;
+  for (let essai = 0; essai < 3; essai += 1) {
+    const { ctx: c2, page: p2 } = await iphoneNeuf();
+    await c2.route('**/src/aujourdhui/PlanVivant.tsx*', async (r) => { await new Promise((ok) => setTimeout(ok, 2000)); await r.continue().catch(() => {}); });
+    await p2.goto(url('/', VEN));
+    await p2.waitForTimeout(500);
+    await p2.goto(url('/programme', VEN, '&position=hotel')).catch(() => { detournees += 1; });
+    await c2.close();
+  }
+  verifier(detournees === 0, `6. Quitter la page pendant un téléchargement ne la recharge pas (${detournees} navigation détournée sur 3)`);
+}
+
+// ---------- 8. Hôtel : une adresse introuvable le dit, et se replace au prochain enregistrement ----------
+if (doit(8)) {
+  const { ctx, page } = await iphoneNeuf();
+  let recherches = 0;
+  let reponse = '[]';
+  await ctx.route('https://nominatim.openstreetmap.org/**', (r) => { recherches += 1; r.fulfill({ status: 200, contentType: 'application/json', body: reponse }); });
+  await page.goto(url('/reservations/hotel/modifier', VEN));
+  await page.waitForTimeout(900);
+  const feuille = page.getByRole('dialog', { name: 'Ton hôtel' });
+  await feuille.getByLabel('Adresse', { exact: true }).fill('Calle Imaginaria 999, Madrid');
+  await feuille.getByRole('button', { name: 'Enregistrer' }).click();
+  await page.waitForTimeout(800);
+  verifier(await visible(feuille.getByText(/adresse introuvable/)), `8. Hôtel : l’avertissement « adresse introuvable » reste affiché (${recherches} recherche)`);
+  reponse = JSON.stringify([{ lat: '40.4200', lon: '-3.7000' }]);
+  const avant = recherches;
+  if (await visible(feuille)) await feuille.getByRole('button', { name: 'Enregistrer' }).click();
+  await page.waitForTimeout(800);
+  const h = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.hotel') ?? 'null'));
+  verifier(recherches > avant && h?.lat === 40.42 && h?.lon === -3.7, `8. Hôtel : enregistrer à nouveau replace l’adresse sur le plan (${recherches - avant} recherche, ${h?.lat}, ${h?.lon})`);
+  await ctx.close();
+}
+
+// ---------- 9. « Me situer » ne reste jamais bloqué ----------
+// Une position de l'iPhone qu'on maîtrise : rien n'arrive tant que le test ne l'envoie pas.
+const fausseGeoloc = () => {
+  const suivis = new Map();
+  let n = 0;
+  const geo = {
+    watchPosition(ok, ko) { n += 1; suivis.set(n, { ok, ko }); return n; },
+    clearWatch(id) { suivis.delete(id); },
+    getCurrentPosition() {},
+  };
+  Object.defineProperty(Navigator.prototype, 'geolocation', { get: () => geo, configurable: true });
+  window.__geo = {
+    suivis: () => suivis.size,
+    envoyer: (lat, lon) => suivis.forEach((s) => s.ok({ coords: { latitude: lat, longitude: lon, accuracy: 12 }, timestamp: Date.now() })),
+    echouer: (code) => suivis.forEach((s) => s.ko({ code, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: '' })),
+  };
+};
+for (const cas of doit(9) ? ['onglet', 'indisponible'] : []) {
+  const { ctx, page, ecran } = await iphoneNeuf(fausseGeoloc);
+  await page.goto(url('/', '2026-12-19T12:05:00+01:00'));
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+  await page.reload();
+  await page.waitForTimeout(900);
+  const consigne = ecran.getByRole('region', { name: 'Maintenant' });
+  await consigne.getByRole('button', { name: /Me situer/ }).click();
+  await page.waitForTimeout(300);
+  if (cas === 'onglet') {
+    // Il change d'onglet avant d'avoir reçu sa position, puis revient.
+    await onglet(page, 'Programme');
+    await onglet(page, 'Aujourd\'hui');
+    const suivis = await page.evaluate(() => window.__geo.suivis());
+    verifier(suivis === 1, `9. Position : la recherche reprend au retour sur Aujourd’hui (${suivis} suivi en cours)`);
+  } else {
+    await page.evaluate(() => window.__geo.echouer(3)); // délai dépassé, pas de refus
+    await page.waitForTimeout(300);
+    const reessayer = consigne.getByRole('button', { name: /Réessayer/ });
+    const ok = await visible(reessayer);
+    verifier(ok, `9. Position indisponible : un bouton « Réessayer » (« ${(await texte(consigne)).slice(-70)} »)`);
+    if (ok) await reessayer.click();
+    await page.waitForTimeout(300);
+  }
+  await page.evaluate(() => window.__geo.envoyer(40.41694, -3.70361));
+  await page.waitForTimeout(500);
+  const t = await texte(consigne);
+  verifier(/à pied/.test(t) && !/à pied depuis/.test(t) && !/Recherche de ta position|indisponible/.test(t), `9. Position (${cas}) : la marche part ensuite de toi (« ${t.slice(0, 80)} »)`);
+  await ctx.close();
+}
+
+// ---------- 10. Plan hors ligne : rien n'est noté « prêt » si les téléchargements ont échoué ----------
+if (doit(10)) {
+  const { ctx, page } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  const r = await page.evaluate(async (racine) => {
+    const { preparerHorsLigne } = await import(`${racine}src/lib/horsLigne.ts`);
+    const planete = () => new Response(JSON.stringify({ tiles: ['https://tiles.openfreemap.org/planet/20261210_001001_pt/{z}/{x}/{y}.pbf'] }), { headers: { 'content-type': 'application/json' } });
+    const essai = async (chercher) => {
+      localStorage.removeItem('madrid26.v1.horsligne');
+      const fin = await Promise.race([
+        preparerHorsLigne({ pret: async () => true, chercher }).then(() => 'fini'),
+        new Promise((ok) => setTimeout(() => ok('bloqué'), 8000)),
+      ]);
+      return { fin, note: localStorage.getItem('madrid26.v1.horsligne') };
+    };
+    return {
+      rate: await essai(async (u) => (String(u).endsWith('/planet') ? planete() : Promise.reject(new TypeError('Load failed')))),
+      reussi: await essai(async (u) => (String(u).endsWith('/planet') ? planete() : new Response('', { status: 200 }))),
+    };
+  }, RACINE);
+  verifier(r.rate.fin === 'fini' && r.rate.note === null, `10. Plan hors ligne : pas noté « prêt » quand tout a échoué (${r.rate.fin}, ${r.rate.note ? 'noté' : 'rien de noté'})`);
+  verifier(r.reussi.fin === 'fini' && r.reussi.note !== null, `10. Plan hors ligne : noté « prêt » quand tout est gardé (${r.reussi.fin}, ${r.reussi.note ? 'noté' : 'rien de noté'})`);
+  await ctx.close();
+}
+
+// ---------- 12. Rappels : un rappel fait s'en va, la nuit du 22 n'est plus « demain », aucun ne se cache ----------
+if (doit(12)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  const r = await page.evaluate(async (racine) => {
+    const { rappelsDu } = await import(`${racine}src/data/rappels.ts`);
+    const { HOTEL_PAR_DEFAUT } = await import(`${racine}src/data/sejour.ts`);
+    const hotel = { ...HOTEL_PAR_DEFAUT, statut: 'reserve' };
+    const titres = (iso, coches = []) => rappelsDu({ maintenant: new Date(iso), hotel, coches }).map((x) => x.titre);
+    return { enregistre: titres('2026-12-16T10:00:00+02:00', ['avant-enregistrement', 'avant-assurance']), nuit: titres('2026-12-22T01:00:00+01:00') };
+  }, RACINE);
+  verifier(!r.enregistre.includes('Enregistrement ouvert'), `12. Rappels : « Enregistrement ouvert » s’en va une fois « S’enregistrer en ligne » coché (${r.enregistre.join(' | ') || 'aucun'})`);
+  verifier(r.nuit.length > 0 && !r.nuit.some((x) => /demain/.test(x)), `12. Rappels : à 1 h le 22, le départ de 5 h n’est plus « demain » (${r.nuit.join(' | ')})`);
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.detaxe', JSON.stringify([{ id: 'a', magasin: 'Zara', montant: 49.9, der: true }])));
+  await page.goto(url('/', '2026-12-21T20:00:00+01:00'));
+  await page.waitForTimeout(900);
+  const vus = await Promise.all(['Enregistrement du retour ouvert', 'Détaxe : 1 document à valider', 'Départ demain à 5 h'].map((t) => visible(ecran.getByText(t))));
+  verifier(vus.every(Boolean), `12. Rappels : le 21 au soir, les trois rappels sont là (retour ${vus[0]}, détaxe ${vus[1]}, taxi ${vus[2]})`);
+  await ctx.close();
+}
+
+// ---------- 13. Budget : jamais 0 €, et on peut revenir à « pas de budget » ----------
+if (doit(13)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  await ecran.getByLabel('Budget en euros').fill('0,4');
+  verifier(await ecran.getByRole('button', { name: 'Fixer' }).isDisabled(), '13. Budget : « 0,4 » (0 € une fois arrondi) ne se fixe pas');
+  await ecran.getByLabel('Budget en euros').fill('500');
+  await ecran.getByRole('button', { name: 'Fixer' }).click();
+  await ecran.getByRole('button', { name: 'Modifier le budget' }).click();
+  const retirer = ecran.getByRole('button', { name: 'Retirer le budget' });
+  if (await visible(retirer)) await retirer.click();
+  const garde = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.shopping-budget') ?? 'null'));
+  verifier(garde === null && (await visible(ecran.getByText('Ton budget shopping'))), `13. Budget : « Retirer le budget » ramène à « pas de budget » (gardé : ${garde})`);
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.shopping-budget', '0')); // un 0 gardé par l'ancienne version
+  await page.reload();
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  verifier(!(await visible(ecran.getByText('sur 0 €'))) && (await visible(ecran.getByText('Ton budget shopping'))), '13. Budget : un 0 gardé vaut « pas de budget »');
+  await ctx.close();
+}
+await nav.close();
+
+// ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
+const chrome = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+if (doit(7)) {
+  const ctx = await chrome.newContext({ ...iphone, timezoneId: 'Europe/Madrid' });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}?fige=1#/explorer/juana-la-loca`); // horloge réelle
+  await page.waitForFunction(() => document.querySelector('.maplibregl-canvas'), null, { timeout: 20000 });
+  await page.waitForTimeout(3000); // le plan se pose sur le lieu choisi
+  // On compte chaque recadrage du plan (easeTo de MapLibre), sur le module même que l'app a chargé.
+  const charge = await page.evaluate(async () => {
+    const adresse = performance.getEntriesByType('resource').map((r) => r.name).find((n) => /\/maplibre-gl\.js/.test(n));
+    if (!adresse) return false;
+    const ml = await import(adresse);
+    const Carte = ml.Map ?? ml.default?.Map;
+    const origine = Carte.prototype.easeTo;
+    window.__recadrages = 0;
+    Carte.prototype.easeTo = function (...a) { window.__recadrages += 1; return origine.apply(this, a); };
+    window.__canevas = document.querySelector('.maplibregl-canvas');
+    return true;
+  });
+  verifier(charge, '7. Plan d’Explorer : MapLibre trouvé pour compter les recadrages');
+  await faireAvancerHorloge(page);
+  await page.waitForTimeout(400);
+  await faireAvancerHorloge(page);
+  await page.waitForTimeout(1200);
+  const apresHorloge = await page.evaluate(() => window.__recadrages);
+  verifier(apresHorloge === 0, `7. Plan d’Explorer : l’horloge qui avance ne recadre pas le plan (${apresHorloge} recadrage)`);
+  await onglet(page, 'Programme');
+  await onglet(page, 'Explorer');
+  await page.waitForTimeout(1200);
+  const retour = await page.evaluate(() => ({ meme: document.contains(window.__canevas), recadrages: window.__recadrages }));
+  verifier(retour.meme && retour.recadrages === 0, `7. Plan d’Explorer : retrouvé tel quel après un tour par Programme (même plan ${retour.meme}, ${retour.recadrages} recadrage)`);
+  await ctx.close();
+}
+
+// ---------- 11. Météo sans réseau : le vieux relevé garde son heure (version de production, service worker) ----------
+if (doit(11)) {
+  const ctx = await chrome.newContext({ ...iphone, timezoneId: 'Europe/Madrid' });
+  // Open-Meteo est remplacé par une prévision fixe : aucune vraie requête, et une coupure qu'on maîtrise.
+  const jours = Array.from({ length: 16 }, (_, i) => new Date(Date.now() + i * 86400e3).toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' }));
+  const heures = jours.flatMap((d) => Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, '0')}:00`));
+  const prevision = {
+    current: { temperature_2m: 7.5, weather_code: 3, is_day: 1 },
+    hourly: { time: heures, temperature_2m: heures.map(() => 7.5), weather_code: heures.map(() => 3), precipitation_probability: heures.map(() => 10) },
+    daily: { time: jours, weather_code: jours.map(() => 3), temperature_2m_max: jours.map(() => 11), temperature_2m_min: jours.map(() => 3), precipitation_probability_max: jours.map(() => 10), sunrise: jours.map((d) => `${d}T08:30`), sunset: jours.map((d) => `${d}T17:50`) },
+  };
+  let reseau = true;
+  const vues = [];
+  await ctx.route('https://api.open-meteo.com/**', (r) => {
+    vues.push(`${reseau ? 'en ligne' : 'coupé'}${r.request().serviceWorker() ? ' (service worker)' : ' (page)'}`);
+    return reseau ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(prevision) }) : r.abort('internetdisconnected');
+  });
+  const page = await ctx.newPage();
+  const joignable = await page.goto(APERCU, { waitUntil: 'load' }).then(() => true, () => false);
+  verifier(joignable, `11. Aperçu de production joignable (${APERCU})`);
+  if (joignable) {
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.evaluate(() => localStorage.removeItem('madrid26.v1.meteo'));
+    await page.reload({ waitUntil: 'load' }); // le service worker contrôle la page : la météo passe par lui
+    await page.waitForFunction(() => localStorage.getItem('madrid26.v1.meteo'), null, { timeout: 15000 });
+    const ilYa3h = new Date(Date.now() - 3 * 3600e3).toISOString();
+    await page.evaluate((d) => { const m = JSON.parse(localStorage.getItem('madrid26.v1.meteo')); m.releve = d; localStorage.setItem('madrid26.v1.meteo', JSON.stringify(m)); }, ilYa3h);
+    reseau = false;
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(2500);
+    const releve = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.meteo') ?? 'null')?.releve);
+    const caches = await page.evaluate(async () => (await caches.keys()).join(', '));
+    verifier(releve === ilYa3h, `11. Météo sans réseau : le relevé garde son heure d’il y a 3 h (${releve === ilYa3h ? 'gardée' : `réécrite : ${releve}`} ; requêtes : ${vues.join(', ')} ; caches : ${caches})`);
+    const t = await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '');
+    verifier(/relevé/.test(t), '11. Météo sans réseau : l’écran dit de quand date le relevé');
+  }
+  await ctx.close();
+}
+await chrome.close();
+
+console.log(echecs.length ? `\n${echecs.length} échec(s).` : '\nLes 13 automates tiennent.');
+process.exit(echecs.length ? 1 : 0);

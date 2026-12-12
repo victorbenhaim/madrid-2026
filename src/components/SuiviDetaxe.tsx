@@ -1,15 +1,19 @@
 // Suivi de la détaxe : chaque achat et son document tax free (DER), gardés sur l'iPhone.
 // Le matin du départ, l'écran « Aujourd'hui » rappelle combien de documents valider aux bornes DIVA.
+// Les achats venus de « Ma liste » n'y comptent que tant qu'ils y sont cochés comme achetés.
 import { useState, type FormEvent } from 'react';
 import { Check, X } from 'lucide-react';
 import { useStockage } from '../lib/stockage';
-import type { AchatDetaxe } from '../lib/detaxe';
+import { type AchatDetaxe, CLE_DETAXE, achatsDuSuivi } from '../lib/detaxe';
+import { type Article, CLE_LISTE } from '../lib/shopping';
 
 const euros = (n: number) => `${n.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} €`;
 const ligne = '[&+&]:shadow-[inset_0_1px_0_var(--filet)]';
 
 export function SuiviDetaxe() {
-  const [achats, setAchats] = useStockage<AchatDetaxe[]>('detaxe', []);
+  const [notes, setAchats] = useStockage<AchatDetaxe[]>(CLE_DETAXE, []);
+  const [articles] = useStockage<Article[]>(CLE_LISTE, []);
+  const achats = achatsDuSuivi(notes, articles);
   const [magasin, setMagasin] = useState('');
   const [montant, setMontant] = useState('');
   const valeur = Number(montant.replace(/\s/g, '').replace(',', '.'));

@@ -10,14 +10,16 @@ import { RentrerHotel } from '../components/RentrerHotel';
 import { Maintenant } from '../aujourdhui/Maintenant';
 import { useMaintenant } from '../lib/maintenant';
 import { phase, minutesEntre, duree, heureFr, dateLongue, majuscule, morceaux, dateLocale } from '../lib/temps';
-import { useMeteo, decrire, previsionDu } from '../lib/meteo';
+import { useMeteo, decrire, previsionDu, libelleReleve } from '../lib/meteo';
 import { useStockage } from '../lib/stockage';
 import { useCoches } from '../lib/coches';
+import { useUnSeulToucher } from '../lib/geste';
 import { instantEtape, ordonner, prochaine, etapesDuJour, cleOrdre, type Ajout } from '../lib/programme';
 import { jourNumero } from '../data/programme';
 import { VOLS, HOTEL_PAR_DEFAUT, JOURS_DU_SEJOUR, LENDEMAIN } from '../data/sejour';
 import { rappelsDu } from '../data/rappels';
-import type { AchatDetaxe } from '../lib/detaxe';
+import { type AchatDetaxe, CLE_DETAXE, achatsDuSuivi } from '../lib/detaxe';
+import { type Article, CLE_LISTE } from '../lib/shopping';
 import { CHECKLIST_DEPART } from '../data/checklists';
 import type { Hotel } from '../data/types';
 
@@ -29,13 +31,15 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
   const [hotel] = useStockage<Hotel>('hotel', HOTEL_PAR_DEFAUT);
   const [coches, setCoches] = useStockage<string[]>('coches', []);
   const { estFait, basculer } = useCoches();
+  const unSeul = useUnSeulToucher();
   const [ordres] = useStockage<Record<string, string[]>>('ordre', {});
   const [choix] = useStockage<Record<string, string>>('choix-programme', {});
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
   const { meteo, releve, horsLigne } = useMeteo();
   const naviguer = useNavigate();
-  const [achatsDetaxe] = useStockage<AchatDetaxe[]>('detaxe', []);
-  const rappels = rappelsDu({ maintenant, hotel, coches, derAValider: achatsDetaxe.filter((a) => a.der).length });
+  const [achatsDetaxe] = useStockage<AchatDetaxe[]>(CLE_DETAXE, []);
+  const [articles] = useStockage<Article[]>(CLE_LISTE, []);
+  const rappels = rappelsDu({ maintenant, hotel, coches, derAValider: achatsDuSuivi(achatsDetaxe, articles).filter((a) => a.der).length });
   const cocher = (id: string) => setCoches((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const [aller, retour] = VOLS;
 
@@ -112,7 +116,7 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
       <div data-jour={numero}>
         <Maintenant jour={jour} etapes={etapes} coches={coches} maintenant={maintenant} hotel={{ lat: hotel.lat, lon: hotel.lon }} actif={actif}
           meteo={meteo} releve={releve} horsLigne={horsLigne} onCocher={cocher} demain={demain}>
-          {rappels.slice(0, 2).map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
+          {rappels.map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
           {ligneDuJour}
         </Maintenant>
       </div>
@@ -164,16 +168,15 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
               <span className="block text-note text-encre-3">
                 {`${p.nom === 'avant' ? 'Jeudi 17' : 'Aujourd\u2019hui'}\u00a0: de ${previsionJour.min}° à ${previsionJour.max}°`}
                 {previsionJour.pluie !== null && previsionJour.pluie >= 20 ? `, pluie ${previsionJour.pluie}\u00a0%` : ''}
-                {horsLigne && releve ? `, relevé à ${morceaux(releve).heure}\u00a0h\u00a0${String(morceaux(releve).minute).padStart(2, '0')}` : ''}
+                {horsLigne && releve ? `, ${libelleReleve(releve, maintenant)}` : ''}
               </span>
             ) : null}
           </p>
         </Revele>
       ) : <div aria-hidden className="mx-[var(--marge)] mt-2 min-h-[38px]" />}
 
-      {/* Un rappel, le plus important */}
-      {/* Deux rappels au plus : la veille du départ, l'enregistrement du retour et la détaxe comptent autant. */}
-      {rappels.slice(0, 2).map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
+      {/* Les rappels du moment, le plus important d'abord. Trois au plus (le 21 au soir) : aucun ne se cache. */}
+      {rappels.map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
 
       {/* Pendant le séjour : la ligne du jour. Avant : ce qu'il reste à faire. */}
       {p.nom === 'pendant' ? ligneDuJour : p.nom === 'avant' ? (
@@ -184,7 +187,7 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
           </Revele>
           <Revele i={5} as="section" className="mx-[var(--marge)] overflow-hidden rounded-liste bg-surface shadow-carte">
             {restants.slice(0, 4).map((c) => (
-              <button key={c.id} type="button" onClick={() => basculer(c.id)} className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+              <button key={c.id} type="button" onClick={() => unSeul(() => basculer(c.id))} className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
                 <span aria-hidden className="h-[22px] w-[22px] shrink-0 rounded-full shadow-[inset_0_0_0_2px_var(--filet-fort)]" />
                 <span className="text-corps">{c.titre}</span>
               </button>

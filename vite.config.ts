@@ -10,7 +10,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     // App installable et hors ligne : tout le code, les données et les icônes sont gardés à la première visite ;
-    // le plan (tuiles, polices, pictogrammes) est gardé dès qu'il est vu, la météo au dernier relevé.
+    // le plan (tuiles, polices, pictogrammes) est gardé dès qu'il est vu. La météo, elle, n'est PAS gardée ici :
+    // l'app garde son dernier relevé avec son heure (src/lib/meteo.ts). Un cache ici le resservait sans réseau
+    // comme s'il était frais.
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icones/*.png', 'demarrage/*.png'],
@@ -42,11 +44,6 @@ export default defineConfig({
             urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
             handler: 'CacheFirst',
             options: { cacheName: 'plan', expiration: { maxEntries: 4000, maxAgeSeconds: 60 * 60 * 24 * 45 }, cacheableResponse: { statuses: [0, 200] } },
-          },
-          {
-            urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/i,
-            handler: 'NetworkFirst',
-            options: { cacheName: 'meteo', networkTimeoutSeconds: 5, expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 3 } },
           },
         ],
       },
