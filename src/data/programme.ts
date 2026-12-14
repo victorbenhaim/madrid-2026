@@ -13,7 +13,7 @@ const ARRIVEE: Etape[] = [
   { id: 'j1-ben-gurion', heure: '13:05', fuseau: 'Asia/Jerusalem', titre: 'Ben Gurion, terminal 3', detail: '3 h avant le décollage, comme le conseille l’aéroport', vers: 'ligne', lien: maps('Ben Gurion Airport Terminal 3') },
   { id: 'j1-decollage', heure: '16:05', fuseau: 'Asia/Jerusalem', titre: 'Décollage du vol UX1302', detail: `5${NBSP}h${NBSP}25 de vol, direct`, vers: 'vol' },
   { id: 'j1-barajas', heure: '20:30', titre: 'Madrid-Barajas, terminal 1', detail: 'Contrôle des passeports, puis bagages', vers: 'ligne', lien: maps('Aeropuerto Adolfo Suárez Madrid-Barajas Terminal 1') },
-  { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5,10${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
+  { id: 'j1-bus', heure: '21:30', titre: 'Bus Exprés jusqu’à Cibeles', detail: `5${NBSP}€, environ 30${NBSP}min, puis 8${NBSP}min à pied. Taxi${NBSP}: 33${NBSP}€ fixe`, vers: 'pied', lien: trajet('Aeropuerto Madrid-Barajas Terminal 1', 'Calle de Alcalá 19, Madrid', 'transit') },
 ];
 
 // La YASS du vendredi, commune aux trois journées du 18 (cochée dans l'une, cochée dans les autres).
