@@ -1136,6 +1136,42 @@ if (doit(36)) {
   await b.ctx.close();
 }
 
+// ---------- 37. Onglet Shopping : les marques, leurs logos et leurs faits (15/12) ----------
+if (doit(37)) {
+  const { ctx, page } = await iphoneNeuf();
+  await page.goto(url('/', VEN));
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(async (racine) => {
+    const m = await import(`${racine}src/lib/marques.ts`);
+    const d = await import(`${racine}src/data/marques.ts`);
+    const { lieuParId } = await import(`${racine}src/data/lieux.ts`);
+    const { HOTEL_PAR_DEFAUT } = await import(`${racine}src/data/sejour.ts`);
+    const ven = new Date('2026-12-18T11:20:00+01:00');
+    const avecLogo = d.MARQUES_VITRINE.filter((x) => x.logo);
+    const statuts = await Promise.all(avecLogo.map((x) => fetch(x.logo.url).then((rep) => rep.status)));
+    const rozas = m.boutiquesDe(d.marqueParId('las-rozas-village'), ven, HOTEL_PAR_DEFAUT);
+    const zara = m.boutiquesDe(d.marqueParId('zara'), ven, HOTEL_PAR_DEFAUT);
+    return {
+      total: d.MARQUES_VITRINE.length, logos: avecLogo.length, enErreur: statuts.filter((s) => s !== 200).length,
+      sansSource: avecLogo.filter((x) => !x.logo.source || !x.logo.licence).map((x) => x.id),
+      lieuxInconnus: d.MARQUES_VITRINE.flatMap((x) => x.lieux).filter((id) => !lieuParId(id)),
+      zara: m.ecartIsrael('Zara'), nike: m.ecartIsrael('Nike'), mango: m.ecartIsrael('Mango'),
+      scuffers: m.introuvableEnIsrael('Scuffers'), nikeIntrouvable: m.introuvableEnIsrael('Nike'), eme: m.piecesDe('EME Studios').length,
+      rozas: rozas.map((b) => b.minutes), zaraN: zara.length, zaraMinutes: zara.every((b) => typeof b.minutes === 'number'),
+      defaut: d.EPINGLEES_PAR_DEFAUT.join(','), cle: d.CLE_EPINGLEES, familles: d.FAMILLES.map((f) => f.nom).join(' | '),
+    };
+  }, BASE);
+  verifier(r.total === 35 && r.logos === 29 && r.enErreur === 0 && !r.sansSource.length && !r.lieuxInconnus.length,
+    `37. 35 marques, 29 vrais logos servis par l’app, chacun avec sa source et sa licence (${r.logos} logos, ${r.enErreur} en erreur, sans source : ${r.sansSource.join(', ') || 'aucun'}, lieux inconnus : ${r.lieuxInconnus.join(', ') || 'aucun'})`);
+  verifier(r.zara === 46 && r.nike === 19 && r.mango === null && r.scuffers && !r.nikeIntrouvable && r.eme === 3,
+    `37. Les faits : Zara −46 %, Nike −19 %, Mango pas comparé, Scuffers introuvable en Israël, 3 pièces EME (${JSON.stringify({ zara: r.zara, nike: r.nike, mango: r.mango, eme: r.eme })})`);
+  verifier(r.rozas.length === 1 && r.rozas[0] === null && r.zaraN === 5 && r.zaraMinutes,
+    `37. À pied : Las Rozas Village « hors du centre », les 5 Zara avec leurs minutes (${JSON.stringify(r.rozas)}, ${r.zaraN})`);
+  verifier(r.defaut === 'las-rozas-village,scuffers,eme-studios,zara,mango,nike,footdistrict,hoff' && r.cle === 'marques-epinglees'
+    && r.familles === 'Sneakers | Créateurs espagnols | Mode espagnole | Grands magasins et outlets', `37. Tes marques par défaut et les 4 familles, dans l’ordre (${r.familles})`);
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
