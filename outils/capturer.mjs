@@ -49,6 +49,9 @@ const VUES = {
   'aujourdhui-soiree': { route: '/', maintenant: '2026-12-20T02:00:00+01:00', extra: '&position=hotel', attente: 3500 },
   // L'onglet Shopping (15/12) : la Vitrine, le mode Modifier, les pages de marques.
   'shopping-vitrine': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-marque-zara': { route: '/shopping/marque/zara', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-marque-scuffers': { route: '/shopping/marque/scuffers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-marque-scalpers': { route: '/shopping/marque/scalpers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-vitrine-modifier': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier' },
   // Maquettes de l'onglet Shopping (15/12) : a Vitrine, b Cartes, c Pour toi, fiche d'une marque.
   'shopping-a': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-a', stockage: LISTE },

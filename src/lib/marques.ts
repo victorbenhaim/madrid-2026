@@ -12,10 +12,12 @@ import { dateLocale, morceaux } from './temps';
 const MARCHE_MAX = 45;
 
 // Écart moyen par marque : (prix Israël − prix Espagne × taux) ÷ prix Israël, au taux du jour du relevé.
+const COMPTES: Record<string, number> = {};
 const ECARTS: Record<string, number> = (() => {
   const r: Record<string, number> = {};
   const ajoute = (marque: string, xs: { prixEspagne: number; prixIsrael: number }[], taux: number) => {
     if (xs.length) r[marque] = Math.round(xs.reduce((s, a) => s + ((a.prixIsrael - a.prixEspagne * taux) / a.prixIsrael) * 100, 0) / xs.length);
+    COMPTES[marque] = xs.length;
   };
   if (COMPARAISON) ajoute('Zara', COMPARAISON.articles, COMPARAISON.taux);
   const cm = COMPARAISON_MARQUES;
@@ -25,6 +27,8 @@ const ECARTS: Record<string, number> = (() => {
 
 /** Ce qu'on paie en moins ici, en % (positif = moins cher en Espagne) ; null si la marque n'a pas été comparée. */
 export const ecartIsrael = (nom: string): number | null => ECARTS[nom] ?? null;
+/** Le nombre d'articles identiques comparés pour cette marque (0 si aucun). */
+export const articlesComparesDe = (nom: string): number => COMPTES[nom] ?? 0;
 
 /** Vérifié : ni boutique ni livraison en Israël. */
 export const introuvableEnIsrael = (nom: string): boolean =>

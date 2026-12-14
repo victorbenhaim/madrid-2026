@@ -4,9 +4,9 @@
 //   /shopping/guide/<vue>     le guide (ma liste, tenues, boutiques, à acheter, pour toi), qui était dans Conseils.
 // L'écran lit l'adresse lui-même, comme Conseils.
 import { useLocation } from 'react-router';
-import { EnTete } from '../components/EnTete';
 import { GuideShopping, estVueGuide } from '../components/shopping/GuideShopping';
 import { Vitrine } from '../components/shopping/Vitrine';
+import { PageMarque } from '../components/shopping/PageMarque';
 import { marqueParId } from '../data/marques';
 
 export function Shopping(_: { actif: boolean }) {
@@ -14,6 +14,6 @@ export function Shopping(_: { actif: boolean }) {
   const [, racine, page, id] = pathname.split('/');
   if (racine === 'shopping' && page === 'guide') return <GuideShopping vue={estVueGuide(id) ? id : undefined} />;
   const marque = racine === 'shopping' && page === 'marque' && id ? marqueParId(id) : undefined;
-  if (marque) return <EnTete titre={marque.nom} />;
+  if (marque) return <PageMarque m={marque} />;
   return <Vitrine />;
 }

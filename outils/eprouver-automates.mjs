@@ -1267,6 +1267,42 @@ if (doit(39)) {
   await b.ctx.close();
 }
 
+// ---------- 38. Onglet Shopping : la page d'une marque (ce qui compte, ses boutiques, ses pièces, sa fiche) ----------
+if (doit(38)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  const ou = () => page.evaluate(() => location.hash);
+  await page.goto(url('/shopping/marque/zara', VEN));
+  await page.waitForTimeout(1200);
+  const z = await texte(ecran);
+  const boutiques = await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').allInnerTexts();
+  verifier(/−46\s%/.test(z) && boutiques.length === 5 && boutiques.every((b) => /\d+\sh\sà\s\d+\sh/.test(b)) && /Les tailles Zara sont les mêmes qu’en Israël/.test(z)
+    && (await ecran.getByRole('heading', { name: 'Dans tes tenues' }).count()) === 1,
+    `38. Zara : −46 %, ses 5 boutiques avec l’horaire du jour, la taille, ses tenues (${boutiques.length} boutiques)`);
+  await ecran.getByRole('button', { name: 'Ajouter Blouson court en cuir à ta liste' }).click();
+  await page.waitForTimeout(300);
+  await page.goto(url('/shopping/guide/liste', VEN));
+  await page.waitForTimeout(800);
+  verifier(/Blouson court en cuir/.test(await texte(ecran)), '38. « + Ma liste » sur la page de Zara met la pièce dans Ma liste');
+  await page.goto(url('/shopping/marque/scuffers', VEN));
+  await page.waitForTimeout(1000);
+  const sc = await texte(ecran);
+  verifier(/Introuvable en Israël/.test(sc) && /Vendredi 18 à 15 h/.test(sc), `38. Scuffers : introuvable en Israël, et ton passage du vendredi 18 à 15 h (« ${sc.slice(0, 220)} »)`);
+  await page.goto(url('/shopping/marque/las-rozas-village', VEN));
+  await page.waitForTimeout(1000);
+  verifier(/hors du centre/.test(await texte(ecran)), '38. Las Rozas Village : « hors du centre », pas des heures de marche');
+  await page.goto(url('/shopping/marque/scalpers', VEN));
+  await page.waitForTimeout(1000);
+  const sp = await texte(ecran);
+  verifier((await ecran.getByRole('heading', { name: 'Ses boutiques' }).count()) === 0 && (await ecran.getByRole('heading', { name: 'Sa fiche' }).count()) === 1 && !/undefined|NaN/.test(sp),
+    '38. Scalpers, sans boutique dans l’app : pas de section vide, sa fiche s’affiche');
+  await page.goto(url('/shopping/marque/zara', VEN));
+  await page.waitForTimeout(1000);
+  await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').first().click();
+  await page.waitForTimeout(700);
+  verifier(/^#\/explorer\/zara-/.test(await ou()), `38. Toucher une boutique ouvre sa fiche dans Explorer (${await ou()})`);
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------
