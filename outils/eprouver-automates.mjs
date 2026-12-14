@@ -1024,9 +1024,17 @@ if (doit(33)) {
       }));
       for (const x of f) fautes.push(`${largeur} px ${p} : ${x}`);
     }
+    // La barre du bas a 6 onglets depuis le 15/12 : chaque nom tient sous son icône.
+    const barre = await page.evaluate(() => [...document.querySelectorAll('nav[aria-label="Sections"] button')].map((b) => {
+      const t = [...b.childNodes].find((n) => n.nodeType === 3);
+      const r = document.createRange(); if (t) r.selectNodeContents(t);
+      return { nom: b.textContent.trim(), texte: t ? r.getBoundingClientRect().width : 0, bouton: b.getBoundingClientRect().width };
+    }));
+    if (barre.length !== 6) fautes.push(`${largeur} px : ${barre.length} onglets dans la barre au lieu de 6`);
+    for (const o of barre.filter((o) => o.texte > o.bouton - 4)) fautes.push(`${largeur} px : « ${o.nom} » déborde de son onglet (${Math.round(o.texte)}/${Math.round(o.bouton)})`);
     await ctx.close();
   }
-  verifier(!fautes.length, `33. Onglets : tout tient de 320 à 440 px (${fautes.slice(0, 4).join(' ; ') || '9 écrans, 4 largeurs'})`);
+  verifier(!fautes.length, `33. Onglets : tout tient de 320 à 440 px, la barre du bas à 6 onglets comprise (${fautes.slice(0, 4).join(' ; ') || '9 écrans, 4 largeurs'})`);
 }
 
 // ---------- 34. Styliste : la capsule (8 pièces, 4 tenues) et « Ce qu'il te manque » (15/12) ----------
@@ -1169,6 +1177,39 @@ if (doit(37)) {
     `37. À pied : Las Rozas Village « hors du centre », les 5 Zara avec leurs minutes (${JSON.stringify(r.rozas)}, ${r.zaraN})`);
   verifier(r.defaut === 'las-rozas-village,scuffers,eme-studios,zara,mango,nike,footdistrict,hoff' && r.cle === 'marques-epinglees'
     && r.familles === 'Sneakers | Créateurs espagnols | Mode espagnole | Grands magasins et outlets', `37. Tes marques par défaut et les 4 familles, dans l’ordre (${r.familles})`);
+  await ctx.close();
+}
+
+// ---------- 40. Onglet Shopping : 6 onglets, et les anciens chemins qui mènent à Shopping (15/12) ----------
+if (doit(40)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  const ou = () => page.evaluate(() => location.hash);
+  await page.goto(url('/', VEN));
+  await page.waitForTimeout(900);
+  const noms = (await page.getByRole('navigation', { name: 'Sections' }).getByRole('button').allInnerTexts()).map((n) => n.trim());
+  verifier(noms.join(',') === 'Aujourd\'hui,Programme,Explorer,Shopping,Réservations,Conseils', `40. La barre : 6 onglets, Shopping en 4e (${noms.join(', ')})`);
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  const h1 = await ou();
+  const ml = await ecran.getByRole('tab', { name: 'Ma liste' }).getAttribute('aria-selected').catch(() => null);
+  verifier(h1.startsWith('#/shopping/guide') && ml === 'true', `40. L’ancienne adresse /conseils/shopping mène au guide, dans l’onglet Shopping (${h1}, Ma liste ${ml})`);
+  await ecran.getByRole('tab', { name: 'Tenues' }).click();
+  await page.waitForTimeout(400);
+  verifier((await ou()) === '#/shopping/guide/tenues', `40. Changer d’onglet dans le guide change l’adresse (${await ou()})`);
+  await page.goto(url('/conseils', VEN));
+  await page.waitForTimeout(800);
+  await ecran.getByRole('button', { name: /^Shopping/ }).click();
+  await page.waitForTimeout(700);
+  const h2 = await ou();
+  verifier(h2 === '#/shopping', `40. Conseils › Shopping mène à l’onglet Shopping (${h2})`);
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1500);
+  await ecran.getByRole('button', { name: 'Shopping', exact: true }).click();
+  await page.waitForTimeout(500);
+  await ecran.getByRole('button', { name: /dans Shopping/ }).click();
+  await page.waitForTimeout(700);
+  const h3 = await ou();
+  verifier(h3 === '#/shopping', `40. Explorer, filtre Shopping : le bouton mène à l’onglet Shopping (${h3})`);
   await ctx.close();
 }
 

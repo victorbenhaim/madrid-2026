@@ -165,12 +165,12 @@ export function Explorer({ actif }: { actif: boolean }) {
               {mots.length ? `${lieux.length} lieu${lieux.length > 1 ? 'x' : ''} pour « ${recherche.trim()} », dans tous les lieux.`
                 : messagePosition || (position ? `${lieux.length} lieux, du plus proche au plus loin de toi.` : `${lieux.length} lieux, les plus utiles d’abord. Horaires du ${dateLongue(dateDuJour).replace(' décembre', '')}.`)}
             </li>
-            {/* Le filtre Shopping mène aussi au guide (liste, budget, tendances), pour ne pas le cacher dans Conseils. */}
+            {/* Le filtre Shopping mène aussi à l'onglet Shopping (ses marques, sa liste, ses tenues). */}
             {filtres.includes('shopping') ? (
               <li className="px-[var(--marge)] pb-2 pt-1">
-                <button type="button" onClick={() => naviguer('/conseils/shopping')}
+                <button type="button" onClick={() => naviguer('/shopping')}
                   className="flex min-h-11 w-full items-center justify-between rounded-bouton bg-surface-2 px-3.5 text-legende font-semibold text-ligne-texte shadow-[inset_0_0_0_1px_var(--filet)]">
-                  Ton guide shopping : liste, budget, tendances <ChevronRight aria-hidden size={17} />
+                  Tes marques, ta liste et tes tenues, dans Shopping <ChevronRight aria-hidden size={17} />
                 </button>
               </li>
             ) : null}

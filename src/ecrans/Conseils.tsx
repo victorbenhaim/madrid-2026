@@ -1,7 +1,7 @@
 // Écran « Conseils » : une liste de sujets (façon Réglages d'iOS), chacun ouvre sa page.
 // Chaque fait affiche sa source et son statut ; les checklists se cochent et restent sur l'iPhone.
 import type { ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
   Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, PiggyBank, type LucideIcon,
@@ -18,11 +18,11 @@ import { SuiviDetaxe } from '../components/SuiviDetaxe';
 import { BoutonEcouter } from '../components/BoutonEcouter';
 import { PiedSource } from '../components/PiedSource';
 import { NotifsVoyage } from '../components/NotifsVoyage';
-import { Shopping } from '../components/shopping/Shopping';
 
-interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
+/** `vers` : un sujet qui a quitté Conseils pour son propre onglet (Shopping, le 15/12) ; la ligne y mène. */
+interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string; vers?: string }
 const SUJETS: Sujet[] = [
-  { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Ta liste, les boutiques, les pièces à acheter' },
+  { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Tes marques, ta liste, tes tenues', vers: '/shopping' },
   // Sa demande du 14/12 : dépenser moins en profitant (hors bars et soirées). Les faits viennent de .recherche/economies.json.
   { id: 'economies', titre: 'Économiser', Icone: PiggyBank, resume: 'Transports moins chers, gratuit jour par jour, astuces' },
   { id: 'depart22', titre: 'Le matin du 22', Icone: PlaneTakeoff, resume: 'Réveil, taxi, terminal 1' },
@@ -44,6 +44,8 @@ export function Conseils(_: { actif: boolean }) {
   const { pathname } = useLocation();
   const naviguer = useNavigate();
   const id = pathname.split('/')[2];
+  // L'ancienne adresse du shopping (liens, notifications, favoris) mène à son guide, dans l'onglet Shopping.
+  if (pathname.startsWith('/conseils/shopping')) return <Navigate to="/shopping/guide" replace />;
   const sujet = SUJETS.find((s) => s.id === id);
   if (sujet) return <PageSujet sujet={sujet} onRetour={() => naviguer('/conseils')} />;
   return (
@@ -51,7 +53,7 @@ export function Conseils(_: { actif: boolean }) {
       <EnTete titre="Conseils" />
       <Revele i={1} as="section" className="mx-[var(--marge)] mt-4 overflow-hidden rounded-liste bg-surface shadow-carte">
         {SUJETS.map((s) => (
-          <button key={s.id} type="button" onClick={() => naviguer(`/conseils/${s.id}`)}
+          <button key={s.id} type="button" onClick={() => naviguer(s.vers ?? `/conseils/${s.id}`)}
             className="flex min-h-[60px] w-full items-center gap-3.5 px-4 text-left active:bg-surface-2 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
             <s.Icone aria-hidden size={22} strokeWidth={1.85} className="shrink-0 text-ligne-texte" />
             <span className="min-w-0 flex-1 py-2.5">
@@ -73,7 +75,6 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'depart22': contenu = <><Matin22 /><Faits faits={PRATIQUE.depart22 ?? []} /></>; break;
     case 'urgences': contenu = <><Numeros /><Faits faits={PRATIQUE.urgences ?? []} /></>; break;
     case 'phrases': contenu = <Phrases />; break;
-    case 'shopping': contenu = <Shopping />; break;
     case 'transports': contenu = <><Applis /><h2 className="mx-[var(--marge)] mt-7 text-titre-3 font-bold tracking-[-0.02em]">Billets et horaires</h2><Faits faits={PRATIQUE.transports ?? []} /></>; break;
     case 'argent': contenu = <Convertisseur />; break;
     case 'detaxe': contenu = <><SuiviDetaxe /><h2 className="mx-[var(--marge)] text-titre-3 font-bold tracking-[-0.02em]">La marche à suivre</h2><Faits faits={PRATIQUE.detaxe ?? []} /></>; break;

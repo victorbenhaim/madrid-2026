@@ -1,9 +1,9 @@
-// La coque de l'app : les cinq écrans restent montés (le plan d'Explorer ne se recharge pas, chaque écran
+// La coque de l'app : les six écrans restent montés (le plan d'Explorer ne se recharge pas, chaque écran
 // garde sa position de défilement), un seul est visible. La barre d'onglets reste en bas, toujours.
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
-import { Sunrise, Route, Compass, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
+import { Sunrise, Route, Compass, ShoppingBag, Ticket, Lightbulb, type LucideIcon } from 'lucide-react';
 import { ContexteEntree } from './Revele';
 import { Barriere } from './Barriere';
 import { ContexteCalque } from './Feuille';
@@ -18,17 +18,23 @@ import { useSynchroNotifs } from './NotifsVoyage';
 const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
 // Développement seulement : ?maquette=a|b|c remplace Aujourd'hui par une maquette de la signature Línea.
 const MAQUETTE = import.meta.env.DEV && new URLSearchParams(location.search).has('maquette');
+// ?maquette=shopping-a|b|c|fiche : les maquettes de l'onglet Shopping (15/12), à la place d'Aujourd'hui.
+const MAQUETTE_SHOPPING = MAQUETTE && (new URLSearchParams(location.search).get('maquette') ?? '').startsWith('shopping');
 const Maquettes = import.meta.env.DEV ? lazy(() => import('../maquettes/Maquettes').then((m) => ({ default: m.Maquettes }))) : null;
+const MaquettesShopping = import.meta.env.DEV ? lazy(() => import('../maquettes/MaquettesShopping').then((m) => ({ default: m.MaquettesShopping }))) : null;
 const Explorer = lazy(() => import('../ecrans/Explorer').then((m) => ({ default: m.Explorer })));
+const Shopping = lazy(() => import('../ecrans/Shopping').then((m) => ({ default: m.Shopping })));
 const Reservations = lazy(() => import('../ecrans/Reservations').then((m) => ({ default: m.Reservations })));
 const Conseils = lazy(() => import('../ecrans/Conseils').then((m) => ({ default: m.Conseils })));
 
-export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'reservations' | 'conseils';
+export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'shopping' | 'reservations' | 'conseils';
 
 const ONGLETS: { id: Onglet; racine: string; nom: string; Icone: LucideIcon; Ecran: ComponentType<{ actif: boolean }> }[] = [
-  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: MAQUETTE && Maquettes ? Maquettes : Aujourdhui },
+  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: MAQUETTE_SHOPPING && MaquettesShopping ? MaquettesShopping : MAQUETTE && Maquettes ? Maquettes : Aujourdhui },
   { id: 'programme', racine: '/programme', nom: 'Programme', Icone: Route, Ecran: Programme },
   { id: 'explorer', racine: '/explorer', nom: 'Explorer', Icone: Compass, Ecran: Explorer },
+  // Sa demande du 15/12 : le shopping a son onglet, avec ses marques en logos.
+  { id: 'shopping', racine: '/shopping', nom: 'Shopping', Icone: ShoppingBag, Ecran: Shopping },
   { id: 'reservations', racine: '/reservations', nom: 'Réservations', Icone: Ticket, Ecran: Reservations },
   { id: 'conseils', racine: '/conseils', nom: 'Conseils', Icone: Lightbulb, Ecran: Conseils },
 ];
@@ -49,7 +55,7 @@ export function Coque() {
   // La couleur du jour en cours habille toute l'app (le Programme la change pour le jour affiché).
   const jourCouleur = p.nom === 'pendant' ? p.jour : p.nom === 'avant' ? 1 : 6;
   // Dernière adresse vue dans chaque onglet : y revenir retrouve l'écran tel qu'on l'a laissé.
-  const dernieres = useRef<Record<Onglet, string>>({ aujourdhui: '/', programme: '/programme', explorer: '/explorer', reservations: '/reservations', conseils: '/conseils' });
+  const dernieres = useRef<Record<Onglet, string>>({ aujourdhui: '/', programme: '/programme', explorer: '/explorer', shopping: '/shopping', reservations: '/reservations', conseils: '/conseils' });
   const [ouverts, setOuverts] = useState<Set<Onglet>>(() => new Set([actif]));
   // Le calque où s'affichent les feuilles : la coque elle-même (elle porte la couleur du jour).
   const [calque, setCalque] = useState<HTMLDivElement | null>(null);
@@ -157,8 +163,9 @@ export function Coque() {
 
         <nav
           aria-label="Sections"
-          className="barre-onglets absolute inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pt-1.5"
-          style={{ paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
+          className="barre-onglets absolute inset-x-0 bottom-0 z-20 grid px-0.5 pt-1.5"
+          // Chaque onglet a au moins la largeur de son nom (« Réservations » fait 64 px), puis une part égale du reste.
+          style={{ gridTemplateColumns: `repeat(${ONGLETS.length}, minmax(max-content, 1fr))`, paddingBottom: 'calc(var(--bas) + 2px)', background: 'var(--barre)', boxShadow: 'inset 0 0.5px 0 rgb(120 128 145 / 0.35)' }}
         >
           {ONGLETS.map((o) => {
             const est = o.id === actif;
@@ -168,7 +175,7 @@ export function Coque() {
                 type="button"
                 onClick={() => toucher(o)}
                 aria-current={est ? 'page' : undefined}
-                className={`flex min-h-[50px] flex-col items-center justify-center gap-[3px] text-[10px] font-medium leading-[1.1] tracking-normal transition-transform duration-150 active:scale-[0.94] ${est ? 'text-ligne-texte' : 'text-encre-3'}`}
+                className={`flex min-h-[50px] flex-col items-center justify-center gap-[3px] px-0.5 text-[length:clamp(9px,2.67vw,10px)] font-medium leading-[1.1] tracking-normal transition-transform duration-150 active:scale-[0.94] ${est ? 'text-ligne-texte' : 'text-encre-3'}`}
               >
                 <o.Icone aria-hidden size={25} strokeWidth={est ? 2.2 : 1.8} />
                 {o.nom}
