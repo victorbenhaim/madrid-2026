@@ -1,6 +1,6 @@
 // Shopping : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :
 // corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.
-import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque } from './types';
+import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque, RegleCabine, TailleMarque, ComparaisonMarques, MarqueIsrael } from './types';
 
 export const TENDANCES: Tendance[] = [
  {
@@ -1564,6 +1564,530 @@ export const INDISPENSABLES: Indispensable[] = [
   "tendance": "chaussures-runners-retro-trail",
   "pourquoi": "Une basket de trail à 93 € au lieu de 140 € à l’outlet New Balance de Las Rozas Village (prix affiché sur la page du Village, décembre 2026).",
   "consulte": "2026-12-14"
+ }
+];
+
+/** Les pièces du comparatif Zara, reprises par le styliste. */
+export const PIECES_COMPAREES: Indispensable[] = [
+ {
+  "id": "zara-2621",
+  "marque": "Zara",
+  "nom": "Pull regular fit basique",
+  "nomBoutique": "Jersey regular fit básico",
+  "prix": 27.95,
+  "url": "https://www.zara.com/es/es/jersey-regular-fit-basico-p02621302.html",
+  "tendance": null,
+  "pourquoi": "",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-0774",
+  "marque": "Zara",
+  "nom": "Jean slim fit basique",
+  "nomBoutique": "Jeans slim fit básico",
+  "prix": 25.95,
+  "url": "https://www.zara.com/es/es/jeans-slim-fit-basico-p00774333.html",
+  "tendance": null,
+  "pourquoi": "",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-4519",
+  "marque": "Zara",
+  "nom": "Chemise soft regular fit",
+  "nomBoutique": "Camisa soft regular fit",
+  "prix": 29.95,
+  "url": "https://www.zara.com/es/es/camisa-soft-regular-fit-p04519047.html",
+  "tendance": null,
+  "pourquoi": "",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-3920",
+  "marque": "Zara",
+  "nom": "Pull 100 % cachemire torsadé",
+  "nomBoutique": "Jersey 100% cashmere torzal",
+  "prix": 129,
+  "url": "https://www.zara.com/es/es/jersey-100-cashmere-torzal-p03920134.html",
+  "tendance": null,
+  "pourquoi": "",
+  "consulte": "2026-12-09"
+ },
+ {
+  "id": "zara-2042",
+  "marque": "Zara",
+  "nom": "Bottines chelsea en cuir",
+  "nomBoutique": "Bota chelsea piel",
+  "prix": 69.95,
+  "url": "https://www.zara.com/es/es/bota-chelsea-piel-p12042820.html",
+  "tendance": null,
+  "pourquoi": "",
+  "consulte": "2026-12-09"
+ }
+];
+
+/** La cabine d'essayage : les règles et leurs sources. */
+export const CABINE: RegleCabine[] = [
+ {
+  "id": "epaules",
+  "regle": "La couture de l’épaule dépasse à peine l’os de l’épaule ; pour un manteau, un peu plus, mais pas trop, sinon il fait des plis.",
+  "sources": [
+   {
+    "nom": "Gentleman’s Gazette, How A Suit Should Fit (Sven Raphael Schneider)",
+    "url": "https://www.gentlemansgazette.com/how-a-suit-should-fit/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Gentleman’s Gazette, How To Buy An Overcoat (Sven Raphael Schneider)",
+    "url": "https://www.gentlemansgazette.com/how-to-buy-an-overcoat/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "manches",
+  "regle": "La manche laisse voir environ 1,25 cm de chemise, un peu plus si tu aimes.",
+  "sources": [
+   {
+    "nom": "Gentleman’s Gazette, Sleeve Length Guide For Suits, Jackets And Shirts",
+    "url": "https://www.gentlemansgazette.com/sleeve-length-suits-shirts-jackets/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "manteau",
+  "regle": "Essaie-le avec ce que tu mettras dessous, gros pull ou veste ; boutonné, s’il fait des plis en X, il est trop serré.",
+  "sources": [
+   {
+    "nom": "Gentleman’s Gazette, How To Buy An Overcoat (Sven Raphael Schneider)",
+    "url": "https://www.gentlemansgazette.com/how-to-buy-an-overcoat/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "pantalon",
+  "regle": "Le bas casse à peine sur la chaussure, ou pas du tout.",
+  "sources": [
+   {
+    "nom": "Gentleman’s Gazette, How A Suit Should Fit (Sven Raphael Schneider)",
+    "url": "https://www.gentlemansgazette.com/how-a-suit-should-fit/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "maille",
+  "regle": "Regarde l’étiquette et cherche la laine ; elle s’étire puis reprend sa forme, et l’air qu’elle retient garde la chaleur.",
+  "sources": [
+   {
+    "nom": "Woolmark (organisme de la filière laine), What is the Wool Fibre?",
+    "url": "https://www.woolmark.com/fibre/what-is-the-wool-fibre/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "cuir",
+  "regle": "Il se détend un peu en se portant ; prends-le ajusté plutôt qu’ample.",
+  "sources": [],
+  "statut": "a-confirmer"
+ },
+ {
+  "id": "chaussures",
+  "regle": "Essaie-les en fin de journée, avec des chaussettes aussi épaisses que celles que tu porteras ; il faut environ 1,3 cm devant le plus long orteil, et le talon ne doit pas glisser.",
+  "sources": [
+   {
+    "nom": "OrthoInfo, Académie américaine des chirurgiens orthopédistes (AAOS), Shoes: Finding the Right Fit",
+    "url": "https://www.orthoinfo.org/en/staying-healthy/shoes-finding-the-right-fit",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ }
+];
+
+/** La taille selon la marque, d'après les guides officiels. */
+export const TAILLES_MARQUES: TailleMarque[] = [
+ {
+  "marque": "Scuffers",
+  "resume": "Coupe large : en M, le sweat fait 65 cm de large ; le mannequin de 1,87 m porte un M.",
+  "detail": [
+   "Largeur de poitrine du vêtement, d’un côté à l’autre : 63 cm en S, 65 cm en M, 67 cm en L, 70 cm en XL.",
+   "Longueur totale : 66,5 cm en M, 69,5 cm en L.",
+   "Mannequin homme : 1,87 m, taille M."
+  ],
+  "sources": [
+   {
+    "nom": "Scuffers, fiche et guide des tailles du sweat Altered Burgundy Hoodie",
+    "url": "https://scuffers.com/products/altered-burgundy-hoodie",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "EME Studios",
+  "resume": "Pour un effet ample, prends une taille au-dessus, conseille la marque.",
+  "detail": [
+   "Fiche du pull Master Navy : « pour un fit oversize, choisis une taille de plus ».",
+   "Mannequin homme : 1,85 m, taille L."
+  ],
+  "sources": [
+   {
+    "nom": "EME Studios, fiche Master Navy Knit Sweater",
+    "url": "https://emestudios.com/es/es/product/master-navy-knit-sweater",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "Nike",
+  "resume": "Entre deux tailles, prends la plus grande ; l’Air Force 1 taille grand : une demi-taille de moins.",
+  "detail": [
+   "Guide homme : 42 = US 8,5 = UK 7,5 ; 43 = US 9,5 = UK 8,5 ; 44 = US 10 = UK 9.",
+   "Longueur du pied, donnée en pouces et convertie : 42 ≈ 25,9 cm ; 43 ≈ 26,7 cm ; 44 ≈ 27,1 cm.",
+   "Fiche Air Force 1 ’07 : le modèle est large, Nike conseille une demi-taille de moins que d’habitude."
+  ],
+  "sources": [
+   {
+    "nom": "Nike, guide des tailles chaussures homme (page internationale)",
+    "url": "https://www.nike.com/size-fit/mens-footwear",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Nike Espagne, fiche Air Force 1 ’07",
+    "url": "https://www.nike.com/es/t/air-force-1-07-zapatillas-jBrhbr/CW2288-111",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "adidas",
+  "resume": "La Samba taille normalement : prends ta taille habituelle. Les pointures vont par tiers.",
+  "detail": [
+   "Guide chaussures : 42 = UK 8 = US 8,5 (pied 25,9 cm) ; 42 2/3 = US 9 (26,3 cm) ; 43 1/3 = US 9,5 (26,7 cm) ; 44 = US 10 (27,1 cm).",
+   "Fiche Samba OG : taille standard, choisis ta taille habituelle. Le site israélien dit la même chose."
+  ],
+  "sources": [
+   {
+    "nom": "adidas Espagne, fiche Samba OG et guide des tailles chaussures",
+    "url": "https://www.adidas.es/zapatilla-samba-og/B75806.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "adidas Israël, fiche Samba OG",
+    "url": "https://www.adidas.co.il/en/samba-og-shoes/B75806.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "Mango",
+  "resume": "Coupe droite ; le mannequin de 1,85 m porte un M.",
+  "detail": [
+   "Fiche « Jersey 100% lana merino cuello alto » : « silhouette droite », tailles du S au XXL.",
+   "Le mannequin mesure 1,85 m et porte un M."
+  ],
+  "sources": [
+   {
+    "nom": "Mango Espagne, fiche Jersey 100% lana merino cuello alto",
+    "url": "https://shop.mango.com/es/es/p/hombre/jerseis-y-cardigans/100-lana/jersey-100-lana-merino-cuello-alto/47001384/99/00",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Bershka",
+  "resume": "Coupe large (boxy) ; le mannequin de 1,87 m porte un L.",
+  "detail": [
+   "Fiche « Jersey cuello redondo boxy », référence 2348/376/811.",
+   "Mannequin : 1,87 m, taille L. Le site israélien dit la même chose."
+  ],
+  "sources": [
+   {
+    "nom": "Bershka Espagne, fiche Jersey cuello redondo boxy",
+    "url": "https://www.bershka.com/es/jersey-cuello-redondo-boxy-c0p252950175.html?colorId=811",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Bershka Israël, même fiche",
+    "url": "https://www.bershka.com/il/%D7%A1%D7%95%D7%95%D7%93%D7%A8-%D7%A6%D7%95%D7%95%D7%90%D7%A8%D7%95%D7%9F-%D7%A2%D7%92%D7%95%D7%9C-%D7%91%D7%92%D7%96%D7%A8%D7%94-%D7%9E%D7%A8%D7%95%D7%91%D7%A2%D7%AA-c0p252950175.html?colorId=811",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Pull&Bear",
+  "resume": "Le mannequin de 1,78 m porte un S.",
+  "detail": [
+   "Fiche « Jersey básico punto suave », référence 7540323420.",
+   "Mannequin : 1,78 m, taille S. Le site israélien dit la même chose."
+  ],
+  "sources": [
+   {
+    "nom": "Pull&Bear Espagne, fiche Jersey básico punto suave",
+    "url": "https://www.pullandbear.com/es/jersey-basico-punto-suave-l07540323?cS=420",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Massimo Dutti",
+  "resume": "Le mannequin de 1,87 m porte un M, ou un L selon la couleur.",
+  "detail": [
+   "Fiche « Jersey punto cuello redondo mezcla algodón », référence 0905/211.",
+   "Coloris noir : mannequin de 1,87 m en M, comme sur le site israélien. La fiche du coloris marron indique un L."
+  ],
+  "sources": [
+   {
+    "nom": "Massimo Dutti Espagne, fiche Jersey punto cuello redondo mezcla algodón",
+    "url": "https://www.massimodutti.com/es/jersey-punto-cuello-redondo-mezcla-algodon-l00905211?pelement=70854392",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "New Balance",
+  "resume": "La 530 taille un peu petit : une demi-taille de plus, selon le site israélien.",
+  "detail": [
+   "Fiche israélienne de la 530 (MR530EWB) : « un peu petites, commande une demi-taille de plus ».",
+   "La fiche espagnole du même modèle n’affiche pas de conseil de taille."
+  ],
+  "sources": [
+   {
+    "nom": "New Balance Israël, fiche 530 MR530EWB",
+    "url": "https://www.newbalance.co.il/he/unisex/MR530EWB.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "New Balance Espagne, fiche 530 MR530EWB",
+    "url": "https://www.newbalance.es/es/pd/530/MR530-46991-PMG-EMEA.html?dwvar_MR530-46991-PMG-EMEA_style=MR530EWB",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ }
+];
+
+/** Espagne ou Israël hors Zara (sites officiels, taux du jour du relevé). */
+export const COMPARAISON_MARQUES: ComparaisonMarques | null = {
+ "taux": 3.5647,
+ "tauxDate": "2026-12-14",
+ "tauxSource": {
+  "nom": "Banque d'Israël, taux représentatif EUR (API publique)",
+  "url": "https://boi.org.il/PublicApi/GetExchangeRate?key=EUR",
+  "consulte": "2026-12-14"
+ },
+ "articles": [
+  {
+   "marque": "Massimo Dutti",
+   "nom": "Pull col rond en maille, mélange coton",
+   "reference": "0905/211",
+   "couleur": "noir",
+   "prixEspagne": 49.95,
+   "prixIsrael": 329,
+   "urlEs": "https://www.massimodutti.com/es/jersey-punto-cuello-redondo-mezcla-algodon-l00905211?pelement=70854392",
+   "urlIl": "https://www.massimodutti.com/il/cotton-blend-knit-sweater-with-round-neck-l00905211?pelement=70854392",
+   "consulte": "2026-12-15",
+   "note": "Coloris noir lu sur la page israélienne ; en Espagne, d'après le titre de la page.",
+   "statut": "a-confirmer"
+  },
+  {
+   "marque": "Bershka",
+   "nom": "Pull col rond coupe boxy",
+   "reference": "2348/376/811",
+   "couleur": "gris",
+   "prixEspagne": 25.99,
+   "prixIsrael": 159.9,
+   "urlEs": "https://www.bershka.com/es/jersey-cuello-redondo-boxy-c0p252950175.html?colorId=811",
+   "urlIl": "https://www.bershka.com/il/%D7%A1%D7%95%D7%95%D7%93%D7%A8-%D7%A6%D7%95%D7%95%D7%90%D7%A8%D7%95%D7%9F-%D7%A2%D7%92%D7%95%D7%9C-%D7%91%D7%92%D7%96%D7%A8%D7%94-%D7%9E%D7%A8%D7%95%D7%91%D7%A2%D7%AA-c0p252950175.html?colorId=811",
+   "consulte": "2026-12-15",
+   "note": "",
+   "statut": "verifie"
+  },
+  {
+   "marque": "Pull&Bear",
+   "nom": "Pull basique en maille douce",
+   "reference": "7540323420",
+   "couleur": "bleu roi",
+   "prixEspagne": 22.99,
+   "prixIsrael": 149.9,
+   "urlEs": "https://www.pullandbear.com/es/jersey-basico-punto-suave-l07540323?cS=420",
+   "urlIl": "https://www.pullandbear.com/il/jersey-basico-punto-suave-l07540323?cS=420",
+   "consulte": "2026-12-15",
+   "note": "Prix israélien lu à côté du titre de la fiche ; la page affiche aussi les prix d'autres articles.",
+   "statut": "a-confirmer"
+  },
+  {
+   "marque": "Nike",
+   "nom": "Air Force 1 '07 blanche",
+   "reference": "CW2288-111",
+   "couleur": "blanc",
+   "prixEspagne": 119.99,
+   "prixIsrael": 529.9,
+   "urlEs": "https://www.nike.com/es/t/air-force-1-07-zapatillas-jBrhbr/CW2288-111",
+   "urlIl": "https://www.nike.com/il/t/air-force-1-07-mens-shoes-jBrhbr/CW2288-111",
+   "consulte": "2026-12-15",
+   "note": "Exclue des promotions sur les deux sites.",
+   "statut": "verifie"
+  },
+  {
+   "marque": "adidas",
+   "nom": "Samba OG",
+   "reference": "B75806",
+   "couleur": "blanc et noir",
+   "prixEspagne": 120,
+   "prixIsrael": 499.9,
+   "urlEs": "https://www.adidas.es/zapatilla-samba-og/B75806.html",
+   "urlIl": "https://www.adidas.co.il/en/samba-og-shoes/B75806.html",
+   "consulte": "2026-12-15",
+   "note": "",
+   "statut": "verifie"
+  },
+  {
+   "marque": "New Balance",
+   "nom": "530",
+   "reference": "MR530EWB",
+   "couleur": "blanc et noir",
+   "prixEspagne": 120,
+   "prixIsrael": 669,
+   "urlEs": "https://www.newbalance.es/es/pd/530/MR530-46991-PMG-EMEA.html?dwvar_MR530-46991-PMG-EMEA_style=MR530EWB",
+   "urlIl": "https://www.newbalance.co.il/he/unisex/MR530EWB.html",
+   "consulte": "2026-12-15",
+   "note": "Le coloris MR530SG, blanc et indigo, à 120 € en Espagne, n'existe pas sur le site israélien.",
+   "statut": "verifie"
+  }
+ ],
+ "nonCompares": [
+  {
+   "marque": "Mango",
+   "raison": "en Israël, son site ne vend que la femme"
+  },
+  {
+   "marque": "Levi's",
+   "raison": "pas de site officiel en Israël"
+  }
+ ]
+};
+
+/** Les marques espagnoles vendues ou non en Israël. */
+export const MARQUES_ISRAEL: MarqueIsrael[] = [
+ {
+  "marque": "Scuffers",
+  "boutique": false,
+  "livraison": false,
+  "sources": [
+   {
+    "nom": "Scuffers, accueil",
+    "url": "https://scuffers.com/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Scuffers, boutiques",
+    "url": "https://scuffers.com/pages/stores",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "EME Studios",
+  "boutique": null,
+  "livraison": null,
+  "sources": [
+   {
+    "nom": "EME Studios, politique d’envoi",
+    "url": "https://emestudios.com/es/es/politica-de-envios",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Morrison",
+  "boutique": false,
+  "livraison": false,
+  "sources": [
+   {
+    "nom": "Morrison, accueil",
+    "url": "https://morrisonshoes.com/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Morrison, boutiques",
+    "url": "https://morrisonshoes.com/pages/morrison-shops",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "marque": "Munich",
+  "boutique": null,
+  "livraison": true,
+  "sources": [
+   {
+    "nom": "Munich, boutique en ligne",
+    "url": "https://www.munichsports.com/es/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Munich, envois",
+    "url": "https://www.munichsports.com/envios-cambios",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Duuo",
+  "boutique": false,
+  "livraison": null,
+  "sources": [
+   {
+    "nom": "Duuo, boutiques",
+    "url": "https://www.duuoshop.com/pages/tiendas-duuo",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Duuo, politique d’envoi",
+    "url": "https://www.duuoshop.com/policies/shipping-policy",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
+ },
+ {
+  "marque": "Pompeii",
+  "boutique": null,
+  "livraison": null,
+  "sources": [
+   {
+    "nom": "Pompeii, questions fréquentes",
+    "url": "https://pompeiibrand.com/en/pages/faqs",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Pompeii, accueil",
+    "url": "https://pompeiibrand.com/en",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer"
  }
 ];
 

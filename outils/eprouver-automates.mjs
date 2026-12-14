@@ -1029,6 +1029,113 @@ if (doit(33)) {
   verifier(!fautes.length, `33. Onglets : tout tient de 320 à 440 px (${fautes.slice(0, 4).join(' ; ') || '9 écrans, 4 largeurs'})`);
 }
 
+// ---------- 34. Styliste : la capsule (8 pièces, 4 tenues) et « Ce qu'il te manque » (15/12) ----------
+if (doit(34)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Tenues' }).click();
+  await page.waitForTimeout(600);
+  const t0 = await texte(ecran);
+  verifier(/8 pièces, 4 tenues/.test(t0) && /697,88/.test(t0), '34. Tenues : la capsule en tête, 8 pièces pour 4 tenues, 697,88 € en tout');
+  const carte = (nom) => ecran.getByRole('listitem').filter({ has: page.getByRole('heading', { name: nom, exact: true }) });
+  const noms = ['Le soir à Chueca', 'Le dîner habillé', 'Musées sous la pluie', 'La balade du dimanche'];
+  const vues = await Promise.all(noms.map((n) => carte(n).count()));
+  verifier(vues.every((n) => n === 1) && /294,89/.test(await texte(carte('Le soir à Chueca'))), `34. Les 4 tenues, chacune avec son total (${vues.join(', ')})`);
+  await carte('Le soir à Chueca').getByRole('button', { name: /Ajouter les 4 pièces à ma liste/ }).click();
+  await page.waitForTimeout(400);
+  await ecran.getByRole('tab', { name: 'Ma liste' }).click();
+  await page.waitForTimeout(500);
+  const liste = await texte(ecran);
+  verifier(['Blouson court en cuir', 'Col roulé 100 % laine mérinos', 'Jean slim fit basique', 'Bottines chelsea en cuir'].every((n) => liste.includes(n)), '34. « Ajouter » met les 4 pièces de la tenue dans Ma liste');
+  await ecran.getByRole('tab', { name: 'Tenues' }).click();
+  await page.waitForTimeout(500);
+  const gr = ecran.getByRole('region', { name: 'Ce qu’il te manque' });
+  await gr.getByRole('button', { name: 'Jean', exact: true }).click();
+  await gr.getByRole('button', { name: 'Bottines', exact: true }).click();
+  await gr.getByRole('button', { name: 'C’est tout' }).click();
+  await page.waitForTimeout(400);
+  const manque = await texte(gr.getByRole('list', { name: 'Ce qu’il te manque' }));
+  verifier(/Un manteau chaud/.test(manque) && !/Un jean/.test(manque) && !/Des bottines/.test(manque), '34. Ce qu’il te manque : le manteau oui, plus le jean ni les bottines qu’il a cochés');
+  const a = await texte(carte('Le soir à Chueca'));
+  verifier(/198,99/.test(a) && /à toi/i.test(a), `34. La tenue ne compte plus que le reste : 198,99 € à acheter, le jean et les bottines « à toi » (« ${a.slice(0, 160)} »)`);
+  await page.reload();
+  await page.waitForTimeout(1200);
+  const apres = await texte(ecran.getByRole('region', { name: 'Ce qu’il te manque' }));
+  verifier(/Un manteau chaud/.test(apres) && !/Un jean/.test(apres), '34. La garde-robe est gardée sur l’iPhone (après rechargement)');
+  await ctx.close();
+}
+
+// ---------- 35. Styliste : la cabine d'essayage, avec ta taille et les règles sourcées (15/12) ----------
+if (doit(35)) {
+  const { ctx, page, ecran } = await iphoneNeuf(() => localStorage.setItem('madrid26.v1.mes-tailles', JSON.stringify({ haut: 'M', bas: '32', chaussures: '43', manteau: 'L' })));
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Pour toi' }).click();
+  await page.waitForTimeout(600);
+  const cab = ecran.getByRole('region', { name: 'En cabine' });
+  const t1 = await texte(cab);
+  verifier(/couture de l’épaule dépasse à peine l’os de l’épaule/.test(t1) && /Ta taille : L/.test(t1) && (t1.match(/Vérifié/g) ?? []).length >= 3,
+    '35. En cabine : la veste d’abord, ses 3 règles vérifiées (sources trouvées le 15/12) et ta taille de manteau (L)');
+  const premiere = cab.getByRole('checkbox').first();
+  await premiere.click();
+  const coche = await premiere.getAttribute('aria-checked');
+  // Le cuir reprend la règle des épaules : cochée pour la veste, elle doit repartir de zéro.
+  await cab.getByRole('radio', { name: 'Cuir' }).click();
+  await page.waitForTimeout(300);
+  const cuir = await cab.getByRole('checkbox').evaluateAll((l) => l.map((b) => `${b.textContent?.slice(0, 18)}=${b.getAttribute('aria-checked')}`));
+  verifier(coche === 'true' && cuir.length === 2 && cuir.every((c) => c.endsWith('=false')) && cuir.some((c) => c.startsWith('La couture')),
+    `35. Une autre pièce, et les cases repartent de zéro (veste ${coche} ; cuir ${cuir.join(', ')})`);
+  await cab.getByRole('radio', { name: 'Chaussures' }).click();
+  await page.waitForTimeout(300);
+  const t2 = await texte(cab);
+  verifier(/1,3 cm devant le plus long orteil/.test(t2) && /Ta taille : 43/.test(t2), '35. Chaussures : la règle des 1,3 cm (AAOS) et ta pointure (43)');
+  const marques = await cab.getByRole('list', { name: 'Ta taille selon la marque' }).getByRole('button').allInnerTexts();
+  const tm = marques.join(' | ');
+  verifier(marques.length === 9 && /^Scuffers/.test(marques[0] ?? '') && /65 cm/.test(tm) && /Air Force 1 taille grand/.test(tm) && !/^Zara/m.test(tm),
+    `35. Ta taille selon la marque : 9 marques, les vérifiées d’abord, sans Zara (${marques.map((m) => m.split('\n')[0]).join(', ')})`);
+  await ctx.close();
+}
+
+// ---------- 36. Styliste : où l'Espagne vaut le coup, et le budget réparti par priorité (15/12) ----------
+if (doit(36)) {
+  const ouvrir = async (init) => {
+    const x = await iphoneNeuf(init);
+    await x.page.goto(url('/conseils/shopping', VEN));
+    await x.page.waitForTimeout(900);
+    await x.ecran.getByRole('tab', { name: 'Pour toi' }).click();
+    await x.page.waitForTimeout(600);
+    return { ...x, zone: x.ecran.getByRole('region', { name: 'Où l’Espagne vaut le coup' }) };
+  };
+  const a = await ouvrir(() => localStorage.setItem('madrid26.v1.shopping-budget', '600'));
+  const t = await texte(a.zone);
+  const ecarts = await a.zone.getByRole('list', { name: 'Écart par marque' }).getByRole('button').allInnerTexts();
+  verifier(/^Où l’Espagne vaut le coup Achète ici : .*Zara/.test(t) && ecarts.length >= 1 && ecarts.every((e) => /[−+]\d+\s%/.test(e)),
+    `36. La réponse d’abord (« Achète ici »), puis chaque marque avec son écart (${ecarts.map((e) => e.split('\n').slice(0, 2).join(' ')).join(' ; ')})`);
+  const marquesIci = ['Zara', 'Massimo Dutti', 'Pull&Bear', 'Bershka', 'New Balance'];
+  const ligneIci = t.match(/Achète ici : ([^.]*?) (?:de \d+|\d+) à/)?.[1] ?? '';
+  verifier(ecarts.length === 7 && marquesIci.every((m) => ligneIci.includes(m)) && /Un peu moins cher ici : (Nike et adidas|adidas et Nike)/.test(t)
+    && /Introuvables en Israël : Scuffers et Morrison/.test(t) && /Pas comparés : Mango/.test(t),
+    `36. 7 marques : « Achète ici » (${ligneIci}), Nike et adidas un peu moins chers, Scuffers et Morrison introuvables en Israël, Mango pas comparé`);
+  await a.zone.getByRole('button', { name: /^Pull&Bear/ }).click();
+  await a.page.waitForTimeout(300);
+  verifier(/Pull&Bear[^]*?À confirmer/.test(await texte(a.zone)), '36. Un prix moins sûr (Pull&Bear en Israël) reste « À confirmer »');
+  await a.zone.getByRole('button', { name: /^Pull&Bear/ }).click();
+  await a.zone.getByRole('button', { name: /^Zara/ }).click();
+  await a.page.waitForTimeout(400);
+  const z = await texte(a.zone);
+  verifier(/Jean slim fit basique/.test(z) && /3,5457/.test(z), '36. Le détail Zara est gardé : ses 6 articles et le taux du relevé');
+  verifier(/300 €.*180 €.*120 €/.test(t), '36. Ton budget de 600 € réparti : 300 €, 180 € et 120 €');
+  await a.ctx.close();
+  const b = await ouvrir();
+  const tb = await texte(b.zone);
+  await b.zone.getByRole('button', { name: 'Ma liste' }).click();
+  await b.page.waitForTimeout(500);
+  const choisi = await b.ecran.getByRole('tab', { name: 'Ma liste' }).getAttribute('aria-selected');
+  verifier(/Fixe ton budget dans Ma liste/.test(tb) && choisi === 'true', `36. Sans budget : l’invitation à le fixer, et le bouton mène à Ma liste (${choisi})`);
+  await b.ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------

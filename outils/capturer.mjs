@@ -53,6 +53,13 @@ const VUES = {
   'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-scuffers': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'Scuffers', 'taux-eur-ils': 'TAUX' } },
   'lieu-scuffers': { route: '/explorer/scuffers-fuencarral-74', maintenant: '2026-12-18T11:20:00+01:00' },
+  // Le styliste (15/12) : les tenues, puis ce qu'il te manque une fois la garde-robe cochée.
+  'shopping-tenues': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tenues' } },
+  'shopping-cabine': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'mes-tailles': { haut: 'M', bas: '32', chaussures: '43', manteau: 'L' } } },
+  'shopping-espagne': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'shopping-budget': 600, 'cabine-piece': 'chaussures' } },
+  'shopping-manque': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tenues', 'garde-robe': { a: ['jean', 'bottines', 'baskets', 'chemise'], fait: true } }, clic: 'Ce que j’ai déjà' },
+  'shopping-garde-robe': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tenues', 'garde-robe': { a: ['jean', 'baskets'], fait: false } }, clic: 'Ce que j’ai déjà' },
+  'shopping-tenues-manque': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tenues', 'garde-robe': { a: ['jean', 'bottines', 'baskets', 'chemise'], fait: true } } },
   // Réveil, programmes plus amples et bons plans (14/12).
   'aujourdhui-reveil': { route: '/', maintenant: '2026-12-18T09:20:00+01:00', extra: '&position=hotel' },
   'programme-j2-shopping': { route: '/programme/2', maintenant: '2026-12-18T09:20:00+01:00', stockage: { reveil: { '2026-12-18': '09:20' } } },

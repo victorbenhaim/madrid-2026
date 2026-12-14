@@ -184,6 +184,16 @@ export interface ComparaisonPrix {
 }
 /** Une pièce relevée sur la boutique en ligne espagnole d'une marque (lien direct, prix du jour du relevé). */
 export interface Indispensable { id: string; marque: string; nom: string; nomBoutique: string; prix: number; url: string; tendance: string | null; pourquoi: string; consulte: string }
+/** Une règle d'essayage du styliste (15/12) : le texte, avec les sources qui le confirment. */
+export interface RegleCabine { id: string; regle: string; sources: Source[]; statut: Statut }
+/** Un même article (même référence, même couleur) sur le site officiel espagnol et israélien de sa marque. */
+export interface ArticleCompare { marque: string; nom: string; reference: string; couleur: string; prixEspagne: number; prixIsrael: number; urlEs: string; urlIl: string; consulte: string; note: string; statut: Statut }
+/** Espagne ou Israël hors Zara (15/12) : les articles, le taux du jour du relevé, et les marques qu'on n'a pas pu comparer. */
+export interface ComparaisonMarques { taux: number; tauxDate: string; tauxSource: Source | null; articles: ArticleCompare[]; nonCompares: { marque: string; raison: string }[] }
+/** Une marque espagnole est-elle vendue en Israël (boutique, livraison) ? null : on ne sait pas. */
+export interface MarqueIsrael { marque: string; boutique: boolean | null; livraison: boolean | null; sources: Source[]; statut: Statut }
+/** Comment une marque taille, d'après son guide des tailles officiel. */
+export interface TailleMarque { marque: string; resume: string; detail: string[]; sources: Source[]; statut: Statut }
 /** Ce qu'il se dit sur internet d'une pièce ou d'une marque (presse, avis d'internautes), avec ses sources. */
 export interface Buzz { id: string; marque: string; piece: string; ceQuOnEnDit: string; ton: 'positif' | 'mitige' | 'negatif'; sources: Source[]; statut: Statut }
 export interface FicheMarque { bref: string; lieuId: string | null; quoi: string; style: string; exemplePrix: string | null; site: string | null; magasinMadrid: string | null; sources: Source[]; statut: Statut }

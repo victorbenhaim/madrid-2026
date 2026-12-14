@@ -150,12 +150,73 @@ ind.indispensables = [...(ind.indispensables ?? []), ...(chaussures.pieces ?? []
 const INDISPENSABLES = (ind.indispensables ?? []).map((x) => ({ id: x.id, marque: x.marque, nom: x.nom, nomBoutique: x.nomBoutique ?? '', prix: Number(x.prix), url: x.url, tendance: TENDANCES.some((t) => t.id === x.tendance) ? x.tendance : null, pourquoi: x.pourquoi ?? '', consulte: x.consulte ?? '2026-12-09' }));
 const sansTendance = (ind.indispensables ?? []).filter((x) => x.tendance && !TENDANCES.some((t) => t.id === x.tendance));
 if (sansTendance.length) problemes.push(`indispensables sans tendance connue : ${sansTendance.map((x) => x.id).join(', ')}`);
+// Les pièces du comparatif Zara (même fiche, même prix) servent aussi au styliste (tenues, ce qu'il te manque).
+// id = « zara- » + le numéro du modèle ; le manteau, déjà parmi les pièces de l'hiver, n'est pas repris.
+const PIECES_COMPAREES = (COMPARAISON?.articles ?? []).map((a) => ({
+  id: `zara-${String(a.reference).split('/')[0]}`, marque: 'Zara', nom: a.nom.replace(/\s*\([^)]*\)\s*$/, ''), nomBoutique: a.nom.match(/\(([^)]*)\)\s*$/)?.[1] ?? '',
+  prix: Number(a.prixEspagne), url: a.urlEs, tendance: null, pourquoi: '', consulte: COMPARAISON.consulte,
+})).filter((x) => !INDISPENSABLES.some((y) => y.url === x.url));
+// Le styliste (15/12) : la cabine d'essayage (règles écrites ici, sources trouvées par la recherche) et la taille
+// selon la marque (guides officiels). Une règle sans source reste « à confirmer ».
+const sty = await lireSi('styliste.json', { tailles: [], comparaison: null, israel: [], cabine: [] });
+// Textes alignés le 15/12 sur ce que disent les sources trouvées (Gentleman's Gazette, Woolmark, AAOS) ;
+// la recherche donne les sources et le statut. Le cuir n'a pas de source : il reste « à confirmer ».
+const REGLES_CABINE = {
+  epaules: 'Veste et manteau : la couture de l’épaule dépasse à peine l’os de l’épaule ; pour un manteau, un peu plus, mais pas trop, sinon il fait des plis.',
+  manches: 'Veste : la manche laisse voir environ 1,25 cm de chemise, un peu plus si tu aimes.',
+  manteau: 'Manteau : essaie-le avec ce que tu mettras dessous, gros pull ou veste ; boutonné, s’il fait des plis en X, il est trop serré.',
+  pantalon: 'Pantalon : le bas casse à peine sur la chaussure, ou pas du tout.',
+  maille: 'Maille : regarde l’étiquette et cherche la laine ; elle s’étire puis reprend sa forme, et l’air qu’elle retient garde la chaleur.',
+  cuir: 'Cuir : il se détend un peu en se portant ; prends-le ajusté plutôt qu’ample.',
+  chaussures: 'Chaussures : essaie-les en fin de journée, avec des chaussettes aussi épaisses que celles que tu porteras ; il faut environ 1,3 cm devant le plus long orteil, et le talon ne doit pas glisser.',
+};
+// Dans l'app, la règle est déjà rangée sous sa pièce : « Veste et manteau : » tombe, la phrase reprend une majuscule.
+const sansPrefixe = (t) => { const u = t.replace(/^[^:]{2,30} : /, ''); return u.charAt(0).toUpperCase() + u.slice(1); };
+const apostrophes = (t) => String(t ?? '').replace(/'/g, '’');
+const CABINE = Object.entries(REGLES_CABINE).map(([id, texte]) => {
+  const r = (sty.cabine ?? []).find((x) => x.id === id);
+  const sources = srcs(r?.sources).map((x) => ({ ...x, nom: apostrophes(x.nom) }));
+  return { id, regle: sansPrefixe(texte), sources, statut: r?.statut === 'verifie' && sources.length ? 'verifie' : 'a-confirmer' };
+});
+// La taille selon la marque, en une phrase (résumé des faits sourcés, écrit ici) ; le détail s'ouvre d'un toucher.
+// Zara n'est pas repris : la recherche n'a lu qu'une coupe de fiche, et « Mes tailles » dit déjà que ses tailles sont celles d'Israël.
+const TAILLE_BREF = {
+  'Scuffers': 'Coupe large : en M, le sweat fait 65 cm de large ; le mannequin de 1,87 m porte un M.',
+  'EME Studios': 'Pour un effet ample, prends une taille au-dessus, conseille la marque.',
+  'Nike': 'Entre deux tailles, prends la plus grande ; l’Air Force 1 taille grand : une demi-taille de moins.',
+  'adidas': 'La Samba taille normalement : prends ta taille habituelle. Les pointures vont par tiers.',
+  'New Balance': 'La 530 taille un peu petit : une demi-taille de plus, selon le site israélien.',
+  'Mango': 'Coupe droite ; le mannequin de 1,85 m porte un M.',
+  'Bershka': 'Coupe large (boxy) ; le mannequin de 1,87 m porte un L.',
+  'Massimo Dutti': 'Le mannequin de 1,87 m porte un M, ou un L selon la couleur.',
+  'Pull&Bear': 'Le mannequin de 1,78 m porte un S.',
+};
+const TAILLES_SANS_BREF = new Set(['Zara']);
+// Pourquoi une marque n'a pas pu être comparée, en quelques mots (résumé de la raison notée par la recherche).
+const NON_COMPARE_BREF = { 'Mango': 'en Israël, son site ne vend que la femme', 'Levi’s': 'pas de site officiel en Israël', "Levi's": 'pas de site officiel en Israël' };
+const cm = sty.comparaison;
+const articlesCm = (cm?.articles ?? []).filter((a) => a.marque && Number(a.prixEspagne) > 0 && Number(a.prixIsrael) > 0 && /^https:/.test(a.urlEs ?? '') && /^https:/.test(a.urlIl ?? ''));
+const COMPARAISON_MARQUES = articlesCm.length && Number(cm.taux) > 0 ? {
+  taux: Number(cm.taux), tauxDate: cm.tauxDate ?? sty.consulte ?? '2026-12-15',
+  tauxSource: cm.tauxSource?.url ? { nom: cm.tauxSource.nom, url: cm.tauxSource.url, consulte: cm.tauxDate ?? '2026-12-15' } : null,
+  articles: articlesCm.map((a) => ({ marque: a.marque, nom: a.nom, reference: a.reference ?? '', couleur: a.couleur ?? '', prixEspagne: Number(a.prixEspagne), prixIsrael: Number(a.prixIsrael), urlEs: a.urlEs, urlIl: a.urlIl, consulte: a.consulte ?? sty.consulte ?? '2026-12-15', note: a.note ?? '', statut: st(a.statut ?? 'verifie') })),
+  nonCompares: (cm.nonCompares ?? []).filter((n) => n.marque).map((n) => ({ marque: n.marque, raison: NON_COMPARE_BREF[n.marque] ?? n.raison ?? '' })),
+} : null;
+const MARQUES_ISRAEL = (sty.israel ?? []).filter((m) => m.marque).map((m) => ({ marque: m.marque, boutique: typeof m.boutiqueEnIsrael === 'boolean' ? m.boutiqueEnIsrael : null, livraison: typeof m.livraisonEnIsrael === 'boolean' ? m.livraisonEnIsrael : null,
+  // « Scuffers, accueil : message … » devient « Scuffers, accueil » : la preuve est derrière le lien.
+  sources: srcs(m.sources).map((x) => ({ ...x, nom: apostrophes(x.nom.split(' : ')[0]) })), statut: st(m.statut) }));
+const TAILLES_MARQUES = (sty.tailles ?? []).filter((t) => t.marque && t.resume && !TAILLES_SANS_BREF.has(t.marque))
+  .map((t) => ({ marque: t.marque, resume: TAILLE_BREF[t.marque] ?? apostrophes(t.resume), detail: (t.detail ?? []).filter(Boolean).map(apostrophes), sources: srcs(t.sources).map((x) => ({ ...x, nom: apostrophes(x.nom) })), statut: st(t.statut) }))
+  .sort((a, b) => (a.statut === b.statut ? 0 : a.statut === 'verifie' ? -1 : 1));
+const sansBrefTaille = (sty.tailles ?? []).filter((t) => t.marque && !TAILLE_BREF[t.marque] && !TAILLES_SANS_BREF.has(t.marque)).map((t) => t.marque);
+if (sansBrefTaille.length) problemes.push(`tailles sans résumé : ${sansBrefTaille.join(', ')}`);
 const bz = await lireSi('buzz.json', { buzz: [], emeStudios: null });
 const BUZZ = (bz.buzz ?? []).map((x) => ({ id: x.id, marque: x.marque, piece: x.piece, ceQuOnEnDit: x.ceQuOnEnDit, ton: ['positif', 'mitige', 'negatif'].includes(x.ton) ? x.ton : 'mitige', sources: srcs(x.sources), statut: st(x.statut) }));
 // En une phrase pour l'écran (résumé de la fiche sourcée) ; la fiche complète reste dans la recherche.
 const EME_BREF = 'Streetwear espagnol né à Elche en 2017 : mailles, sweats oversize, denim et vestes, avec une boutique à Madrid.';
 const EME = bz.emeStudios?.quoi ? { bref: EME_BREF, lieuId: lieux.some((l) => l.id === 'eme-studios-fuencarral-47') ? 'eme-studios-fuencarral-47' : null, quoi: bz.emeStudios.quoi, style: bz.emeStudios.style ?? '', exemplePrix: bz.emeStudios.exemplePrix ?? null, site: bz.emeStudios.site ?? null, magasinMadrid: bz.emeStudios.magasinMadrid ?? null, sources: srcs(bz.emeStudios.sources), statut: st(bz.emeStudios.statut) } : null;
-await writeFile(path.join(racine, 'src/data/shopping.ts'), `${entete('Shopping')}import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque } from './types';\n\nexport const TENDANCES: Tendance[] = ${JSON.stringify(TENDANCES, null, 1)};\n\nexport const COULEURS: CouleurSaison[] = ${JSON.stringify(COULEURS, null, 1)};\n\nexport const COULEUR_ANNEE: { nom: string; annee: number; sources: Source[] } | null = ${JSON.stringify(COULEUR_ANNEE, null, 1)};\n\nexport const MARQUES: Marque[] = ${JSON.stringify(MARQUES, null, 1)};\n\nexport const PRATIQUE_SHOPPING: FaitShopping[] = ${JSON.stringify(PRATIQUE_SHOPPING, null, 1)};\n\nexport const COMPARAISON: ComparaisonPrix | null = ${JSON.stringify(COMPARAISON, null, 1)};\n\n/** ${ind.note ?? ''} */\nexport const INDISPENSABLES: Indispensable[] = ${JSON.stringify(INDISPENSABLES, null, 1)};\n\nexport const BUZZ: Buzz[] = ${JSON.stringify(BUZZ, null, 1)};\n\nexport const EME_STUDIOS: FicheMarque | null = ${JSON.stringify(EME, null, 1)};\n`);
+await writeFile(path.join(racine, 'src/data/shopping.ts'), `${entete('Shopping')}import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque, RegleCabine, TailleMarque, ComparaisonMarques, MarqueIsrael } from './types';\n\nexport const TENDANCES: Tendance[] = ${JSON.stringify(TENDANCES, null, 1)};\n\nexport const COULEURS: CouleurSaison[] = ${JSON.stringify(COULEURS, null, 1)};\n\nexport const COULEUR_ANNEE: { nom: string; annee: number; sources: Source[] } | null = ${JSON.stringify(COULEUR_ANNEE, null, 1)};\n\nexport const MARQUES: Marque[] = ${JSON.stringify(MARQUES, null, 1)};\n\nexport const PRATIQUE_SHOPPING: FaitShopping[] = ${JSON.stringify(PRATIQUE_SHOPPING, null, 1)};\n\nexport const COMPARAISON: ComparaisonPrix | null = ${JSON.stringify(COMPARAISON, null, 1)};\n\n/** ${ind.note ?? ''} */\nexport const INDISPENSABLES: Indispensable[] = ${JSON.stringify(INDISPENSABLES, null, 1)};\n\n/** Les pièces du comparatif Zara, reprises par le styliste. */\nexport const PIECES_COMPAREES: Indispensable[] = ${JSON.stringify(PIECES_COMPAREES, null, 1)};\n\n/** La cabine d'essayage : les règles et leurs sources. */\nexport const CABINE: RegleCabine[] = ${JSON.stringify(CABINE, null, 1)};\n\n/** La taille selon la marque, d'après les guides officiels. */\nexport const TAILLES_MARQUES: TailleMarque[] = ${JSON.stringify(TAILLES_MARQUES, null, 1)};\n\n/** Espagne ou Israël hors Zara (sites officiels, taux du jour du relevé). */\nexport const COMPARAISON_MARQUES: ComparaisonMarques | null = ${JSON.stringify(COMPARAISON_MARQUES, null, 1)};\n\n/** Les marques espagnoles vendues ou non en Israël. */\nexport const MARQUES_ISRAEL: MarqueIsrael[] = ${JSON.stringify(MARQUES_ISRAEL, null, 1)};\n\nexport const BUZZ: Buzz[] = ${JSON.stringify(BUZZ, null, 1)};\n\nexport const EME_STUDIOS: FicheMarque | null = ${JSON.stringify(EME, null, 1)};\n`);
+console.log(`Styliste : ${CABINE.filter((r) => r.statut === 'verifie').length}/${CABINE.length} règles sourcées, ${TAILLES_MARQUES.length} marques (tailles), ${COMPARAISON_MARQUES?.articles.length ?? 0} articles comparés hors Zara, ${MARQUES_ISRAEL.length} marques (Israël)`);
 console.log(`Shopping : ${TENDANCES.length} tendances, ${COULEURS.length} couleurs, ${INDISPENSABLES.length} pièces, ${BUZZ.length} avis, ${MARQUES.length} marques, ${PRATIQUE_SHOPPING.length} faits, comparaison ${COMPARAISON ? 'oui' : 'non'}`);
 
 // Repères légers pour l'écran « Aujourd'hui » : seulement les lieux et événements cités dans le programme.
