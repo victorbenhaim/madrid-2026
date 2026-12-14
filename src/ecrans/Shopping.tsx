@@ -6,10 +6,14 @@
 import { useLocation } from 'react-router';
 import { EnTete } from '../components/EnTete';
 import { GuideShopping, estVueGuide } from '../components/shopping/GuideShopping';
+import { Vitrine } from '../components/shopping/Vitrine';
+import { marqueParId } from '../data/marques';
 
 export function Shopping(_: { actif: boolean }) {
   const { pathname } = useLocation();
   const [, racine, page, id] = pathname.split('/');
   if (racine === 'shopping' && page === 'guide') return <GuideShopping vue={estVueGuide(id) ? id : undefined} />;
-  return <EnTete titre="Shopping" />;
+  const marque = racine === 'shopping' && page === 'marque' && id ? marqueParId(id) : undefined;
+  if (marque) return <EnTete titre={marque.nom} />;
+  return <Vitrine />;
 }

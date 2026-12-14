@@ -1213,6 +1213,60 @@ if (doit(40)) {
   await ctx.close();
 }
 
+// ---------- 41. Onglet Shopping : la Vitrine (tes marques en logos, les familles, le résumé, les portes) ----------
+if (doit(41)) {
+  const { ctx, page, ecran } = await iphoneNeuf(() => {
+    localStorage.setItem('madrid26.v1.shopping-budget', '600');
+    localStorage.setItem('madrid26.v1.shopping-liste', JSON.stringify([{ id: 'a', nom: 'Manteau en laine', magasin: 'Massimo Dutti', prix: 229, achete: true }, { id: 'c', nom: 'Mocassins', magasin: 'Camper', prix: 145, achete: false }]));
+  });
+  const ou = () => page.evaluate(() => location.hash);
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(1200);
+  const tes = (await ecran.getByRole('list', { name: 'Tes marques' }).getByRole('button').allInnerTexts()).map((t) => t.trim());
+  verifier(tes.join(',') === 'Las Rozas Village,Scuffers,EME Studios,Zara,Mango,Nike,Footdistrict,HOFF', `41. Tes marques : les 8 par défaut, dans l’ordre (${tes.join(', ')})`);
+  const familles = await Promise.all(['Sneakers', 'Créateurs espagnols', 'Mode espagnole', 'Grands magasins et outlets'].map((f) => ecran.getByRole('heading', { name: f }).count()));
+  const images = await ecran.locator('img').evaluateAll((l) => ({ n: l.length, ko: l.filter((i) => !i.complete || i.naturalWidth === 0).length }));
+  verifier(familles.every((n) => n === 1) && images.n === 29 && images.ko === 0, `41. Les 4 familles, et les 29 logos tous chargés (${images.n} images, ${images.ko} pas chargées)`);
+  verifier(/El Corte Inglés/.test(await texte(ecran.getByRole('list', { name: 'Grands magasins et outlets' }))), '41. Une marque sans logo garde son nom dans sa tuile (El Corte Inglés)');
+  const resume = await texte(ecran.getByRole('button', { name: /Il te reste/ }));
+  await ecran.getByRole('button', { name: /Il te reste/ }).click();
+  await page.waitForTimeout(500);
+  verifier(/371 €/.test(resume) && (await ou()) === '#/shopping/guide/liste', `41. Le résumé : ce qu’il te reste (« ${resume} ») mène à Ma liste (${await ou()})`);
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('button', { name: /Tes tenues et ce qu’il te manque/ }).click();
+  await page.waitForTimeout(500);
+  verifier((await ou()) === '#/shopping/guide/tenues', `41. La porte « Tes tenues » ouvre le guide sur Tenues (${await ou()})`);
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('list', { name: 'Tes marques' }).getByRole('button', { name: 'Zara', exact: true }).click();
+  await page.waitForTimeout(500);
+  verifier((await ou()) === '#/shopping/marque/zara', `41. Toucher un logo ouvre la page de la marque (${await ou()})`);
+  await ctx.close();
+}
+
+// ---------- 39. Onglet Shopping : épingler ses marques (gardé sur l'iPhone), et des épingles d'une ancienne version ----------
+if (doit(39)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(1200);
+  await ecran.getByRole('button', { name: 'Modifier' }).click();
+  await ecran.getByRole('button', { name: 'Retirer Zara de tes marques' }).click();
+  await ecran.getByRole('button', { name: 'Ajouter Vans à tes marques' }).click();
+  await ecran.getByRole('button', { name: 'OK' }).click();
+  await page.reload();
+  await page.waitForTimeout(1200);
+  const tes = await texte(ecran.getByRole('list', { name: 'Tes marques' }));
+  const mode = await texte(ecran.getByRole('list', { name: 'Mode espagnole' }));
+  verifier(/Vans/.test(tes) && !/Zara/.test(tes) && /Zara/.test(mode), `39. Modifier : Zara retirée, Vans ajoutée, et c’est gardé après rechargement (« ${tes} »)`);
+  await ctx.close();
+  const b = await iphoneNeuf(() => localStorage.setItem('madrid26.v1.marques-epinglees', JSON.stringify(['inconnue'])));
+  await b.page.goto(url('/shopping', VEN));
+  await b.page.waitForTimeout(1200);
+  verifier(/Épingle tes marques avec Modifier/.test(await texte(b.ecran)), '39. Une épingle inconnue (ancienne version) est ignorée : l’invitation à épingler s’affiche');
+  await b.ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------

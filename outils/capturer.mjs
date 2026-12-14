@@ -47,6 +47,14 @@ const VUES = {
   'aujourdhui-madrid': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
   'aujourdhui-sur-place': { route: '/', maintenant: '2026-12-19T12:35:00+01:00', extra: '&position=40.41548,-3.70740', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
   'aujourdhui-soiree': { route: '/', maintenant: '2026-12-20T02:00:00+01:00', extra: '&position=hotel', attente: 3500 },
+  // L'onglet Shopping (15/12) : la Vitrine, le mode Modifier, les pages de marques.
+  'shopping-vitrine': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-vitrine-modifier': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier' },
+  // Maquettes de l'onglet Shopping (15/12) : a Vitrine, b Cartes, c Pour toi, fiche d'une marque.
+  'shopping-a': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-a', stockage: LISTE },
+  'shopping-b': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-b', stockage: LISTE },
+  'shopping-c': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-c', stockage: LISTE },
+  'shopping-fiche': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-fiche', stockage: LISTE },
   'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
