@@ -1,0 +1,29 @@
+# Les notifications du guide Madrid tournent sur le serveur d'Afterz, derrière son Caddy (réseau « deploiement_default »).
+# Le nom de projet est OBLIGATOIRE : sans lui, Compose prendrait le nom du dossier, « deploiement », celui d'Afterz.
+name: madrid-notifs
+services:
+  madrid-notifs:
+    build: ..
+    restart: always
+    init: true
+    environment:
+      PORT: "5240"
+      NOTIFS_DONNEES: /app/donnees
+      NOTIFS_ORIGINES: https://victorbenhaim.github.io
+      NOTIFS_CONTACT: https://afterz.today
+    # L'abonnement, le planning et la clé VAPID : hors du conteneur, ils survivent aux mises à jour.
+    # Le dossier doit appartenir à l'uid 1000 (sudo install -d -o 1000 -g 1000 -m 700 ~/madrid-notifs/donnees).
+    volumes:
+      - ../donnees:/app/donnees
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5240/sante"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    networks:
+      - afterz
+networks:
+  afterz:
+    external: true
+    name: deploiement_default

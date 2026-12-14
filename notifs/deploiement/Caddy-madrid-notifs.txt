@@ -1,0 +1,5 @@
+	# Les notifications du guide Madrid (~/madrid-notifs) : https://afterz.today/madrid-notifs/
+	# À placer dans le bloc « afterz.today, www.afterz.today », AVANT « reverse_proxy afterz:8080 ».
+	handle_path /madrid-notifs/* {
+		reverse_proxy madrid-notifs:5240
+	}

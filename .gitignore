@@ -13,3 +13,6 @@ mockups/captures/*
 # Recherches et rapports d’audit (outils de recherche), hors du dépôt public
 /research_notes/
 /reports/
+
+# Les données du service des notifications (abonnements, clé privée VAPID) : jamais dans le dépôt public
+/notifs/donnees/

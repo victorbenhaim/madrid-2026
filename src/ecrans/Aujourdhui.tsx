@@ -35,11 +35,12 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
   const [ordres] = useStockage<Record<string, string[]>>('ordre', {});
   const [choix] = useStockage<Record<string, string>>('choix-programme', {});
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
+  const [notifsActives] = useStockage<boolean>('notifs', false);
   const { meteo, releve, horsLigne } = useMeteo();
   const naviguer = useNavigate();
   const [achatsDetaxe] = useStockage<AchatDetaxe[]>(CLE_DETAXE, []);
   const [articles] = useStockage<Article[]>(CLE_LISTE, []);
-  const rappels = rappelsDu({ maintenant, hotel, coches, derAValider: achatsDuSuivi(achatsDetaxe, articles).filter((a) => a.der).length });
+  const rappels = rappelsDu({ maintenant, hotel, coches, derAValider: achatsDuSuivi(achatsDetaxe, articles).filter((a) => a.der).length, notifs: notifsActives });
   const cocher = (id: string) => setCoches((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const [aller, retour] = VOLS;
 

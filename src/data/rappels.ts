@@ -13,14 +13,14 @@ export interface Rappel {
 }
 
 /** derAValider : documents tax free notés dans Conseils › Détaxe, à valider aux bornes DIVA avant le vol retour. */
-interface Contexte { maintenant: Date; hotel: Hotel; coches: string[]; derAValider?: number }
+interface Contexte { maintenant: Date; hotel: Hotel; coches: string[]; derAValider?: number; notifs?: boolean }
 
 const t = (iso: string) => new Date(iso).getTime();
 /** La veille du départ, le taxi de 5 h à réserver (repris par le fichier du Calendrier, src/lib/calendrier.ts). */
 export const DEBUT_RAPPEL_TAXI = '2026-12-21T09:00:00+01:00';
 export const DETAIL_RAPPEL_TAXI = 'Réserve le taxi (33 € fixe jusqu’au terminal 1) et demande un petit-déjeuner à emporter à la réception';
 
-export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contexte): Rappel[] {
+export function rappelsDu({ maintenant, hotel, coches, derAValider = 0, notifs = true }: Contexte): Rappel[] {
   const n = maintenant.getTime();
   const [aller, retour] = VOLS;
   const liste: Rappel[] = [];
@@ -31,6 +31,10 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
     } else if (n < t(aller.enregistrement) && n >= t(aller.enregistrement) - 7 * 86400000) {
       liste.push({ id: 'enregistrement-bientot', titre: 'Enregistrement en ligne', detail: 'Il ouvre mardi 15 décembre à 16 h 05', priorite: 3 });
     }
+  }
+  // Les notifications du voyage (src/lib/notifs.ts) : tant qu'elles ne sont pas activées, jusqu'au départ du 22.
+  if (!notifs && retour && n < t(retour.depart.iso)) {
+    liste.push({ id: 'notifs', titre: 'Notifications du voyage', detail: 'Ta journée chaque matin, les gratuités du jour, YASS! une heure avant', action: { libelle: 'Activer', vers: '/conseils/avant' }, priorite: 3 });
   }
   if (hotelAJour(hotel).statut === 'a-reserver' && aller && n < t(aller.depart.iso)) {
     liste.push({ id: 'hotel', titre: 'Hôtel à réserver', detail: 'Déjà fait ? Indique-le ici, ça reste sur ton iPhone', action: { libelle: 'C\u2019est réservé', vers: '/reservations/hotel/modifier' }, priorite: 2 });

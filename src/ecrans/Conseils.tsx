@@ -17,6 +17,7 @@ import { Convertisseur } from '../components/Convertisseur';
 import { SuiviDetaxe } from '../components/SuiviDetaxe';
 import { BoutonEcouter } from '../components/BoutonEcouter';
 import { PiedSource } from '../components/PiedSource';
+import { NotifsVoyage } from '../components/NotifsVoyage';
 import { Shopping } from '../components/shopping/Shopping';
 
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
@@ -75,7 +76,7 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'argent': contenu = <Convertisseur />; break;
     case 'detaxe': contenu = <><SuiviDetaxe /><h2 className="mx-[var(--marge)] text-titre-3 font-bold tracking-[-0.02em]">La marche à suivre</h2><Faits faits={PRATIQUE.detaxe ?? []} /></>; break;
     case 'valise': contenu = <Checklist liste={CHECKLIST_VALISE} />; break;
-    case 'avant': contenu = <><Checklist liste={CHECKLIST_DEPART} /><RappelsCalendrier /><AppsAPreparer /></>; break;
+    case 'avant': contenu = <><Checklist liste={CHECKLIST_DEPART} /><RappelsCalendrier /><NotifsVoyage /><AppsAPreparer /></>; break;
     case 'installer': contenu = <Installer />; break;
     default: contenu = <Faits faits={PRATIQUE[sujet.id] ?? []} />;
   }

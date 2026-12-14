@@ -12,6 +12,7 @@ import { useMaintenant } from '../lib/maintenant';
 import { phase } from '../lib/temps';
 import { Aujourdhui } from '../ecrans/Aujourdhui';
 import { versionRemplacee } from '../lib/miseAJour';
+import { useSynchroNotifs } from './NotifsVoyage';
 // Seul « Aujourd'hui » part avec l'app ; les autres écrans se chargent à leur première ouverture
 // (ils sont tout de même gardés hors ligne par le service worker dès la première visite).
 const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
@@ -38,6 +39,7 @@ export function ongletDe(chemin: string): Onglet {
 }
 
 export function Coque() {
+  useSynchroNotifs();
   const { pathname } = useLocation();
   const naviguer = useNavigate();
   const actif = ongletDe(pathname);

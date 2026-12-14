@@ -51,6 +51,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Les notifications du voyage (public/notifs-sw.js) : afficher ce que le serveur envoie, ouvrir la bonne page.
+        importScripts: ['notifs-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
