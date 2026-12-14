@@ -11,7 +11,7 @@ export const LIBELLES_COFFRE: Record<CleCoffre, string> = {
   flyall: 'Référence FlyAll',
   pnr: 'PNR Air Europa',
   billet: 'Numéro de billet',
-  hotel: 'Référence de l’hôtel',
+  hotel: 'Numéro de confirmation de l’hôtel',
 };
 
 export function useCoffre() {

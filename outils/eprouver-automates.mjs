@@ -872,6 +872,7 @@ if (doit(30)) {
   const h = await texte(ecran);
   const attendus = ['Double Courtyard', '20 m²', 'côté cour', 'Lit queen', 'buffet inclus', 'vers 22 h', '13 h selon le fournisseur', 'Salle de sport ouverte 24 h/24', 'Métro Sevilla (ligne 2)', '9,7 sur 10', '1918'];
   const manquants = attendus.filter((a) => !h.includes(a));
+  verifier(h.includes('Numéro de confirmation de l’hôtel') && !/Référence de l’hôtel/.test(h), '30. Coffre : « Numéro de confirmation de l’hôtel », en français (il le saisit lui-même)');
   verifier(!manquants.length, `30. Fiche de l’hôtel : chambre, lit, petit-déjeuner, horaires, sport, métro, note (${manquants.length ? `manque : ${manquants.join(', ')}` : 'tout y est'})`);
   const pied = ecran.getByRole('region', { name: 'À pied de l’hôtel' });
   const liens = await pied.getByRole('listitem').getByRole('link').evaluateAll((as) => as.map((a) => ({ nom: a.getAttribute('aria-label'), href: a.getAttribute('href') })));
