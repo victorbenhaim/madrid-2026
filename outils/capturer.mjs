@@ -53,6 +53,12 @@ const VUES = {
   'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-scuffers': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'Scuffers', 'taux-eur-ils': 'TAUX' } },
   'lieu-scuffers': { route: '/explorer/scuffers-fuencarral-74', maintenant: '2026-12-18T11:20:00+01:00' },
+  // Hôtel réservé pour de bon (14/12) : la fiche, le budget, les deux bars ajoutés, la journée « Tout près » du 17.
+  'aujourdhui-14': { route: '/', maintenant: '2026-12-14T10:00:00+02:00' },
+  'reservations-hotel': { route: '/reservations/hotel', maintenant: '2026-12-14T10:00:00+02:00' },
+  'lieu-catorce': { route: '/explorer/la-catorce-sky-bar', maintenant: '2026-12-18T19:00:00+01:00' },
+  'lieu-lovo': { route: '/explorer/lovo-cocktail-bar', maintenant: '2026-12-18T23:00:00+01:00' },
+  'programme-j1-tout-pres': { route: '/programme/1', maintenant: '2026-12-14T10:00:00+02:00', stockage: { 'choix-programme': { '2026-12-17': 'tout-pres' } } },
   'shopping-toi': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'toi', 'mes-tailles': { haut: 'M', bas: '40', chaussures: '43', manteau: '' } } },
 };
 const vues = arg('vues', Object.keys(VUES).join(',')).split(',');

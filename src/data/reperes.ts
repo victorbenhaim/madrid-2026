@@ -1609,6 +1609,22 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
   "lgbt": true
  },
  {
+  "id": "la-catorce-sky-bar",
+  "nom": "La Catorce Sky Bar",
+  "lat": 40.41976,
+  "lon": -3.69916,
+  "horaires": {
+   "lun": "13:00-0:00",
+   "mar": "13:00-0:00",
+   "mer": "13:00-0:00",
+   "jeu": "13:00-0:00",
+   "ven": "13:00-0:00",
+   "sam": "13:00-0:00",
+   "dim": "13:00-0:00"
+  },
+  "lgbt": false
+ },
+ {
   "id": "la-kama-cafe",
   "nom": "La Kama Café",
   "lat": 40.42278,
@@ -1655,6 +1671,22 @@ export const NUIT: { id: string; nom: string; lat: number; lon: number; horaires
    "dim": "15:00-4:00"
   },
   "lgbt": true
+ },
+ {
+  "id": "lovo-cocktail-bar",
+  "nom": "Lovo Cocktail Bar",
+  "lat": 40.41501,
+  "lon": -3.69961,
+  "horaires": {
+   "lun": "17:00-5:00",
+   "mar": "17:00-5:00",
+   "mer": "17:00-5:00",
+   "jeu": "17:00-5:00",
+   "ven": "17:00-6:00",
+   "sam": "17:00-6:00",
+   "dim": "17:00-5:00"
+  },
+  "lgbt": false
  },
  {
   "id": "macera-taller-bar",

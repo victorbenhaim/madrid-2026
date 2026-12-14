@@ -1,7 +1,7 @@
 // Rappels contextuels de l'écran « Aujourd'hui » : chacun sait quand il doit apparaître, et quand il est fait
 // (la case cochée qui lui correspond). Au plus trois peuvent être là ensemble (le 21 au soir) : tous s'affichent.
 import type { Hotel } from './types';
-import { VOLS } from './sejour';
+import { VOLS, hotelAJour } from './sejour';
 
 export interface Rappel {
   id: string;
@@ -32,7 +32,7 @@ export function rappelsDu({ maintenant, hotel, coches, derAValider = 0 }: Contex
       liste.push({ id: 'enregistrement-bientot', titre: 'Enregistrement en ligne', detail: 'Il ouvre mardi 15 décembre à 16 h 05', priorite: 3 });
     }
   }
-  if (hotel.statut === 'a-reserver' && aller && n < t(aller.depart.iso)) {
+  if (hotelAJour(hotel).statut === 'a-reserver' && aller && n < t(aller.depart.iso)) {
     liste.push({ id: 'hotel', titre: 'Hôtel à réserver', detail: 'Déjà fait ? Indique-le ici, ça reste sur ton iPhone', action: { libelle: 'C\u2019est réservé', vers: '/reservations/hotel/modifier' }, priorite: 2 });
   }
   if (!coches.includes('avant-assurance') && aller && n < t(aller.depart.iso)) {

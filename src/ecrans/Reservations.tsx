@@ -12,7 +12,7 @@ import { LigneCoffre } from '../components/Coffre';
 import { Billets } from '../components/Billets';
 import { useMaintenant } from '../lib/maintenant';
 import { useStockage } from '../lib/stockage';
-import { VOLS, AVANTAGES } from '../data/sejour';
+import { VOLS, AVANTAGES, BUDGET } from '../data/sejour';
 
 type Vue = 'aller' | 'retour' | 'hotel' | 'avantages';
 const ICONES = { assurance: ShieldCheck, 'ben-gurion': PlaneTakeoff, change: BadgePercent } as const;
@@ -83,7 +83,28 @@ export function Reservations(_: { actif: boolean }) {
         <Billets />
       </Revele>
 
-      <Revele i={4} as="section" className="mx-[var(--marge)] mt-7">
+      {/* Ce que coûtent les réservations (montants de Victor, 14/12) : une ligne par réservation, puis le total. */}
+      <Revele i={4} className="mx-[var(--marge)] mt-7">
+        <section aria-label="Budget du voyage">
+          <h2 className="mb-2 ml-1 text-note font-semibold text-encre-2">Budget du voyage</h2>
+          <dl className="overflow-hidden rounded-liste bg-surface text-legende shadow-carte">
+            <div className="flex items-baseline justify-between gap-4 px-4 py-3.5">
+              <dt className="min-w-0">{BUDGET.vols.libelle}</dt>
+              <dd className="num shrink-0 font-semibold">{BUDGET.vols.montant}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 px-4 py-3.5 shadow-[inset_0_1px_0_var(--filet)]">
+              <dt className="min-w-0">{BUDGET.hotel.libelle}</dt>
+              <dd className="num shrink-0 text-right font-semibold">{BUDGET.hotel.montant}<span className="block text-note font-normal text-encre-2">{BUDGET.hotel.equivalent}</span></dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 px-4 py-3.5 shadow-[inset_0_1px_0_var(--filet)]">
+              <dt className="min-w-0 font-semibold">Total vols et hôtel</dt>
+              <dd className="num shrink-0 text-corps font-bold">{BUDGET.total}</dd>
+            </div>
+          </dl>
+        </section>
+      </Revele>
+
+      <Revele i={5} as="section" className="mx-[var(--marge)] mt-7">
         <h2 className="mb-2 ml-1 flex items-center gap-1.5 text-note font-semibold text-encre-2"><Lock aria-hidden size={15} strokeWidth={2} /> Coffre</h2>
         <div className="overflow-hidden rounded-liste bg-surface shadow-carte">
           <LigneCoffre cle="flyall" /><LigneCoffre cle="pnr" /><LigneCoffre cle="billet" /><LigneCoffre cle="hotel" />

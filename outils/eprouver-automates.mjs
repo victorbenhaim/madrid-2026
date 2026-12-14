@@ -118,10 +118,11 @@ if (doit(3)) {
   await page.evaluate(() => { localStorage.removeItem('madrid26.v1.coches'); localStorage.removeItem('madrid26.v1.hotel'); });
   await page.goto(url('/', '2026-12-12T10:00:00+02:00'));
   await page.waitForTimeout(900);
-  await ecran.getByRole('button', { name: 'Réserver l’hôtel' }).dblclick();
+  // (« Réserver l’hôtel » n'est plus une case : l'hôtel est réservé depuis le 14/12.)
+  await ecran.getByRole('button', { name: /Souscrire l’assurance Harel/ }).dblclick();
   await page.waitForTimeout(500);
-  const avant = await page.evaluate(() => ({ coches: JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'), hotel: JSON.parse(localStorage.getItem('madrid26.v1.hotel') ?? 'null')?.statut }));
-  verifier(avant.hotel === 'reserve' && avant.coches.length === 0, `3. Avant de partir : un double toucher ne coche qu’une ligne (hôtel ${avant.hotel}, autres : ${avant.coches.join(', ') || 'aucune'})`);
+  const avant = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'));
+  verifier(avant.join() === 'avant-assurance', `3. Avant de partir : un double toucher ne coche qu’une ligne (${avant.join(', ') || 'aucune'})`);
   await ctx.close();
 }
 
@@ -847,6 +848,50 @@ if (doit(28)) {
   await page.goto(url('/conseils/transports', VEN));
   await page.waitForTimeout(800);
   verifier(/ferment à 20 h/.test(await texte(ecran)), '28. Transports : les bureaux de l’aéroport ferment à 20 h, tu atterris à 20 h 30');
+  await ctx.close();
+}
+
+// ---------- 30. L'hôtel réservé pour de bon (14/12) : sa fiche, le budget, les bars, la marche réglée ----------
+if (doit(30)) {
+  const REGINA_GARDE = () => localStorage.setItem('madrid26.v1.hotel', JSON.stringify({ statut: 'a-reserver', nom: 'Hotel Regina', adresse: 'Calle de Alcalá 19, 28014 Madrid', lat: 40.41795, lon: -3.69983, nuits: 5, petitDejeuner: true, arrivee: 'à partir de 14 h', depart: 'avant 12 h', bagagerie: 'Bagagerie 24 h/24', site: null }));
+  for (const [cas, init] of [['iPhone neuf', null], ['Regina gardé « à réserver » avant le 14/12', REGINA_GARDE]]) {
+    const { ctx, page, ecran } = await iphoneNeuf(init);
+    await page.goto(url('/', '2026-12-14T10:00:00+02:00'));
+    await page.waitForTimeout(900);
+    const t = await texte(ecran);
+    verifier(!/Hôtel à réserver/.test(t) && !/Réserver l’hôtel/.test(t) && /Avant de partir/.test(t), `30. Aujourd’hui (${cas}) : ni rappel « Hôtel à réserver » ni case « Réserver l’hôtel »`);
+    await page.goto(url('/reservations/hotel', '2026-12-14T10:00:00+02:00'));
+    await page.waitForTimeout(900);
+    const h = await texte(ecran);
+    verifier(/Réservé/.test(h) && !/À réserver/.test(h.replace('« À réserver »', '')), `30. Réservations (${cas}) : l’hôtel est « Réservé »`);
+    await ctx.close();
+  }
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/reservations/hotel', '2026-12-14T10:00:00+02:00'));
+  await page.waitForTimeout(900);
+  const h = await texte(ecran);
+  const attendus = ['Double Courtyard', '20 m²', 'côté cour', 'Lit queen', 'buffet inclus', 'vers 22 h', '13 h selon le fournisseur', 'Salle de sport ouverte 24 h/24', 'Métro Sevilla (ligne 2)', '9,7 sur 10', '1918'];
+  const manquants = attendus.filter((a) => !h.includes(a));
+  verifier(!manquants.length, `30. Fiche de l’hôtel : chambre, lit, petit-déjeuner, horaires, sport, métro, note (${manquants.length ? `manque : ${manquants.join(', ')}` : 'tout y est'})`);
+  const pied = ecran.getByRole('region', { name: 'À pied de l’hôtel' });
+  const liens = await pied.getByRole('listitem').getByRole('link').evaluateAll((as) => as.map((a) => ({ nom: a.getAttribute('aria-label'), href: a.getAttribute('href') })));
+  verifier(liens.length === 5 && liens.every((l) => /google\.com\/maps\/dir\/.*travelmode=walking/.test(l.href)) && liens.some((l) => /Chueca.*5 min, 400 m/.test(l.nom.replace(/\s+/g, ' '))) && liens.some((l) => /waypoints=/.test(l.href)),
+    `30. À pied de l’hôtel : 5 trajets mesurés, chacun ouvre l’itinéraire à pied (${liens.length} liens)`);
+  const budget = (await texte(ecran.getByRole('region', { name: 'Budget du voyage' }))).replace(/\s+/g, ' ');
+  verifier(/1 399 ₪/.test(budget) && /645 \$/.test(budget) && /2 141 ₪/.test(budget) && /Total vols et hôtel environ 3 540 ₪/.test(budget), `30. Budget du voyage : vols 1 399 ₪, hôtel 645 $ (environ 2 141 ₪), total environ 3 540 ₪ (« ${budget.slice(0, 120)} »)`);
+  // La marche réglée sur ses mesures Google Maps : Sol 3 à 5 min, La Catorce juste à côté.
+  for (const [id, attendu] of [['puerta-del-sol', /^[3-5] min$/], ['la-catorce-sky-bar', /^[2-4] min$/], ['lovo-cocktail-bar', /min$/]]) {
+    await page.goto(url(`/explorer/${id}`, '2026-12-18T19:00:00+01:00'));
+    await page.waitForTimeout(1200);
+    const bloc = await texte(ecran);
+    const minutes = (bloc.match(/De l’hôtel (\d+ min)/) || [])[1] ?? 'absent';
+    verifier(attendu.test(minutes), `30. Fiche ${id} : « De l’hôtel ${minutes} »`);
+  }
+  await page.goto(url('/conseils/transports', VEN));
+  await page.waitForTimeout(800);
+  verifier(/Sevilla \(ligne 2\), à la porte de l’hôtel/.test(await texte(ecran)), '30. Transports : ton métro, Sevilla (ligne 2), à la porte de l’hôtel');
+  const page2 = await fetch(BASE).then((r) => r.text()).catch(() => '');
+  verifier(/<meta name="robots" content="noindex, nofollow"/.test(page2), '30. Le site demande aux moteurs de recherche de ne pas le lister (noindex)');
   await ctx.close();
 }
 

@@ -7,6 +7,22 @@ export interface Fait { fait: string; sources: Source[]; statut: Statut }
 export const PRATIQUE: Record<string, Fait[]> = {
  "transports": [
   {
+   "fait": "Ton métro : Sevilla (ligne 2), à la porte de l’hôtel. La ligne 2 passe par Sol, à une station.",
+   "sources": [
+    {
+     "nom": "Hotel Regina, la situation (« the Sevilla subway at the door »)",
+     "url": "https://www.hotelreginamadrid.com/en/location/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Metro de Madrid, ligne 2",
+     "url": "https://www.metromadrid.es/es/linea/linea-2",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
    "fait": "Le métro de Madrid est ouvert tous les jours de 6 h 00 à 1 h 30 (horaire habituel, sans différence semaine/week-end). Le site officiel de Metro de Madrid bloquait la consultation automatique : l'horaire vient d'une fiche officielle de la Comunidad de Madrid et d'une fiche récapitulative concordante. Les horaires de Noël (24 et 25 décembre) sont modifiés, mais hors du séjour.",
    "sources": [
     {

@@ -196,7 +196,8 @@ await page.evaluate(() => { localStorage.setItem('madrid26.v1.coches', JSON.stri
 await page.goto(url('/', '2026-12-19T12:05:00+01:00', '&position=hotel'));
 await page.waitForTimeout(800);
 verifier(await ecran().getByRole('img', { name: PLAN }).isVisible(), 'Aujourd’hui à Madrid : le plan de la journée est là');
-verifier(await consigne().getByRole('heading', { name: 'Pars dans 14 min' }).isVisible(), 'Copilote : « Pars dans 14 min » pour la Plaza Mayor de 12 h 30 (11 min à pied depuis l’hôtel)');
+// 671 m à vol d'oiseau, 10 min de marche (détour de 20 %, réglé le 14/12 sur ses mesures Google Maps) : à 12 h 05, partir à 12 h 20.
+verifier(await consigne().getByRole('heading', { name: 'Pars dans 15 min' }).isVisible(), 'Copilote : « Pars dans 15 min » pour la Plaza Mayor de 12 h 30 (10 min à pied depuis l’hôtel)');
 verifier(await consigne().getByText('Ouvert à ton arrivée').isVisible(), 'Copilote : le lieu sera ouvert à l’arrivée');
 const iti = (await consigne().getByRole('link', { name: 'Itinéraire' }).getAttribute('href')) ?? '';
 verifier(/destination=Plaza%20Mayor/.test(iti) && !/origin=/.test(iti), 'Copilote : l’itinéraire vise la Plaza Mayor et n’envoie pas ta position');

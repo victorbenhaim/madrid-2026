@@ -24,9 +24,9 @@ const J1_TOUT_PRES: Variante = {
   id: 'tout-pres', nom: 'Tout près', idee: 'Un premier soir doux : tapas, Plaza Mayor la nuit et churros, à pied de l’hôtel',
   etapes: [
     ...ARRIVEE,
-    { id: 'j1t-san-miguel', heure: '22:30', titre: 'Tapas au Mercado de San Miguel', detail: 'Ouvert jusqu’à minuit le jeudi, à 15 min à pied de l’hôtel', lieuId: 'mercado-de-san-miguel', vers: 'pied' },
+    { id: 'j1t-san-miguel', heure: '22:30', titre: 'Tapas au Mercado de San Miguel', detail: 'Ouvert jusqu’à minuit le jeudi, à 12 min à pied de l’hôtel', lieuId: 'mercado-de-san-miguel', vers: 'pied' },
     { id: 'j1t-plaza-mayor', heure: '23:30', titre: 'La Plaza Mayor la nuit', detail: 'Juste à côté du marché', lieuId: 'plaza-mayor', vers: 'pied' },
-    { id: 'j1t-churros', heure: '23:45', titre: 'Churros à la Chocolatería San Ginés', detail: 'Ouverte toute la nuit du jeudi au dimanche, à 5 min de l’hôtel', lieuId: 'chocolateria-san-gines', vers: null },
+    { id: 'j1t-churros', heure: '23:45', titre: 'Churros à la Chocolatería San Ginés', detail: 'Ouverte toute la nuit du jeudi au dimanche, à 9 min de l’hôtel', lieuId: 'chocolateria-san-gines', vers: null },
   ],
 };
 
@@ -38,7 +38,7 @@ const J2_MALASANA: Variante = {
     { id: 'j2m-moderno', heure: '12:30', titre: 'El Moderno, concept store', detail: 'Déco, papeterie et cadeaux de créateurs locaux', lieuId: 'el-moderno-concept-store', vers: 'pied' },
     { id: 'j2m-dejeuner', heure: '13:30', titre: 'Déjeuner végétal chez Vega', detail: 'Produits annoncés 100 % ecológico, à 3 min d’El Moderno', lieuId: 'vega-luna', vers: 'pied' },
     { id: 'j2m-fnac', heure: '15:30', titre: 'Fnac Callao', detail: 'Livres, musique, high-tech, et des terrasses en haut', lieuId: 'fnac-callao', vers: 'pied' },
-    { id: 'j2m-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'À 10 min à pied', vers: 'pied' },
+    { id: 'j2m-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'À 7 min à pied', vers: 'pied' },
     { id: 'j2m-lumieres', heure: '18:00', titre: 'Les illuminations de Carretas', detail: 'La nouveauté de 2026, à deux pas de Sol ; allumage à 18 h', lieuId: 'luces-carretas-espoz-y-mina', vers: 'pied' },
     { id: 'j2m-diner', heure: '21:00', titre: 'Dîner à la Casa Macareno', detail: 'Malasaña, cuisine tard', lieuId: 'casa-macareno', vers: 'pied' },
     { id: 'j2m-verre', heure: '23:00', titre: 'Cocktail au 1862 Dry Bar', detail: 'Les grands classiques, à 10 min de la YASS', lieuId: '1862-dry-bar', vers: 'pied' },
@@ -57,7 +57,7 @@ const J2_PHOTOS: Variante = {
     { id: 'j2p-centrocentro', heure: '15:15', titre: 'Mirador de CentroCentro', detail: 'La vue à 360° sur Cibeles ; 88 marches depuis le 6e étage', lieuId: 'centrocentro-mirador', vers: 'pied' },
     { id: 'j2p-callao', heure: '17:15', titre: 'Coucher de soleil depuis El Corte Inglés de Callao', detail: 'La Gourmet Experience, vue sur la Gran Vía et le Palais royal', lieuId: 'el-corte-ingles-callao-gourmet-experience', vers: 'pied' },
     { id: 'j2p-cibeles', heure: '18:15', titre: 'Cibeles illuminée', detail: 'Le grand sapin et la façade du palais en lumières', lieuId: 'palacio-de-cibeles-cibeles', vers: 'pied' },
-    { id: 'j2p-pause', heure: '18:45', titre: 'Pause à l’hôtel', detail: 'À 7 min à pied de Cibeles', vers: 'pied' },
+    { id: 'j2p-pause', heure: '18:45', titre: 'Pause à l’hôtel', detail: 'À 10 min à pied de Cibeles', vers: 'pied' },
     { id: 'j2p-diner', heure: '21:00', titre: 'Dîner à la Sidrería El Tigre', detail: 'Chaque boisson arrive avec des tapas', lieuId: 'sidreria-el-tigre', vers: 'pied' },
     YASS,
   ],
@@ -85,7 +85,7 @@ const J3_MUSEES: Variante = {
     { id: 'j3m-botanico', heure: '15:00', titre: 'Real Jardín Botánico', detail: 'Le jardin du XVIIIe siècle, à côté du Prado', lieuId: 'real-jardin-botanico', vers: 'pied' },
     { id: 'j3m-moyano', heure: '16:30', titre: 'Les bouquinistes de la Cuesta de Moyano', detail: 'Le long du Botánico, rouverts à 16 h 30', lieuId: 'cuesta-de-moyano', vers: 'pied' },
     { id: 'j3m-centrocentro', heure: '17:15', titre: 'Coucher de soleil au mirador de CentroCentro', detail: 'Vue à 360° sur Cibeles, soleil couché vers 17 h 50', lieuId: 'centrocentro-mirador', vers: 'pied' },
-    { id: 'j3m-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'À 7 min à pied', vers: 'pied' },
+    { id: 'j3m-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'À 10 min à pied', vers: 'pied' },
     { id: 'j3m-thyssen', heure: '21:00', titre: 'Le Thyssen la nuit', detail: 'Gratuit de 21 h à 23 h le samedi', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
     { id: 'j3m-salmon', heure: '23:15', titre: 'Cocktail au Salmon Guru', detail: 'Dans la liste des 50 meilleurs bars du monde', lieuId: 'salmon-guru', vers: 'pied' },
     { id: 'j3m-escape', heure: '00:45', titre: 'Escape', detail: 'Club queer de Chueca', lieuId: 'escape-fluide', vers: null, option: true },

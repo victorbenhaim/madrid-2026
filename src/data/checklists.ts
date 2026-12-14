@@ -4,7 +4,6 @@ import type { Source, Statut } from './types';
 export interface ElementChecklist { id: string; titre: string; detail?: string }
 
 export const CHECKLIST_DEPART: ElementChecklist[] = [
-  { id: 'avant-hotel', titre: 'Réserver l’hôtel', detail: '5 nuits, petit-déjeuner inclus ; puis le saisir dans Réservations' },
   { id: 'avant-assurance', titre: 'Souscrire l’assurance Harel offerte', detail: '10 jours, sur le site de Cal' },
   { id: 'avant-ben-gurion', titre: 'Choisir l’avantage Ben Gurion', detail: 'Salon ASPIRE à prix réduit ou eSIM Airalo' },
   { id: 'avant-billets', titre: 'Acheter les billets des soirées', detail: 'Zahara et YASS! le 18 ; en option Raphael le 19, Melendi le 21' },

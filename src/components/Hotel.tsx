@@ -1,18 +1,26 @@
-// L'hôtel : « à réserver » tant que Victor ne l'a pas saisi ; tout se modifie ici et reste sur l'iPhone.
+// L'hôtel : le Regina, réservé (14/12) ; tout se modifie ici et reste sur l'iPhone. Tant que c'est le Regina,
+// la fiche dit aussi sa chambre, ses services et les trajets à pied mesurés par Victor sur Google Maps.
 // Une nouvelle adresse est placée sur le plan (OpenStreetMap) pour recalculer les distances à pied.
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Navigation, Pencil, Coffee, Luggage, Moon } from 'lucide-react';
+import { Navigation, Pencil, Coffee, Luggage, Moon, BedDouble, Dumbbell, TrainFront, ChevronRight } from 'lucide-react';
 import type { Hotel as H } from '../data/types';
-import { HOTEL_PAR_DEFAUT } from '../data/sejour';
+import { HOTEL_PAR_DEFAUT, REGINA, hotelAJour } from '../data/sejour';
 import { useStockage } from '../lib/stockage';
 import { Feuille } from './Feuille';
 import { Segments } from './Segments';
 import { LigneCoffre } from './Coffre';
 import { useCarteTaxi } from './RentrerHotel';
+import { PiedSource } from './PiedSource';
 
-export function useHotel() {
-  return useStockage<H>('hotel', HOTEL_PAR_DEFAUT);
+/** « 12 h » ne se coupe jamais en fin de ligne, même saisi avec une espace ordinaire (gardé ainsi sur l'iPhone). */
+const insecable = (t: string) => t.replace(/(\d) (h|min)\b/g, '$1 $2');
+
+export function useHotel(): [H, (v: H | ((ancien: H) => H)) => void] {
+  const [garde, setHotel] = useStockage<H>('hotel', HOTEL_PAR_DEFAUT);
+  // Un Regina gardé « à réserver » avant le 14/12 est réservé (voir hotelAJour) : le même objet tant qu'il ne change pas.
+  const hotel = useMemo(() => hotelAJour(garde), [garde]);
+  return [hotel, setHotel];
 }
 
 async function placer(adresse: string): Promise<{ lat: number; lon: number } | null> {
@@ -32,6 +40,7 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
   useEffect(() => { if (editionDemandee) setEdition(true); }, [editionDemandee]);
   const fermer = () => { setEdition(false); if (editionDemandee) naviguer('/reservations/hotel', { replace: true }); };
   const reserve = hotel.statut === 'reserve';
+  const regina = hotel.nom.trim() === HOTEL_PAR_DEFAUT.nom;
   const taxi = useCarteTaxi();
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.nom}, ${hotel.adresse}`)}`;
   return (
@@ -42,16 +51,41 @@ export function CarteHotel({ editionDemandee = false }: { editionDemandee?: bool
         </span>
         <h2 className="mt-2.5 text-titre-1 font-bold tracking-[-0.03em]">{hotel.nom}</h2>
         <p className="mt-0.5 text-legende text-encre-2">{hotel.adresse}</p>
+        {regina ? <p className="mt-1 text-note text-encre-2">{REGINA.note}</p> : null}
         {pasPlacee(hotel) ? <p className="mt-1 text-note text-attention">Pas encore trouvée sur le plan : les distances partent de l’ancienne adresse. Enregistre-la à nouveau avec du réseau.</p> : null}
         <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] bg-[var(--filet)] text-legende">
-          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Arrivée</dt><dd className="font-semibold">Jeudi 17, {hotel.arrivee}</dd></div>
-          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Départ</dt><dd className="font-semibold">Mardi 22, {hotel.depart}</dd></div>
+          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Arrivée</dt><dd className="font-semibold">Jeudi 17, {insecable(hotel.arrivee)}
+            {regina ? <span className="mt-0.5 block text-note font-normal text-encre-2">{REGINA.arriveeNote}</span> : null}</dd></div>
+          <div className="bg-surface-2 p-3"><dt className="text-note text-encre-2">Départ</dt><dd className="font-semibold">Mardi 22, {insecable(hotel.depart)}
+            {regina ? <span className="mt-0.5 block text-note font-normal text-encre-2">{REGINA.departNote}</span> : null}</dd></div>
         </dl>
         <ul className="mt-4 space-y-2.5 text-legende">
-          <li className="flex items-center gap-2.5"><Moon aria-hidden size={19} className="text-encre-2" /> {hotel.nuits} nuits</li>
-          {hotel.petitDejeuner ? <li className="flex items-center gap-2.5"><Coffee aria-hidden size={19} className="text-encre-2" /> Petit-déjeuner inclus</li> : null}
-          <li className="flex items-center gap-2.5"><Luggage aria-hidden size={19} className="text-encre-2" /> {hotel.bagagerie}</li>
+          <li className="flex items-center gap-2.5"><Moon aria-hidden size={19} className="shrink-0 text-encre-2" /> {hotel.nuits} nuits</li>
+          {regina ? <li className="flex items-start gap-2.5"><BedDouble aria-hidden size={19} className="mt-px shrink-0 text-encre-2" /><span>{REGINA.chambre}<span className="block text-note text-encre-2">{REGINA.lit}</span></span></li> : null}
+          {hotel.petitDejeuner ? <li className="flex items-center gap-2.5"><Coffee aria-hidden size={19} className="shrink-0 text-encre-2" /> {regina ? REGINA.petitDejeuner : 'Petit-déjeuner inclus'}</li> : null}
+          <li className="flex items-center gap-2.5"><Luggage aria-hidden size={19} className="shrink-0 text-encre-2" /> {insecable(hotel.bagagerie)}</li>
+          {regina ? <li className="flex items-center gap-2.5"><Dumbbell aria-hidden size={19} className="shrink-0 text-encre-2" /> {REGINA.sport}</li> : null}
+          {regina ? <li className="flex items-center gap-2.5"><TrainFront aria-hidden size={19} className="shrink-0 text-encre-2" /> {REGINA.metro}</li> : null}
         </ul>
+        {regina ? (
+          <section className="mt-5" aria-label="À pied de l’hôtel">
+            <h3 className="text-corps font-semibold">À pied de l’hôtel</h3>
+            <p className="text-note text-encre-2">Mesuré sur Google Maps ; touche une ligne pour l’itinéraire.</p>
+            <ul className="mt-1.5">
+              {REGINA.aPied.map((t) => (
+                <li key={t.vers} className="[&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+                  <a href={t.lien} target="_blank" rel="noopener" aria-label={`${t.vers} : ${t.temps} à pied, itinéraire dans Google Maps`}
+                    className="flex min-h-11 items-center gap-3 py-2 text-legende active:opacity-60">
+                    <span className="min-w-0 flex-1">{t.vers}</span>
+                    <span className="num shrink-0 font-semibold">{t.temps}</span>
+                    <ChevronRight aria-hidden size={17} className="shrink-0 text-encre-3" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <PiedSource statut="verifie" sources={REGINA.sources} />
+          </section>
+        ) : null}
         <button type="button" onClick={taxi.ouvrir} className="mt-5 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-bouton bg-surface-2 text-legende font-semibold shadow-[inset_0_0_0_1px_var(--filet)] active:scale-[0.97]">Adresse à montrer au taxi</button>
         {taxi.carte}
         <div className="mt-2 grid grid-cols-2 gap-2 pb-4">

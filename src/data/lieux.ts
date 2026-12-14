@@ -4494,6 +4494,46 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "la-catorce-sky-bar",
+  "nom": "La Catorce Sky Bar",
+  "categories": [
+   "bar"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Gran Vía 14, 28013 Madrid",
+  "lat": 40.41976,
+  "lon": -3.69916,
+  "pourquoi": "Le « sky bar » du 14 Gran Vía, à deux pas de l’hôtel, ouvert tous les jours de 13 h à minuit.",
+  "aFaire": [
+   "Un cocktail en fin de journée, avant le dîner"
+  ],
+  "horaires": {
+   "lun": "13:00-0:00",
+   "mar": "13:00-0:00",
+   "mer": "13:00-0:00",
+   "jeu": "13:00-0:00",
+   "ven": "13:00-0:00",
+   "sam": "13:00-0:00",
+   "dim": "13:00-0:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : La Catorce Sky Bar",
+    "url": "https://www.google.com/maps/place/La+Catorce+Sky+Bar/@40.4197586,-3.6991641,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non trouvés"
+  ],
+  "pertinence": 3
+ },
+ {
   "id": "la-gloria-de-montera",
   "nom": "La Gloria de Montera",
   "categories": [
@@ -4911,6 +4951,46 @@ export const LIEUX: Lieu[] = [
   ],
   "statut": "verifie",
   "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "lovo-cocktail-bar",
+  "nom": "Lovo Cocktail Bar",
+  "categories": [
+   "bar"
+  ],
+  "quartier": "Barrio de las Letras (Huertas)",
+  "adresse": "Calle de Echegaray 20, 28014 Madrid",
+  "lat": 40.41501,
+  "lon": -3.69961,
+  "pourquoi": "Bar à cocktails de la Calle de Echegaray, à côté de Salmon Guru, ouvert jusqu’à 5 h (6 h les nuits de vendredi et de samedi).",
+  "aFaire": [
+   "Le dernier verre de la soirée, quand le reste ferme"
+  ],
+  "horaires": {
+   "lun": "17:00-5:00",
+   "mar": "17:00-5:00",
+   "mer": "17:00-5:00",
+   "jeu": "17:00-5:00",
+   "ven": "17:00-6:00",
+   "sam": "17:00-6:00",
+   "dim": "17:00-5:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026 : de 17 h jusqu’à 5 h, 6 h les nuits de vendredi et de samedi.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : Lovo Cocktail Bar Madrid",
+    "url": "https://www.google.com/maps/place/Lovo+Cocktail+Bar+Madrid/@40.4150097,-3.6996145,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non trouvés"
+  ],
   "pertinence": 3
  },
  {
