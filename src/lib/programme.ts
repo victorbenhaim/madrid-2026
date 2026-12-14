@@ -42,7 +42,7 @@ export const cleOrdre = (date: string, variante: string) => (variante === 'prevu
 
 /** La prochaine station : la première étape pas encore cochée dont l'heure n'est pas passée depuis plus de 30 min. */
 export function prochaine(jour: Jour, etapes: Etape[], maintenant: Date, coches: string[]): Etape | null {
-  return etapes.find((e) => !coches.includes(e.id) && instantEtape(jour, e).getTime() + 30 * 60000 >= maintenant.getTime()) ?? null;
+  return etapes.find((e) => !e.plusLeTemps && !coches.includes(e.id) && instantEtape(jour, e).getTime() + 30 * 60000 >= maintenant.getTime()) ?? null;
 }
 
 /** Les programmes du jour : le prévu, puis les variantes. */

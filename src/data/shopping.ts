@@ -247,6 +247,136 @@ export const TENDANCES: Tendance[] = [
    }
   ],
   "statut": "verifie"
+ },
+ {
+  "id": "chaussures-baskets-fines",
+  "titre": "Les baskets fines à profil bas",
+  "quoi": "Semelle fine, silhouette basse et rétro, esprit football en salle (futsal) et années 70 : elles remplacent les grosses semelles.",
+  "commentLePorter": "Choisis un modèle bas à semelle fine : la Handball Spezial grise d’adidas, présentée comme une évolution de la Samba, la PUMA Speedcat OG ou l’Onitsuka Tiger MEXICO 66 (la marque n’a pas de boutique à Madrid).",
+  "pieces": [
+   "adidas Handball Spezial",
+   "PUMA Speedcat OG",
+   "Onitsuka Tiger MEXICO 66",
+   "adidas Japan"
+  ],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Marie Claire España : mocassins, bottes et chaussures AH 2026-27 (27/09/2026)",
+    "url": "https://www.marie-claire.es/moda/mocasines-botas-zapatos-tendencia-otono-invierno-2026-27.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Sneakerjagers : tendances baskets de l’automne 2026 (28/10/2026)",
+    "url": "https://www.sneakerjagers.com/en/n/sneaker-trends-fall-2026/8086",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Canarias en Red (Diario de Avisos) : six tendances de baskets cet hiver (26/11/2026)",
+    "url": "https://diariodeavisos.elespanol.com/canariasenred/seis-tendencias-en-zapatillas-que-se-van-a-ver-este-invierno/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : adidas Handball Spezial grise en velours (01/09/2026)",
+    "url": "https://www.trendencias.com/sneakers/adidas-se-cuela-oficina-sus-nuevas-zapatillas-retro-vestir-color-gris-terciopelo-elegantes-que-cualquier-samba",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "chaussures-daim-marron-bordeaux",
+  "titre": "Le daim marron et bordeaux",
+  "quoi": "Le marron (chocolat, tabac, expresso) remplace le blanc, le gris et le noir ; le bordeaux sert d’accent. Les matières sont chaudes : daim, velours, tweed.",
+  "commentLePorter": "Une basket marron chocolat, en daim ou en velours, comme la New Balance 530 chocolat ou la HOFF Bridget Velvet Chocolate ; ou une paire bordeaux pour la touche de couleur.",
+  "pieces": [
+   "New Balance 530 chocolat",
+   "adidas Tokyo noisette",
+   "HOFF Bridget Velvet Chocolate",
+   "adidas Samba « Earth Strata »",
+   "baskets en daim bordeaux"
+  ],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Sneakerjagers : tendances baskets de l’automne 2026 (28/10/2026)",
+    "url": "https://www.sneakerjagers.com/en/n/sneaker-trends-fall-2026/8086",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Marie Claire España : baskets tendance AH 2026-27 (25/08/2026)",
+    "url": "https://www.marie-claire.es/moda/zapatillas-tendencia-otono-invierno-2026-27.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Canarias en Red (Diario de Avisos) : six tendances de baskets cet hiver (26/11/2026)",
+    "url": "https://diariodeavisos.elespanol.com/canariasenred/seis-tendencias-en-zapatillas-que-se-van-a-ver-este-invierno/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Complex : les baskets de l’automne 2026 (23/09/2026)",
+    "url": "https://www.complex.com/sneakers/a/victor-deng/best-sneakers-to-buy-for-fall-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : baskets couleur café (09/12/2026)",
+    "url": "https://www.trendencias.com/shopping/zapatillas-color-cafe-elegantes-para-llevar-vaqueros-vestidos-pantalones-diciembre-2026",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "chaussures-runners-retro-trail",
+  "titre": "Les runners rétro et le trail",
+  "quoi": "Les chaussures de course des années 2000 (mesh, renforts argentés, amorti visible) et les baskets de trail, souvent imperméables (GORE-TEX), se portent en ville.",
+  "commentLePorter": "Côté rétro, la Nike Zoom Vomero 5 ou l’ASICS GEL-KAYANO 14 ; pour la pluie, une version GORE-TEX, comme la Salomon XT-6 GORE-TEX.",
+  "pieces": [
+   "Nike Zoom Vomero 5",
+   "ASICS GEL-KAYANO 14",
+   "New Balance 1906R",
+   "Salomon XT-6",
+   "Nike ACG Zegama Hike"
+  ],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Canarias en Red (Diario de Avisos) : six tendances de baskets cet hiver (26/11/2026)",
+    "url": "https://diariodeavisos.elespanol.com/canariasenred/seis-tendencias-en-zapatillas-que-se-van-a-ver-este-invierno/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Nike Espagne : Zoom Vomero 5",
+    "url": "https://www.nike.com/es/t/zoom-vomero-5-zapatillas-C4sLLb/BV1358-003",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Complex : les baskets de l’automne 2026 (23/09/2026)",
+    "url": "https://www.complex.com/sneakers/a/victor-deng/best-sneakers-to-buy-for-fall-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Sneakerjagers : tendances baskets de l’automne 2026 (28/10/2026)",
+    "url": "https://www.sneakerjagers.com/en/n/sneaker-trends-fall-2026/8086",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie"
  }
 ];
 
@@ -1412,6 +1542,28 @@ export const INDISPENSABLES: Indispensable[] = [
   "tendance": "chapeaux-casquettes",
   "pourquoi": "100 % coton, porté ample, avec le logo de la marque en jacquard gris.",
   "consulte": "2026-12-12"
+ },
+ {
+  "id": "nike-1",
+  "marque": "Nike",
+  "nom": "Zoom Vomero 5 noire (homme)",
+  "nomBoutique": "Nike Zoom Vomero 5 (Negro/Negro, BV1358-003)",
+  "prix": 159.99,
+  "url": "https://www.nike.com/es/t/zoom-vomero-5-zapatillas-C4sLLb/BV1358-003",
+  "tendance": "chaussures-runners-retro-trail",
+  "pourquoi": "Le runner rétro des années 2000 de la saison, au prix officiel de nike.com/es.",
+  "consulte": "2026-12-14"
+ },
+ {
+  "id": "new-balance-1",
+  "marque": "New Balance",
+  "nom": "FuelCell Venym, trail (homme)",
+  "nomBoutique": "FuelCell Venym",
+  "prix": 93,
+  "url": "https://www.thebicestercollection.com/las-rozas-village/es/marcas/new-balance",
+  "tendance": "chaussures-runners-retro-trail",
+  "pourquoi": "Une basket de trail à 93 € au lieu de 140 € à l’outlet New Balance de Las Rozas Village (prix affiché sur la page du Village, décembre 2026).",
+  "consulte": "2026-12-14"
  }
 ];
 

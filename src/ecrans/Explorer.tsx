@@ -3,7 +3,7 @@
 // Toucher un point ou une ligne ouvre la fiche du lieu ; l'adresse #/explorer/<lieu> y mène directement.
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed, ChevronRight, Search, XCircle } from 'lucide-react';
+import { Heart, Ticket, MapPin, BadgeCheck, Sparkles, Clock, LocateFixed, ChevronRight, Search, XCircle, PiggyBank } from 'lucide-react';
 import { Tiroir, type Cran } from '../explorer/Tiroir';
 import { Fiche } from '../explorer/Fiche';
 import { CATEGORIES, iconeDe, genreDe } from '../explorer/categories';
@@ -38,6 +38,8 @@ export function Explorer({ actif }: { actif: boolean }) {
   const [filtres, setFiltres] = useState<Categorie[]>([]);
   const [seulementFavoris, setSeulementFavoris] = useState(false);
   const [incontournables, setIncontournables] = useState(false);
+  // Les bons plans : petits prix vérifiés et lieux gratuits (tout le temps ou à certaines heures).
+  const [petitsPrix, setPetitsPrix] = useState(false);
   const [ouvertsMaintenant, setOuvertsMaintenant] = useState(false);
   // La recherche par nom, quartier ou rue : elle parcourt tous les lieux, filtres mis de côté le temps de chercher.
   const [recherche, setRecherche] = useState('');
@@ -80,11 +82,12 @@ export function Explorer({ actif }: { actif: boolean }) {
       .filter((l) => (filtres.length ? l.categories.some((c) => filtres.includes(c)) : true))
       .filter((l) => (seulementFavoris ? favoris.includes(l.id) : true))
       .filter((l) => (incontournables ? l.incontournable : true))
+      .filter((l) => (petitsPrix ? l.petitPrix : true))
       .filter((l) => (ouvertsMaintenant ? ouvertA(l.horaires, jourSemaine, minute) === true : true)))
       .map((l) => ({ l, m: metres(position ?? hotel, l) }))
       // Autour de moi : du plus proche au plus loin ; sinon les plus utiles d'abord.
       .sort((a, b) => parLeNom(a.l) - parLeNom(b.l) || (position ? a.m - b.m : b.l.pertinence - a.l.pertinence || a.m - b.m));
-  }, [cherche, filtres, seulementFavoris, incontournables, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
+  }, [cherche, filtres, seulementFavoris, incontournables, petitsPrix, ouvertsMaintenant, favoris, hotel, position, jourSemaine, minute]);
   // Les points du plan : la même liste tant qu'elle ne change pas (le lieu choisi y est toujours, même filtré).
   const pointsDuPlan = useMemo(() => {
     const ls = lieux.map((x) => x.l);
@@ -118,6 +121,9 @@ export function Explorer({ actif }: { actif: boolean }) {
         <div data-defile-h className="-mx-[var(--marge)] mt-3 flex gap-1.5 overflow-x-auto px-[var(--marge)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button type="button" aria-pressed={incontournables} onClick={() => setIncontournables((v) => !v)} className={puce(incontournables)}>
             <Sparkles aria-hidden size={16} strokeWidth={2} /> Incontournables
+          </button>
+          <button type="button" aria-pressed={petitsPrix} onClick={() => setPetitsPrix((v) => !v)} className={puce(petitsPrix)}>
+            <PiggyBank aria-hidden size={16} strokeWidth={2} /> Petits prix
           </button>
           <button type="button" aria-pressed={ouvertsMaintenant} onClick={() => setOuvertsMaintenant((v) => !v)} className={puce(ouvertsMaintenant)}>
             <Clock aria-hidden size={16} strokeWidth={2} /> Ouvert maintenant

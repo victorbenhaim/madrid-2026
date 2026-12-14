@@ -626,5 +626,381 @@ export const PRATIQUE: Record<string, Fait[]> = {
    ],
    "statut": "verifie"
   }
+ ],
+ "economies": [
+  {
+   "fait": "Le moins cher : le métro à l’arrivée et le bus Exprés de nuit au départ, soit 17,80 € de transports pour tout le séjour (carte et 10 voyages compris), contre 47,80 € avec le plan actuel (bus à l’arrivée, taxi au départ) ; le taxi de 5 h reste le plan, et le bus de nuit est ton choix.",
+   "sources": [
+    {
+     "nom": "CRTM : billets simples et 10 voyages",
+     "url": "https://crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "CRTM : la carte Multi",
+     "url": "https://www.crtm.es/billetes-y-tarifas/tarjeta-multi/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "CRTM : les transports vers l’aéroport",
+     "url": "https://crtm.es/billetes-transporte-publico-aeropuerto-madrid",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "EMT Madrid : le bus Exprés Aeropuerto",
+     "url": "https://www.emtmadrid.es/Aeropuerto",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Le billet 10 voyages coûte 7,30 €, soit 0,73 € le trajet, dans le métro (zone A), le Metro ligero 1 et les bus EMT. Il se charge sur la carte Multi : 2,50 € selon le CRTM (prix donné pour remplacer une carte perdue ; celui du premier achat n’est pas affiché). Pour l’aéroport en métro, ajoute le supplément de 3 € par passage.",
+   "sources": [
+    {
+     "nom": "CRTM : billets simples et 10 voyages",
+     "url": "https://crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "CRTM : la carte Multi",
+     "url": "https://www.crtm.es/billetes-y-tarifas/tarjeta-multi/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "CRTM : les transports vers l’aéroport",
+     "url": "https://crtm.es/billetes-transporte-publico-aeropuerto-madrid",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Le bus Exprés Aeropuerto (ligne 203) coûte 5 €, tarif unique selon l’EMT et le CRTM : en espèces à bord (monnaie rendue jusqu’à 20 €) ou sans contact. Le billet touristique n’y est pas valable. De jour, il part d’Atocha de 6 h à 23 h 30, toutes les 15 à 20 min. De nuit, il part de la plaza de Cibeles de 0 h à 5 h 40, toutes les 35 min : horaires exacts à vérifier dans l’appli EMT.",
+   "sources": [
+    {
+     "nom": "EMT Madrid : le bus Exprés Aeropuerto",
+     "url": "https://www.emtmadrid.es/Aeropuerto",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "CRTM : les transports vers l’aéroport",
+     "url": "https://crtm.es/billetes-transporte-publico-aeropuerto-madrid",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : le bus Exprés (départ de nuit à Cibeles)",
+     "url": "https://www.madridcitytourism.com/editorial/bus-expres-aeropuerto-madrid",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Jeudi 17, le soir : la crèche de la Puerta del Sol, entrée libre jusqu’à 22 h, et les illuminations de Noël, allumées jusqu’à minuit.",
+   "sources": [
+    {
+     "nom": "Madrid City Tourism : la crèche de la Comunidad (mise à jour du 9/12/2026)",
+     "url": "https://www.madridcitytourism.com/agenda/belen-de-la-comunidad-de-madrid-real-casa-de-correos-puerta-del-sol",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Comunidad de Madrid : Navidad en Sol",
+     "url": "https://www.comunidad.madrid/navidad-sol",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Ayuntamiento de Madrid : les illuminations de Noël",
+     "url": "https://www.navidadmadrid.com/categoria/alumbrado-navideno",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Vendredi 18 : la Real Academia de San Fernando de 13 h 30 à 15 h, ou le Museo Lázaro Galdiano de 14 h à 15 h (même créneau : choisis l’un des deux). Toute la journée : Museo del Romanticismo, Museo Sorolla, Museo de Historia, Sala Alcalá 31, Espacio Fundación Telefónica et la crèche de CentroCentro. À 20 h, un concert à l’église du Perpetuo Socorro (gratuit selon la Guía del Ocio) ; le Cine Doré à 3 €. Déjà dans l’app : le Prado de 18 h à 20 h et le Reina Sofía de 19 h à 21 h.",
+   "sources": [
+    {
+     "nom": "Real Academia de San Fernando : tarifs et réservations",
+     "url": "https://www.realacademiabellasartessanfernando.com/visitas/tarifas-y-reservas/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Lázaro Galdiano : charte des services (PDF)",
+     "url": "https://www.museolazarogaldiano.es/sites/default/files/documentos/carta-servicios-museo-lazaro-galdiano.pdf",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo del Romanticismo : horaires et tarifs",
+     "url": "https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Sorolla : tarifs",
+     "url": "https://www.cultura.gob.es/msorolla/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : Museo de Historia (mise à jour du 4/11/2026)",
+     "url": "https://www.madridcitytourism.com/en/points-of-interest/museo-de-historia",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Comunidad de Madrid : l’exposition Miki Leal, Sala Alcalá 31",
+     "url": "https://www.comunidad.madrid/actividades/2026/exposicion-miki-leal",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Espacio Fundación Telefónica : infos pratiques",
+     "url": "https://espacio.fundaciontelefonica.com/en/?p=174",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Ayuntamiento de Madrid : la crèche de CentroCentro",
+     "url": "https://www.navidadmadrid.com/evento/belen-del-ayuntamiento-de-madrid",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+     "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Filmoteca Española : tarifs du Cine Doré",
+     "url": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/tarifas.html",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Samedi 19 : dès 14 h, le Museo Arqueológico Nacional (jusqu’à 20 h) et le Museo del Traje. Toute la journée : Museo del Romanticismo et Museo Sorolla. À 17 h, un concert en plein air au balcon du Teatro Español. Déjà dans l’app : le Prado de 18 h à 20 h, le Reina Sofía de 19 h à 21 h et le Thyssen de 21 h à 23 h.",
+   "sources": [
+    {
+     "nom": "Museo Arqueológico Nacional : horaires",
+     "url": "https://www.man.es/man/visita/horarios.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Arqueológico Nacional : tarifs",
+     "url": "https://www.man.es/man/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo del Traje : tarifs",
+     "url": "https://www.cultura.gob.es/mtraje/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo del Romanticismo : horaires et tarifs",
+     "url": "https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Sorolla : tarifs",
+     "url": "https://www.cultura.gob.es/msorolla/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Ayuntamiento de Madrid : Sheila Blanco Quartet",
+     "url": "https://www.navidadmadrid.com/evento/sheila-blanco-quartet",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Dimanche 20 : le Museo Arqueológico Nacional de 9 h 30 à 15 h ; jusqu’à 15 h aussi, le Museo Cerralbo (dernier accès à 14 h), le Museo del Romanticismo, le Museo Sorolla et le Museo del Traje ; la Casa Museo Lope de Vega (sur réservation) et l’Ermita de San Antonio de la Florida (fresques de Goya). À 17 h, du gospel en plein air au balcon du Teatro Español (gratuit selon la Guía del Ocio). Déjà dans l’app : le Rastro, le Reina Sofía de 12 h 30 à 14 h 30 et le Prado de 17 h à 19 h.",
+   "sources": [
+    {
+     "nom": "Museo Arqueológico Nacional : horaires",
+     "url": "https://www.man.es/man/visita/horarios.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Arqueológico Nacional : tarifs",
+     "url": "https://www.man.es/man/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Cerralbo : horaires et tarifs",
+     "url": "https://www.cultura.gob.es/mcerralbo/visita/horariosytarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo del Romanticismo : horaires et tarifs",
+     "url": "https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Sorolla : tarifs",
+     "url": "https://www.cultura.gob.es/msorolla/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo del Traje : tarifs",
+     "url": "https://www.cultura.gob.es/mtraje/visita/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Comunidad de Madrid : Casa Museo Lope de Vega",
+     "url": "https://www.comunidad.madrid/centros/casa-museo-lope-vega",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : Ermita de San Antonio de la Florida (mise à jour du 6/11/2026)",
+     "url": "https://www.madridcitytourism.com/en/points-of-interest/ermita-de-san-antonio-de-la-florida",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+     "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Lundi 21, presque tous les musées ferment. Gratuits : la Fundación MAPFRE (Sala Recoletos) de 14 h à 20 h, les jardins du Campo del Moro de 10 h à 18 h, la crèche de la Puerta del Sol de 10 h à 22 h et, à 19 h, le concert des jardins de Sabatini (gratuit selon la Guía del Ocio). Déjà dans l’app : le Thyssen de 12 h à 16 h, le Palais royal de 16 h à 18 h et la Galería de las Colecciones Reales de 18 h à 20 h (pour les citoyens de l’UE), le Prado de 18 h à 20 h et le Reina Sofía de 19 h à 21 h.",
+   "sources": [
+    {
+     "nom": "Fundación MAPFRE : l’exposition « Prerrafaelismo »",
+     "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/recoletos-hall/women-artists-pathways-through-pre-raphaelitism/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : Campo del Moro (mise à jour du 10/12/2026)",
+     "url": "https://www.madridcitytourism.com/puntos-de-interes/campo-del-moro",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : la crèche de la Comunidad (mise à jour du 9/12/2026)",
+     "url": "https://www.madridcitytourism.com/agenda/belen-de-la-comunidad-de-madrid-real-casa-de-correos-puerta-del-sol",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Ayuntamiento de Madrid : le concert des jardins de Sabatini",
+     "url": "https://www.navidadmadrid.com/evento/nacion-funk-all-stars-feat-koko-jean-davis",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+     "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "Les cartes ne valent pas le coup pour toi. La Madrid City Card (33,40 € pour 5 jours) coûte le prix du billet touristique et n’offre aucune entrée gratuite. L’Abono Paseo del Arte (32,80 €) fait doublon avec les heures gratuites du Prado, du Reina Sofía et du Thyssen. La Tarjeta Anual des musées d’État (36,06 €) et le Go City Pass (129 € pour 2 jours) sont trop chers face aux gratuités.",
+   "sources": [
+    {
+     "nom": "Madrid City Tourism : la Madrid City Card",
+     "url": "https://www.madridcitytourism.com/madrid-city-card",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Museo Thyssen : l’Abono Paseo del Arte",
+     "url": "https://museothyssen.org/en/node/22626",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : le Prado (Tarjeta Anual, mise à jour du 19/11/2026)",
+     "url": "https://www.madridcitytourism.com/puntos-de-interes/museo-del-prado",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Go City : le pass ou les billets à l’unité (mise à jour du 23/11/2026)",
+     "url": "https://gocity.com/en/madrid/things-to-do/should-i-buy-the-go-city-madrid-pass-or-individual-tickets",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Au restaurant, l’eau du robinet est gratuite : la loi 7/2022 oblige les bars et les restaurants à en offrir. Demande « agua del grifo » ; elle est bonne à boire à Madrid. Le pain ou la petite tapa servis d’office peuvent coûter 2 ou 3 € : tu peux les refuser.",
+   "sources": [
+    {
+     "nom": "Ministerio de Consumo : l’eau du robinet gratuite (31/05/2022)",
+     "url": "https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2022/nueva-norma-que-garantiza-agua-de-grifo-gratis-en-hosteleria-y-reduce-el",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : informations pratiques",
+     "url": "https://www.madridcitytourism.com/en/editorial/practical-information",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Pour les courses : Mercadona ouvre en général du lundi au samedi de 9 h à 21 h 30 et ferme le dimanche, donc pas de Mercadona le 20. Un Carrefour City a ouvert en octobre 2024 au n° 4 de la Puerta del Sol (horaires à confirmer). Dans les zones touristiques, la plupart des commerces ouvrent tous les jours, dimanche compris.",
+   "sources": [
+    {
+     "nom": "El Independiente : les horaires de Mercadona (11/05/2026)",
+     "url": "https://www.elindependiente.com/sociedad/2026/05/11/abre-mercadona-15-mayo-madrid-san-isidro/",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "El Español : un Carrefour City à la Puerta del Sol (9/10/2024)",
+     "url": "https://elespanol.com/madrid/sociedad/20241009/cibeles-plaza-espana-emblematico-lugar-madrid-contara-supermercado-primera-vez-trt/891661202_0.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Madrid City Tourism : informations pratiques",
+     "url": "https://www.madridcitytourism.com/en/editorial/practical-information",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  },
+  {
+   "fait": "100 Montaditos (chaîne espagnole de petits sandwichs) : le dimanche 20 est le seul jour « Euromanía » de ton séjour, avec tous les montaditos à 1 € toute la journée. Les boissons ne sont pas comprises, la vente à emporter coûte 0,50 € de plus, et seuls les restaurants qui participent font l’offre. L’adresse la plus proche de l’hôtel n’a pas été vérifiée.",
+   "sources": [
+    {
+     "nom": "100 Montaditos : les promotions",
+     "url": "https://spain.100montaditos.com/es/promociones",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "100 Montaditos : les conditions de l’Euromanía",
+     "url": "https://spain.100montaditos.com/es/condiciones-euromania",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Cronista : manger pour 1 € au centre de Madrid (10/06/2026)",
+     "url": "https://www.cronista.com/espana/actualidad-es/la-joya-oculta-en-el-centro-de-madrid-este-restaurante-ofrece-comida-por-1-euro-cuenta-con-mas-de-100-opciones-para-degustar/",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Au Cine Doré, le cinéma de la Filmoteca Española (Calle de Santa Isabel 3, métro Antón Martín), une séance coûte 3 € (2 € en tarif réduit). Séances du mardi au dimanche : vendredi 18, samedi 19 ou dimanche 20, pas le lundi 21. En hiver, le guichet ouvre de 17 h à 20 h ; billets aussi en ligne.",
+   "sources": [
+    {
+     "nom": "Filmoteca Española : tarifs du Cine Doré",
+     "url": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/tarifas.html",
+     "consulte": "2026-12-14"
+    },
+    {
+     "nom": "Filmoteca Española : Cine Doré, installations et horaires",
+     "url": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/instalaciones-horarios.html",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "verifie"
+  },
+  {
+   "fait": "Les soldes d’hiver commencent après ton départ : Zara le 6 janvier en ligne et le 7 en magasin, Mango vers le 6 ou le 7, El Corte Inglés vers le 7, Primark début janvier. Au 10 décembre, aucune date n’était officielle. Pendant ton séjour, les vraies remises sont dans les outlets.",
+   "sources": [
+    {
+     "nom": "El Demócrata : les dates des soldes de janvier 2027 (10/12/2026)",
+     "url": "https://www.democrata.es/sociedad/rebajas-enero-2027-fechas-zara-mango-corte-ingles/",
+     "consulte": "2026-12-14"
+    }
+   ],
+   "statut": "a-confirmer"
+  }
  ]
 };

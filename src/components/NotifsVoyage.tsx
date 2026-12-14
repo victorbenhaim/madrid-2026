@@ -12,8 +12,9 @@ export function usePlanningNotifs(): Notif[] {
   const [choix] = useStockage<Record<string, string>>('choix-programme', {});
   const [ordres] = useStockage<Record<string, string[]>>('ordre', {});
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
+  const [reveils] = useStockage<Record<string, string>>('reveil', {});
   // Un planning impossible à calculer ne doit jamais faire tomber l'app : pas de notification, c'est tout.
-  return useMemo(() => { try { return planningNotifs({ choix, ordres, ajouts }); } catch { return []; } }, [choix, ordres, ajouts]);
+  return useMemo(() => { try { return planningNotifs({ choix, ordres, ajouts, reveils }); } catch { return []; } }, [choix, ordres, ajouts, reveils]);
 }
 
 /** Notifications activées : le serveur reçoit le planning à l'ouverture de l'app et à chaque changement de programme. */

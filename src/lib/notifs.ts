@@ -6,6 +6,7 @@
 // Ce qui est envoyé (choix de Victor, 14/12/2026) : l'arrivée et le départ, sa journée chaque matin, YASS! une
 // heure avant, les gratuités du jour. Rien qui double les 8 rappels du Calendrier (madrid-rappels.ics).
 // Chaque fait vient des données vérifiées de l'app (src/data) : l'essai eprouver-notifs les recoupe.
+import { decalerSelonReveil } from './reveil';
 import { PROGRAMME } from '../data/programme';
 import { AGENDA } from '../data/agenda';
 import { VOLS } from '../data/sejour';
@@ -15,7 +16,7 @@ import { cleOrdre, etapesDuJour, instantEtape, ordonner, type Ajout } from './pr
 export const NOTIFS = 'https://afterz.today/madrid-notifs/';
 
 export interface Notif { id: string; quand: string; titre: string; corps: string; url: string }
-export interface ProgrammeChoisi { choix: Record<string, string>; ordres: Record<string, string[]>; ajouts: Record<string, Ajout[]> }
+export interface ProgrammeChoisi { choix: Record<string, string>; ordres: Record<string, string[]>; ajouts: Record<string, Ajout[]>; reveils?: Record<string, string> }
 
 const NB = ' ';
 const MIN = 60_000;
@@ -43,7 +44,8 @@ const etape = (j: Jour | undefined, id: string): Etape | undefined => j?.etapes.
 /** Les étapes du jour telles que Victor les a choisies et rangées (comme l'écran Programme). */
 function etapesChoisies(j: Jour, p: ProgrammeChoisi) {
   const { variante, etapes } = etapesDuJour(j, p.choix[j.date], p.ajouts[j.date]);
-  return { variante, etapes: ordonner(etapes, p.ordres[cleOrdre(j.date, variante.id)]) };
+  // Le réveil déposé (la veille ou le matin) décale le début de journée, comme à l'écran (src/lib/reveil.ts).
+  return { variante, etapes: decalerSelonReveil(j, ordonner(etapes, p.ordres[cleOrdre(j.date, variante.id)]), p.reveils?.[j.date]) };
 }
 
 // Les gratuités du jour : seulement des créneaux vérifiés (fiches du Prado, du Reina Sofía, du Thyssen, du Palais

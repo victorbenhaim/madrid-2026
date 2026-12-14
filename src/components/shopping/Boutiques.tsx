@@ -11,7 +11,9 @@ import { useMaintenant } from '../../lib/maintenant';
 import { phase, dateLongue } from '../../lib/temps';
 
 const ARTISANS = new Set(['casa-hernanz', 'capas-sesena', 'antigua-casa-talavera', 'guitarras-ramirez']);
+// Les chaussures d'abord (sa demande du 14/12) : toutes les boutiques de chaussures et de sneakers ensemble.
 const ZONES: { id: string; nom: string; dans: (l: Lieu) => boolean }[] = [
+  { id: 'chaussures', nom: 'Chaussures et sneakers', dans: (l) => Boolean(l.chaussures) },
   { id: 'artisans', nom: 'Artisans madrilènes', dans: (l) => ARTISANS.has(l.id) },
   { id: 'outlet', nom: 'Outlet, à 30 min', dans: (l) => /Las Rozas/i.test(l.quartier) },
   { id: 'espana', nom: 'Plaza de España', dans: (l) => /Plaza de España/i.test(l.quartier) },
@@ -19,7 +21,7 @@ const ZONES: { id: string; nom: string; dans: (l: Lieu) => boolean }[] = [
   { id: 'malasana', nom: 'Malasaña et Chueca', dans: (l) => /Malasaña|Chueca|Fuencarral/i.test(l.quartier) },
   { id: 'centre', nom: 'Gran Vía, Sol et Callao', dans: (l) => /Gran Vía|Sol|Callao|Preciados|Montera/i.test(l.quartier) },
 ];
-const ORDRE = ['centre', 'espana', 'malasana', 'salamanca', 'artisans', 'outlet', 'autres'];
+const ORDRE = ['chaussures', 'centre', 'espana', 'malasana', 'salamanca', 'artisans', 'outlet', 'autres'];
 // « Zara Plaza de España (Edificio España) » → « Zara Plaza de España » : la précision reste sur la fiche.
 const nomCourt = (l: Lieu) => l.nom.replace(/\s*\(.*\)\s*$/, '');
 

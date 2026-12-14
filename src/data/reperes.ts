@@ -307,6 +307,25 @@ export const REPERES: Record<string, Repere> = {
    "Albóndigas (boulettes)"
   ]
  },
+ "casa-ciriaco": {
+  "lat": 40.41529,
+  "lon": -3.71232,
+  "nom": "Casa Ciriaco",
+  "adresse": "Calle Mayor 84, 28013 Madrid",
+  "horaires": {
+   "lun": "10:00-23:00",
+   "mar": "10:00-23:00",
+   "mer": "10:00-23:00",
+   "jeu": "10:00-23:00",
+   "ven": "10:00-23:00",
+   "sam": "10:00-23:00",
+   "dim": "10:00-16:00"
+  },
+  "aFaire": [
+   "Au comptoir : croqueta de jamón ibérico à 2 € pièce et bocatín de calamares (petit sandwich aux calamars) à 6 €",
+   "Le plat primé : gallina en pepitoria (poule en sauce aux amandes), 14,50 € au comptoir contre 21 € en salle"
+  ]
+ },
  "casa-labra": {
   "lat": 40.41716,
   "lon": -3.70461,
@@ -432,6 +451,25 @@ export const REPERES: Record<string, Repere> = {
    "Tarta de queso (au bleu et à l’Idiazábal)"
   ]
  },
+ "footdistrict-valverde-35": {
+  "lat": 40.42302,
+  "lon": -3.70167,
+  "nom": "Footdistrict Madrid",
+  "adresse": "Calle de Valverde 35, 28004 Madrid",
+  "horaires": {
+   "lun": "fermé",
+   "mar": "11:30-20:00",
+   "mer": "11:30-20:00",
+   "jeu": "11:30-20:00",
+   "ven": "11:30-20:00",
+   "sam": "11:30-20:00",
+   "dim": "fermé"
+  },
+  "aFaire": [
+   "Vendredi 18 ou samedi 19 seulement : fermé le dimanche et le lundi",
+   "Aussi Stone Island, Our Legacy, The North Face Black Series, Dr. Martens et Clarks"
+  ]
+ },
  "fuego-steakhouse-kosher": {
   "lat": 40.42514,
   "lon": -3.69901,
@@ -468,6 +506,25 @@ export const REPERES: Record<string, Repere> = {
   "aFaire": [
    "Verre au bar",
    "Concert ou séance DJ"
+  ]
+ },
+ "hoff-velazquez-37": {
+  "lat": 40.42582,
+  "lon": -3.68447,
+  "nom": "HOFF Flagship Velázquez",
+  "adresse": "Calle de Velázquez 37, 28001 Madrid",
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "aFaire": [
+   "« The Sneaker Lab » : nettoyage, réparation, personnalisation, lacets et écussons exclusifs",
+   "Un café de spécialité ou un matcha au café « Sneaks », avec Yoyogi"
   ]
  },
  "luces-carretas-espoz-y-mina": {
@@ -590,6 +647,25 @@ export const REPERES: Record<string, Repere> = {
   "aFaire": [
    "Parcours chronologique depuis le 2e étage",
    "Impressionnistes et post-impressionnistes"
+  ]
+ },
+ "nike-gran-via-30": {
+  "lat": 40.42137,
+  "lon": -3.70231,
+  "nom": "Nike Store Madrid Gran Vía",
+  "adresse": "Gran Vía 30, 28013 Madrid",
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "aFaire": [
+   "Au sous-sol : tennis, basket et football, avec le coin « House of Football »",
+   "Des modèles Jordan exclusifs, dans tout le magasin"
   ]
  },
  "palacio-real-de-madrid": {
@@ -987,6 +1063,44 @@ export const REPERES: Record<string, Repere> = {
    "Musique, vinyles et billets de spectacle"
   ]
  },
+ "foot-locker-preciados-6": {
+  "lat": 40.41767,
+  "lon": -3.70424,
+  "nom": "Foot Locker Preciados",
+  "adresse": "Calle de Preciados 6, 28013 Madrid",
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "12:00-21:00"
+  },
+  "aFaire": [
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)",
+   "À chercher : les runners rétro des années 2000, une tendance de l’hiver"
+  ]
+ },
+ "galeria-de-las-colecciones-reales": {
+  "lat": 40.41566,
+  "lon": -3.71533,
+  "nom": "Galería de las Colecciones Reales",
+  "adresse": "Calle de Bailén s/n, 28013 Madrid",
+  "horaires": {
+   "lun": "10:00-20:00",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "10:00-20:00",
+   "dim": "10:00-19:00"
+  },
+  "aFaire": [
+   "Gratuite pour toi (passeport de l’UE) du lundi au jeudi de 18 h à 20 h, hors jours fériés : entre avant 19 h 15",
+   "À enchaîner avec le Palais royal, gratuit de 16 h à 17 h (entrée) les mêmes jours"
+  ]
+ },
  "honest-greens-fuencarral": {
   "lat": 40.42709,
   "lon": -3.7017,
@@ -1060,6 +1174,25 @@ export const REPERES: Record<string, Repere> = {
    "Ou Cercanías C8A, C8B ou C10 depuis Atocha jusqu'à El Pinar de Las Rozas (25 min, toutes les 15 min), puis 3 km en taxi"
   ]
  },
+ "mercado-de-san-ildefonso": {
+  "lat": 40.4242,
+  "lon": -3.70078,
+  "nom": "Mercado de San Ildefonso",
+  "adresse": "Calle de Fuencarral 57, 28004 Madrid",
+  "horaires": {
+   "lun": "13:00-0:00",
+   "mar": "13:00-0:00",
+   "mer": "13:00-0:00",
+   "jeu": "13:00-0:00",
+   "ven": "13:00-1:00",
+   "sam": "13:00-1:00",
+   "dim": "13:00-0:00"
+  },
+  "aFaire": [
+   "Un bar par étage et deux terrasses semi-couvertes ; on peut aussi emporter",
+   "Juste à côté de Morrison (Fuencarral 55), après le shopping"
+  ]
+ },
  "mercado-de-san-miguel": {
   "lat": 40.41537,
   "lon": -3.70902,
@@ -1098,6 +1231,25 @@ export const REPERES: Record<string, Repere> = {
    "Gratuit le samedi dès 14 h et le dimanche"
   ]
  },
+ "nike-serrano-19": {
+  "lat": 40.42589,
+  "lon": -3.68794,
+  "nom": "Nike Store Madrid Serrano",
+  "adresse": "Calle de Serrano 19, 28001 Madrid",
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "11:00-21:00"
+  },
+  "aFaire": [
+   "La Zoom Vomero 5, runner rétro de la saison",
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)"
+  ]
+ },
  "plaza-de-oriente": {
   "lat": 40.41834,
   "lon": -3.7132,
@@ -1126,6 +1278,25 @@ export const REPERES: Record<string, Repere> = {
   "aFaire": [
    "Parcourir les terrasses et les serres",
    "Voir les expositions du pavillon Villanueva (supplément 2-5 €)"
+  ]
+ },
+ "scuffers-fuencarral-74": {
+  "lat": 40.42511,
+  "lon": -3.70074,
+  "nom": "Scuffers Fuencarral",
+  "adresse": "Calle de Fuencarral 74, 28004 Madrid",
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "aFaire": [
+   "Les sweats à capuche et les mailles de la marque",
+   "Les accessoires : bonnets, casquettes, gants en cuir"
   ]
  },
  "santa-maria-la-blanca-toledo": {
@@ -1267,6 +1438,12 @@ export const REPERES: Record<string, Repere> = {
   "lon": -3.68901,
   "nom": "Départ Calle de Alfonso XII, entre les nos 52 et 54 (face au Retiro)",
   "adresse": "Calle de Alfonso XII 52, 28014 Madrid"
+ },
+ "nacion-funk-sabatini": {
+  "lat": 40.42056,
+  "lon": -3.71398,
+  "nom": "Jardines de Sabatini",
+  "adresse": "Calle de Bailén 2, 28013 Madrid"
  }
 };
 

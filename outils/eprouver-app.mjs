@@ -49,7 +49,8 @@ await page.waitForTimeout(600);
 verifier((await page.getByRole('tab', { name: 'Photos' }).getAttribute('aria-selected')) === 'true', 'Programme : le choix « Photos » reste après rechargement');
 await page.goto(url('/', VEN));
 await page.waitForTimeout(600);
-verifier(await ecran().getByText('Programme « Photos », ou 3 autres au choix').isVisible(), 'Aujourd’hui : le programme choisi est nommé');
+// Le vendredi a 5 programmes depuis le 14/12 (Shopping, Gran Vía, Malasaña, Photos, Guide).
+verifier(await ecran().getByText('Programme « Photos », ou 4 autres au choix').isVisible(), 'Aujourd’hui : le programme choisi est nommé');
 verifier(await ecran().getByText('Templo de Debod').first().isVisible(), 'Aujourd’hui : la ligne du jour suit le programme choisi');
 
 // 2. Explorer : ajouter un lieu au vendredi, le voir dans la journée choisie, puis le retirer.

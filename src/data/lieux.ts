@@ -427,6 +427,7 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 5,
+  "petitPrix": true,
   "audioguide": {
    "texte": "Un appareil coûte 6 € ; le billet avec l’audioguide sur ton téléphone coûte 18 €, en ligne seulement. Le français existe pour l’étage 2.",
    "lien": null,
@@ -486,6 +487,7 @@ export const LIEUX: Lieu[] = [
    "Réservation en ligne conseillée ; prix à reconfirmer sur museodelprado.es (une source tierce donne 18 €, jugée obsolète)."
   ],
   "pertinence": 5,
+  "petitPrix": true,
   "audioguide": {
    "texte": "L’app officielle « Museo Nacional del Prado » est gratuite et en français : parcours d’une, deux ou trois heures. Télécharge-la en Wi-Fi avant d’y aller, et prends des écouteurs.",
    "lien": "https://apps.apple.com/app/id6504261994",
@@ -871,6 +873,63 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "el-brillante",
+  "nom": "Bar El Brillante",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Atocha / Lavapiés",
+  "adresse": "Plaza del Emperador Carlos V 8, 28012 Madrid",
+  "lat": 40.40861,
+  "lon": -3.69285,
+  "pourquoi": "La référence madrilène du bocadillo de calamares, maison familiale de 1952 face à la gare d’Atocha, loin des bars à touristes de la Plaza Mayor.",
+  "aFaire": [
+   "Le bocadillo de calamares (sandwich aux calamars frits), un peu plus cher en terrasse",
+   "Ouvert tous les jours du séjour, dès 8 h et tard le soir"
+  ],
+  "horaires": {
+   "lun": "8:00-23:30",
+   "mar": "8:00-23:30",
+   "mer": "8:00-23:30",
+   "jeu": "8:00-23:30",
+   "ven": "8:00-0:30",
+   "sam": "8:00-0:30",
+   "dim": "8:00-23:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. OKDiario (2025) le dit fermé le mardi.",
+  "bonHoraire": null,
+  "prix": "Bocadillo de calamares 7 € (OKDiario, novembre 2025)",
+  "site": "http://www.barelbrillante.es/",
+  "sources": [
+   {
+    "nom": "OKDiario : le meilleur bocadillo de calamares de Madrid (08/11/2025)",
+    "url": "https://okdiario.com/gastronomia/bar-mejor-bocata-calamares-madrid-segun-expertos-no-esta-plaza-lleva-75-anos-abierto-15654478",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Cronista : le bocadillo de calamares à 7 € (21/08/2024)",
+    "url": "https://www.cronista.com/espana/viajes-recetas/madrid-tiene-el-bocata-de-calamar-mas-famoso-de-espana-y-puedes-probarlo-por-solo-7-euros",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Bar El Brillante : site officiel",
+    "url": "http://www.barelbrillante.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Bar El Brillante",
+    "url": "https://www.google.com/maps/place/Bar+El+Brillante/@40.4086125,-3.6928462,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix 2026 du bocadillo non trouvé"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
+ },
+ {
   "id": "barbanarama",
   "nom": "Barbanarama",
   "categories": [
@@ -1059,6 +1118,54 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "campo-del-moro",
+  "nom": "Campo del Moro",
+  "categories": [
+   "visite",
+   "photo"
+  ],
+  "quartier": "Palacio / Oriente",
+  "adresse": "Paseo de la Virgen del Puerto 1, 28013 Madrid",
+  "lat": 40.41826,
+  "lon": -3.7173,
+  "pourquoi": "Les jardins sous le Palais royal, gratuits et ouverts même le lundi.",
+  "aFaire": [
+   "Lun. 21 de 10 h à 18 h, avant le Palais royal gratuit de 16 h (citoyens de l’UE)",
+   "Entrée habituelle par le Paseo de la Virgen del Puerto"
+  ],
+  "horaires": {
+   "lun": "10:00-18:00",
+   "mar": "10:00-18:00",
+   "mer": "10:00-18:00",
+   "jeu": "10:00-18:00",
+   "ven": "10:00-18:00",
+   "sam": "10:00-18:00",
+   "dim": "10:00-18:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont les horaires d’hiver (d’octobre à mars) selon Madrid City Tourism.",
+  "bonHoraire": null,
+  "prix": "Gratuit (Madrid City Tourism, fiche du 10 décembre 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Campo del Moro (mise à jour du 10/12/2026)",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/campo-del-moro",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Campo del Moro",
+    "url": "https://www.google.com/maps/place/Campo+del+Moro/@40.4182622,-3.7172954,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Fermeture possible pour la météo ou un événement officiel"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
+ },
+ {
   "id": "casa-alberto",
   "nom": "Casa Alberto",
   "categories": [
@@ -1100,6 +1207,70 @@ export const LIEUX: Lieu[] = [
    "Réservation seulement pour la salle"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "casa-ciriaco",
+  "nom": "Casa Ciriaco",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Austrias / Ópera",
+  "adresse": "Calle Mayor 84, 28013 Madrid",
+  "lat": 40.41529,
+  "lon": -3.71232,
+  "pourquoi": "Une maison historique de la Calle Mayor (1929) : ses grands plats madrilènes coûtent bien moins cher au comptoir qu’en salle.",
+  "aFaire": [
+   "Au comptoir : croqueta de jamón ibérico à 2 € pièce et bocatín de calamares (petit sandwich aux calamars) à 6 €",
+   "Le plat primé : gallina en pepitoria (poule en sauce aux amandes), 14,50 € au comptoir contre 21 € en salle",
+   "Lun. 21 : viens à midi, le site officiel annonce une fermeture à 16 h ce jour-là"
+  ],
+  "horaires": {
+   "lun": "10:00-23:00",
+   "mar": "10:00-23:00",
+   "mer": "10:00-23:00",
+   "jeu": "10:00-23:00",
+   "ven": "10:00-23:00",
+   "sam": "10:00-23:00",
+   "dim": "10:00-16:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Le site officiel et Madrid City Tourism indiquent 10:00-16:00 le dimanche, le lundi et le mardi, et 10:00-23:00 du mercredi au samedi.",
+  "bonHoraire": null,
+  "prix": "Au comptoir : 2 à 15 € (croqueta 2 €, bocatín de calamares 6 €, gallina en pepitoria 14,50 € ; carte du comptoir lue le 14/12/2026)",
+  "site": "https://casaciriaco.es/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Casa Ciriaco",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/casa-ciriaco",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Ciriaco : site officiel",
+    "url": "https://casaciriaco.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Ciriaco : carte du comptoir",
+    "url": "https://casaciriaco.es/carta-barra",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Ciriaco : carte de la salle",
+    "url": "https://casaciriaco.es/carta-restaurante",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Casa Ciriaco",
+    "url": "https://www.google.com/maps/place/Casa+Ciriaco/@40.4152865,-3.7123157,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Lundi 21 au soir : ouvert jusqu’à 23 h selon Google Maps, fermé dès 16 h selon le site officiel"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
  },
  {
   "id": "casa-hernanz",
@@ -1278,6 +1449,64 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "casa-mingo",
+  "nom": "Casa Mingo",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Príncipe Pío",
+  "adresse": "Paseo de la Florida 34, 28008 Madrid",
+  "lat": 40.42496,
+  "lon": -3.7253,
+  "pourquoi": "Une sidrería de 1888 récompensée d’un « Solete » Repsol, où le poulet rôti coûte moins de 10 € au comptoir.",
+  "aFaire": [
+   "Au comptoir : pollo asado (poulet rôti) à 9,80 € et une bouteille de sidra (cidre) à 6 €",
+   "Chorizo a la sidra (chorizo au cidre), 4,70 € au comptoir",
+   "Dim. 20 : avec l’Ermita de San Antonio de la Florida, juste à côté (gratuite)"
+  ],
+  "horaires": {
+   "lun": "12:00-0:00",
+   "mar": "12:00-0:00",
+   "mer": "12:00-0:00",
+   "jeu": "12:00-0:00",
+   "ven": "12:00-0:00",
+   "sam": "12:00-0:00",
+   "dim": "12:00-0:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Le site officiel indique de 11 h à minuit tous les jours, cuisine sans interruption.",
+  "bonHoraire": null,
+  "prix": "Au comptoir : pollo asado 9,80 €, bouteille de sidra 6 € (carte officielle en ligne, date de mise à jour inconnue)",
+  "site": "https://www.casamingo.es/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Casa Mingo",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/casa-mingo",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Mingo : site officiel",
+    "url": "https://www.casamingo.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Mingo : carte",
+    "url": "https://www.casamingo.es/menu/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Casa Mingo",
+    "url": "https://www.google.com/maps/place/Casa+Mingo/@40.4249574,-3.7253009,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix de la carte en ligne : date de mise à jour inconnue (pied de page « 2019 »)"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
+ },
+ {
   "id": "casa-revuelta",
   "nom": "Casa Revuelta",
   "categories": [
@@ -1366,6 +1595,67 @@ export const LIEUX: Lieu[] = [
    "Espèces seulement"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "chocolateria-1902",
+  "nom": "Chocolatería 1902",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle de San Martín 2, 28013 Madrid",
+  "lat": 40.41749,
+  "lon": -3.70699,
+  "pourquoi": "La plus ancienne famille de churreros de Madrid (4e génération), sur deux étages, à côté de San Ginés : des churros pour 4 à 6 €.",
+  "aFaire": [
+   "Chocolate con churros ou con porras (churros plus épais)",
+   "Pestiños et floretas (pâtisseries frites)",
+   "Ouvert tous les jours dès 7 h, jusqu’à minuit le vendredi et le samedi"
+  ],
+  "horaires": {
+   "lun": "7:00-23:00",
+   "mar": "7:00-23:00",
+   "mer": "7:00-23:00",
+   "jeu": "7:00-23:00",
+   "ven": "7:00-0:00",
+   "sam": "7:00-0:00",
+   "dim": "7:00-23:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Chocolat et churros : environ 4 à 6 € la ration (La Maleta Inquieta, novembre 2026)",
+  "site": "https://chocolateria1902.com/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Los Artesanos 1902",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/artesanos-1902-chocolateria-churreria",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Chocolatería 1902 : site officiel",
+    "url": "https://chocolateria1902.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Maleta Inquieta : les churros de Madrid (mise à jour du 20/11/2026)",
+    "url": "https://lamaletainquieta.com/churros-chocolate-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Madrid City Tourism : le chocolate con churros",
+    "url": "https://www.madridcitytourism.com/editorial/el-chocolate-con-churros-en-madrid",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Chocolatería 1902",
+    "url": "https://www.google.com/maps/place/Chocolater%C3%ADa+1902/@40.41749,-3.70699,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "petitPrix": true
  },
  {
   "id": "dlro-live-ex-delirio",
@@ -1572,6 +1862,58 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "footdistrict-valverde-35",
+  "nom": "Footdistrict Madrid",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral (Malasaña)",
+  "adresse": "Calle de Valverde 35, 28004 Madrid",
+  "lat": 40.42302,
+  "lon": -3.70167,
+  "pourquoi": "La boutique des sorties et collaborations Nike et Jordan, citée parmi les meilleures boutiques de mode urbaine d’Espagne (Neo2, 2026).",
+  "aFaire": [
+   "Vendredi 18 ou samedi 19 seulement : fermé le dimanche et le lundi",
+   "Aussi Stone Island, Our Legacy, The North Face Black Series, Dr. Martens et Clarks"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "11:30-20:00",
+   "mer": "11:30-20:00",
+   "jeu": "11:30-20:00",
+   "ven": "11:30-20:00",
+   "sam": "11:30-20:00",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://footdistrict.com/en/footdistrict-madrid/",
+  "sources": [
+   {
+    "nom": "Footdistrict : la boutique de Madrid",
+    "url": "https://footdistrict.com/en/footdistrict-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Neo2 : les meilleures boutiques de mode urbaine d’Espagne en 2026",
+    "url": "https://www.neo2.com/hemos-dado-con-las-mejores-tiendas-de-moda-urbana-en-espana-2026-para-que-hagas-tus-compras/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : FOOTDISTRICT MADRID",
+    "url": "https://www.google.com/maps/place/FOOTDISTRICT+MADRID/@40.423023,-3.701674,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés"
+  ],
+  "pertinence": 4,
+  "chaussures": true
+ },
+ {
   "id": "fuego-steakhouse-kosher",
   "nom": "Fuego Steakhouse (viande casher)",
   "categories": [
@@ -1677,6 +2019,122 @@ export const LIEUX: Lieu[] = [
    "Prix non trouvés"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "fundacion-mapfre-sala-recoletos",
+  "nom": "Fundación MAPFRE, Sala Recoletos",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Recoletos",
+  "adresse": "Paseo de Recoletos 23, 28004 Madrid",
+  "lat": 40.42273,
+  "lon": -3.69227,
+  "pourquoi": "Le bon plan du lundi, quand presque tous les musées ferment : trois expositions, gratuites l’après-midi.",
+  "aFaire": [
+   "Lun. 21 de 14 h à 20 h : entrée gratuite",
+   "Jusqu’au 10/01/2027 : « Prerrafaelismo. Itinerarios femeninos (1850-1914) », « La otra orilla de la vanguardia » et « Minor White »"
+  ],
+  "horaires": {
+   "lun": "14:00-20:00",
+   "mar": "11:00-20:00",
+   "mer": "11:00-20:00",
+   "jeu": "11:00-20:00",
+   "ven": "11:00-20:00",
+   "sam": "11:00-20:00",
+   "dim": "11:00-19:00"
+  },
+  "horairesNote": "Horaires des pages de la Fundación MAPFRE lues le 14 décembre 2026 (pas de fiche Google Maps relevée) : le lundi non férié, ouvert et gratuit de 14 h à 20 h. Les 24 et 31 décembre 11:00-15:00, fermé le 25.",
+  "bonHoraire": null,
+  "prix": "5 € (réduit 3 €) ; gratuit le lundi non férié de 14 h à 20 h (site officiel)",
+  "site": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/recoletos-hall/women-artists-pathways-through-pre-raphaelitism/",
+  "sources": [
+   {
+    "nom": "Fundación MAPFRE : l’exposition « Prerrafaelismo »",
+    "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/recoletos-hall/women-artists-pathways-through-pre-raphaelitism/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Fundación MAPFRE : les trois expositions de l’automne",
+    "url": "https://www.fundacionmapfre.org/sala-de-prensa/fundacion-mapfre-presenta-tres-nuevas-exposiciones-otono-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Madrid City Tourism : l’exposition « Prerrafaelismo » (gratuité annoncée le mardi)",
+    "url": "https://www.madridcitytourism.com/agenda/prerrafaelismo-itinerarios-femeninos-1850-1914-fundacion-mapfre-sala-recoletos",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Madrid City Tourism annonce la gratuité le mardi ; la page officielle dit le lundi",
+   "Pas de fiche Google Maps relevée"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
+ },
+ {
+  "id": "hoff-velazquez-37",
+  "nom": "HOFF Flagship Velázquez",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca (Serrano)",
+  "adresse": "Calle de Velázquez 37, 28001 Madrid",
+  "lat": 40.42582,
+  "lon": -3.68447,
+  "pourquoi": "Le grand magasin de la marque espagnole HOFF (plus de 700 m²), où l’on fait aussi nettoyer, réparer ou personnaliser ses baskets.",
+  "aFaire": [
+   "« The Sneaker Lab » : nettoyage, réparation, personnalisation, lacets et écussons exclusifs",
+   "Un café de spécialité ou un matcha au café « Sneaks », avec Yoyogi",
+   "La Bridget Velvet Chocolate, dans la tendance du daim marron"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "150 à 160 € pour les modèles cités par la presse (2026)",
+  "site": "https://us.thehoffbrand.com/pages/hoff-flagship-velazquez",
+  "sources": [
+   {
+    "nom": "FashionUnited : la nouvelle boutique HOFF de Madrid (17/10/2025)",
+    "url": "https://fashionunited.es/noticias/retail/un-paseo-virtual-por-la-nueva-tienda-de-hoff-en-madrid-cafeteria-obras-de-arte-y-taller-de-reparacion/2025101747369",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "HOFF : le flagship de Velázquez",
+    "url": "https://us.thehoffbrand.com/pages/hoff-flagship-velazquez",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : baskets couleur café (09/12/2026)",
+    "url": "https://www.trendencias.com/shopping/zapatillas-color-cafe-elegantes-para-llevar-vaqueros-vestidos-pantalones-diciembre-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Marie Claire España : baskets tendance AH 2026-27 (25/08/2026)",
+    "url": "https://www.marie-claire.es/moda/zapatillas-tendencia-otono-invierno-2026-27.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : HOFF",
+    "url": "https://www.google.com/maps/place/HOFF/@40.425822,-3.6844717,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix lus dans la presse (le site de HOFF refuse les robots)"
+  ],
+  "pertinence": 4,
+  "chaussures": true
  },
  {
   "id": "luces-carretas-espoz-y-mina",
@@ -1943,6 +2401,65 @@ export const LIEUX: Lieu[] = [
   "pertinence": 4
  },
  {
+  "id": "la-tasca-suprema",
+  "nom": "La Tasca Suprema",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Chueca (Las Salesas)",
+  "adresse": "Calle de Argensola 7, 28004 Madrid",
+  "lat": 40.42514,
+  "lon": -3.69516,
+  "pourquoi": "Une taverne de 1890 de cuisine madrilène maison, avec un plat du jour dont les prix 2026 sont publiés.",
+  "aFaire": [
+   "Ven. 18 à midi : pisto manchego con huevo y parmentier (ratatouille, œuf et purée), 11 €, dessert ou café compris",
+   "Lun. 21 à midi : pochas navarras con piparras (haricots blancs et petits piments), 14 €",
+   "À la carte : 4 croquetas de jamón ibérico, 12 €"
+  ],
+  "horaires": {
+   "lun": "13:00-17:00, 20:00-0:00",
+   "mar": "13:00-17:00, 20:00-0:00",
+   "mer": "13:00-17:00, 20:00-0:00",
+   "jeu": "13:00-17:00, 20:00-0:00",
+   "ven": "13:00-0:00",
+   "sam": "13:00-0:00",
+   "dim": "13:00-17:00, 20:00-0:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Pas de plat du jour le week-end.",
+  "bonHoraire": null,
+  "prix": "Plat du jour avec dessert ou café : 11 à 15 € en semaine (carte 2026)",
+  "site": "https://latascasuprema.com/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : La Tasca Suprema",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/tasca-suprema",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Tasca Suprema : site officiel",
+    "url": "https://latascasuprema.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Tasca Suprema : carte et platos del día",
+    "url": "https://latascasuprema.com/carta/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : La Tasca Suprema",
+    "url": "https://www.google.com/maps/place/La+Tasca+Suprema/@40.425138,-3.6951581,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Plat du jour servi aussi le soir ? Non précisé",
+   "Pain et boisson non mentionnés dans le prix"
+  ],
+  "pertinence": 4,
+  "petitPrix": true
+ },
+ {
   "id": "la-tasquita-de-enfrente",
   "nom": "La Tasquita de Enfrente",
   "categories": [
@@ -2185,6 +2702,57 @@ export const LIEUX: Lieu[] = [
   "incontournable": true
  },
  {
+  "id": "morrison-fuencarral-55",
+  "nom": "Morrison Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral (Malasaña)",
+  "adresse": "Calle de Fuencarral 55, 28004 Madrid",
+  "lat": 40.42407,
+  "lon": -3.70075,
+  "pourquoi": "La boutique de Morrison, marque espagnole de baskets à prix moyens, ouverte le dimanche.",
+  "aFaire": [
+   "Ligne Nineties (Cherokee, Maya, Shelby) à 89 €",
+   "Ligne Zeta (Coconut, Cabana, Louisiana) à 115 €",
+   "Juste à côté du Mercado de San Ildefonso (Fuencarral 57)"
+  ],
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "89 à 119 € (site officiel, décembre 2026)",
+  "site": "https://morrisonshoes.com/",
+  "sources": [
+   {
+    "nom": "Morrison : site officiel (prix)",
+    "url": "https://morrisonshoes.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Morrison : les boutiques",
+    "url": "https://morrisonshoes.com/pages/morrison-shops",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Morrison Fuencarral",
+    "url": "https://www.google.com/maps/place/Morrison+Fuencarral/@40.4240708,-3.7007468,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "chaussures": true
+ },
+ {
   "id": "museo-chicote",
   "nom": "Museo Chicote",
   "categories": [
@@ -2282,6 +2850,7 @@ export const LIEUX: Lieu[] = [
    "Billet en ligne conseillé ; créneau horaire obligatoire seulement pour l'exposition temporaire à capacité limitée du rez-de-chaussée."
   ],
   "pertinence": 4,
+  "petitPrix": true,
   "audioguide": {
    "texte": "Sur ton téléphone : écouteurs au comptoir des audioguides, puis un QR code à scanner ; en français. Il se prend avec le billet, en ligne ou sur place.",
    "lien": null,
@@ -2294,6 +2863,62 @@ export const LIEUX: Lieu[] = [
     }
    ]
   }
+ },
+ {
+  "id": "nike-gran-via-30",
+  "nom": "Nike Store Madrid Gran Vía",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Gran Vía 30, 28013 Madrid",
+  "lat": 40.42137,
+  "lon": -3.70231,
+  "pourquoi": "Le grand magasin Nike et Jordan de Madrid (1 286 m² sur trois niveaux), sur la Gran Vía de ton shopping du vendredi 18.",
+  "aFaire": [
+   "Au sous-sol : tennis, basket et football, avec le coin « House of Football »",
+   "Des modèles Jordan exclusifs, dans tout le magasin",
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Exemple : Zoom Vomero 5 à 159,99 € (nike.com/es, décembre 2026)",
+  "site": "https://www.nike.com/es/retail/s/nike-store-madrid-gran-via",
+  "sources": [
+   {
+    "nom": "Nike : Nike Store Madrid Gran Vía",
+    "url": "https://www.nike.com/es/retail/s/nike-store-madrid-gran-via",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "FashionUnited : ouverture du Nike de la Gran Vía (18/10/2024)",
+    "url": "https://fashionunited.es/noticias/retail/nike-abre-flagship-store-en-la-gran-via-de-madrid/2024101844219",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Nike Espagne : Zoom Vomero 5",
+    "url": "https://www.nike.com/es/t/zoom-vomero-5-zapatillas-C4sLLb/BV1358-003",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Nike Store Madrid - Gran Vía",
+    "url": "https://www.google.com/maps/place/Nike+Store+Madrid+-+Gran+V%C3%ADa/@40.4213745,-3.7023056,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4,
+  "chaussures": true
  },
  {
   "id": "palacio-real-de-madrid",
@@ -2352,6 +2977,7 @@ export const LIEUX: Lieu[] = [
    "Vérifier la liste des fermetures pour actes officiels avant d'y aller ; billet en ligne conseillé (le week-end surtout)."
   ],
   "pertinence": 4,
+  "petitPrix": true,
   "audioguide": {
    "texte": "Un appareil se loue à la caisse (à retirer au comptoir GVAM après le contrôle), ou l’app gratuite « Palacio Real de Madrid » s’utilise avec le numéro de ton billet. Langues non confirmées : prends écouteurs et batterie.",
    "lien": "https://apps.apple.com/app/id1106853838",
@@ -2625,6 +3251,70 @@ export const LIEUX: Lieu[] = [
    "Réserver plusieurs jours à l'avance"
   ],
   "pertinence": 4
+ },
+ {
+  "id": "the-style-outlets-sanse",
+  "nom": "The Style Outlets San Sebastián de los Reyes",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "San Sebastián de los Reyes (outlet)",
+  "adresse": "Calle de Salvador de Madariaga s/n (parc commercial Alegra), 28702 San Sebastián de los Reyes",
+  "lat": 40.56778,
+  "lon": -3.60922,
+  "pourquoi": "Un centre de magasins d’usine à environ 10 minutes de l’aéroport, avec un Nike Factory Store : 30 à 70 % de remise toute l’année, plus 15 % pour les touristes.",
+  "aFaire": [
+   "Le Nike Factory Store, ouvert tous les jours de 10 h à 22 h",
+   "Demande les 15 % de remise en plus réservés aux touristes, sur le prix outlet",
+   "Y aller : métro ligne 10 jusqu’à Hospital Infanta Sofía, ou Cercanías C4 jusqu’à Alcobendas-San Sebastián de los Reyes"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Le Nike Factory Store a les mêmes. Fermé le 25 décembre ; fermeture à 17 h le 24.",
+  "bonHoraire": null,
+  "prix": "30 à 70 % de remise toute l’année, plus 15 % pour les touristes (Madrid City Tourism, décembre 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : The Style Outlets (mise à jour du 01/12/2026)",
+    "url": "https://www.madridcitytourism.com/en/points-of-interest/s-s-de-los-reyes-the-style-outlets",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Turismo de la Comunidad de Madrid : The Style Outlets",
+    "url": "https://www.visitmadrid.es/san-sebastian-reyes-the-style-outlets-moda-premium-descuentos",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Nike : Nike Factory Store Madrid SSRR",
+    "url": "https://www.nike.com/es/retail/s/nike-factory-store-madrid-ssrr",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : San Sebastián de los Reyes The Style Outlets",
+    "url": "https://www.google.com/maps/place/San+Sebasti%C3%A1n+de+los+Reyes+The+Style+Outlets/@40.567782,-3.6092157,17z",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Nike Store San Sebastián de los Reyes",
+    "url": "https://www.google.com/maps/place/Nike+Store+San+Sebasti%C3%A1n+de+los+Reyes/@40.5667857,-3.6096533,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Durée du trajet depuis le centre non relevée (la fiche officielle compte environ 10 minutes depuis l’aéroport)",
+   "Autres marques de chaussures (adidas, ASICS, PUMA, New Balance, Converse) citées seulement par des sources anciennes non relues"
+  ],
+  "pertinence": 4,
+  "chaussures": true
  },
  {
   "id": "tour-bernabeu",
@@ -2976,6 +3666,121 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "adidas-originals-serrano-21",
+  "nom": "adidas Originals Store Madrid",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca (Serrano)",
+  "adresse": "Calle de Serrano 21, 28001 Madrid",
+  "lat": 40.42614,
+  "lon": -3.68807,
+  "pourquoi": "Ouverte fin novembre 2026 : 406 m² de ligne Originals, avec des éditions limitées, les collaborations Y-3 et Spezial et un coin de collection exclusive à cette boutique.",
+  "aFaire": [
+   "La ligne Spezial, dans la tendance des baskets fines (Handball Spezial)",
+   "Le coin de collection exclusive à cette boutique",
+   "La terrasse en mosaïque autour du trèfle adidas"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "10:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Handball Spezial 110 €, Tokyo 120 €, Samba OG léopard 130 € (prix d’adidas.es cités par la presse, 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Neo2 : la boutique adidas Originals de Serrano (25/11/2026)",
+    "url": "https://www.neo2.com/?p=764556",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : adidas Handball Spezial grise en velours (01/09/2026)",
+    "url": "https://www.trendencias.com/sneakers/adidas-se-cuela-oficina-sus-nuevas-zapatillas-retro-vestir-color-gris-terciopelo-elegantes-que-cualquier-samba",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : baskets couleur café (09/12/2026)",
+    "url": "https://www.trendencias.com/shopping/zapatillas-color-cafe-elegantes-para-llevar-vaqueros-vestidos-pantalones-diciembre-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Marie Claire España : baskets tendance AH 2026-27 (25/08/2026)",
+    "url": "https://www.marie-claire.es/moda/zapatillas-tendencia-otono-invierno-2026-27.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : adidas Originals Store Madrid",
+    "url": "https://www.google.com/maps/place/adidas+Originals+Store+Madrid/@40.4261416,-3.6880704,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix lus dans la presse (adidas.es refuse les robots)"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
+  "id": "adidas-gran-via-21",
+  "nom": "adidas Store Madrid Gran Vía",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Gran Vía 21, 28013 Madrid",
+  "lat": 40.41987,
+  "lon": -3.70104,
+  "pourquoi": "Le magasin adidas de la Gran Vía, sur la route de ton shopping du vendredi 18.",
+  "aFaire": [
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)",
+   "La ligne Spezial et les éditions limitées sont plutôt chez adidas Originals, Calle de Serrano 21"
+  ],
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "11:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Salir.com : les magasins adidas de Madrid (29/02/2024)",
+    "url": "https://www.salir.com/outlets-adidas-en-madrid-art-3609.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Neo2 : la boutique adidas Originals de Serrano (25/11/2026)",
+    "url": "https://www.neo2.com/?p=764556",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Adidas Store Madrid - Gran Vía",
+    "url": "https://www.google.com/maps/place/Adidas+Store+Madrid+-+Gran+V%C3%ADa/@40.419865,-3.701042,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix et modèles en rayon non relevés (adidas.es refuse les robots)"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
   "id": "angelita",
   "nom": "Angelita (bar à cocktails du sous-sol)",
   "categories": [
@@ -3079,6 +3884,165 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "antigua-pasteleria-del-pozo",
+  "nom": "Antigua Pastelería del Pozo",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle del Pozo 8, 28012 Madrid",
+  "lat": 40.41626,
+  "lon": -3.7012,
+  "pourquoi": "Fondée en 1830, présentée comme la plus ancienne pâtisserie d’Espagne, avec son comptoir d’origine.",
+  "aFaire": [
+   "Hojaldres (feuilletés) et bartolillos (petits chaussons frits à la crème)",
+   "Le roscón de reyes, ici sans fruits confits",
+   "Fermé le lundi 21 : passe du vendredi 18 au dimanche 20 (le dimanche, le matin seulement)"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-14:00, 17:00-20:00",
+   "mer": "9:30-14:00, 17:00-20:00",
+   "jeu": "9:30-14:00, 17:00-20:00",
+   "ven": "9:30-14:00, 17:00-20:00",
+   "sam": "9:30-14:00, 17:00-20:00",
+   "dim": "9:00-14:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Madrid City Tourism donne 9:30-14:00 le dimanche.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "http://antiguapasteleriadelpozo.com/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Antigua Pastelería del Pozo",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/antigua-pasteleria-del-pozo",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Antigua Pastelería del Pozo : site officiel",
+    "url": "http://antiguapasteleriadelpozo.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Antigua Pastelería del Pozo",
+    "url": "https://www.google.com/maps/place/Antigua+Pasteler%C3%ADa+del+Pozo/@40.416257,-3.7012027,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés",
+   "Horaires de décembre (saison du roscón) non annoncés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "asics-alcala-44",
+  "nom": "ASICS Store Madrid",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Calle de Alcalá 44, 28014 Madrid",
+  "lat": 40.41849,
+  "lon": -3.69612,
+  "pourquoi": "La boutique ASICS de la calle de Alcalá, à 300 m de l’hôtel, près du début de la Gran Vía.",
+  "aFaire": [
+   "À chercher : le GEL-KAYANO 14, runner des années 2000 cité parmi les tendances de l’hiver"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "11:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : ASICS",
+    "url": "https://www.google.com/maps/place/ASICS/@40.418488,-3.696123,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés (asics.com refuse les robots)"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
+  "id": "casa-manolo",
+  "nom": "Bar Casa Manolo",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Barrio de las Letras",
+  "adresse": "Calle de Jovellanos 7, 28014 Madrid",
+  "lat": 40.41697,
+  "lon": -3.69656,
+  "pourquoi": "Une taverne de 1896 à côté du Congreso, près de l’hôtel : churros le matin, croquetas à midi.",
+  "aFaire": [
+   "Le matin : churros avec chocolat ou café",
+   "À midi : les croquetas de jamón, la spécialité",
+   "Fermé le dimanche 20 ; le lundi 21, ouvert de 9 h à 16 h"
+  ],
+  "horaires": {
+   "lun": "9:00-16:00",
+   "mar": "9:00-16:00, 19:30-23:30",
+   "mer": "9:00-16:00, 19:30-23:30",
+   "jeu": "9:00-16:00, 19:30-23:30",
+   "ven": "9:00-16:00, 19:30-23:30",
+   "sam": "13:30-16:00, 20:00-23:30",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Madrid City Tourism donne une fermeture à minuit le soir.",
+  "bonHoraire": null,
+  "prix": "Plats de 10 à 30 € (Economist & Jurist, octobre 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Casa Manolo",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/casa-manolo",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Madrid City Tourism : restaurants du Barrio de las Letras",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-barrio-letras-madrid",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Economist & Jurist : Casa Manolo, un classique près du Congreso (14/10/2026)",
+    "url": "https://www.economistjurist.es/zestilo-de-vida/bar-casa-manolo-un-clasico-junto-al-congreso-de-los-diputados-al-que-acuden-nuestros-politicos/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Bar Casa Manolo",
+    "url": "https://www.google.com/maps/place/Bar+Casa+Manolo/@40.4169714,-3.6965617,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix des churros et des croquetas non trouvés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "barganzo-kosher",
@@ -3261,6 +4225,70 @@ export const LIEUX: Lieu[] = [
    "Prix non trouvés"
   ],
   "pertinence": 3
+ },
+ {
+  "id": "birkenstock-claudio-coello-44",
+  "nom": "Birkenstock Claudio Coello",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca (Serrano)",
+  "adresse": "Calle de Claudio Coello 44, 28001 Madrid",
+  "lat": 40.42661,
+  "lon": -3.68626,
+  "pourquoi": "Une boutique Birkenstock ouverte en juillet 2026 : sandales, sabots et chaussures fermées, plus la ligne premium 1774.",
+  "aFaire": [
+   "Le sabot Boston (sa version fourrée, la Boston Shearling, fait partie des mules d’hiver citées par la presse)",
+   "La ligne 1774, dont la collaboration avec Repetto",
+   "Pour une remise : la boutique Birkenstock de Las Rozas Village affiche 40 % en plus sur le prix Village"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-19:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Le communiqué d’ouverture (juillet 2026) indiquait 10:00-20:00 le dimanche.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "PR Newswire : Birkenstock s’installe à Salamanca (30/07/2026)",
+    "url": "https://www.prnewswire.com/es/comunicados-de-prensa/birkenstock-lleva-su-exclusiva-experiencia-de-confort-al-barrio-madrileno-de-salamanca-302837946.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "FashionUnited : une deuxième boutique Birkenstock à Madrid (31/07/2026)",
+    "url": "https://fashionunited.es/noticias/retail/birkenstock-refuerza-su-apuesta-por-espana-con-una-segunda-tienda-en-madrid/2026073150203",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Ape to Gentleman : chaussures homme de l’automne 2026",
+    "url": "https://www.apetogentleman.com/mens-fall-shoes/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Las Rozas Village : les offres",
+    "url": "https://www.thebicestercollection.com/las-rozas-village/es/ofertas",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : BIRKENSTOCK STORE",
+    "url": "https://www.google.com/maps/place/BIRKENSTOCK+STORE/@40.4266139,-3.6862594,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés",
+   "Dimanche 20 : fermeture à 19 h selon Google Maps, à 20 h selon le communiqué"
+  ],
+  "pertinence": 3,
+  "chaussures": true
  },
  {
   "id": "black-and-white",
@@ -3504,6 +4532,158 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "casa-mira",
+  "nom": "Casa Mira",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Sol / Carrera de San Jerónimo",
+  "adresse": "Carrera de San Jerónimo 30, 28014 Madrid",
+  "lat": 40.41651,
+  "lon": -3.69932,
+  "pourquoi": "Une turronería de 1855, prix ACYRE de la meilleure pâtisserie en 2022, à 200 m de l’hôtel : c’est la saison du turrón.",
+  "aFaire": [
+   "Turrón (Jijona, duro ou yema), mazapán ou polvorones (boîte « Sol » de 4 pièces)",
+   "Horaires de Noël : tous les jours de 9 h 30 à 21 h jusqu’au 23 décembre"
+  ],
+  "horaires": {
+   "lun": "9:30-21:00",
+   "mar": "9:30-21:00",
+   "mer": "9:30-21:00",
+   "jeu": "9:30-21:00",
+   "ven": "9:30-21:00",
+   "sam": "9:30-21:00",
+   "dim": "9:30-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont les horaires de Noël (du 13 au 23 décembre) publiés par Madrid City Tourism.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "http://casamira.es/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Casa Mira",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/casa-mira",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Mira : site officiel",
+    "url": "http://casamira.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Casa Mira : boutique en ligne",
+    "url": "https://casamira.es/tienda/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Turronería en Madrid - CASA MIRA",
+    "url": "https://www.google.com/maps/place/Turroner%C3%ADa+en+Madrid+-+CASA+MIRA/@40.4165074,-3.6993191,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non affichés sur les pages lues"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "casa-museo-lope-de-vega",
+  "nom": "Casa Museo Lope de Vega",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Barrio de las Letras",
+  "adresse": "Calle de Cervantes 11, 28014 Madrid",
+  "lat": 40.41438,
+  "lon": -3.69746,
+  "pourquoi": "La maison-musée de Lope de Vega, au cœur du Barrio de las Letras : gratuite, en visite guidée par groupes de 15 au plus.",
+  "aFaire": [
+   "Réserve ta visite au 914 29 92 16 ou par courriel (casamuseolopedevega@madrid.org) : c’est à toi de le faire",
+   "Ven. 18, sam. 19 ou dim. 20, de 10 h à 18 h"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-18:00",
+   "mer": "10:00-18:00",
+   "jeu": "10:00-18:00",
+   "ven": "10:00-18:00",
+   "sam": "10:00-18:00",
+   "dim": "10:00-18:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Gratuit, expositions et activités comprises (Comunidad de Madrid)",
+  "site": "https://www.comunidad.madrid/centros/casa-museo-lope-vega",
+  "sources": [
+   {
+    "nom": "Comunidad de Madrid : Casa Museo Lope de Vega",
+    "url": "https://www.comunidad.madrid/centros/casa-museo-lope-vega",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Casa-Museo de Lope de Vega",
+    "url": "https://www.google.com/maps/place/Casa-Museo+de+Lope+de+Vega/@40.4143821,-3.6974563,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Visite guidée seulement : réservation conseillée"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "casa-pachuco",
+  "nom": "Casa Pachuco",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "Lavapiés",
+  "adresse": "Calle de los Tres Peces 15, 28012 Madrid",
+  "lat": 40.41079,
+  "lon": -3.69942,
+  "pourquoi": "Un menú del día complet à petit prix pour le centre, classé parmi les meilleurs de Madrid par Neo2 (2025).",
+  "aFaire": [
+   "Ven. 18 à midi : le menú del día (entrée, plat, dessert, pain et boisson)",
+   "Fermé le dimanche 20 et le lundi 21 selon sa fiche Google Maps"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "13:00-17:00",
+   "mer": "13:00-17:00",
+   "jeu": "13:00-17:00",
+   "ven": "13:00-17:00, 20:00-23:00",
+   "sam": "13:00-17:00, 20:00-23:00",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Selon Neo2 (2025), le menú est servi du lundi au vendredi de 13 h à 16 h.",
+  "bonHoraire": null,
+  "prix": "Menú del día 14,50 € (Neo2, avril 2025)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Neo2 : les meilleurs menús del día de Madrid (14/04/2025)",
+    "url": "https://www.neo2.com/mejores-menus-del-dia-en-madrid-2025/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Casa Pachuco",
+    "url": "https://www.google.com/maps/place/Casa+Pachuco/@40.4107935,-3.6994163,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix 2026 du menú introuvable",
+   "Aucune source éditoriale de 2026 lue"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "catedral-de-la-almudena",
   "nom": "Catedral de la Almudena",
   "categories": [
@@ -3551,6 +4731,63 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "chocolat-huertas",
+  "nom": "Chocolat Madrid",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Barrio de las Letras",
+  "adresse": "Calle de las Huertas 59, 28014 Madrid",
+  "lat": 40.41329,
+  "lon": -3.69628,
+  "pourquoi": "Une churrería de quartier ouverte depuis 2003, qui sert aussi un menú del día à midi, week-end compris.",
+  "aFaire": [
+   "Chocolate con churros ou con porras (chocolat fait chaque matin)",
+   "À midi : le menú del día"
+  ],
+  "horaires": {
+   "lun": "8:00-22:00",
+   "mar": "8:00-16:00",
+   "mer": "8:00-22:00",
+   "jeu": "8:00-22:00",
+   "ven": "8:00-23:00",
+   "sam": "8:00-23:00",
+   "dim": "8:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont aussi ceux du site officiel.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://chocolatmadrid.com/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Chocolat",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/chocolat",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Chocolat : site officiel",
+    "url": "https://chocolatmadrid.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Maleta Inquieta : les churros de Madrid (mise à jour du 20/11/2026)",
+    "url": "https://lamaletainquieta.com/churros-chocolate-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Chocolat Madrid",
+    "url": "https://www.google.com/maps/place/Chocolat+Madrid/@40.4132855,-3.6962849,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés (churros et menú)"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "chocolateria-valor",
   "nom": "Chocolatería Valor",
   "categories": [
@@ -3588,6 +4825,155 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "churreria-madrid-1883",
+  "nom": "Churrería Madrid 1883",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Malasaña",
+  "adresse": "Calle del Espíritu Santo 8, 28004 Madrid",
+  "lat": 40.42519,
+  "lon": -3.70266,
+  "pourquoi": "Présentée comme la plus ancienne churrería de Madrid (cinq générations), une adresse de quartier à Malasaña.",
+  "aFaire": [
+   "Chocolate con churros faits devant toi",
+   "Le matin seulement : de 6 h 30 à 13 h, tous les jours"
+  ],
+  "horaires": {
+   "lun": "6:30-13:00",
+   "mar": "6:30-13:00",
+   "mer": "6:30-13:00",
+   "jeu": "6:30-13:00",
+   "ven": "6:30-13:00",
+   "sam": "6:30-13:00",
+   "dim": "6:30-13:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.churreriamadrid1883.es/index.html",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Madrid 1883",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/madrid-1883-churreria-chocolateria",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Guía del Ocio : Madrid 1883 (22/11/2026)",
+    "url": "https://guiadelocio.es/madrid/?p=61340",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Churrería Madrid 1883 : site officiel",
+    "url": "https://www.churreriamadrid1883.es/index.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Churrería Madrid 1883",
+    "url": "https://www.google.com/maps/place/Churrer%C3%ADa+Madrid+1883/@40.425191,-3.702658,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "cine-dore",
+  "nom": "Cine Doré (Filmoteca Española)",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Barrio de las Letras / Lavapiés",
+  "adresse": "Calle de Santa Isabel 3, 28012 Madrid",
+  "lat": 40.41166,
+  "lon": -3.69899,
+  "pourquoi": "Le cinéma de la Filmoteca Española : des séances à 3 €, à côté du marché d’Antón Martín.",
+  "aFaire": [
+   "Une séance du mardi au dimanche : ven. 18, sam. 19 ou dim. 20 (pas le lundi 21)",
+   "Guichet en hiver de 17 h à 20 h ; billets aussi en ligne"
+  ],
+  "horaires": null,
+  "horairesNote": "Selon les séances : programme de la Filmoteca.",
+  "bonHoraire": null,
+  "prix": "3 € la séance (2 € tarif réduit, gratuit pour les moins de 18 ans ; site officiel)",
+  "site": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/tarifas.html",
+  "sources": [
+   {
+    "nom": "Filmoteca Española : tarifs du Cine Doré",
+    "url": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/tarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Filmoteca Española : Cine Doré, installations et horaires",
+    "url": "https://www.cultura.gob.es/cultura/areas/cine/mc/fe/cine-dore/instalaciones-horarios.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Cine Doré",
+    "url": "https://www.google.com/maps/place/Cine+Dor%C3%A9/@40.4116579,-3.6989948,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Pas d’horaires fixes : les séances suivent le programme de la Filmoteca"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "cortezo-yatai-market",
+  "nom": "Cortezo Yatai Market",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Sol / Tirso de Molina",
+  "adresse": "Calle del Doctor Cortezo 10, 28012 Madrid",
+  "lat": 40.41303,
+  "lon": -3.70395,
+  "pourquoi": "Douze stands asiatiques en plein centre, ouverts tard, avec un prix moyen publié par Madrid City Tourism.",
+  "aFaire": [
+   "Sushi, ramen, bánh mì, baos, dim sum ou poke, et deux stands de fusion asiatique et madrilène",
+   "Jeu. 17 : ouvert au moins jusqu’à 0 h 30, pour un dîner tardif à l’arrivée"
+  ],
+  "horaires": {
+   "lun": "13:00-0:30",
+   "mar": "13:00-0:30",
+   "mer": "13:00-0:30",
+   "jeu": "13:00-1:30",
+   "ven": "13:00-1:30",
+   "sam": "13:00-0:30",
+   "dim": "13:00-0:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Madrid City Tourism indique 13:00-0:30 du dimanche au jeudi et 13:00-1:30 le vendredi et le samedi.",
+  "bonHoraire": null,
+  "prix": "10 à 12 € en moyenne par plat ou boisson de base (Madrid City Tourism, 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Cortezo Yatai Market",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/cortezo-yatai-market",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Yatai Market Cortezo",
+    "url": "https://www.google.com/maps/place/Yatai+Market+Cortezo/@40.4130309,-3.7039463,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Fermeture du jeudi 17 et du samedi 19 : Google Maps (1 h 30 et 0 h 30) et Madrid City Tourism (0 h 30 et 1 h 30) ne disent pas la même chose"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "cuesta-de-moyano",
@@ -3862,6 +5248,59 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "el-horno-de-san-onofre",
+  "nom": "El Horno de San Onofre",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Calle de San Onofre 3, 28004 Madrid",
+  "lat": 40.42142,
+  "lon": -3.70153,
+  "pourquoi": "Une pâtisserie madrilène traditionnelle (1972), à deux pas de la Gran Vía, surtout connue pour ses roscones de reyes.",
+  "aFaire": [
+   "Rosquillas, pestiños et bartolillos madrileños",
+   "Un roscón de reyes, la spécialité de la maison",
+   "Deuxième boutique : Calle Mayor 73"
+  ],
+  "horaires": {
+   "lun": "9:00-21:30",
+   "mar": "9:00-21:30",
+   "mer": "9:00-21:30",
+   "jeu": "9:00-21:30",
+   "ven": "9:00-21:30",
+   "sam": "9:00-21:30",
+   "dim": "9:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://pasteleriasanonofre.org/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : El Horno de San Onofre",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/el-horno-de-san-onofre-san-onofre",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "El Horno de San Onofre : site officiel",
+    "url": "https://pasteleriasanonofre.org/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : El Horno de San Onofre",
+    "url": "https://www.google.com/maps/place/El+Horno+de+San+Onofre/@40.4214166,-3.701527,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "el-jardin-de-diana-hyatt-centric",
   "nom": "El Jardín de Diana (Hyatt Centric Gran Vía)",
   "categories": [
@@ -3956,6 +5395,57 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "el-riojano",
+  "nom": "El Riojano",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle Mayor 10, 28013 Madrid",
+  "lat": 40.41648,
+  "lon": -3.70597,
+  "pourquoi": "La pâtisserie de 1855 du pâtissier de la reine Marie-Christine, avec un salon de thé historique en plein centre.",
+  "aFaire": [
+   "Les pâtisseries madrilènes de saison, à emporter ou au salon de thé du fond (décor d’origine)"
+  ],
+  "horaires": {
+   "lun": "9:00-21:00",
+   "mar": "9:00-21:00",
+   "mer": "9:00-21:00",
+   "jeu": "9:00-21:00",
+   "ven": "9:00-21:00",
+   "sam": "9:00-21:00",
+   "dim": "9:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://pasteleriaelriojano.com/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : El Riojano",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/el-riojano",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "El Riojano : site officiel",
+    "url": "https://pasteleriaelriojano.com/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : El Riojano",
+    "url": "https://www.google.com/maps/place/El+Riojano/@40.4164843,-3.7059749,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "sidreria-el-tigre",
@@ -4058,6 +5548,53 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "ermita-de-san-antonio-de-la-florida",
+  "nom": "Ermita de San Antonio de la Florida",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Príncipe Pío",
+  "adresse": "Glorieta de San Antonio de la Florida 5, 28008 Madrid",
+  "lat": 40.42539,
+  "lon": -3.72559,
+  "pourquoi": "Une chapelle aux fresques originales de Goya, gratuite.",
+  "aFaire": [
+   "Ven. 18, sam. 19 ou dim. 20 (fermée le lundi 21) ; métro Príncipe Pío",
+   "Déjeune juste à côté chez Casa Mingo : poulet rôti à 9,80 € au comptoir"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-14:00, 15:00-19:00",
+   "mer": "9:30-14:00, 15:00-19:00",
+   "jeu": "9:30-14:00, 15:00-19:00",
+   "ven": "9:30-14:00, 15:00-19:00",
+   "sam": "9:30-14:00, 15:00-19:00",
+   "dim": "9:30-14:00, 15:00-19:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Madrid City Tourism (6 novembre 2026) indique 9:30-20:00 sans coupure, dernier accès 20 min avant la fermeture.",
+  "bonHoraire": null,
+  "prix": "Gratuit (Madrid City Tourism, novembre 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Ermita de San Antonio de la Florida (mise à jour du 6/11/2026)",
+    "url": "https://www.madridcitytourism.com/en/points-of-interest/ermita-de-san-antonio-de-la-florida",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Ermita de San Antonio de la Florida",
+    "url": "https://www.google.com/maps/place/Ermita+de+San+Antonio+de+la+Florida/@40.4253914,-3.7255898,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Coupure de 14 h à 15 h selon Google Maps, pas selon Madrid City Tourism"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "escape-fluide",
   "nom": "Escape (Fluide Escape)",
   "categories": [
@@ -4108,6 +5645,105 @@ export const LIEUX: Lieu[] = [
    "Prix d'entrée non trouvé"
   ],
   "pertinence": 3
+ },
+ {
+  "id": "espacio-fundacion-telefonica",
+  "nom": "Espacio Fundación Telefónica",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Calle de Fuencarral 3, 28004 Madrid",
+  "lat": 40.42039,
+  "lon": -3.70177,
+  "pourquoi": "Un espace d’expositions gratuit au coin de la Gran Vía, sur la route de ton shopping du vendredi 18.",
+  "aFaire": [
+   "Ven. 18 de 10 h à 20 h, sam. 19 et dim. 20 de 11 h à 20 h",
+   "Fermé le lundi 21"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "11:00-20:00",
+   "dim": "11:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. La page officielle se contredit sur les horaires.",
+  "bonHoraire": null,
+  "prix": "Gratuit (site officiel)",
+  "site": "https://espacio.fundaciontelefonica.com/en/?p=174",
+  "sources": [
+   {
+    "nom": "Espacio Fundación Telefónica : infos pratiques",
+    "url": "https://espacio.fundaciontelefonica.com/en/?p=174",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Espacio Fundación Telefónica",
+    "url": "https://www.google.com/maps/place/Espacio+Fundaci%C3%B3n+Telef%C3%B3nica/@40.420392,-3.7017747,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Expositions de décembre non relevées"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "estela-hojaldre",
+  "nom": "Estela Hojaldre",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Barrio de las Letras",
+  "adresse": "Plaza de Jesús 5, 28014 Madrid",
+  "lat": 40.41389,
+  "lon": -3.69582,
+  "pourquoi": "Un atelier de pâte feuilletée ouvert en 2021, prix ACYRE Madrid de la meilleure pâtisserie 2025.",
+  "aFaire": [
+   "Milhojas (millefeuille), cruasantadas et hojaldrados",
+   "Fermé le lundi 21 ; le week-end, de 9 h à 15 h seulement"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:00-20:00",
+   "mer": "9:00-20:00",
+   "jeu": "9:00-20:00",
+   "ven": "9:00-20:00",
+   "sam": "9:00-15:00",
+   "dim": "9:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Le site officiel indique 9:00-14:00 le samedi et le dimanche.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://estelahojaldre.es/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Estela Hojaldre",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/estela-hojaldre",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Estela Hojaldre : site officiel",
+    "url": "https://estelahojaldre.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Estela Hojaldre",
+    "url": "https://www.google.com/maps/place/Estela+Hojaldre/@40.4138883,-3.6958247,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "faro-de-moncloa",
@@ -4252,6 +5888,110 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "foot-locker-fuencarral-4",
+  "nom": "Foot Locker Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral (Malasaña)",
+  "adresse": "Calle de Fuencarral 4, 28004 Madrid",
+  "lat": 40.42035,
+  "lon": -3.70142,
+  "pourquoi": "Le flagship de la chaîne, au début de Fuencarral : baskets, vêtements, sacs et casquettes des grandes marques.",
+  "aFaire": [
+   "Nike, adidas, PUMA, Vans, Jordan et ASICS sous le même toit",
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Foot Locker : localisateur des magasins de Madrid",
+    "url": "https://stores.footlocker.es/en/es-md/madrid/preciados-6-537_31_07226.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Sneakerjagers : les boutiques de sneakers de Madrid (mise à jour du 22/01/2025)",
+    "url": "https://www.sneakerjagers.com/en/n/sneaker-shopping-city-guide-the-12-best-sneaker-shops-in-madrid/57241",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Foot Locker",
+    "url": "https://www.google.com/maps/place/Foot+Locker/@40.4203483,-3.7014176,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
+  "id": "foot-locker-preciados-6",
+  "nom": "Foot Locker Preciados",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol",
+  "adresse": "Calle de Preciados 6, 28013 Madrid",
+  "lat": 40.41767,
+  "lon": -3.70424,
+  "pourquoi": "Un magasin multimarque de sneakers à deux pas de Sol, ouvert le dimanche.",
+  "aFaire": [
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)",
+   "À chercher : les runners rétro des années 2000, une tendance de l’hiver"
+  ],
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "12:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://stores.footlocker.es/en/es-md/madrid/preciados-6-54_31_17226.html",
+  "sources": [
+   {
+    "nom": "Foot Locker : magasin Preciados 6",
+    "url": "https://stores.footlocker.es/en/es-md/madrid/preciados-6-54_31_17226.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Foot Locker",
+    "url": "https://www.google.com/maps/place/Foot+Locker/@40.4176732,-3.7042433,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés ; la page du magasin ne liste pas les marques"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
   "id": "galeria-de-las-colecciones-reales",
   "nom": "Galería de las Colecciones Reales",
   "categories": [
@@ -4310,7 +6050,8 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Prix du billet seul : non trouvé."
   ],
-  "pertinence": 3
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "honest-greens-fuencarral",
@@ -4622,6 +6363,58 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "la-mallorquina",
+  "nom": "La Mallorquina",
+  "categories": [
+   "cafe"
+  ],
+  "quartier": "Sol",
+  "adresse": "Puerta del Sol 8, 28013 Madrid",
+  "lat": 40.41667,
+  "lon": -3.70475,
+  "pourquoi": "La pâtisserie de 1894 de la Puerta del Sol, près de l’hôtel, pour une napolitana au goûter.",
+  "aFaire": [
+   "Une napolitana ou une ensaimada",
+   "Les trufas (truffes au chocolat)"
+  ],
+  "horaires": {
+   "lun": "8:30-21:00",
+   "mar": "8:30-21:00",
+   "mer": "8:30-21:00",
+   "jeu": "8:30-21:00",
+   "ven": "8:30-21:00",
+   "sam": "8:30-21:00",
+   "dim": "8:30-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Horaires de Noël non annoncés.",
+  "bonHoraire": null,
+  "prix": "Milhojas 4,80 € (site officiel, décembre 2026) ; napolitanas et ensaimadas : prix non publiés",
+  "site": "http://www.pastelerialamallorquina.es/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : La Mallorquina",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/la-mallorquina",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Mallorquina : site officiel",
+    "url": "http://www.pastelerialamallorquina.es/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Pastelería La Mallorquina - Sol",
+    "url": "https://www.google.com/maps/place/Pasteler%C3%ADa+La+Mallorquina+-+Sol/@40.416665,-3.7047477,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix des napolitanas et des ensaimadas non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "la-mari-queen",
   "nom": "La Mari Queen",
   "categories": [
@@ -4710,6 +6503,59 @@ export const LIEUX: Lieu[] = [
    "Une seule source, non datée ; plats à vérifier sur place"
   ],
   "pertinence": 3
+ },
+ {
+  "id": "la-rayua-de-la-latina",
+  "nom": "La Rayúa de la Latina",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "La Latina",
+  "adresse": "Calle de los Tintoreros 4, 28005 Madrid",
+  "lat": 40.4137,
+  "lon": -3.70784,
+  "pourquoi": "Un cocido madrileño en puchero de terre cuite à 23,90 €, quand d’autres adresses du centre le servent de 29,50 à 65 € (¡HOLA!, 2026).",
+  "aFaire": [
+   "Le cocido madrileño (pot-au-feu madrilène), préparé tous les jours",
+   "Lun. 21 : le midi seulement, de 13 h 15 à 16 h"
+  ],
+  "horaires": {
+   "lun": "13:15-16:00",
+   "mar": "13:15-16:00",
+   "mer": "13:15-16:00, 20:30-23:00",
+   "jeu": "13:15-16:00, 20:30-23:00",
+   "ven": "13:15-16:00, 20:30-23:00",
+   "sam": "13:15-16:00, 20:30-23:00",
+   "dim": "13:15-16:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Cocido madrileño 23,90 € (¡HOLA!, février 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "¡HOLA! : la route du cocido madrileño (27/02/2026)",
+    "url": "https://www.hola.com/cocina/noticias/20260227884116/cocido-madrileno-mejores-restaurantes-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "El Español : le cocido des Verdasco (24/07/2024)",
+    "url": "https://elespanol.com/madrid/ocio/20240724/cocido-verdasco-mejor-madrid-cumple-anos-pucheros-barro-toda-vida/872662888_0.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : La Rayúa de la Latina",
+    "url": "https://www.google.com/maps/place/La+Ray%C3%BAa+de+la+Latina/@40.4137035,-3.7078357,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "L’autre adresse, Calle de la Luna 3 (près de Callao), n’est pas ressortie sur Google Maps : horaires non relevés",
+   "Prix 2026 du menú ejecutivo inconnu (15,95 € en semaine en 2024, à la calle de la Luna)"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "la-sastreria",
@@ -5095,6 +6941,232 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "mercado-de-anton-martin",
+  "nom": "Mercado de Antón Martín",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Barrio de las Letras / Lavapiés",
+  "adresse": "Calle de Santa Isabel 5, 28012 Madrid",
+  "lat": 40.41173,
+  "lon": -3.69848,
+  "pourquoi": "Plus de 60 stands sur deux niveaux, avec des cuisines du monde, dans un marché de quartier près de l’hôtel.",
+  "aFaire": [
+   "Tornasol : café de spécialité et pincho de tortilla",
+   "La López, le bar du marché : ensaladilla (salade russe), callos",
+   "Cutzamala (tacos al pastor) ou Yokaloka (nigiri, ramen)"
+  ],
+  "horaires": {
+   "lun": "9:00-23:30",
+   "mar": "9:00-23:30",
+   "mer": "9:00-23:30",
+   "jeu": "9:00-23:30",
+   "ven": "9:00-23:30",
+   "sam": "9:00-23:30",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Chaque stand peut avoir ses propres horaires. Le soir, entrée par la calle del Duque de Fernán Núñez (¡HOLA!).",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Mercado de Antón Martín",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/mercado-anton-martin",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "¡HOLA! : le Mercado de Antón Martín (22/02/2026)",
+    "url": "https://www.hola.com/cocina/noticias/20260222884337/mercado-anton-martin-madrid-que-ver-comer-historia/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Maleta Inquieta : manger pas cher à Madrid (mise à jour du 20/11/2026)",
+    "url": "https://lamaletainquieta.com/comer-barato-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Madrid City Tourism : les restaurants des marchés",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-mercados-madrid",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Mercado de Antón Martín",
+    "url": "https://www.google.com/maps/search/Mercado+de+Ant%C3%B3n+Mart%C3%ADn+Calle+de+Santa+Isabel+5+Madrid/@40.4115888,-3.6987318,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Dimanche 20 : ouvert de 12 h à 20 h selon Google Maps, fermé selon La Maleta Inquieta (2026)",
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "mercado-de-los-mostenses",
+  "nom": "Mercado de los Mostenses",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Plaza de España",
+  "adresse": "Plaza de los Mostenses 1, 28015 Madrid",
+  "lat": 40.42335,
+  "lon": -3.70918,
+  "pourquoi": "Un marché des années 1940 rénové en 2024 : plus de cent stands, surtout latino-américains et asiatiques, à prix très compétitifs selon Madrid City Tourism.",
+  "aFaire": [
+   "Les comptoirs latino-américains et asiatiques",
+   "Pury, taverne coréenne (côté calle de Ricardo León 2) : codillo sauté épicé, kimchi",
+   "Fermé le dimanche 20"
+  ],
+  "horaires": {
+   "lun": "9:00-14:00, 17:00-20:00",
+   "mar": "9:00-14:00, 17:00-20:00",
+   "mer": "9:00-14:00, 17:00-20:00",
+   "jeu": "9:00-14:00, 17:00-20:00",
+   "ven": "9:00-14:00, 17:00-20:00",
+   "sam": "9:00-15:00",
+   "dim": "fermé"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont ceux des stands d’alimentation : selon Madrid City Tourism, la restauration ouvre de 9 h à 20 h en semaine et de 9 h à 19 h le samedi.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Mercado de los Mostenses",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/mercado-de-los-mostenses",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Madrid City Tourism : les restaurants des marchés (Pury)",
+    "url": "https://www.madridcitytourism.com/editorial/restaurantes-mercados-madrid",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Mercado de los Mostenses",
+    "url": "https://www.google.com/maps/place/Mercado+de+los+Mostenses/@40.423349,-3.7091842,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés (Pury compris)"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "mercado-de-san-fernando",
+  "nom": "Mercado de San Fernando",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Lavapiés",
+  "adresse": "Calle de Embajadores 41, 28012 Madrid",
+  "lat": 40.40763,
+  "lon": -3.70384,
+  "pourquoi": "Un marché municipal de 1944 avec onze stands où l’on mange sur place, cité pour manger pas cher à Lavapiés (La Maleta Inquieta, 2026).",
+  "aFaire": [
+   "Bar El Mochuelo : callos (tripes), lapin, poulet à l’ail, tostas",
+   "País de los Ceviches (péruvien) ou La Tentación Taquería (mexicain)",
+   "Lun. 21 : coupure de 14 h 30 à 17 h 30"
+  ],
+  "horaires": {
+   "lun": "9:00-14:30, 17:30-22:00",
+   "mar": "9:00-22:00",
+   "mer": "9:00-22:00",
+   "jeu": "9:00-22:00",
+   "ven": "9:00-23:00",
+   "sam": "9:00-23:00",
+   "dim": "11:00-18:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont aussi ceux de Madrid City Tourism. Chaque stand peut avoir ses propres horaires.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://mercadodesanfernando.es/degustacion/",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Mercado de San Fernando",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/mercado-de-san-fernando",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Mercado de San Fernando : les stands de dégustation",
+    "url": "https://mercadodesanfernando.es/degustacion/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "La Maleta Inquieta : manger pas cher à Madrid (mise à jour du 20/11/2026)",
+    "url": "https://lamaletainquieta.com/comer-barato-madrid/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Mercado de San Fernando",
+    "url": "https://www.google.com/maps/place/Mercado+de+San+Fernando/@40.4076318,-3.7038442,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non publiés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "mercado-de-san-ildefonso",
+  "nom": "Mercado de San Ildefonso",
+  "categories": [
+   "restaurant",
+   "tapas"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de Fuencarral 57, 28004 Madrid",
+  "lat": 40.4242,
+  "lon": -3.70078,
+  "pourquoi": "Un marché de street food sur trois étages, pour un dîner rapide et varié au cœur de Malasaña.",
+  "aFaire": [
+   "Un bar par étage et deux terrasses semi-couvertes ; on peut aussi emporter",
+   "Juste à côté de Morrison (Fuencarral 55), après le shopping"
+  ],
+  "horaires": {
+   "lun": "13:00-0:00",
+   "mar": "13:00-0:00",
+   "mer": "13:00-0:00",
+   "jeu": "13:00-0:00",
+   "ven": "13:00-1:00",
+   "sam": "13:00-1:00",
+   "dim": "13:00-0:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Mercado de San Ildefonso",
+    "url": "https://www.madridcitytourism.com/puntos-de-interes/mercado-de-san-ildefonso",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Mercado de San Ildefonso",
+    "url": "https://www.google.com/maps/place/Mercado+de+San+Ildefonso/@40.4241999,-3.7007819,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Liste des stands et prix non relevés"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "mercado-de-san-miguel",
   "nom": "Mercado de San Miguel",
   "categories": [
@@ -5146,6 +7218,285 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "museo-arqueologico-nacional",
+  "nom": "Museo Arqueológico Nacional (MAN)",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Serrano 13, 28001 Madrid",
+  "lat": 40.42333,
+  "lon": -3.68882,
+  "pourquoi": "Le musée national d’archéologie, sur Serrano, gratuit pour tous le samedi après-midi et le dimanche matin.",
+  "aFaire": [
+   "Sam. 19 de 14 h à 20 h, ou dim. 20 de 9 h 30 à 15 h : entrée gratuite",
+   "Billet en ligne de préférence (man.sacatuentrada.es) ou au guichet",
+   "Les boutiques de sneakers de Serrano (n° 17 à 21) sont à 300 m"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-20:00",
+   "mer": "9:30-20:00",
+   "jeu": "9:30-20:00",
+   "ven": "9:30-20:00",
+   "sam": "9:30-20:00",
+   "dim": "9:30-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "3 € (réduit 1,50 €) ; gratuit le samedi dès 14 h et le dimanche matin (site officiel)",
+  "site": "https://www.man.es/man/visita/horarios.html",
+  "sources": [
+   {
+    "nom": "Museo Arqueológico Nacional : horaires",
+    "url": "https://www.man.es/man/visita/horarios.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Museo Arqueológico Nacional : tarifs",
+    "url": "https://www.man.es/man/visita/tarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Arqueológico Nacional (MAN)",
+    "url": "https://www.google.com/maps/place/Museo+Arqueol%C3%B3gico+Nacional+(MAN)/@40.4233265,-3.6888235,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "museo-cerralbo",
+  "nom": "Museo Cerralbo",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Plaza de España",
+  "adresse": "Calle de Ventura Rodríguez 17, 28008 Madrid",
+  "lat": 40.42371,
+  "lon": -3.71451,
+  "pourquoi": "Un musée d’État gratuit tous les dimanches, à 300 m du Templo de Debod.",
+  "aFaire": [
+   "Dim. 20 de 10 h à 14 h (dernier accès) : entrée gratuite",
+   "À combiner avec le Templo de Debod, gratuit lui aussi (fermé le lundi)"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-14:00",
+   "mer": "9:30-14:00",
+   "jeu": "9:30-14:00, 17:00-19:00",
+   "ven": "9:30-14:00",
+   "sam": "9:30-14:00",
+   "dim": "10:00-14:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ils s’arrêtent à l’heure du dernier accès : le site officiel indique 9:30-15:00 (dimanche 10:00-15:00), le jeudi aussi 17:00-20:00, dernier accès 1 h avant la fermeture.",
+  "bonHoraire": null,
+  "prix": "3 € (réduit 1,50 €) ; gratuit tous les dimanches et le jeudi de 17 h à 19 h (site officiel)",
+  "site": "https://www.cultura.gob.es/mcerralbo/visita/horariosytarifas.html",
+  "sources": [
+   {
+    "nom": "Museo Cerralbo : horaires et tarifs",
+    "url": "https://www.cultura.gob.es/mcerralbo/visita/horariosytarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Cerralbo",
+    "url": "https://www.google.com/maps/search/?api=1&hl=es&query=Museo%20Cerralbo%2C%20Calle%20de%20Ventura%20Rodr%C3%ADguez%2017%2C%20Madrid",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "museo-de-historia-de-madrid",
+  "nom": "Museo de Historia de Madrid",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Malasaña",
+  "adresse": "Calle de Fuencarral 78, 28004 Madrid",
+  "lat": 40.42574,
+  "lon": -3.70067,
+  "pourquoi": "Un musée municipal toujours gratuit, sur Fuencarral, avec la maquette de Madrid au XIXe siècle de Gil de Palacio.",
+  "aFaire": [
+   "La maquette de Madrid de Gil de Palacio, au niveau -1",
+   "Ven. 18, sam. 19 ou dim. 20, de 10 h à 20 h"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-20:00",
+   "mer": "10:00-20:00",
+   "jeu": "10:00-20:00",
+   "ven": "10:00-20:00",
+   "sam": "10:00-20:00",
+   "dim": "10:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Gratuit (Madrid City Tourism, fiche du 4 novembre 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : Museo de Historia (mise à jour du 4/11/2026)",
+    "url": "https://www.madridcitytourism.com/en/points-of-interest/museo-de-historia",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Municipal de Historia de Madrid",
+    "url": "https://www.google.com/maps/place/Museo+Municipal+de+Historia+de+Madrid/@40.4257367,-3.7006699,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Visites guidées gratuites (du mardi au vendredi à 11 h 30 et 17 h 30) : vues seulement dans un résumé de moteur de recherche"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "museo-del-traje",
+  "nom": "Museo del Traje",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Ciudad Universitaria",
+  "adresse": "Avenida de Juan de Herrera 2, 28040 Madrid",
+  "lat": 40.44008,
+  "lon": -3.72887,
+  "pourquoi": "Le musée national du costume, gratuit le samedi après-midi et le dimanche.",
+  "aFaire": [
+   "Sam. 19 de 14 h à 19 h, ou dim. 20 de 10 h à 15 h : entrée gratuite"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-19:00",
+   "mer": "9:30-19:00",
+   "jeu": "9:30-19:00",
+   "ven": "9:30-19:00",
+   "sam": "9:30-19:00",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. La page officielle des tarifs ne donne pas les horaires.",
+  "bonHoraire": null,
+  "prix": "3 € (réduit 1,50 €) ; gratuit le samedi dès 14 h et le dimanche (site officiel)",
+  "site": "https://www.cultura.gob.es/mtraje/visita/tarifas.html",
+  "sources": [
+   {
+    "nom": "Museo del Traje : tarifs",
+    "url": "https://www.cultura.gob.es/mtraje/visita/tarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo del Traje. Centro de Investigación del Patrimonio Etnológico",
+    "url": "https://www.google.com/maps/place/Museo+del+Traje.+Centro+de+Investigaci%C3%B3n+del+Patrimonio+Etnol%C3%B3gico/@40.4400802,-3.728866,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "museo-lazaro-galdiano",
+  "nom": "Museo Lázaro Galdiano",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Serrano 122, 28006 Madrid",
+  "lat": 40.43696,
+  "lon": -3.68576,
+  "pourquoi": "Un musée de Serrano, gratuit une heure par jour en semaine.",
+  "aFaire": [
+   "Ven. 18 de 14 h à 15 h : entrée gratuite",
+   "Même créneau que la Real Academia de San Fernando : choisis l’un des deux"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-15:00, 16:30-19:30",
+   "mer": "9:30-15:00, 16:30-19:30",
+   "jeu": "9:30-15:00, 16:30-19:30",
+   "ven": "9:30-15:00, 16:30-19:30",
+   "sam": "9:30-15:00",
+   "dim": "9:30-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont aussi ceux de la charte des services du musée.",
+  "bonHoraire": null,
+  "prix": "8 € (réduit 5 €) ; gratuit pour tous du mardi au vendredi de 14 h à 15 h (charte des services du musée)",
+  "site": "https://www.museolazarogaldiano.es/",
+  "sources": [
+   {
+    "nom": "Museo Lázaro Galdiano : charte des services (PDF)",
+    "url": "https://www.museolazarogaldiano.es/sites/default/files/documentos/carta-servicios-museo-lazaro-galdiano.pdf",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Lázaro Galdiano",
+    "url": "https://www.google.com/maps/search/?api=1&hl=es&query=Museo%20L%C3%A1zaro%20Galdiano%2C%20Calle%20de%20Serrano%20122%2C%20Madrid",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "museo-del-romanticismo",
+  "nom": "Museo Nacional del Romanticismo",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Malasaña / Chueca",
+  "adresse": "Calle de San Mateo 13, 28004 Madrid",
+  "lat": 40.42589,
+  "lon": -3.69876,
+  "pourquoi": "Un musée national entièrement gratuit jusqu’au 31 décembre 2026, entre Malasaña et Chueca.",
+  "aFaire": [
+   "Gratuit tout le séjour : ven. 18 et sam. 19 de 9 h 30 à 18 h 30, dim. 20 de 10 h à 15 h",
+   "Fermé le lundi 21"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-18:30",
+   "mer": "9:30-18:30",
+   "jeu": "9:30-18:30",
+   "ven": "9:30-18:30",
+   "sam": "9:30-18:30",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont les horaires d’hiver du site officiel.",
+  "bonHoraire": null,
+  "prix": "Gratuit pour tous jusqu’au 31 décembre 2026 (site officiel)",
+  "site": "https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html",
+  "sources": [
+   {
+    "nom": "Museo del Romanticismo : horaires et tarifs",
+    "url": "https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Nacional del Romanticismo",
+    "url": "https://www.google.com/maps/place/Museo+Nacional+del+Romanticismo/@40.4258946,-3.6987643,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Travaux : salles XV à XXI fermées, pas d’accès en fauteuil roulant"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "museo-sefardi-toledo",
   "nom": "Museo Sefardí (synagogue del Tránsito), Tolède",
   "categories": [
@@ -5189,6 +7540,220 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "museo-sorolla",
+  "nom": "Museo Sorolla",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Chamberí",
+  "adresse": "Calle de Zurbano 68, 28010 Madrid",
+  "lat": 40.43531,
+  "lon": -3.6924,
+  "pourquoi": "Le Museo Sorolla est gratuit, mais seul son bâtiment d’agrandissement (Calle de Zurbano 68) se visite : la maison-musée est fermée pour réhabilitation.",
+  "aFaire": [
+   "Ven. 18 ou sam. 19 de 9 h 30 à 20 h, dim. 20 de 10 h à 15 h",
+   "Billet gratuit au guichet seulement ; dernière visite 45 min avant la fermeture"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "9:30-20:00",
+   "mer": "9:30-20:00",
+   "jeu": "9:30-20:00",
+   "ven": "9:30-20:00",
+   "sam": "9:30-20:00",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Gratuit, billets au guichet uniquement (site officiel)",
+  "site": "https://www.cultura.gob.es/msorolla/visita/tarifas.html",
+  "sources": [
+   {
+    "nom": "Museo Sorolla : tarifs",
+    "url": "https://www.cultura.gob.es/msorolla/visita/tarifas.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Museo Sorolla : horaires",
+    "url": "https://www.cultura.gob.es/msorolla/visita/horarios.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Museo Sorolla",
+    "url": "https://www.google.com/maps/place/Museo+Sorolla/@40.4354556,-3.6925171,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Visite limitée au bâtiment d’agrandissement ; réouverture de la maison sans date"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "new-balance-fuencarral-23",
+  "nom": "New Balance Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral (Malasaña)",
+  "adresse": "Calle de Fuencarral 23, 28004 Madrid",
+  "lat": 40.42166,
+  "lon": -3.70121,
+  "pourquoi": "Une boutique New Balance de 253 m² avec un scanner de pied, pour trouver la bonne taille et la bonne forme.",
+  "aFaire": [
+   "Fais scanner ton pied (taille et forme)",
+   "La 530 chocolat, dans la tendance du daim marron",
+   "La collection Made in US et les lignes performance et lifestyle"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "10:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "530 chocolat et 204L : 130 € chacune (prix de newbalance.es cités par la presse, 2026)",
+  "site": null,
+  "sources": [
+   {
+    "nom": "Carreras de Montaña : la boutique New Balance de Fuencarral 23 (03/10/2023)",
+    "url": "https://carrerasdemontana.com/2023/10/03/tienda-new-balance-madrid-fuencarral-23/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trendencias : baskets couleur café (09/12/2026)",
+    "url": "https://www.trendencias.com/shopping/zapatillas-color-cafe-elegantes-para-llevar-vaqueros-vestidos-pantalones-diciembre-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Marie Claire España : baskets tendance AH 2026-27 (25/08/2026)",
+    "url": "https://www.marie-claire.es/moda/zapatillas-tendencia-otono-invierno-2026-27.html",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : New Balance",
+    "url": "https://www.google.com/maps/place/New+Balance/@40.4216567,-3.7012136,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Scanner et collections décrits par un article de 2023",
+   "Prix lus dans la presse (newbalance.es refuse les robots)"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
+  "id": "nike-serrano-19",
+  "nom": "Nike Store Madrid Serrano",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca (Serrano)",
+  "adresse": "Calle de Serrano 19, 28001 Madrid",
+  "lat": 40.42589,
+  "lon": -3.68794,
+  "pourquoi": "Un Nike Store entre On (n° 17) et adidas Originals (n° 21) : trois marques de sneakers en 50 mètres.",
+  "aFaire": [
+   "La Zoom Vomero 5, runner rétro de la saison",
+   "Paye avec un bon Cal.Travel : 10 % moins cher (déjà dans l’app, à confirmer)"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "11:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. La page de Nike indique 10:00-21:00 tous les jours, dimanche compris.",
+  "bonHoraire": null,
+  "prix": "Exemple : Zoom Vomero 5 à 159,99 € (nike.com/es, décembre 2026)",
+  "site": "https://www.nike.com/es/retail/s/nike-store-madrid-serrano-ii",
+  "sources": [
+   {
+    "nom": "Nike : Nike Store Madrid Serrano II",
+    "url": "https://www.nike.com/es/retail/s/nike-store-madrid-serrano-ii",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Nike Espagne : Zoom Vomero 5",
+    "url": "https://www.nike.com/es/t/zoom-vomero-5-zapatillas-C4sLLb/BV1358-003",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Nike Store Madrid - Serrano",
+    "url": "https://www.google.com/maps/place/Nike+Store+Madrid+-+Serrano/@40.4258915,-3.6879364,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Dimanche 20 : ouverture à 11 h selon Google Maps, à 10 h selon Nike"
+  ],
+  "pertinence": 3,
+  "chaussures": true
+ },
+ {
+  "id": "on-serrano-17",
+  "nom": "On Store Madrid Serrano",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca (Serrano)",
+  "adresse": "Calle de Serrano 17, 28001 Madrid",
+  "lat": 40.42575,
+  "lon": -3.68802,
+  "pourquoi": "La première boutique On d’Espagne (novembre 2025) : chaussures et vêtements de running, tennis, outdoor et de tous les jours, sur deux niveaux.",
+  "aFaire": [
+   "Enchaîne avec Nike (Serrano 19) et adidas Originals (Serrano 21) : trois marques de sneakers en 50 mètres"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "10:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.on.com/es-es/explore/stores/madrid-serrano",
+  "sources": [
+   {
+    "nom": "On : boutique de Madrid Serrano",
+    "url": "https://www.on.com/es-es/explore/stores/madrid-serrano",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "FashionUnited : On ouvre sa boutique de Serrano (21/11/2025)",
+    "url": "https://fashionunited.es/noticias/retail/on-aterriza-en-espana-y-abre-tienda-en-serrano/2025112147715",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : On Store Madrid Serrano",
+    "url": "https://www.google.com/maps/place/On+Store+Madrid+Serrano/@40.4257457,-3.6880171,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix non relevés"
+  ],
+  "pertinence": 3,
+  "chaussures": true
  },
  {
   "id": "palacio-de-cristal",
@@ -5357,6 +7922,51 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "real-academia-de-bellas-artes-de-san-fernando",
+  "nom": "Real Academia de Bellas Artes de San Fernando",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Sol / Alcalá",
+  "adresse": "Calle de Alcalá 13, 28014 Madrid",
+  "lat": 40.4177,
+  "lon": -3.70076,
+  "pourquoi": "Le musée de l’Académie des beaux-arts, avec son Gabinete Goya, à 100 m de l’hôtel : gratuit à l’heure du déjeuner en semaine.",
+  "aFaire": [
+   "Ven. 18 de 13 h 30 à 15 h : entrée gratuite à la collection permanente (10 € d’économie)",
+   "Même créneau que le Museo Lázaro Galdiano : choisis l’un des deux"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "10:00-15:00",
+   "mer": "10:00-15:00",
+   "jeu": "10:00-15:00",
+   "ven": "10:00-15:00",
+   "sam": "10:00-15:00",
+   "dim": "10:00-15:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Gratuit du mardi au vendredi de 13 h 30 à 15 h (site officiel) ; le mardi 22, bâtiment fermé de 13 h à 16 h.",
+  "bonHoraire": null,
+  "prix": "10 € (5 € réduit) ; gratuit du mardi au vendredi non fériés de 13 h 30 à 15 h, collection permanente seulement (site officiel, décembre 2026)",
+  "site": "https://www.realacademiabellasartessanfernando.com/visitas/tarifas-y-reservas/",
+  "sources": [
+   {
+    "nom": "Real Academia de San Fernando : tarifs et réservations",
+    "url": "https://www.realacademiabellasartessanfernando.com/visitas/tarifas-y-reservas/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Real Academia de Bellas Artes de San Fernando",
+    "url": "https://www.google.com/maps/place/Real+Academia+de+Bellas+Artes+de+San+Fernando/@40.4177044,-3.7007558,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
   "id": "real-jardin-botanico",
   "nom": "Real Jardín Botánico",
   "categories": [
@@ -5405,6 +8015,51 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [],
   "pertinence": 3,
   "incontournable": true
+ },
+ {
+  "id": "sala-alcala-31",
+  "nom": "Sala Alcalá 31",
+  "categories": [
+   "visite"
+  ],
+  "quartier": "Sol / Alcalá",
+  "adresse": "Calle de Alcalá 31, 28014 Madrid",
+  "lat": 40.41847,
+  "lon": -3.69823,
+  "pourquoi": "La salle d’exposition gratuite de la Comunidad de Madrid, à 150 m de l’hôtel.",
+  "aFaire": [
+   "La rétrospective de Miki Leal, « La corriente del confort », jusqu’au 10/01/2027",
+   "Ven. 18 ou sam. 19 de 11 h à 20 h 30, dim. 20 de 11 h à 14 h"
+  ],
+  "horaires": {
+   "lun": "fermé",
+   "mar": "11:00-20:30",
+   "mer": "11:00-20:30",
+   "jeu": "11:00-20:30",
+   "ven": "11:00-20:30",
+   "sam": "11:00-20:30",
+   "dim": "11:00-14:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": "Gratuit (« Entrada libre y gratuita », Comunidad de Madrid)",
+  "site": "https://www.comunidad.madrid/actividades/2026/exposicion-miki-leal",
+  "sources": [
+   {
+    "nom": "Comunidad de Madrid : l’exposition Miki Leal, Sala Alcalá 31",
+    "url": "https://www.comunidad.madrid/actividades/2026/exposicion-miki-leal",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Sala Alcalá 31",
+    "url": "https://www.google.com/maps/place/Sala+Alcal%C3%A1+31/@40.4184723,-3.6982279,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "sala-de-despiece",
@@ -5820,7 +8475,8 @@ export const LIEUX: Lieu[] = [
   "aConfirmer": [
    "Heure exacte du coucher du soleil non sourcée (estimation) ; confirmer le planning de réservation sur madrid.es."
   ],
-  "pertinence": 3
+  "pertinence": 3,
+  "petitPrix": true
  },
  {
   "id": "thick-madrid",
@@ -5912,6 +8568,120 @@ export const LIEUX: Lieu[] = [
   "statut": "verifie",
   "aConfirmer": [],
   "pertinence": 3
+ },
+ {
+  "id": "tresde",
+  "nom": "Trèsde",
+  "categories": [
+   "restaurant"
+  ],
+  "quartier": "La Latina",
+  "adresse": "Calle de la Cava Alta 17, 28005 Madrid",
+  "lat": 40.41203,
+  "lon": -3.70921,
+  "pourquoi": "Dans la liste Michelin des 16 Bib Gourmand de Madrid au meilleur rapport qualité-prix, la seule des quartiers du centre qui sert le midi tous les jours.",
+  "aFaire": [
+   "La formule EPP : une entrée, un plat et un dessert au choix, cuisine de marché centrée sur les légumes",
+   "Ouvert le lundi 21 aussi : le midi de 13 h 30 à 15 h"
+  ],
+  "horaires": {
+   "lun": "13:30-15:00, 18:30-22:00",
+   "mar": "13:30-15:00, 18:30-22:00",
+   "mer": "13:30-15:00, 18:30-22:00",
+   "jeu": "13:30-15:00, 18:30-22:00",
+   "ven": "13:30-15:00, 18:30-22:00",
+   "sam": "13:30-15:00, 18:30-22:00",
+   "dim": "13:30-15:00, 18:30-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026. Ce sont aussi ceux de sa fiche Michelin.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.tresderestaurante.com",
+  "sources": [
+   {
+    "nom": "Guide Michelin : Trèsde",
+    "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/tresde",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Guide Michelin : les tables au meilleur rapport qualité-prix de Madrid (03/12/2026)",
+    "url": "https://guide.michelin.com/es/es/best-of/las-mejores-mesas-a-menos-de-40-eu-en-madrid",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Trèsde : site officiel",
+    "url": "https://www.tresderestaurante.com",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : Trèsde",
+    "url": "https://www.google.com/maps/place/Tr%C3%A8sde/@40.4120285,-3.7092102,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix de la formule EPP non publié (catégorie €€ chez Michelin)"
+  ],
+  "pertinence": 3,
+  "petitPrix": true
+ },
+ {
+  "id": "vans-montera-43",
+  "nom": "Vans Store Madrid",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Calle de la Montera 43, 28013 Madrid",
+  "lat": 40.41935,
+  "lon": -3.70211,
+  "pourquoi": "La boutique Vans du centre, en haut de la calle de la Montera, pour les chaussures de skate qui reviennent cet hiver.",
+  "aFaire": [
+   "À chercher : les Knu Skool, chaussures de skate épaisses citées parmi les tendances de l’hiver",
+   "À chercher : les Vans en tweed de la saison (collection « Harris Tweed »)"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "12:00-20:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 14 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Ape to Gentleman : 6 tendances de baskets homme, automne-hiver 2026",
+    "url": "https://www.apetogentleman.com/sneaker-trends-fall-winter/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Complex : les baskets de l’automne 2026 (23/09/2026)",
+    "url": "https://www.complex.com/sneakers/a/victor-deng/best-sneakers-to-buy-for-fall-2026",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Sneakerjagers : tendances baskets de l’automne 2026 (28/10/2026)",
+    "url": "https://www.sneakerjagers.com/en/n/sneaker-trends-fall-2026/8086",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Google Maps : VANS Store Madrid",
+    "url": "https://www.google.com/maps/place/VANS+Store+Madrid/@40.4193521,-3.7021096,17z",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Page officielle de la boutique illisible (vans.com refuse les robots) : modèles en rayon et prix non relevés"
+  ],
+  "pertinence": 3,
+  "chaussures": true
  },
  {
   "id": "viva-madrid",

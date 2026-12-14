@@ -53,6 +53,13 @@ const VUES = {
   'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-scuffers': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'Scuffers', 'taux-eur-ils': 'TAUX' } },
   'lieu-scuffers': { route: '/explorer/scuffers-fuencarral-74', maintenant: '2026-12-18T11:20:00+01:00' },
+  // Réveil, programmes plus amples et bons plans (14/12).
+  'aujourdhui-reveil': { route: '/', maintenant: '2026-12-18T09:20:00+01:00', extra: '&position=hotel' },
+  'programme-j2-shopping': { route: '/programme/2', maintenant: '2026-12-18T09:20:00+01:00', stockage: { reveil: { '2026-12-18': '09:20' } } },
+  'programme-j5-gratuit': { route: '/programme/5', maintenant: '2026-12-21T11:00:00+01:00' },
+  'explorer-petits-prix': { route: '/explorer', maintenant: '2026-12-18T11:20:00+01:00', clic: 'Petits prix' },
+  'shopping-chaussures': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
+  'conseils-economies': { route: '/conseils/economies', maintenant: '2026-12-14T10:00:00+02:00' },
   // Hôtel réservé pour de bon (14/12) : la fiche, le budget, les deux bars ajoutés, la journée « Tout près » du 17.
   'aujourdhui-14': { route: '/', maintenant: '2026-12-14T10:00:00+02:00' },
   'reservations-hotel': { route: '/reservations/hotel', maintenant: '2026-12-14T10:00:00+02:00' },

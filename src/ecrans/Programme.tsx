@@ -19,6 +19,8 @@ import { phase, dateLongue, majuscule, heureFr } from '../lib/temps';
 import { ordonner, prochaine, etapesDuJour, programmesDu, cleOrdre, type Ajout } from '../lib/programme';
 import { lienEtape, trajetVers } from '../lib/etapes';
 import { horaireDuJour } from '../lib/horaires';
+import { CarteReveil, useReveils } from '../components/Reveil';
+import { decalageDu, decalerSelonReveil } from '../lib/reveil';
 import { useMeteo, previsionDu, decrire } from '../lib/meteo';
 
 const COULEUR: Record<number, string> = { 1: '--j1', 2: '--j2', 3: '--j3', 4: '--j4', 5: '--j5', 6: '--j1' };
@@ -41,7 +43,12 @@ export function Programme(_: { actif: boolean }) {
   const programmes = programmesDu(jour);
   const { variante, etapes: duJour } = etapesDuJour(jour, choix[jour.date], ajouts[jour.date]);
   const cle = cleOrdre(jour.date, variante.id);
-  const etapes = useMemo(() => ordonner(duJour, ordres[cle]), [duJour, ordres, cle]);
+  const [reveils] = useReveils();
+  const reveil = reveils[jour.date];
+  // Le réveil déposé (ce matin, ou la veille) décale le début de journée : mêmes heures que sur Aujourd'hui.
+  const rangees = useMemo(() => ordonner(duJour, ordres[cle]), [duJour, ordres, cle]);
+  const decalage = decalageDu(jour, rangees, reveil);
+  const etapes = useMemo(() => decalerSelonReveil(jour, rangees, reveil), [jour, rangees, reveil]);
   const retirer = (id: string) => setAjouts((a) => ({ ...a, [jour.date]: (a[jour.date] ?? []).filter((x) => x.id !== id) }));
   const suivante = p.nom === 'pendant' && p.jour === numero ? prochaine(jour, etapes, maintenant, coches) : null;
   const { meteo } = useMeteo();
@@ -106,6 +113,11 @@ export function Programme(_: { actif: boolean }) {
           </button>
         ) : null}
       </Revele>
+
+      {/* Du J2 au J5 : le réveil se dépose ici aussi, même la veille. */}
+      {numero >= 2 && numero <= 5 ? (
+        <Revele i={3} className="mx-[var(--marge)] mt-3"><CarteReveil jour={jour} decalage={decalage} compacte /></Revele>
+      ) : null}
 
       <Revele i={4} className="mx-[var(--marge)] mt-3">
         <Reorder.Group as="ol" axis="y" values={etapes.map((e) => e.id)} onReorder={changerOrdre}>

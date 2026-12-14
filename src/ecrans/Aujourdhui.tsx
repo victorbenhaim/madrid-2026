@@ -7,6 +7,8 @@ import { Revele } from '../components/Revele';
 import { Rappel } from '../components/Rappel';
 import { LigneDuJour } from '../components/LigneDuJour';
 import { RentrerHotel } from '../components/RentrerHotel';
+import { CarteReveil, useReveils } from '../components/Reveil';
+import { decalageDu, decalerSelonReveil } from '../lib/reveil';
 import { Maintenant } from '../aujourdhui/Maintenant';
 import { useMaintenant } from '../lib/maintenant';
 import { phase, minutesEntre, duree, heureFr, dateLongue, majuscule, morceaux, dateLocale } from '../lib/temps';
@@ -36,6 +38,7 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
   const [choix] = useStockage<Record<string, string>>('choix-programme', {});
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
   const [notifsActives] = useStockage<boolean>('notifs', false);
+  const [reveils] = useReveils();
   const { meteo, releve, horsLigne } = useMeteo();
   const naviguer = useNavigate();
   const [achatsDetaxe] = useStockage<AchatDetaxe[]>(CLE_DETAXE, []);
@@ -49,7 +52,10 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
   const numero = p.nom === 'pendant' ? p.jour : p.nom === 'avant' ? 1 : 6;
   const jour = jourNumero(numero);
   const { variante, etapes: duJour } = etapesDuJour(jour, choix[jour.date], ajouts[jour.date]);
-  const etapes = ordonner(duJour, ordres[cleOrdre(jour.date, variante.id)]);
+  const rangees = ordonner(duJour, ordres[cleOrdre(jour.date, variante.id)]);
+  // Le réveil déposé ce matin décale le début de journée (src/lib/reveil.ts).
+  const decalage = decalageDu(jour, rangees, reveils[jour.date]);
+  const etapes = decalerSelonReveil(jour, rangees, reveils[jour.date]);
   const suivante = p.nom === 'pendant' ? prochaine(jour, etapes, maintenant, coches) : null;
   const aMadrid = p.nom === 'pendant' && p.jour <= 5 && !!aller && maintenant >= new Date(aller.arrivee.iso);
   // La première étape du lendemain (dans le programme choisi), pour « Repos » une fois la journée finie.
@@ -117,6 +123,9 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
       <div data-jour={numero}>
         <Maintenant jour={jour} etapes={etapes} coches={coches} maintenant={maintenant} hotel={{ lat: hotel.lat, lon: hotel.lon }} actif={actif}
           meteo={meteo} releve={releve} horsLigne={horsLigne} onCocher={cocher} demain={demain}>
+          {/* Le matin (de 5 h à 15 h), ou une fois l'heure déposée : la carte du réveil, du J2 au J5. */}
+          {numero >= 2 && numero <= 5 && (reveils[jour.date] || (morceaux(maintenant).heure >= 5 && morceaux(maintenant).heure < 15))
+            ? <CarteReveil jour={jour} decalage={decalage} /> : null}
           {rappels.map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
           {ligneDuJour}
         </Maintenant>

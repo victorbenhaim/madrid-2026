@@ -38,6 +38,10 @@ export interface Lieu {
   pertinence: number;
   /** À voir lors d'une première visite à Madrid. */
   incontournable?: boolean;
+  /** Une boutique de chaussures ou de sneakers (Shopping › Boutiques, en tête). */
+  chaussures?: boolean;
+  /** Un bon plan pour dépenser moins : petit prix vérifié, ou gratuit (tout le temps ou à certaines heures). */
+  petitPrix?: boolean;
   /** L'audioguide (musées et monuments) : comment l'avoir, combien, en quelle langue. */
   audioguide?: { texte: string; lien: string | null; sources: Source[]; statut: Statut };
 }
@@ -87,6 +91,14 @@ export interface Etape {
   ajout?: boolean;
   /** On y va pour le dehors (jardins, façade, vue) : les horaires du bâtiment ne comptent pas. */
   exterieur?: boolean;
+  /** Heure fixe : ne glisse pas avec le réveil (un créneau gratuit, une réservation, un départ de bus). */
+  fixe?: boolean;
+  /** Décalée par le réveil du matin (src/lib/reveil.ts) : l'heure prévue au départ. */
+  heurePrevue?: string;
+  /** Décalée par le réveil, elle ne tient plus avant la prochaine heure fixe. */
+  plusLeTemps?: boolean;
+  /** Décalée par le réveil, son lieu est fermé à la nouvelle heure. */
+  fermee?: boolean;
 }
 
 export interface Jour {

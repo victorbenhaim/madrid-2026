@@ -109,7 +109,7 @@ try {
     verifier(/terminal 3 à 13 h 05/.test(n('aller-ben-gurion').corps) && /UX1302 décolle à 16 h 05/.test(n('aller-ben-gurion').corps), `1. Le 17 : terminal 3 à 13 h 05, vol à 16 h 05 (« ${n('aller-ben-gurion').corps} »)`);
     const bus = `${r.bus.titre} : ${r.bus.detail}.`.replace(/\u00a0/g, ' ');
     verifier(n('arrivee-madrid').corps === bus && /Taxi : 33 € fixe/.test(bus), `1. À l’atterrissage : le bus Exprés et le taxi, tels que dans le programme (« ${n('arrivee-madrid').corps} »)`);
-    verifier(/^Vendredi 18 : /.test(n('journee-2026-12-18').titre) && /^10 h 30 /.test(n('journee-2026-12-18').corps.split('\n')[0]), `1. Chaque matin : « ${n('journee-2026-12-18').titre} », puis heure par heure (« ${n('journee-2026-12-18').corps.split('\n')[0]} »)`);
+    verifier(/^Vendredi 18 : /.test(n('journee-2026-12-18').titre) && /^9 h 15 /.test(n('journee-2026-12-18').corps.split('\n')[0]), `1. Chaque matin : « ${n('journee-2026-12-18').titre} », puis heure par heure (« ${n('journee-2026-12-18').corps.split('\n')[0]} »)`);
     verifier(/Sala But, Calle de Barceló 11 : 0 h 15 \(portes à 23 h 59\)/.test(n('yass').corps), `1. YASS! une heure avant, avec la salle (« ${n('yass').corps} »)`);
     const soirees = p.filter((x) => /Zahara|Raphael|Melendi|Poveda|Mesías|SIX/.test(`${x.titre}`));
     verifier(!soirees.length, '1. Soirées : YASS! seulement (aucune notification pour Zahara, Raphael, Melendi…)');

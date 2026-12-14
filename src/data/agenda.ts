@@ -508,6 +508,181 @@ export const AGENDA: Evenement[] = [
    "Gratuité : non indiquée sur la page du programme."
   ],
   "pertinence": 3
+ },
+ {
+  "id": "belen-puerta-del-sol",
+  "titre": "Crèche de Noël de la Puerta del Sol (Belén de la Comunidad)",
+  "date": null,
+  "du": "2026-11-26",
+  "au": "2027-01-06",
+  "heure": "10:00-22:00 ; 24 et 31 décembre 10:00-18:00 ; fermée le 4 et le 25 décembre et le 1er janvier",
+  "lieu": "Real Casa de Correos, Puerta del Sol",
+  "adresse": "Puerta del Sol 7, 28013 Madrid",
+  "lat": 40.41641,
+  "lon": -3.7038,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "La crèche de la Comunidad de Madrid, dans le bâtiment de la Puerta del Sol : entrée libre dans la limite des places. Ouverte dès le jeudi 17 au soir, et même le lundi 21. Sur la place, un son et lumière éclaire la façade dès 18 h, toutes les 20 min.",
+  "sources": [
+   {
+    "nom": "Madrid City Tourism : la crèche de la Comunidad (mise à jour du 9/12/2026)",
+    "url": "https://www.madridcitytourism.com/agenda/belen-de-la-comunidad-de-madrid-real-casa-de-correos-puerta-del-sol",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Comunidad de Madrid : Navidad en Sol",
+    "url": "https://www.comunidad.madrid/navidad-sol",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Prix du son et lumière non indiqué",
+   "« Villancicos en Sol » (chants de Noël gratuits sur la place) : horaires dans un programme PDF non lu"
+  ],
+  "pertinence": 4
+ },
+ {
+  "id": "belen-centrocentro",
+  "titre": "Crèche de Noël de la mairie (CentroCentro)",
+  "date": null,
+  "du": "2026-11-26",
+  "au": "2027-01-05",
+  "heure": "10:30-19:00 (dernier passage), par créneaux de 30 min ; fermée le lundi et le 1er janvier",
+  "lieu": "CentroCentro, Palacio de Cibeles",
+  "adresse": "Plaza de Cibeles 1, 28014 Madrid",
+  "lat": 40.41897,
+  "lon": -3.69209,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "La crèche de la mairie, dans le Palacio de Cibeles. Billet gratuit au guichet (0,50 € de frais en ligne), 4 au plus. Pour toi : du vendredi 18 au dimanche 20 (fermée le lundi 21), avec le mirador de CentroCentro.",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid : la crèche de CentroCentro",
+    "url": "https://www.navidadmadrid.com/evento/belen-del-ayuntamiento-de-madrid",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "jose-maya-liturgia",
+  "titre": "José Maya : « Liturgia »",
+  "date": "2026-12-18",
+  "du": null,
+  "au": null,
+  "heure": "20:00",
+  "lieu": "Parroquia Nuestra Señora del Perpetuo Socorro",
+  "adresse": "Calle de Manuel Silvela 14, 28010 Madrid",
+  "lat": 40.43019,
+  "lon": -3.69884,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "Un concert gratuit dans une église de Chamberí, entrée libre dans la limite des places. Le même soir que Zahara (20 h 30, Sala Villanos).",
+  "sources": [
+   {
+    "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+    "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Ayuntamiento de Madrid : concert du 17/12 dans la même église (adresse)",
+    "url": "https://www.navidadmadrid.com/evento/moises-p-sanchez-feat-ana-maria-valderrama-y-pablo-m-caminero-falla-imaginado",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Seule source lue pour ce concert : la Guía del Ocio"
+  ],
+  "pertinence": 2
+ },
+ {
+  "id": "sheila-blanco-teatro-espanol",
+  "titre": "Sheila Blanco Quartet au balcon du Teatro Español",
+  "date": "2026-12-19",
+  "du": null,
+  "au": null,
+  "heure": "17:00",
+  "lieu": "Balcon du Teatro Español",
+  "adresse": "Calle del Príncipe 25, 28012 Madrid",
+  "lat": 40.41487,
+  "lon": -3.70015,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "Un concert gratuit en plein air, joué depuis le balcon du Teatro Español (programme de Noël de la mairie).",
+  "sources": [
+   {
+    "nom": "Ayuntamiento de Madrid : Sheila Blanco Quartet",
+    "url": "https://www.navidadmadrid.com/evento/sheila-blanco-quartet",
+    "consulte": "2026-12-14"
+   },
+   {
+    "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+    "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "gospel-factory-teatro-espanol",
+  "titre": "Gospel Factory au balcon du Teatro Español",
+  "date": "2026-12-20",
+  "du": null,
+  "au": null,
+  "heure": "17:00",
+  "lieu": "Balcon du Teatro Español",
+  "adresse": "Calle del Príncipe 25, 28012 Madrid",
+  "lat": 40.41487,
+  "lon": -3.70015,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "Du gospel gratuit en plein air, depuis le balcon du Teatro Español.",
+  "sources": [
+   {
+    "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+    "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [
+   "Seule source lue pour ce concert : la Guía del Ocio"
+  ],
+  "pertinence": 3
+ },
+ {
+  "id": "los-distritos-cantan-centrocentro",
+  "titre": "Chorales « Los Distritos cantan » à CentroCentro",
+  "date": null,
+  "du": "2026-12-17",
+  "au": "2026-12-22",
+  "heure": "18:00 ou 20:00 selon le jour ; pas de concert le lundi 21",
+  "lieu": "Auditorium de CentroCentro, Palacio de Cibeles",
+  "adresse": "Plaza de Cibeles 1, 28014 Madrid",
+  "lat": 40.41897,
+  "lon": -3.69209,
+  "prixAPartirDe": "Gratuit",
+  "billetterie": null,
+  "description": "Des concerts de chorales à l’auditorium de CentroCentro, gratuits avec un billet à télécharger. Pour toi : vendredi 18, samedi 19 ou dimanche 20.",
+  "sources": [
+   {
+    "nom": "Guía del Ocio : les concerts gratuits de Noël 2026-2027",
+    "url": "https://guiadelocio.es/madrid/plan/musica-en-la-calle-esta-navidad-en-madrid-conciertos-gratuitos-para-todos/",
+    "consulte": "2026-12-14"
+   }
+  ],
+  "statut": "a-confirmer",
+  "aConfirmer": [
+   "Heure exacte de chaque jour non relevée",
+   "Lien pour télécharger les billets non relevé"
+  ],
+  "pertinence": 2
  }
 ];
 

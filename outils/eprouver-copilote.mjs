@@ -47,7 +47,7 @@ const resultats = await page.evaluate(async (base) => {
     (r) => r.moment.type === 'soiree' && r.moment.depuis === 'hotel' && r.moment.autour.length > 0 && r.moment.autour[0].lgbt && r.moment.autour.every((a) => a.marche <= 20));
   // Lundi 21, 16 h 50 : le Templo de Debod (intérieur fermé le lundi, on y va pour les jardins) n'est pas « fermé ».
   const j5 = jour(5);
-  essai('extérieur non jugé fermé', { maintenant: new Date('2026-12-21T16:50:00+01:00'), jour: j5, etapes: j5.etapes, coches: ['j5-thyssen', 'j5-dejeuner', 'j5-serrano'], position: hotel },
+  essai('extérieur non jugé fermé', { maintenant: new Date('2026-12-21T16:50:00+01:00'), jour: j5, etapes: j5.etapes, coches: ['j5-thyssen', 'j5-dejeuner', 'j5-palais'], position: hotel },
     (r) => r.moment.type === 'en-route' && r.moment.etape.id === 'j5-debod' && r.moment.ouvertALArrivee === null);
   // Pluie à 70 % à 14 h : signalée à 12 h 05, pas à 9 h.
   const heures = Array.from({ length: 24 }, (_, h) => `2026-12-19T${String(h).padStart(2, '0')}:00`);

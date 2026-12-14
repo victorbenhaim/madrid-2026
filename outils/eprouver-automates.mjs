@@ -896,6 +896,139 @@ if (doit(30)) {
   await ctx.close();
 }
 
+// ---------- 32. Le réveil du matin : la journée glisse, les heures fixes restent ----------
+if (doit(32)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/', '2026-12-19T09:40:00+01:00'));
+  await page.waitForTimeout(900);
+  // Le calcul, sur des journées inventées pour l'essai (aucune donnée réelle ne change le résultat).
+  const r = await page.evaluate(async (racine) => {
+    const { decalerSelonReveil, decalageDu } = await import(`${racine}src/lib/reveil.ts`);
+    const j = (numero, date = '2026-12-19') => ({ numero, date, titre: 'essai', ligne: '1', etapes: [] });
+    const e = (id, heure, plus = {}) => ({ id, heure, titre: id, vers: 'pied', ...plus });
+    const jour = [e('a', '10:00'), e('b', '12:00'), e('c', '18:00', { fixe: true }), e('d', '19:00'), e('e', '22:00'), e('f', '01:00')];
+    const h = (etapes) => etapes.map((x) => `${x.id}${x.heure}${x.plusLeTemps ? '!' : ''}${x.fermee ? '#' : ''}`).join(' ');
+    return {
+      tot: h(decalerSelonReveil(j(3), jour, '08:00')),
+      retard: h(decalerSelonReveil(j(3), jour, '09:45')), decalage: decalageDu(j(3), jour, '09:45'),
+      tard: h(decalerSelonReveil(j(3), jour, '16:00')),
+      arrivee: h(decalerSelonReveil(j(1, '2026-12-17'), jour, '12:00')), depart: h(decalerSelonReveil(j(6, '2026-12-22'), jour, '12:00')),
+      ferme: h(decalerSelonReveil(j(3), [e('prado', '18:30', { lieuId: 'museo-del-prado' }), e('z', '23:00')], '19:00')),
+    };
+  }, BASE);
+  verifier(r.tot === 'a10:00 b12:00 c18:00 d19:00 e22:00 f01:00', `32. Réveil tôt : le programme ne bouge pas (${r.tot})`);
+  verifier(r.decalage === 60 && r.retard === 'a11:00 b13:00 c18:00 d19:00 e22:00 f01:00', `32. Réveil à 9 h 45 : le matin glisse d’une heure, l’heure fixe et la suite restent (${r.retard})`);
+  verifier(r.tard === 'a17:15 b19:15! c18:00 d19:00 e22:00 f01:00', `32. Réveil à 16 h : ce qui ne tient plus avant 18 h est marqué « plus le temps » (${r.tard})`);
+  verifier(r.arrivee.startsWith('a10:00') && r.depart.startsWith('a10:00'), `32. Le jour de l’arrivée et celui du départ ne bougent jamais (${r.arrivee.slice(0, 20)} | ${r.depart.slice(0, 20)})`);
+  verifier(r.ferme === 'prado20:15# z23:00', `32. Une étape décalée dont le lieu est fermé à sa nouvelle heure est signalée (${r.ferme})`);
+
+  // L'écran : le matin, la carte demande l'heure ; un toucher la dépose et la journée glisse.
+  const carte = ecran.getByRole('region', { name: 'Ton réveil' });
+  const vue = await visible(carte);
+  verifier(vue && /Réveillé à quelle heure/.test(await carte.innerText()), '32. Aujourd’hui, le matin : la carte « Réveillé à quelle heure ? » est là');
+  if (vue) {
+    await carte.getByRole('button', { name: /Maintenant/ }).click();
+    await page.waitForTimeout(400);
+    const garde = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.reveil') ?? '{}'));
+    const t = (await carte.innerText()).replace(/\s+/g, ' ');
+    verifier(garde['2026-12-19'] === '09:40' && /Réveil à 9 h 40/.test(t), `32. « Maintenant » dépose 9 h 40 pour le 19 (« ${t.slice(0, 90)} »)`);
+    await page.goto(url('/programme/3', '2026-12-19T09:40:00+01:00'));
+    await page.waitForTimeout(900);
+    const prog = await texte(ecran);
+    const decale = await ecran.locator('time s').count();
+    verifier(decale > 0 && /Réveil à 9 h 40/.test(prog), `32. Programme du 19 : les heures décalées montrent l’heure prévue, barrée (${decale} étape(s))`);
+    await ecran.getByRole('region', { name: 'Ton réveil' }).getByRole('button', { name: 'Changer' }).click();
+    await ecran.getByRole('button', { name: 'Revenir au programme prévu' }).click();
+    await page.waitForTimeout(400);
+    const apres = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.reveil') ?? '{}'));
+    verifier(!apres['2026-12-19'] && (await ecran.locator('time s').count()) === 0, '32. « Revenir au programme prévu » efface le réveil et les heures reviennent');
+  }
+  // Après 15 h sans réveil déposé, la carte ne s'impose plus sur Aujourd'hui.
+  await page.goto(url('/', '2026-12-19T16:30:00+01:00'));
+  await page.waitForTimeout(900);
+  verifier(!(await visible(ecran.getByRole('region', { name: 'Ton réveil' }))), '32. L’après-midi sans réveil déposé : pas de carte sur Aujourd’hui');
+  await ctx.close();
+}
+
+// ---------- 31. Bons plans du 14/12 : petits prix, chaussures, page « Économiser », bus à 5 € ----------
+if (doit(31)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1500);
+  const lignes = () => ecran.getByRole('list', { name: 'Lieux' }).getByRole('listitem').filter({ has: page.getByRole('button') });
+  const tout = await lignes().count();
+  await ecran.getByRole('button', { name: 'Petits prix' }).click();
+  await page.waitForTimeout(500);
+  const pp = await lignes().allInnerTexts();
+  verifier(pp.length >= 40 && pp.length < tout && pp.some((t) => /La Tasca Suprema/.test(t)) && pp.some((t) => /Romanticismo/.test(t)) && pp.some((t) => /Prado/.test(t)),
+    `31. Explorer : « Petits prix » garde les adresses pas chères et les lieux gratuits (${pp.length} sur ${tout})`);
+  await page.goto(url('/conseils/shopping', VEN));
+  await page.waitForTimeout(900);
+  await ecran.getByRole('tab', { name: 'Boutiques' }).click();
+  await page.waitForTimeout(600);
+  const bt = await texte(ecran);
+  const iCh = bt.indexOf('Chaussures et sneakers');
+  const iCentre = bt.indexOf('Gran Vía, Sol et Callao');
+  verifier(iCh >= 0 && (iCentre === -1 || iCh < iCentre) && /Footdistrict/i.test(bt) && /Morrison/.test(bt) && /HOFF/.test(bt),
+    `31. Boutiques : « Chaussures et sneakers » en tête, avec Footdistrict, Morrison et HOFF (position ${iCh}, centre ${iCentre})`);
+  await ecran.getByRole('tab', { name: 'À acheter' }).click();
+  await page.waitForTimeout(600);
+  verifier(/Les baskets fines à profil bas/.test(await texte(ecran)), '31. À acheter : les tendances chaussures (baskets fines à profil bas…)');
+  await page.goto(url('/conseils', VEN));
+  await page.waitForTimeout(700);
+  verifier(/Économiser Transports moins chers, gratuit jour par jour, astuces/.test(await texte(ecran)), '31. Conseils : la porte « Économiser » est dans la liste');
+  await page.goto(url('/conseils/economies', VEN));
+  await page.waitForTimeout(800);
+  const eco = await texte(ecran);
+  verifier(/17,80/.test(eco) && /7,30/.test(eco) && /Vendredi 18/.test(eco) && /Lundi 21/.test(eco), '31. Économiser : la formule de transport (17,80 €), le 10 voyages (7,30 €) et les gratuités jour par jour');
+  await page.goto(url('/programme/1', VEN));
+  await page.waitForTimeout(800);
+  const j1 = await texte(ecran);
+  verifier(/Bus Exprés jusqu’à Cibeles 5 €/.test(j1) && !/5,10/.test(j1), '31. Programme du 17 : le bus Exprés à 5 € (EMT et CRTM), plus 5,10 €');
+  await page.goto(url('/explorer', VEN));
+  await page.waitForTimeout(1200);
+  await ecran.getByRole('tab', { name: 'Agenda' }).click();
+  await page.waitForTimeout(600);
+  const ag = await texte(ecran);
+  verifier(/Gospel Factory/.test(ag) && /Crèche de Noël de la Puerta del Sol/.test(ag), '31. Agenda : les concerts et crèches gratuits du séjour');
+  await page.goto(url('/programme/2', VEN));
+  await page.waitForTimeout(900);
+  const j2 = await texte(ecran);
+  verifier(/Las Rozas Village/.test(j2) && /Fuencarral : Scuffers, Morrison, EME Studios/.test(j2) && /Serrano : On, Nike, adidas Originals, Zara/.test(j2) && /Gran Vía : Nike, Primark, Zara/.test(j2) && /YASS/.test(j2),
+    '31. Vendredi 18 : la grosse journée shopping (Las Rozas, Fuencarral, Serrano, Gran Vía), puis YASS!');
+  await page.goto(url('/programme/5', VEN));
+  await page.waitForTimeout(900);
+  const j5 = await texte(ecran);
+  verifier(/Palacio Real, gratuit pour toi/.test(j5) && /Galería de las Colecciones Reales, gratuite/.test(j5) && /Nación Funk All-Stars, gratuit/.test(j5) && /en option|option/i.test(j5),
+    '31. Lundi 21 : la journée gratuite (palais, Galería, concert), Melendi en option');
+  await ctx.close();
+}
+
+// ---------- 33. Onglets : chaque mot tient dans son onglet, et la barre dans l'écran, de 320 à 440 px ----------
+// Le vendredi et le lundi ont 5 programmes depuis le 14/12 : « Las Rozas » et « Classiques » se touchaient à 393 px.
+if (doit(33)) {
+  const pages = [1, 2, 3, 4, 5, 6].map((n) => `/programme/${n}`).concat(['/conseils/shopping', '/explorer', '/reservations']);
+  const fautes = [];
+  for (const largeur of [320, 375, 393, 440]) {
+    const ctx = await nav.newContext({ ...iphone, viewport: { width: largeur, height: 800 } });
+    const page = await ctx.newPage();
+    for (const p of pages) {
+      await page.goto(url(p, VEN));
+      await page.waitForTimeout(700);
+      await page.evaluate(() => document.fonts.ready);
+      const f = await page.evaluate(() => [...document.querySelectorAll('[role=tablist]')].flatMap((l) => {
+        const r = l.getBoundingClientRect();
+        const barre = l.scrollWidth > l.clientWidth + 1 || r.right > innerWidth - 8 || r.left < 8 ? [`la barre « ${l.getAttribute('aria-label')} » déborde`] : [];
+        const mots = [...l.querySelectorAll('[role=tab]')].filter((b) => (b.querySelector('span.relative') ?? b).getBoundingClientRect().width > b.getBoundingClientRect().width - 6).map((b) => `« ${b.textContent} » ne tient pas`);
+        return [...barre, ...mots];
+      }));
+      for (const x of f) fautes.push(`${largeur} px ${p} : ${x}`);
+    }
+    await ctx.close();
+  }
+  verifier(!fautes.length, `33. Onglets : tout tient de 320 à 440 px (${fautes.slice(0, 4).join(' ; ') || '9 écrans, 4 largeurs'})`);
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------

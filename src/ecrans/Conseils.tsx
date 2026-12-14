@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
-  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, type LucideIcon,
+  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, PiggyBank, type LucideIcon,
 } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
@@ -23,6 +23,8 @@ import { Shopping } from '../components/shopping/Shopping';
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string }
 const SUJETS: Sujet[] = [
   { id: 'shopping', titre: 'Shopping', Icone: ShoppingBag, resume: 'Ta liste, les boutiques, les pièces à acheter' },
+  // Sa demande du 14/12 : dépenser moins en profitant (hors bars et soirées). Les faits viennent de .recherche/economies.json.
+  { id: 'economies', titre: 'Économiser', Icone: PiggyBank, resume: 'Transports moins chers, gratuit jour par jour, astuces' },
   { id: 'depart22', titre: 'Le matin du 22', Icone: PlaneTakeoff, resume: 'Réveil, taxi, terminal 1' },
   { id: 'transports', titre: 'Transports', Icone: TrainFront, resume: 'Les applis, le métro, l’aéroport' },
   { id: 'argent', titre: 'Euros et shekels', Icone: Banknote, resume: 'Le convertisseur, même sans réseau' },

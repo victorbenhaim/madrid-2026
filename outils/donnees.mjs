@@ -11,6 +11,9 @@ const CATEGORIES = new Set(['restaurant', 'tapas', 'cafe', 'bar', 'lgbt', 'soire
 const problemes = [];
 const entete = (quoi) => `// ${quoi} : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :\n// corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.\n`;
 
+// Les lieux déjà dans l'app qui sont aussi des bons plans : un créneau gratuit vérifié (fiche « prix ») ou gratuits tout le temps.
+const PETITS_PRIX_EXISTANTS = new Set(['museo-del-prado', 'museo-reina-sofia', 'museo-thyssen-bornemisza', 'palacio-real-de-madrid', 'galeria-de-las-colecciones-reales', 'templo-de-debod']);
+
 function lieu(x, fichier) {
   const cats = (x.categories ?? []).filter((c) => CATEGORIES.has(c));
   if (!cats.length) problemes.push(`${fichier}:${x.id} sans catégorie valide`);
@@ -24,6 +27,9 @@ function lieu(x, fichier) {
     sources: (x.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-08' })),
     statut: x.statut === 'verifie' ? 'verifie' : 'a-confirmer', aConfirmer: x.aConfirmer ?? [], pertinence: x.pertinence ?? 3,
     ...(x.incontournable ? { incontournable: true } : {}),
+    // Une boutique de chaussures (Shopping › Boutiques › Chaussures et sneakers) ; un bon plan (filtre « Petits prix » d'Explorer).
+    ...(x.chaussures ? { chaussures: true } : {}),
+    ...(x.petitPrix || PETITS_PRIX_EXISTANTS.has(x.id) ? { petitPrix: true } : {}),
     // L'audioguide d'un musée ou d'un monument : comment, combien, en quelle langue, sources à l'appui.
     ...(x.audioguide?.texte ? { audioguide: {
       texte: x.audioguide.texte, lien: x.audioguide.lien ?? null, statut: x.audioguide.statut === 'verifie' ? 'verifie' : 'a-confirmer',
@@ -37,7 +43,7 @@ const ALIAS = { 'azotea-circulo-bellas-artes': 'azotea-circulo-de-bellas-artes' 
 const lieux = [];
 const vus = new Set();
 const enAttente = [];
-for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', 'photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json']) {
+for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', 'photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json', 'chaussures-boutiques.json', 'petits-prix.json']) {
   if (!(await readFile(path.join(racine, '.recherche', f), 'utf8').then(() => true).catch(() => false))) continue;
   for (const x of await lire(f)) {
     if (ALIAS[x.id]) { enAttente.push(x); continue; }
@@ -52,7 +58,9 @@ for (const x of enAttente) {
 }
 lieux.sort((a, b) => b.pertinence - a.pertinence || a.nom.localeCompare(b.nom, 'fr'));
 
-const agenda = (await lire('agenda.json')).map((x) => ({
+// Les événements gratuits du séjour (crèches, concerts) s'ajoutent à l'agenda s'ils ont été cherchés.
+const agendaGratuit = await readFile(path.join(racine, '.recherche', 'agenda-gratuit.json'), 'utf8').then(JSON.parse).catch(() => []);
+const agenda = [...(await lire('agenda.json')), ...agendaGratuit].map((x) => ({
   id: x.id, titre: x.titre, date: x.date ?? null, du: x.du ?? null, au: x.au ?? null, heure: x.heure ?? null,
   lieu: x.lieu, adresse: x.adresse ?? null, lat: x.lat ?? null, lon: x.lon ?? null, prixAPartirDe: x.prixAPartirDe ?? null,
   billetterie: x.billetterie ?? null, description: x.description ?? '',
@@ -61,6 +69,9 @@ const agenda = (await lire('agenda.json')).map((x) => ({
 }));
 
 const pratique = await lire('pratique.json');
+// Conseils › Économiser : les bons plans pour dépenser moins (recherche du 14/12/2026), s'ils ont été cherchés.
+const economies = await readFile(path.join(racine, '.recherche', 'economies.json'), 'utf8').then(JSON.parse).catch(() => null);
+if (economies?.economies?.length) pratique.economies = economies.economies.map((f) => ({ fait: f.fait, sources: (f.sources ?? []).map((s) => ({ nom: s.nom, url: s.url, consulte: s.consulte ?? '2026-12-14' })), statut: f.statut === 'verifie' ? 'verifie' : 'a-confirmer' }));
 
 // Les applis de transport (Conseils › Transports) : textes raccourcis ici, faits et sources tels que la recherche les a notés.
 const AFFICHAGE_APPLIS = {
@@ -105,6 +116,9 @@ const lireSi = async (f, defaut) => readFile(path.join(racine, '.recherche', f),
 const srcs = (l) => (l ?? []).map((s) => ({ nom: s.nom.replace(/\s*\(lue? dans le navigateur de Victor\)/i, ''), url: s.url, consulte: s.consulte ?? '2026-12-09' }));
 const st = (s) => (s === 'verifie' ? 'verifie' : 'a-confirmer');
 const tend = await lireSi('tendances.json', { tendances: [], couleurs: [], couleurDeLAnnee: null });
+// Les chaussures (14/12) : leurs tendances et leurs pièces rejoignent celles de la saison.
+const chaussures = await lireSi('chaussures-tendances.json', { tendances: [], pieces: [] });
+tend.tendances = [...(tend.tendances ?? []), ...(chaussures.tendances ?? [])];
 const guide = await lireSi('shopping-guide.json', { marques: [], pratique: [], comparaisonPrix: null });
 // « ouChercher » n'est pas repris : les sites des enseignes refusent la lecture, rien ne prouve que la pièce est en rayon à Madrid.
 const TENDANCES = (tend.tendances ?? []).map((t) => ({ id: t.id, titre: t.titre, quoi: t.quoi ?? '', commentLePorter: t.commentLePorter ?? '', pieces: t.pieces ?? [], ouChercher: [], sources: srcs(t.sources), statut: st(t.statut) }));
@@ -132,6 +146,7 @@ if (sansBref.length) problemes.push(`faits shopping sans résumé : ${sansBref.j
 const cp = guide.comparaisonPrix;
 const COMPARAISON = cp?.articles?.length ? { articles: cp.articles, ecartMoyenPourcent: cp.ecartMoyenPourcent ?? null, taux: cp.taux ?? 3.5457, consulte: cp.consulte ?? '2026-12-09', statut: st(cp.statut), note: cp.note ?? '' } : null;
 const ind = await lireSi('indispensables.json', { indispensables: [], note: '' });
+ind.indispensables = [...(ind.indispensables ?? []), ...(chaussures.pieces ?? [])];
 const INDISPENSABLES = (ind.indispensables ?? []).map((x) => ({ id: x.id, marque: x.marque, nom: x.nom, nomBoutique: x.nomBoutique ?? '', prix: Number(x.prix), url: x.url, tendance: TENDANCES.some((t) => t.id === x.tendance) ? x.tendance : null, pourquoi: x.pourquoi ?? '', consulte: x.consulte ?? '2026-12-09' }));
 const sansTendance = (ind.indispensables ?? []).filter((x) => x.tendance && !TENDANCES.some((t) => t.id === x.tendance));
 if (sansTendance.length) problemes.push(`indispensables sans tendance connue : ${sansTendance.map((x) => x.id).join(', ')}`);

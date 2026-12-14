@@ -30,6 +30,22 @@ const J1_TOUT_PRES: Variante = {
   ],
 };
 
+// L'ancien vendredi (Gran Vía, marché de Noël, Zahara) : gardé en variante, la grosse journée shopping est devenue le prévu.
+const J2_GRANVIA: Variante = {
+  id: 'gran-via', nom: 'Gran Vía', idee: 'Gran Vía et Plaza de España, le marché de Noël, puis YASS!',
+  etapes: [
+      { id: 'j2g-zara', heure: '10:30', titre: 'Zara, Gran Vía 34', detail: 'Le grand Zara de la Gran Vía, de 10 h à 22 h', lieuId: 'zara-gran-via-34', vers: 'pied' },
+      { id: 'j2g-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', vers: 'pied' },
+      { id: 'j2g-zara-espana', heure: '13:00', titre: 'Zara, Plaza de España', detail: 'Le plus grand Zara de la ville', lieuId: 'zara-plaza-de-espana-19', vers: 'pied' },
+      { id: 'j2g-dejeuner', heure: '14:30', titre: 'Déjeuner au Mercado de San Antón', detail: 'Le marché de Chueca, comptoirs et terrasse', lieuId: 'mercado-de-san-anton', vers: 'pied' },
+      { id: 'j2g-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'Les magasins ne ferment pas, toi si', vers: 'pied' },
+      { id: 'j2g-lumieres', heure: '18:00', titre: 'Illuminations et marché de Noël', detail: 'Plaza Mayor, marché ouvert jusqu’à 22 h le vendredi', evenementId: 'mercado-navidad-plaza-mayor', vers: 'pied' },
+      { id: 'j2g-zahara', heure: '20:30', titre: 'Zahara, ZAHARAVE:lite', detail: 'Sala Villanos, portes à 20 h, dès 27,50 €', evenementId: 'zahara-zaharavelite-sala-villanos', vers: 'ligne', option: true },
+      { id: 'j2g-diner', heure: '22:45', titre: 'Dîner à la Taberna La Carmencita', detail: 'Chueca, cuisine jusqu’à 1 h le vendredi', lieuId: 'taberna-la-carmencita', vers: 'pied' },
+    YASS,
+  ],
+};
+
 const J2_MALASANA: Variante = {
   id: 'malasana', nom: 'Malasaña', idee: 'Cafés, créateurs et cuisine saine, puis la YASS',
   etapes: [
@@ -116,6 +132,18 @@ const J4_PARCS: Variante = {
     { id: 'j4p-cibeles', heure: '18:00', titre: 'Cibeles illuminée', detail: 'Le grand sapin et la façade du palais en lumières', lieuId: 'palacio-de-cibeles-cibeles', vers: 'pied' },
     { id: 'j4p-diner', heure: '21:00', titre: 'Dîner casher au Fuego', detail: 'Grill de viande casher, en plein Chueca', lieuId: 'fuego-steakhouse-kosher', vers: 'pied' },
     { id: 'j4p-verre', heure: '23:00', titre: 'Un verre au Why Not', detail: 'Lieu historique de Chueca, pop et disco', lieuId: 'why-not', vers: null },
+  ],
+};
+
+// L'ancien lundi (Thyssen, Serrano, Debod) : gardé en variante, le lundi gratuit est devenu le prévu.
+const J5_SERRANO: Variante = {
+  id: 'serrano', nom: 'Serrano', idee: 'Le Thyssen gratuit, la rue Serrano, le coucher de soleil au Templo de Debod',
+  etapes: [
+      { id: 'j5s-thyssen', heure: '12:00', titre: 'Museo Thyssen-Bornemisza', detail: 'Gratuit le lundi de 12 h à 16 h', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
+      { id: 'j5s-dejeuner', heure: '14:00', titre: 'Déjeuner à La Gloria de Montera', detail: 'Près de la Gran Vía', lieuId: 'la-gloria-de-montera', vers: 'ligne' },
+      { id: 'j5s-serrano', heure: '15:30', titre: 'Shopping rue Serrano', detail: 'Bimba y Lola au 22, Camper au 24, Loewe au 34', lieuId: 'bimba-y-lola-serrano-22', vers: 'ligne' },
+      { id: 'j5s-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'Ligne 4 de Serrano à Argüelles ; intérieur fermé le lundi, jardins libres', lieuId: 'templo-de-debod', vers: 'ligne', exterieur: true },
+      { id: 'j5s-melendi', heure: '20:30', titre: 'Melendi', detail: 'Movistar Arena, dès 44 €, peut-être complet', evenementId: 'melendi-movistar-arena', vers: null, option: true },
   ],
 };
 
@@ -210,16 +238,23 @@ export const PROGRAMME: Jour[] = [
     ],
   },
   {
-    numero: 2, date: '2026-12-18', titre: 'Gran Vía, Zahara, puis YASS!', ligne: 'Ligne 1, Gran Vía',
-    nomPrevu: 'Gran Vía', variantes: [J2_MALASANA, J2_PHOTOS, J2_GUIDE],
+    numero: 2, date: '2026-12-18', titre: 'Grosse journée shopping, puis YASS!', ligne: 'Ligne 1, Gran Vía',
+    nomPrevu: 'Shopping', variantes: [J2_GRANVIA, J2_MALASANA, J2_PHOTOS, J2_GUIDE],
+    // Sa demande du 14/12 : l'outlet le matin, puis Fuencarral, Serrano, Gran Vía et Preciados jusqu'à la fermeture.
+    // Horaires des boutiques : fiches Google Maps du 14/12 (recherche « Bons plans chaussures et petits prix »).
     etapes: [
-      { id: 'j2-zara', heure: '10:30', titre: 'Zara, Gran Vía 34', detail: 'Le grand Zara de la Gran Vía, de 10 h à 22 h', lieuId: 'zara-gran-via-34', vers: 'pied' },
-      { id: 'j2-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', vers: 'pied' },
-      { id: 'j2-zara-espana', heure: '13:00', titre: 'Zara, Plaza de España', detail: 'Le plus grand Zara de la ville', lieuId: 'zara-plaza-de-espana-19', vers: 'pied' },
-      { id: 'j2-dejeuner', heure: '14:30', titre: 'Déjeuner au Mercado de San Antón', detail: 'Le marché de Chueca, comptoirs et terrasse', lieuId: 'mercado-de-san-anton', vers: 'pied' },
-      { id: 'j2-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'Les magasins ne ferment pas, toi si', vers: 'pied' },
-      { id: 'j2-lumieres', heure: '18:00', titre: 'Illuminations et marché de Noël', detail: 'Plaza Mayor, marché ouvert jusqu’à 22 h le vendredi', evenementId: 'mercado-navidad-plaza-mayor', vers: 'pied' },
-      { id: 'j2-zahara', heure: '20:30', titre: 'Zahara, ZAHARAVE:lite', detail: 'Sala Villanos, portes à 20 h, dès 27,50 €', evenementId: 'zahara-zaharavelite-sala-villanos', vers: 'ligne' },
+      { id: 'j2-bus', heure: '09:15', titre: 'Bus pour Las Rozas Village', detail: 'Lignes 625, 628 ou 629 depuis l’échangeur de Moncloa (ligne 3 depuis Sol), environ 30 min', vers: 'ligne' },
+      { id: 'j2-village', heure: '10:00', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet ; chez New Balance, 30 % de plus jusqu’au 26 décembre', lieuId: 'las-rozas-village', vers: 'ligne' },
+      { id: 'j2-retour', heure: '13:00', titre: 'Retour vers Madrid', detail: 'Bus 625, 628 ou 629 jusqu’à Moncloa, puis ligne 3 jusqu’à Callao ; ou taxi, environ 35 €', vers: 'ligne' },
+      { id: 'j2-dejeuner', heure: '14:00', titre: 'Déjeuner au Mercado de San Ildefonso', detail: 'Le marché à manger de Fuencarral, au 57', lieuId: 'mercado-de-san-ildefonso', vers: 'pied' },
+      { id: 'j2-fuencarral', heure: '15:00', titre: 'Fuencarral : Scuffers, Morrison, EME Studios', detail: 'En descendant la rue : Scuffers au 74, Morrison au 55, EME Studios au 47, New Balance au 23', lieuId: 'scuffers-fuencarral-74', vers: 'pied' },
+      { id: 'j2-sneakers', heure: '16:15', titre: 'Footdistrict, puis Foot Locker', detail: 'Les sneakers pointues de la calle de Valverde 35 (jusqu’à 20 h), puis Foot Locker au 4 de Fuencarral', lieuId: 'footdistrict-valverde-35', vers: 'ligne' },
+      { id: 'j2-serrano', heure: '17:15', titre: 'Serrano : On, Nike, adidas Originals, Zara', detail: 'Côte à côte aux numéros 17, 19, 21 et 23', lieuId: 'nike-serrano-19', vers: 'pied' },
+      { id: 'j2-hoff', heure: '18:15', titre: 'HOFF, Velázquez 37', detail: 'La marque de sneakers espagnole, à quelques rues de Serrano', lieuId: 'hoff-velazquez-37', vers: 'ligne' },
+      { id: 'j2-gran-via', heure: '19:15', titre: 'Gran Vía : Nike, Primark, Zara', detail: 'Nike au 30, Primark au 32, le grand Zara au 34, jusqu’à 22 h', lieuId: 'nike-gran-via-30', vers: 'pied' },
+      { id: 'j2-preciados', heure: '20:30', titre: 'Preciados : Foot Locker, puis El Corte Inglés', detail: 'Foot Locker au 6 jusqu’à 21 h 30 ; la détaxe au 1er étage d’El Corte Inglés (Preciados 3)', lieuId: 'foot-locker-preciados-6', vers: 'pied' },
+      { id: 'j2-zahara', heure: '20:30', titre: 'Zahara, ZAHARAVE:lite', detail: 'Sala Villanos, portes à 20 h, dès 27,50 €', evenementId: 'zahara-zaharavelite-sala-villanos', vers: 'ligne', option: true },
+      { id: 'j2-sacs', heure: '21:30', titre: 'Déposer les sacs à l’hôtel', detail: 'À 5 min de Preciados', vers: 'pied' },
       { id: 'j2-diner', heure: '22:45', titre: 'Dîner à la Taberna La Carmencita', detail: 'Chueca, cuisine jusqu’à 1 h le vendredi', lieuId: 'taberna-la-carmencita', vers: 'pied' },
       YASS,
     ],
@@ -236,6 +271,7 @@ export const PROGRAMME: Jour[] = [
       { id: 'j3-azotea', heure: '17:15', titre: 'Coucher de soleil sur la terrasse du Círculo', detail: 'Soleil couché vers 17 h 50, 6 €', lieuId: 'azotea-circulo-de-bellas-artes', vers: 'pied' },
       { id: 'j3-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'À 5 min à pied', vers: 'ligne' },
       { id: 'j3-raphael', heure: '20:30', titre: 'Raphael, Raphaelísimo', detail: 'Movistar Arena, portes à 19 h, dès 38,50 €', evenementId: 'raphael-raphaelisimo-movistar-arena', vers: 'ligne', option: true },
+      { id: 'j3-thyssen-nuit', heure: '21:00', titre: 'Le Thyssen gratuit, le samedi soir', detail: 'De 21 h à 23 h (Thyssen Nights)', lieuId: 'museo-thyssen-bornemisza', vers: 'ligne', fixe: true },
       { id: 'j3-nuit', heure: '23:00', titre: 'Dîner tardif à la Casa Macareno', detail: 'Malasaña, cuisine tard', lieuId: 'casa-macareno', vers: null },
     ],
   },
@@ -246,21 +282,27 @@ export const PROGRAMME: Jour[] = [
       { id: 'j4-rastro', heure: '09:30', titre: 'El Rastro', detail: 'Le marché du dimanche, de 9 h à 15 h. Sac devant toi', lieuId: 'el-rastro', vers: 'pied' },
       { id: 'j4-cocido', heure: '13:00', titre: 'Cocido madrileño chez Malacatín', detail: 'La Latina, à deux rues du Rastro', lieuId: 'malacatin', vers: 'ligne' },
       { id: 'j4-retiro', heure: '15:30', titre: 'Parc du Retiro', detail: 'Le Palacio de Cristal est en travaux jusqu’en 2027 : on le voit de dehors', lieuId: 'parque-del-retiro', vers: 'pied' },
-      { id: 'j4-navibus', heure: '18:00', titre: 'Navibus, les illuminations en bus', detail: 'Départ Calle de Alfonso XII, toutes les 15 min', evenementId: 'navibus-bus-luces-navidad', vers: 'pied' },
+      { id: 'j4-prado', heure: '17:00', titre: 'Museo del Prado, gratuit', detail: 'Le dimanche de 17 h à 19 h : billet gratuit en billetterie ou en ligne (files longues)', lieuId: 'museo-del-prado', vers: 'pied', fixe: true },
+      { id: 'j4-navibus', heure: '19:15', titre: 'Navibus, les illuminations en bus', detail: 'Départ Calle de Alfonso XII, toutes les 15 min jusqu’à 22 h 15', evenementId: 'navibus-bus-luces-navidad', vers: 'pied' },
       { id: 'j4-diner', heure: '21:00', titre: 'Gambas à La Casa del Abuelo', detail: 'Près de Sol, ouvert jusqu’à 23 h', lieuId: 'la-casa-del-abuelo', vers: 'pied' },
       { id: 'j4-verre', heure: '22:30', titre: 'Un verre au Fulanita de Tal', detail: 'Chueca, ouvert le dimanche', lieuId: 'fulanita-de-tal', vers: null },
     ],
   },
   {
-    numero: 5, date: '2026-12-21', titre: 'Thyssen, Serrano, coucher tôt', ligne: 'Ligne 4, Serrano',
-    nomPrevu: 'Serrano', variantes: [J5_ROZAS, J5_CLASSIQUES, J5_GUIDE],
+    numero: 5, date: '2026-12-21', titre: 'Lundi gratuit : Thyssen, palais, Galería, concert', ligne: 'Ligne 2, Ópera',
+    nomPrevu: 'Gratuit', variantes: [J5_SERRANO, J5_ROZAS, J5_CLASSIQUES, J5_GUIDE],
     note: 'Demain, réveil à 4 h 15 : dernière soirée raisonnable. Réserve le taxi de 5 h et demande un petit-déjeuner à emporter à la réception.',
+    // Les gratuités du lundi, toutes vérifiées dans leurs fiches : Thyssen 12-16 h, Palais royal 16-18 h (UE, entrée avant 17 h),
+    // Galería 18-20 h (UE, entrée jusqu'à 19 h 15), concert de Nación Funk à 19 h aux Jardines de Sabatini.
     etapes: [
       { id: 'j5-thyssen', heure: '12:00', titre: 'Museo Thyssen-Bornemisza', detail: 'Gratuit le lundi de 12 h à 16 h', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
       { id: 'j5-dejeuner', heure: '14:00', titre: 'Déjeuner à La Gloria de Montera', detail: 'Près de la Gran Vía', lieuId: 'la-gloria-de-montera', vers: 'ligne' },
-      { id: 'j5-serrano', heure: '15:30', titre: 'Shopping rue Serrano', detail: 'Bimba y Lola au 22, Camper au 24, Loewe au 34', lieuId: 'bimba-y-lola-serrano-22', vers: 'ligne' },
-      { id: 'j5-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'Ligne 4 de Serrano à Argüelles ; intérieur fermé le lundi, jardins libres', lieuId: 'templo-de-debod', vers: 'ligne', exterieur: true },
+      { id: 'j5-palais', heure: '15:45', titre: 'Palacio Real, gratuit pour toi', detail: 'De 16 h à 18 h avec ton passeport de l’UE : entre avant 17 h, sans la cuisine ni la pharmacie', lieuId: 'palacio-real-de-madrid', vers: 'pied', fixe: true },
+      { id: 'j5-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'À un quart d’heure à pied du palais ; intérieur fermé le lundi, jardins libres', lieuId: 'templo-de-debod', vers: 'pied', exterieur: true },
+      { id: 'j5-galeria', heure: '18:00', titre: 'Galería de las Colecciones Reales, gratuite', detail: 'De 18 h à 20 h avec ton passeport de l’UE, entrée jusqu’à 19 h 15', lieuId: 'galeria-de-las-colecciones-reales', vers: 'pied', fixe: true },
+      { id: 'j5-nacion-funk', heure: '19:00', titre: 'Nación Funk All-Stars, gratuit', detail: 'Concert de Noël aux Jardines de Sabatini, à côté du palais', evenementId: 'nacion-funk-sabatini', vers: 'pied' },
       { id: 'j5-melendi', heure: '20:30', titre: 'Melendi', detail: 'Movistar Arena, dès 44 €, peut-être complet', evenementId: 'melendi-movistar-arena', vers: null, option: true },
+      { id: 'j5-diner', heure: '20:45', titre: 'Dîner au comptoir de Casa Ciriaco', detail: 'Cuisine madrilène à petit prix, Calle Mayor 84', lieuId: 'casa-ciriaco', vers: 'pied' },
     ],
   },
   {
