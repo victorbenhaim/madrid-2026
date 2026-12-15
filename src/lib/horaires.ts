@@ -28,6 +28,17 @@ export function horaireDuJour(horaires: Horaires | null, dateISO: string): strin
   return horaires ? horaireLisible(horaires[cleJour(dateISO)]) : null;
 }
 
+/** « Ferme à 21 h » : la fin de la dernière plage du jour (« Ferme à minuit », « Ferme à 2 h » pour un bar).
+ *  Rien quand le lieu est fermé ce jour-là, ouvert 24 h/24, ou quand ses horaires ne se lisent pas. */
+export function fermeA(horaires: Horaires | null | undefined, dateISO: string): string | null {
+  const brut = horaires?.[cleJour(dateISO)]?.trim();
+  if (!brut || brut.toLowerCase().startsWith('ferm') || /^0?0:00-(24:00|23:59)$/.test(brut)) return null;
+  const fin = brut.split(',').pop()?.split('-')[1]?.trim();
+  if (!fin || !/^\d{1,2}:\d{2}$/.test(fin)) return null;
+  const [hh = '0', mm = '00'] = fin.split(':');
+  return Number(hh) % 24 === 0 && !Number(mm) ? 'Ferme à minuit' : `Ferme à ${h(fin)}`;
+}
+
 const minutes = (hhmm: string) => { const [h = '0', m = '0'] = hhmm.trim().split(':'); return Number(h) * 60 + Number(m); };
 const JOURS_ORDRE: CleJour[] = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
 

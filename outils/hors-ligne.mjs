@@ -62,7 +62,16 @@ verifier((await page.evaluate(() => document.querySelector('section[aria-hidden=
 await page.goto(`${BASE}?maintenant=${encodeURIComponent('2026-12-19T12:05:00+01:00')}&position=hotel#/`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
 await page.waitForTimeout(3500);
 const madrid = (await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '')).replace(/\s+/g, ' ');
-verifier(/(Pars dans \d+ min|Pars maintenant|En retard de \d+ min)/.test(madrid) && madrid.includes('Ta ligne du jour'), `hors ligne, à Madrid : la consigne du copilote et la ligne du jour (« ${madrid.slice(0, 60)} »)`);
+verifier(/(Pars dans \d+ min|Pars maintenant|En retard de \d+ min)/.test(madrid) && madrid.includes('Ta journée'), `hors ligne, à Madrid : la consigne du copilote et ta journée (« ${madrid.slice(0, 60)} »)`);
+// L'affiche du jour (15/12) : ses photos sont dans l'app, elles s'affichent sans réseau (en haut, et sur les cartes en vue).
+const photos = await page.evaluate(async () => {
+  const figs = [...document.querySelectorAll('section[aria-hidden="false"] figure.photo-lieu img')];
+  for (const i of figs) { i.loading = 'eager'; i.scrollIntoView(); await new Promise((r) => setTimeout(r, 150)); }
+  document.querySelector('section[aria-hidden="false"] .affiche-du-jour')?.scrollIntoView();
+  await new Promise((r) => setTimeout(r, 600));
+  return { n: figs.length, ko: figs.filter((i) => !i.complete || i.naturalWidth === 0).length };
+});
+verifier(photos.n >= 5 && photos.ko === 0, `hors ligne, à Madrid : les photos de l’affiche s’affichent (${photos.n} photos, ${photos.ko} pas chargées)`);
 verifier(await page.evaluate(() => Boolean(document.querySelector('.plan-vivant .maplibregl-canvas'))), 'hors ligne, à Madrid : le plan vivant se dessine');
 await page.screenshot({ path: path.join(DOSSIER, 'aujourdhui-madrid.png') });
 // Le plan : des pixels qui ne sont pas la couleur de fond unie veulent dire que des tuiles ont été dessinées.

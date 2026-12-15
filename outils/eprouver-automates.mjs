@@ -1451,6 +1451,65 @@ if (doit(43)) {
   await ctx.close();
 }
 
+// ---------- 44. Aujourd'hui à Madrid : l'affiche du jour (photo, « Maintenant », le plan en carte, ta journée en cartes) ----------
+if (doit(44)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  await page.goto(url('/', '2026-12-18T15:05:00+01:00', '&position=hotel'));
+  await page.waitForTimeout(2500);
+  const affiche = ecran.locator('.affiche-du-jour');
+  const haut = (await affiche.count()) ? await affiche.locator('img').first().evaluate((i) => ({ src: i.getAttribute('src') ?? '', charge: i.complete && i.naturalWidth > 0 })) : { src: '', charge: false };
+  const at = (await affiche.count()) ? await texte(affiche) : '';
+  verifier(/rue-gran-via/.test(haut.src) && haut.charge && /Vendredi 18 décembre, jour 2 sur 6/.test(at) && /Grosse journée shopping, puis YASS!/.test(at) && /Photo : .+, CC/.test(at),
+    `44. L’affiche : la photo de Gran Vía chargée, la date, le titre du jour et l’auteur de la photo (${at.slice(0, 110)})`);
+  const maint = ecran.getByRole('region', { name: 'Maintenant' });
+  verifier((await maint.count()) === 1 && !/\d°/.test(await texte(maint)), '44. « Maintenant » sous la photo, sans la météo répétée');
+  // Ta journée : le plan en carte, puis une carte par étape, chacune avec son bouton « fait ».
+  const journee = ecran.locator('section.journee');
+  const ordre = (await journee.count()) ? await journee.evaluate((s) => {
+    const plan = s.querySelector('.plan-carte'); const carte = s.querySelector('article[data-etape]');
+    return Boolean(plan && carte && (plan.compareDocumentPosition(carte) & Node.DOCUMENT_POSITION_FOLLOWING));
+  }) : false;
+  const cartes = await journee.locator('article[data-etape]').count();
+  const boutons = await journee.getByRole('button', { name: /^Marquer « .+ » comme fait$/ }).count();
+  verifier(ordre && cartes >= 10 && boutons === cartes && (await journee.getByRole('heading', { level: 2, name: 'Ta journée' }).count()) === 1,
+    `44. Ta journée : le plan d’abord, puis ${cartes} cartes, chacune avec « fait » (${boutons} boutons)`);
+  // Pas deux fois la même photo à l'écran, et chaque photo porte son auteur et sa licence.
+  const photos = await ecran.locator('figure.photo-lieu').evaluateAll((fs) => fs.map((f) => ({ src: f.querySelector('img')?.getAttribute('src') ?? '', credit: f.querySelector('figcaption')?.textContent ?? '' })));
+  const srcs = photos.map((x) => x.src);
+  verifier(photos.length >= 5 && new Set(srcs).size === srcs.length && photos.every((x) => /^Photo : .+, CC/.test(x.credit)),
+    `44. ${photos.length} photos à l’écran, aucune en double, chacune avec son auteur et sa licence`);
+  // La prochaine étape mise en avant, le chemin entre deux cartes, l'heure de fermeture.
+  const jt = (await journee.count()) ? await texte(journee) : '';
+  verifier(/Prochaine station/.test(jt) && /Puis environ \d+ min à pied/.test(jt) && /Puis en métro ou en bus/.test(jt) && /Ferme à \d+ h/.test(jt),
+    '44. La prochaine station, les chemins (à pied, en métro ou en bus) et l’heure de fermeture');
+  // « Fait » d'un toucher sur une carte, puis décoché.
+  if (boutons) {
+    await journee.getByRole('button', { name: /^Marquer « .+ » comme fait$/ }).first().click();
+    await page.waitForTimeout(300);
+    const coche = await journee.getByRole('button', { name: /: fait, toucher pour décocher$/ }).count();
+    if (coche) await journee.getByRole('button', { name: /: fait, toucher pour décocher$/ }).first().click();
+    await page.waitForTimeout(300);
+    verifier(coche === 1 && (await journee.getByRole('button', { name: /: fait, toucher pour décocher$/ }).count()) === 0, '44. « Fait » d’un toucher sur une carte, puis décoché');
+  } else verifier(false, '44. « Fait » d’un toucher sur une carte : aucun bouton');
+  // Le 17 au soir : la Puerta del Sol en haut, et le changement d'heure entre deux cartes.
+  await page.goto(url('/', '2026-12-17T22:30:00+01:00', '&position=hotel'));
+  await page.waitForTimeout(2000);
+  const src17 = (await affiche.count()) ? await affiche.locator('img').first().getAttribute('src') : '';
+  const jt17 = (await journee.count()) ? await texte(journee) : '';
+  verifier(/puerta-del-sol/.test(src17 ?? '') && /À Madrid, une heure de moins/.test(jt17), '44. Le 17 au soir : la Puerta del Sol, et « À Madrid, une heure de moins » entre deux cartes');
+  // Le chemin n'est écrit qu'entre deux lieux : rien entre l'aéroport et le décollage, ni « l'avion » après « Décollage ».
+  verifier(!/Puis en métro ou en bus|Puis l’avion/.test(jt17), `44. Le 17 : pas de « métro ou bus » vers le décollage, ni « Puis l’avion » (${(jt17.match(/.{40}Puis (en métro ou en bus|l’avion)/) ?? [''])[0]})`);
+  // Les crédits des photos, dans Conseils : chacune avec son auteur, sa licence et son lien vers Commons.
+  await page.goto(url('/conseils', VEN));
+  await page.waitForTimeout(800);
+  const porte = ecran.getByRole('button', { name: /Crédits des photos/ });
+  if (await porte.count()) { await porte.click(); await page.waitForTimeout(800); }
+  const liens = await ecran.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]').count();
+  const licences = await ecran.locator('a[href^="https://creativecommons.org/"]').count();
+  verifier(liens === 30 && licences === 30, `44. Crédits des photos : 30 photos, chacune avec son lien vers Commons et sa licence (${liens}, ${licences})`);
+  await ctx.close();
+}
+
 await nav.close();
 
 // ---------- 7. Le plan d'Explorer garde ce que Victor a déplacé (Chromium : WebKit sans écran ne dessine pas le plan) ----------

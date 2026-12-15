@@ -24,6 +24,8 @@ import { type AchatDetaxe, CLE_DETAXE, achatsDuSuivi } from '../lib/detaxe';
 import { type Article, CLE_LISTE } from '../lib/shopping';
 import { CHECKLIST_DEPART } from '../data/checklists';
 import type { Hotel } from '../data/types';
+import { Journee } from '../aujourdhui/Journee';
+import { photoDuJour } from '../lib/photos';
 
 const COULEURS = ['--j1', '--j2', '--j3', '--j4', '--j5', '--j1'];
 
@@ -96,10 +98,10 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
 
   const restants = CHECKLIST_DEPART.filter((c) => !estFait(c.id));
 
-  const ligneDuJour = (
-    <section className="mt-[30px]">
+  const entete = (titre: string) => (
+    <>
       <Revele i={4} className="mx-[var(--marge)] mb-2.5 flex items-baseline justify-between">
-        <h2 className="text-titre-2 font-bold tracking-[-0.02em]">Ta ligne du jour</h2>
+        <h2 className="text-titre-2 font-bold tracking-[-0.02em]">{titre}</h2>
         <span className="text-note text-encre-2">{numero === 1 ? 'Heure d’Israël, puis de Madrid' : 'Heure de Madrid'}</span>
       </Revele>
       {/* Le programme suivi ce jour-là, et la porte vers les autres (choisis dans Programme). */}
@@ -110,11 +112,17 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
           </button>
         </Revele>
       ) : null}
+    </>
+  );
+  // Une fois à Madrid (après l'atterrissage du 17 et jusqu'au départ du 22) : rentrer d'un geste.
+  const rentrer = aller && retour && maintenant >= new Date(aller.arrivee.iso) && maintenant < new Date(retour.depart.iso) ? <RentrerHotel /> : null;
+  const ligneDuJour = (
+    <section className="mt-[30px]">
+      {entete('Ta ligne du jour')}
       <div className="mx-[var(--marge)] pb-1 pt-2">
         <LigneDuJour jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} itineraire={!aMadrid} />
       </div>
-      {/* Une fois à Madrid (après l'atterrissage du 17 et jusqu'au départ du 22) : rentrer d'un geste. */}
-      {aller && retour && maintenant >= new Date(aller.arrivee.iso) && maintenant < new Date(retour.depart.iso) ? <RentrerHotel /> : null}
+      {rentrer}
     </section>
   );
 
@@ -122,12 +130,22 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
     return (
       <div data-jour={numero}>
         <Maintenant jour={jour} etapes={etapes} coches={coches} maintenant={maintenant} hotel={{ lat: hotel.lat, lon: hotel.lon }} actif={actif}
-          meteo={meteo} releve={releve} horsLigne={horsLigne} onCocher={cocher} demain={demain}>
+          meteo={meteo} releve={releve} horsLigne={horsLigne} onCocher={cocher} demain={demain} titre={variante.idee}
+          journee={(plan) => (
+            // L'affiche du jour (15/12) : le plan en carte, puis une grande carte par étape.
+            <section className="journee mt-[30px]">
+              {entete('Ta journée')}
+              <div className="mt-2">{plan}</div>
+              <div className="mx-[var(--marge)] mt-5">
+                <Journee jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} dejaVue={photoDuJour(numero)?.cle ?? null} />
+              </div>
+              {rentrer}
+            </section>
+          )}>
           {/* Le matin (de 5 h à 15 h), ou une fois l'heure déposée : la carte du réveil, du J2 au J5. */}
           {numero >= 2 && numero <= 5 && (reveils[jour.date] || (morceaux(maintenant).heure >= 5 && morceaux(maintenant).heure < 15))
-            ? <CarteReveil jour={jour} decalage={decalage} /> : null}
+            ? <div className="mt-5"><CarteReveil jour={jour} decalage={decalage} /></div> : null}
           {rappels.map((r, n) => <Rappel key={r.id} rappel={r} i={3} suite={n > 0} />)}
-          {ligneDuJour}
         </Maintenant>
       </div>
     );

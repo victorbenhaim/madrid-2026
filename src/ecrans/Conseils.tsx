@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
-  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, PiggyBank, type LucideIcon,
+  Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, PiggyBank, Camera, type LucideIcon,
 } from 'lucide-react';
 import { EnTete } from '../components/EnTete';
 import { Revele } from '../components/Revele';
@@ -18,6 +18,8 @@ import { SuiviDetaxe } from '../components/SuiviDetaxe';
 import { BoutonEcouter } from '../components/BoutonEcouter';
 import { PiedSource } from '../components/PiedSource';
 import { NotifsVoyage } from '../components/NotifsVoyage';
+import { CREDITS, photo, nomPhoto, lienLicence, type Photo } from '../lib/photos';
+import { REPERES } from '../data/reperes';
 
 /** `vers` : un sujet qui a quitté Conseils pour son propre onglet (Shopping, le 15/12) ; la ligne y mène. */
 interface Sujet { id: string; titre: string; Icone: LucideIcon; resume: string; vers?: string }
@@ -38,6 +40,8 @@ const SUJETS: Sujet[] = [
   { id: 'valise', titre: 'La valise', Icone: Luggage, resume: 'Checklist' },
   { id: 'avant', titre: 'Avant le départ', Icone: ListChecks, resume: 'Checklist, rappels du Calendrier, apps' },
   { id: 'installer', titre: 'Installer l’app', Icone: Smartphone, resume: 'Sur l’écran d’accueil de l’iPhone' },
+  // Les photos de l'affiche du jour (15/12) : leurs auteurs et leurs licences, comme elles le demandent.
+  { id: 'photos', titre: 'Crédits des photos', Icone: Camera, resume: 'Leurs auteurs et leurs licences' },
 ];
 
 export function Conseils(_: { actif: boolean }) {
@@ -79,6 +83,7 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
     case 'valise': contenu = <Checklist liste={CHECKLIST_VALISE} />; break;
     case 'avant': contenu = <><Checklist liste={CHECKLIST_DEPART} /><RappelsCalendrier /><NotifsVoyage /><AppsAPreparer /></>; break;
     case 'installer': contenu = <Installer />; break;
+    case 'photos': contenu = <CreditsPhotos />; break;
     default: contenu = <Faits faits={PRATIQUE[sujet.id] ?? []} />;
   }
   return (
@@ -91,6 +96,40 @@ function PageSujet({ sujet, onRetour }: { sujet: Sujet; onRetour: () => void }) 
       <EnTete titre={sujet.titre} />
       <Revele i={1} className="mt-4">{contenu}</Revele>
     </div>
+  );
+}
+
+/** Les photos d'Aujourd'hui (Wikimedia Commons) : chacune avec son auteur, sa page et sa licence. */
+function CreditsPhotos() {
+  const photos = Object.keys(CREDITS).map(photo).filter((p): p is Photo => Boolean(p))
+    .sort((a, b) => nomPhoto(a.cle).localeCompare(nomPhoto(b.cle), 'fr'));
+  return (
+    <>
+      <p className="mx-[var(--marge)] text-legende leading-[1.45] text-encre-2">
+        Les photos d’Aujourd’hui viennent de Wikimedia Commons, sous licence libre. Elles sont réduites pour tenir dans l’app, sans autre retouche.
+      </p>
+      <ul className="mx-[var(--marge)] mt-4 overflow-hidden rounded-liste bg-surface shadow-carte">
+        {photos.map((p) => {
+          const licence = lienLicence(p.credit.licence);
+          return (
+            <li key={p.cle} className="flex gap-3 px-4 py-3 [&+&]:shadow-[inset_0_1px_0_var(--filet)]">
+              <img src={p.url} alt="" loading="lazy" decoding="async" className="mt-0.5 h-14 w-14 shrink-0 rounded-[10px] bg-surface-2 object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="text-legende font-semibold">
+                  {nomPhoto(p.cle)}{p.credit.sujet === 'rue' && REPERES[p.cle] ? <span className="font-normal text-encre-2">, sa rue</span> : null}
+                </p>
+                <p className="text-note text-encre-2 [overflow-wrap:anywhere]">{p.credit.auteur}</p>
+                <p className="flex flex-wrap gap-x-4 text-note font-semibold text-ligne-texte">
+                  <a href={p.credit.page} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center">Sa page sur Commons</a>
+                  {licence ? <a href={licence} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center">{p.credit.licence}</a>
+                    : <span className="inline-flex min-h-9 items-center font-normal text-encre-2">{p.credit.licence}</span>}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

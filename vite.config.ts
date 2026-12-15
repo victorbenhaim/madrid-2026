@@ -53,7 +53,8 @@ export default defineConfig({
       workbox: {
         // Les notifications du voyage (public/notifs-sw.js) : afficher ce que le serveur envoie, ouvrir la bonne page.
         importScripts: ['notifs-sw.js'],
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Les photos des lieux (jpg) aussi : l'affiche du jour reste belle sans réseau.
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
         // Ouvrir le fichier du Calendrier ne doit pas renvoyer l'app à sa place.

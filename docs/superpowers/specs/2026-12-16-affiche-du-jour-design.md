@@ -18,8 +18,7 @@ Ses choix :
    - 18 : Gran Vía ;
    - 19 : Palacio Real ;
    - 20 : Retiro ;
-   - 21 : Templo de Debod ;
-   - 22 : Cibeles.
+   - 21 : Templo de Debod.
 2. **« Maintenant »**, par-dessus la photo : la même consigne qu'aujourd'hui (pars dans, en retard, J'y suis,
    Itinéraire, position, météo), puis le réveil et les rappels.
 3. **Le plan de la journée** : le plan vivant actuel, entier, dans une carte sous « Maintenant ». Rien n'y est retiré.
@@ -38,7 +37,8 @@ Ses choix :
 
 ## Ce qui ne change pas
 
-- Avant le départ et le jour du vol aller avant l'atterrissage, l'écran reste comme aujourd'hui.
+- Avant le départ, le jour du vol aller avant l'atterrissage, et le 22 (vol retour, avec son compte à rebours du
+  décollage), l'écran reste comme aujourd'hui.
 - Les autres onglets ne changent pas.
 
 ## Photos
@@ -47,7 +47,7 @@ Ses choix :
   gardées dans l'app, donc lisibles sans réseau.
 - Deux photos sont remplacées ou retirées :
   - El Rastro, à cause des visages au premier plan ;
-  - Barajas T1, parce qu'on n'y reconnaît pas l'aéroport : le 22 prend Cibeles.
+  - Barajas T1, parce qu'on n'y reconnaît pas l'aéroport.
 - Celle de Fuencarral (un passant au premier plan) n'est pas utilisée : les boutiques de Fuencarral prennent
   la photo de la rue côté Chueca.
 

@@ -57,6 +57,11 @@ const VUES = {
   'shopping-marque-new-balance': { route: '/shopping/marque/new-balance', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-scalpers': { route: '/shopping/marque/scalpers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-vitrine-modifier': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier' },
+  // L'affiche du jour (15/12) : vendredi 18 à 15 h 05, samedi matin (réveil), le 17 au soir ; les crédits des photos.
+  'affiche-vendredi': { route: '/', maintenant: '2026-12-18T15:05:00+01:00', extra: '&position=hotel', attente: 3000 },
+  'affiche-samedi-matin': { route: '/', maintenant: '2026-12-19T08:40:00+01:00', extra: '&position=hotel', attente: 3000 },
+  'affiche-17-soir': { route: '/', maintenant: '2026-12-17T22:30:00+01:00', extra: '&position=hotel', attente: 3000 },
+  'credits-photos': { route: '/conseils/photos', maintenant: '2026-12-18T15:05:00+01:00', attente: 1500 },
   'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
