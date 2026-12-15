@@ -43,7 +43,7 @@ const ALIAS = { 'azotea-circulo-bellas-artes': 'azotea-circulo-de-bellas-artes' 
 const lieux = [];
 const vus = new Set();
 const enAttente = [];
-for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', 'photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json', 'chaussures-boutiques.json', 'petits-prix.json']) {
+for (const f of ['tables.json', 'nuit.json', 'shopping.json', 'visites.json', 'photo-incontournables.json', 'healthy-casher.json', 'shopping-2.json', 'chaussures-boutiques.json', 'petits-prix.json', 'marques-casual.json']) {
   if (!(await readFile(path.join(racine, '.recherche', f), 'utf8').then(() => true).catch(() => false))) continue;
   for (const x of await lire(f)) {
     if (ALIAS[x.id]) { enAttente.push(x); continue; }

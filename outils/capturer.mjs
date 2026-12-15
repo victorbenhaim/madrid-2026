@@ -47,6 +47,8 @@ const VUES = {
   'aujourdhui-madrid': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
   'aujourdhui-sur-place': { route: '/', maintenant: '2026-12-19T12:35:00+01:00', extra: '&position=40.41548,-3.70740', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
   'aujourdhui-soiree': { route: '/', maintenant: '2026-12-20T02:00:00+01:00', extra: '&position=hotel', attente: 3500 },
+  // Le vendredi 18 vu par l'écran Aujourd'hui (question de Victor du 15/12 : « comment l'app réagira le jour-même ? »).
+  'aujourdhui-vendredi-15h': { route: '/', maintenant: '2026-12-18T15:05:00+01:00', extra: '&position=hotel' },
   // L'onglet Shopping (15/12) : la Vitrine, le mode Modifier, les pages de marques.
   'shopping-vitrine': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-zara': { route: '/shopping/marque/zara', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },

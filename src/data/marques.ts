@@ -1,7 +1,7 @@
 // Les marques de l'onglet Shopping (15/12, choix de Victor : la « Vitrine »). Écrit à la main : les boutiques
 // viennent des lieux relevés (data/lieux.ts), les logos de src/assets/marques/, gardés dans l'app pour marcher
 // sans réseau. Chaque logo a sa source et sa licence ; sans logo, la tuile écrit le nom de la marque.
-//   - Simple Icons (CC0) : Zara, Nike, adidas, New Balance, Fnac ;
+//   - Simple Icons (CC0) : Zara, Nike, adidas, New Balance, Fnac, Uniqlo ;
 //   - le site officiel de la marque (lu le 15/12) : Scuffers, EME Studios, Morrison, Foot Locker, Footdistrict,
 //     HOFF, Camper, Ecoalf, Scalpers, El Ganso, Pedro del Hierro, Adolfo Domínguez, Bimba y Lola, Birkenstock,
 //     Las Rozas Village ;
@@ -9,11 +9,12 @@
 //     Pull&Bear, Bershka, Stradivarius, ASICS, Vans, Primark, Loewe.
 // Sans logo trouvé : El Corte Inglés, Lefties, Sfera, On, Springfield, The Style Outlets.
 
-export type Famille = 'sneakers' | 'createurs' | 'espagnole' | 'grands';
+export type Famille = 'sneakers' | 'createurs' | 'espagnole' | 'internationale' | 'grands';
 export const FAMILLES: { id: Famille; nom: string }[] = [
   { id: 'sneakers', nom: 'Sneakers' },
   { id: 'createurs', nom: 'Créateurs espagnols' },
   { id: 'espagnole', nom: 'Mode espagnole' },
+  { id: 'internationale', nom: 'Mode internationale' },
   { id: 'grands', nom: 'Grands magasins et outlets' },
 ];
 
@@ -64,6 +65,8 @@ export const MARQUES_VITRINE: MarqueVitrine[] = [
   { id: 'el-ganso', nom: 'El Ganso', famille: 'espagnole', logo: officiel('el-ganso.svg', 'elganso.com'), lieux: [] },
   { id: 'pedro-del-hierro', nom: 'Pedro del Hierro', famille: 'espagnole', logo: officiel('pedro-del-hierro.svg', 'pedrodelhierro.com'), lieux: [] },
   { id: 'springfield', nom: 'Springfield', famille: 'espagnole', logo: null, lieux: [] },
+  // Mode internationale (15/12 : Uniqlo, sa demande ; les marques de l'audit casual viendront ici)
+  { id: 'uniqlo', nom: 'Uniqlo', famille: 'internationale', logo: si('uniqlo.svg'), lieux: ['uniqlo-gran-via-37', 'uniqlo-goya-6', 'uniqlo-castellana-85'] },
   // Grands magasins et outlets
   { id: 'las-rozas-village', nom: 'Las Rozas Village', famille: 'grands', logo: officiel('las-rozas-village.svg', 'thebicestercollection.com'), foncer: true, lieux: ['las-rozas-village'] },
   { id: 'el-corte-ingles', nom: 'El Corte Inglés', famille: 'grands', logo: null, lieux: ['el-corte-ingles-callao-gourmet-experience'] },

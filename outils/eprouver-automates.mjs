@@ -1176,14 +1176,14 @@ if (doit(37)) {
       defaut: d.EPINGLEES_PAR_DEFAUT.join(','), cle: d.CLE_EPINGLEES, familles: d.FAMILLES.map((f) => f.nom).join(' | '),
     };
   }, BASE);
-  verifier(r.total === 35 && r.logos === 29 && r.enErreur === 0 && !r.sansSource.length && !r.lieuxInconnus.length,
-    `37. 35 marques, 29 vrais logos servis par l’app, chacun avec sa source et sa licence (${r.logos} logos, ${r.enErreur} en erreur, sans source : ${r.sansSource.join(', ') || 'aucun'}, lieux inconnus : ${r.lieuxInconnus.join(', ') || 'aucun'})`);
+  verifier(r.total === 36 && r.logos === 30 && r.enErreur === 0 && !r.sansSource.length && !r.lieuxInconnus.length,
+    `37. 36 marques (Uniqlo compris), 30 vrais logos servis par l’app, chacun avec sa source et sa licence (${r.logos} logos, ${r.enErreur} en erreur, sans source : ${r.sansSource.join(', ') || 'aucun'}, lieux inconnus : ${r.lieuxInconnus.join(', ') || 'aucun'})`);
   verifier(r.zara === 46 && r.nike === 19 && r.mango === null && r.scuffers && !r.nikeIntrouvable && r.eme === 3,
     `37. Les faits : Zara −46 %, Nike −19 %, Mango pas comparé, Scuffers introuvable en Israël, 3 pièces EME (${JSON.stringify({ zara: r.zara, nike: r.nike, mango: r.mango, eme: r.eme })})`);
   verifier(r.rozas.length === 1 && r.rozas[0] === null && r.zaraN === 5 && r.zaraMinutes,
     `37. À pied : Las Rozas Village « hors du centre », les 5 Zara avec leurs minutes (${JSON.stringify(r.rozas)}, ${r.zaraN})`);
   verifier(r.defaut === 'las-rozas-village,scuffers,eme-studios,zara,mango,nike,footdistrict,hoff' && r.cle === 'marques-epinglees'
-    && r.familles === 'Sneakers | Créateurs espagnols | Mode espagnole | Grands magasins et outlets', `37. Tes marques par défaut et les 4 familles, dans l’ordre (${r.familles})`);
+    && r.familles === 'Sneakers | Créateurs espagnols | Mode espagnole | Mode internationale | Grands magasins et outlets', `37. Tes marques par défaut et les 5 familles, dans l’ordre (${r.familles})`);
   await ctx.close();
 }
 
@@ -1235,9 +1235,9 @@ if (doit(41)) {
   await page.waitForTimeout(1200);
   const tes = (await ecran.getByRole('list', { name: 'Tes marques' }).getByRole('button').allInnerTexts()).map((t) => t.trim());
   verifier(tes.join(',') === 'Las Rozas Village,Scuffers,EME Studios,Zara,Mango,Nike,Footdistrict,HOFF', `41. Tes marques : les 8 par défaut, dans l’ordre (${tes.join(', ')})`);
-  const familles = await Promise.all(['Sneakers', 'Créateurs espagnols', 'Mode espagnole', 'Grands magasins et outlets'].map((f) => ecran.getByRole('heading', { name: f }).count()));
+  const familles = await Promise.all(['Sneakers', 'Créateurs espagnols', 'Mode espagnole', 'Mode internationale', 'Grands magasins et outlets'].map((f) => ecran.getByRole('heading', { name: f }).count()));
   const images = await ecran.locator('img').evaluateAll((l) => ({ n: l.length, ko: l.filter((i) => !i.complete || i.naturalWidth === 0).length }));
-  verifier(familles.every((n) => n === 1) && images.n === 29 && images.ko === 0, `41. Les 4 familles, et les 29 logos tous chargés (${images.n} images, ${images.ko} pas chargées)`);
+  verifier(familles.every((n) => n === 1) && images.n === 30 && images.ko === 0, `41. Les 5 familles, et les 30 logos tous chargés (${images.n} images, ${images.ko} pas chargées)`);
   verifier(/El Corte Inglés/.test(await texte(ecran.getByRole('list', { name: 'Grands magasins et outlets' }))), '41. Une marque sans logo garde son nom dans sa tuile (El Corte Inglés)');
   const resume = await texte(ecran.getByRole('button', { name: /Il te reste/ }));
   await ecran.getByRole('button', { name: /Il te reste/ }).click();
@@ -1262,7 +1262,7 @@ if (doit(41)) {
   await d.page.goto(url('/shopping', '2026-12-15T10:00:00+02:00'));
   await d.page.waitForTimeout(1200);
   const avant = await texte(d.ecran);
-  verifier(/^Shopping 35 marques à Madrid, tes marques d’abord/.test(avant) && !/leurs prix/.test(avant) && /Budget dépassé 12 €/.test(avant) && /Tout est acheté/.test(avant),
+  verifier(/^Shopping 36 marques à Madrid, tes marques d’abord/.test(avant) && !/leurs prix/.test(avant) && /Budget dépassé 12 €/.test(avant) && /Tout est acheté/.test(avant),
     `41. Avant le séjour : un sous-titre vrai ; budget dépassé dit comme tel ; liste toute achetée (« ${avant.slice(0, 120)} »)`);
   await d.ctx.close();
 }
@@ -1343,6 +1343,11 @@ if (doit(38)) {
   await page.goto(url('/shopping/marque/scalpers', VEN));
   await page.waitForTimeout(1000);
   verifier(/À Madrid : Gran Vía 27/.test(await texte(ecran)), '38. Scalpers, sans boutique dans l’app : son adresse vérifiée s’affiche');
+  await page.goto(url('/shopping/marque/uniqlo', VEN));
+  await page.waitForTimeout(1000);
+  const un = await texte(ecran);
+  const unB = await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').allInnerTexts();
+  verifier(unB.length === 3 && /Gran Vía 37|Uniqlo Gran Vía/.test(unB.join(' ')) && /Vendredi 18 à 19 h 15/.test(un), `38. Uniqlo (demande du 15/12) : 3 boutiques vérifiées, et ton arrêt Gran Vía du vendredi (${unB.length} boutiques)`);
   await page.goto(url('/shopping/marque/new-balance', VEN));
   await page.waitForTimeout(1000);
   const nb = await texte(ecran);

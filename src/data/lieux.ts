@@ -3368,6 +3368,54 @@ export const LIEUX: Lieu[] = [
   "incontournable": true
  },
  {
+  "id": "uniqlo-gran-via-37",
+  "nom": "Uniqlo Gran Vía",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Gran Vía",
+  "adresse": "Gran Vía 37, 28013 Madrid",
+  "lat": 40.4200839,
+  "lon": -3.7050445,
+  "pourquoi": "Uniqlo sur la Gran Vía, en face de Nike, Primark et Zara : sur ton arrêt Gran Vía du vendredi 18.",
+  "aFaire": [
+   "Ouvert tous les jours de 10 h à 22 h, dimanche compris"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "10:00-22:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.uniqlo.com/es/es/",
+  "sources": [
+   {
+    "nom": "Google Maps : UNIQLO, Gran Vía 37",
+    "url": "https://www.google.com/maps/search/?api=1&hl=es&query=Uniqlo%20Gran%20V%C3%ADa%2037%20Madrid",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Modaes : Uniqlo ouvre sur la Gran Vía",
+    "url": "https://www.modaes.com/empresa/uniqlo-conquista-el-corazon-de-madrid-y-abre-en-gran-via",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "OpenStreetMap (Nominatim) : Uniqlo, Gran Vía 37",
+    "url": "https://www.openstreetmap.org/search?query=Uniqlo%20Gran%20V%C3%ADa%2037%20Madrid",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 4
+ },
+ {
   "id": "vega-luna",
   "nom": "Vega (Govega Luna)",
   "categories": [
@@ -8627,6 +8675,49 @@ export const LIEUX: Lieu[] = [
   "petitPrix": true
  },
  {
+  "id": "uniqlo-goya-6",
+  "nom": "Uniqlo Goya (Jardín de Serrano)",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Goya 6, 28001 Madrid",
+  "lat": 40.4250873,
+  "lon": -3.6870279,
+  "pourquoi": "Le premier Uniqlo de Madrid, dans la galerie Jardín de Serrano, à deux pas de la rue Serrano.",
+  "aFaire": [
+   "Fermé plus tôt le dimanche : de 12 h à 20 h"
+  ],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.uniqlo.com/es/es/",
+  "sources": [
+   {
+    "nom": "Google Maps : Uniqlo, Calle de Goya 6",
+    "url": "https://www.google.com/maps/place/Uniqlo/@40.4250873,-3.6870279,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Time Out Madrid : Uniqlo Serrano",
+    "url": "https://www.timeout.es/madrid/es/tiendas/uniqlo",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "vans-montera-43",
   "nom": "Vans Store Madrid",
   "categories": [
@@ -9699,6 +9790,49 @@ export const LIEUX: Lieu[] = [
    "Site officiel introuvable (domaine superchulo.es injoignable).",
    "Pas de mention bio."
   ],
+  "pertinence": 2
+ },
+ {
+  "id": "uniqlo-castellana-85",
+  "nom": "Uniqlo Castellana",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Azca (Tetuán)",
+  "adresse": "Paseo de la Castellana 83-85, 28046 Madrid",
+  "lat": 40.448134,
+  "lon": -3.6918465,
+  "pourquoi": "Le Uniqlo du quartier d’affaires d’Azca, ouvert en mars 2025 : loin de ton parcours.",
+  "aFaire": [
+   "Le dimanche, de 11 h à 21 h"
+  ],
+  "horaires": {
+   "lun": "10:00-22:00",
+   "mar": "10:00-22:00",
+   "mer": "10:00-22:00",
+   "jeu": "10:00-22:00",
+   "ven": "10:00-22:00",
+   "sam": "10:00-22:00",
+   "dim": "11:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": "https://www.uniqlo.com/es/es/",
+  "sources": [
+   {
+    "nom": "Google Maps : UNIQLO, Paseo de la Castellana 83-85",
+    "url": "https://www.google.com/maps/place/UNIQLO/@40.448134,-3.6918465,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "FashionUnited : Uniqlo ouvre au 85 de la Castellana (27/03/2025)",
+    "url": "https://fashionunited.es/noticias/retail/uniqlo-abre-sus-puertas-en-castellana-85/2025032745418",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
   "pertinence": 2
  },
  {
