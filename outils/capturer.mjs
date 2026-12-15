@@ -51,6 +51,8 @@ const VUES = {
   'shopping-vitrine': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-zara': { route: '/shopping/marque/zara', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-scuffers': { route: '/shopping/marque/scuffers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-marque-massimo-dutti': { route: '/shopping/marque/massimo-dutti', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
+  'shopping-marque-new-balance': { route: '/shopping/marque/new-balance', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-scalpers': { route: '/shopping/marque/scalpers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-vitrine-modifier': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier' },
   'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
