@@ -77,6 +77,8 @@ export interface Etape {
   titre: string;
   detail?: string;
   lieuId?: string;
+  /** Les autres boutiques que l'étape nomme (« Serrano : On, Nike, adidas Originals, Zara ») : la page de chaque marque y voit son passage. */
+  passePar?: string[];
   evenementId?: string;
   /** Lien Google Maps (ou billetterie) pour y aller. */
   lien?: string;

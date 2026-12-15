@@ -72,16 +72,17 @@ export function Vitrine() {
 
   return (
     <div>
-      <EnTete titre="Shopping" sous={enVoyage ? `${ouvertes} de tes ${tes.length} marques ouvertes maintenant` : `${MARQUES_VITRINE.length} marques à Madrid, avec leurs boutiques et leurs prix`} />
+      <EnTete titre="Shopping" sous={!enVoyage ? `${MARQUES_VITRINE.length} marques à Madrid, tes marques d’abord`
+        : ouvertes ? `${ouvertes} de tes marques ${ouvertes > 1 ? 'sont ouvertes' : 'est ouverte'} maintenant` : 'Aucune de tes marques n’est ouverte maintenant'} />
       <Revele i={1}>
         <div className="mx-[var(--marge)] mt-4 grid grid-cols-2 gap-2">
           <button type="button" onClick={() => naviguer('/shopping/guide/liste')} className="rounded-carte bg-surface px-3.5 py-2.5 text-left shadow-carte active:bg-surface-2">
-            <span className="block text-note text-encre-2">{reste !== null ? 'Il te reste' : 'Ton budget'}</span>
-            <span className={`num block text-corps font-bold ${reste !== null && reste < 0 ? 'text-danger' : ''}`}>{reste !== null ? euros(Math.round(reste * 100) / 100) : 'À fixer'}</span>
+            <span className="block text-note text-encre-2">{reste === null ? 'Ton budget' : reste < 0 ? 'Budget dépassé' : 'Il te reste'}</span>
+            <span className={`num block text-corps font-bold ${reste !== null && reste < 0 ? 'text-danger' : ''}`}>{reste === null ? 'À fixer' : euros(Math.round(Math.abs(reste) * 100) / 100)}</span>
           </button>
           <button type="button" onClick={() => naviguer('/shopping/guide/liste')} className="rounded-carte bg-surface px-3.5 py-2.5 text-left shadow-carte active:bg-surface-2">
             <span className="block text-note text-encre-2">Ta liste</span>
-            <span className="num block text-corps font-bold">{aAcheter ? `${aAcheter} à acheter` : 'Vide'}</span>
+            <span className="num block text-corps font-bold">{aAcheter ? `${aAcheter} à acheter` : articles.length ? 'Tout est acheté' : 'Vide'}</span>
           </button>
         </div>
 

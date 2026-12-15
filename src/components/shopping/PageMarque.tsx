@@ -14,7 +14,7 @@ import { BUZZ, EME_STUDIOS, MARQUES, PRATIQUE_SHOPPING, TAILLES_MARQUES } from '
 import { TENUES, piece } from '../../data/styliste';
 import { PROGRAMME } from '../../data/programme';
 import type { Indispensable } from '../../data/types';
-import { articlesComparesDe, boutiquesDe, ecartIsrael, introuvableEnIsrael, piecesDe } from '../../lib/marques';
+import { boutiquesDe, comparaisonDe, introuvableEnIsrael, piecesDe, sourcesIntrouvable } from '../../lib/marques';
 import { etapesDuJour, type Ajout } from '../../lib/programme';
 import { useMaintenant } from '../../lib/maintenant';
 import { heureFr, majuscule, phase } from '../../lib/temps';
@@ -28,6 +28,14 @@ const TON = { positif: ['Plutôt positif', 'text-ok'], mitige: ['Mitigé', 'text
 /** « Vendredi 18 » : le jour du programme, court. */
 const jourCourt = (date: string) => majuscule(new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', timeZone: 'UTC' }));
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+const jourMois = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** « le 9 décembre », ou « du 9 au 14 décembre » quand les pièces ont été relevées à des jours différents. */
+const quandReleve = (ps: Indispensable[]) => {
+  const dates = [...new Set(ps.map((p) => p.consulte))].sort();
+  const [premier, dernier] = [dates[0], dates[dates.length - 1]];
+  if (!premier || !dernier) return '';
+  return premier === dernier ? `le ${jourMois(premier)}` : `du ${jourMois(premier).split(' ')[0]} au ${jourMois(dernier)}`;
+};
 
 export function PageMarque({ m }: { m: MarqueVitrine }) {
   const naviguer = useNavigate();
@@ -38,8 +46,9 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
   const enVoyage = phase(maintenant).nom === 'pendant';
 
-  const ecart = ecartIsrael(m.nom);
-  const compares = articlesComparesDe(m.nom);
+  const comparaison = comparaisonDe(m.nom);
+  const ecart = comparaison ? Math.round(comparaison.ecart) : null;
+  const compares = comparaison?.articles.length ?? 0;
   const introuvable = introuvableEnIsrael(m.nom);
   const taille = TAILLES_MARQUES.find((t) => t.marque === m.nom);
   const tailleZara = m.nom === 'Zara' ? PRATIQUE_SHOPPING.find((f) => f.id === 'tailles-espagne-israel') : undefined;
@@ -52,7 +61,7 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
   const ficheEme = m.id === 'eme-studios' ? EME_STUDIOS : null;
   // Ses passages dans le programme qu'il a choisi (variante, ajouts), à l'heure prévue.
   const programme = useMemo(() => PROGRAMME.flatMap((j) => etapesDuJour(j, choix[j.date], ajouts[j.date] ?? []).etapes
-    .filter((e) => e.lieuId && m.lieux.includes(e.lieuId))
+    .filter((e) => [e.lieuId, ...(e.passePar ?? [])].some((id) => id !== undefined && m.lieux.includes(id)))
     .map((e) => ({ cle: `${j.date}-${e.id}`, numero: j.numero, quand: `${jourCourt(j.date)} à ${heureFr(e.heure)}`, quoi: e.titre }))), [choix, ajouts, m]);
 
   const ajouter = (p: Indispensable) => setArticles((l) => (l.some((a) => a.url === p.url) ? l : [...l, { id: crypto.randomUUID(), nom: p.nom, magasin: p.marque, prix: p.prix, achete: false, url: p.url }]));
@@ -80,12 +89,14 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
               <>
                 <p className={`num text-titre-2 font-bold tracking-[-0.02em] ${ecart >= 30 ? 'text-ok' : ''}`}>{ecart >= 0 ? `−${ecart} %` : `+${-ecart} %`}</p>
                 <p className="text-legende leading-[1.45] text-encre-2">{`qu’en Israël, sur ${pluriel(compares, 'article')} identique${compares > 1 ? 's' : ''}, avant la détaxe.`}</p>
+                {comparaison ? <PiedSource statut={comparaison.statut} sources={comparaison.sources.slice(0, 2)} /> : null}
               </>
             ) : null}
             {introuvable ? (
               <>
                 <p className="text-titre-3 font-bold tracking-[-0.02em]">Introuvable en Israël</p>
                 <p className="text-legende leading-[1.45] text-encre-2">Ni boutique ni livraison là-bas : c’est ici qu’on l’achète.</p>
+                <PiedSource statut="verifie" sources={sourcesIntrouvable(m.nom)} />
               </>
             ) : null}
             {tailleTexte ? (
@@ -138,6 +149,16 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
           </section>
         ) : null}
 
+        {!boutiques.length && fiche?.adresse ? (
+          <section>
+            <h2 className={titre}>Sa boutique</h2>
+            <div className="mx-[var(--marge)] rounded-carte bg-surface px-4 py-3 shadow-carte">
+              <p className="text-legende leading-[1.45]">{`À Madrid : ${fiche.adresse}`}</p>
+              <PiedSource statut={fiche.statut} sources={fiche.sources.slice(0, 2)} />
+            </div>
+          </section>
+        ) : null}
+
         {pieces.length ? (
           <section>
             <h2 className={titre}>À regarder</h2>
@@ -146,8 +167,11 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
                 const dans = articles.some((a) => a.url === p.url);
                 return (
                   <li key={p.id} className={`flex items-center gap-2 py-1.5 pl-4 pr-2 ${ligne}`}>
-                    <a href={p.url} target="_blank" rel="noopener" className="flex min-h-11 min-w-0 flex-1 items-center gap-1.5">
-                      <span className="min-w-0 text-legende font-semibold leading-[1.3]">{p.nom}</span>
+                    <a href={p.url} target="_blank" rel="noopener" className="flex min-h-11 min-w-0 flex-1 items-center gap-1.5 py-1">
+                      <span className="min-w-0">
+                        <span className="block text-legende font-semibold leading-[1.3]">{p.nom}</span>
+                        {p.pourquoi ? <span className="mt-0.5 block text-note leading-[1.35] text-encre-2">{p.pourquoi}</span> : null}
+                      </span>
                       <ArrowUpRight aria-hidden size={15} className="shrink-0 text-encre-3" />
                     </a>
                     <span className="num shrink-0 whitespace-nowrap text-legende">{euros(p.prix)}</span>
@@ -162,7 +186,7 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
                 );
               })}
             </ul>
-            <p className="mx-[var(--marge)] mt-2 text-note text-encre-2">Prix relevés sur sa boutique en ligne espagnole ; une pièce peut manquer en magasin.</p>
+            <p className="mx-[var(--marge)] mt-2 text-note text-encre-2">{`Prix relevés en ligne ${quandReleve(pieces)} ; une pièce peut manquer en magasin.`}</p>
           </section>
         ) : null}
 

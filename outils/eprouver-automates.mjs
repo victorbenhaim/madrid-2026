@@ -1196,6 +1196,10 @@ if (doit(40)) {
   await ecran.getByRole('tab', { name: 'Tenues' }).click();
   await page.waitForTimeout(400);
   verifier((await ou()) === '#/shopping/guide/tenues', `40. Changer d’onglet dans le guide change l’adresse (${await ou()})`);
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Conseils' }).click();
+  await page.waitForTimeout(700);
+  verifier((await ou()) === '#/conseils' && (await ecran.getByRole('button', { name: /^Urgences/ }).count()) === 1,
+    `40. Après l’ancienne adresse, l’onglet Conseils s’ouvre toujours sur Conseils (${await ou()})`);
   await page.goto(url('/conseils', VEN));
   await page.waitForTimeout(800);
   await ecran.getByRole('button', { name: /^Shopping/ }).click();
@@ -1243,6 +1247,17 @@ if (doit(41)) {
   await page.waitForTimeout(500);
   verifier((await ou()) === '#/shopping/marque/zara', `41. Toucher un logo ouvre la page de la marque (${await ou()})`);
   await ctx.close();
+  // Relecture du 15/12 : des textes vrais (avant le séjour, budget dépassé).
+  const d = await iphoneNeuf(() => {
+    localStorage.setItem('madrid26.v1.shopping-budget', '600');
+    localStorage.setItem('madrid26.v1.shopping-liste', JSON.stringify([{ id: 'a', nom: 'Manteau', magasin: 'Zara', prix: 612, achete: true }]));
+  });
+  await d.page.goto(url('/shopping', '2026-12-15T10:00:00+02:00'));
+  await d.page.waitForTimeout(1200);
+  const avant = await texte(d.ecran);
+  verifier(/^Shopping 35 marques à Madrid, tes marques d’abord/.test(avant) && !/leurs prix/.test(avant) && /Budget dépassé 12 €/.test(avant) && /Tout est acheté/.test(avant),
+    `41. Avant le séjour : un sous-titre vrai ; budget dépassé dit comme tel ; liste toute achetée (« ${avant.slice(0, 120)} »)`);
+  await d.ctx.close();
 }
 
 // ---------- 39. Onglet Shopping : épingler ses marques (gardé sur l'iPhone), et des épingles d'une ancienne version ----------
@@ -1295,6 +1310,36 @@ if (doit(38)) {
   const sp = await texte(ecran);
   verifier((await ecran.getByRole('heading', { name: 'Ses boutiques' }).count()) === 0 && (await ecran.getByRole('heading', { name: 'Sa fiche' }).count()) === 1 && !/undefined|NaN/.test(sp),
     '38. Scalpers, sans boutique dans l’app : pas de section vide, sa fiche s’affiche');
+  // Relecture du 15/12 : pas de « Fermée » inventé, les passages nommés dans une étape, le statut des écarts,
+  // l'adresse des marques sans boutique dans l'app, le prix d'outlet dit comme tel.
+  await page.goto(url('/shopping/marque/adolfo-dominguez', VEN));
+  await page.waitForTimeout(1000);
+  const ad = await texte(ecran);
+  verifier(/Horaires inconnus/.test(ad) && !/Fermée/.test(ad), '38. Horaires inconnus : pas de « Fermée » inventé (Adolfo Domínguez, pendant le séjour)');
+  await page.goto(url('/shopping/marque/zara', VEN));
+  await page.waitForTimeout(1000);
+  const zp = await texte(ecran);
+  const cleZ = await texte(ecran.getByRole('region', { name: 'Ce qui compte' }));
+  await page.goto(url('/shopping/marque/eme-studios', VEN));
+  await page.waitForTimeout(1000);
+  const em = await texte(ecran);
+  verifier(/Vendredi 18 à 17 h 15/.test(zp) && /Vendredi 18 à 19 h 15/.test(zp) && /Vendredi 18 à 15 h/.test(em),
+    '38. Dans ton programme : Zara à 17 h 15 (Serrano) et 19 h 15 (Gran Vía), EME Studios à 15 h (Fuencarral), nommés dans les étapes');
+  await page.goto(url('/shopping/marque/massimo-dutti', VEN));
+  await page.waitForTimeout(1000);
+  const cleM = await texte(ecran.getByRole('region', { name: 'Ce qui compte' }));
+  await page.goto(url('/shopping/marque/scuffers', VEN));
+  await page.waitForTimeout(1000);
+  const cleS = await texte(ecran.getByRole('region', { name: 'Ce qui compte' }));
+  verifier(/zara\.com Espagne/.test(cleZ) && /Massimo Dutti Israël/.test(cleM) && /À confirmer/.test(cleM.split('Ta taille')[0]) && /Scuffers, accueil/.test(cleS),
+    '38. L’écart et « introuvable » ont leur statut et leurs sources (Massimo Dutti « À confirmer »)');
+  await page.goto(url('/shopping/marque/scalpers', VEN));
+  await page.waitForTimeout(1000);
+  verifier(/À Madrid : Gran Vía 27/.test(await texte(ecran)), '38. Scalpers, sans boutique dans l’app : son adresse vérifiée s’affiche');
+  await page.goto(url('/shopping/marque/new-balance', VEN));
+  await page.waitForTimeout(1000);
+  const nb = await texte(ecran);
+  verifier(/outlet New Balance de Las Rozas Village/.test(nb) && !/boutique en ligne espagnole/.test(nb), '38. New Balance : le prix d’outlet est dit comme tel, sans note fausse');
   await page.goto(url('/shopping/marque/zara', VEN));
   await page.waitForTimeout(1000);
   await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').first().click();

@@ -1,8 +1,8 @@
 // « Où l'Espagne vaut le coup » (le styliste, 15/12) : par marque, ce qu'on paie en moins ici plutôt qu'en Israël
 // (mêmes articles sur les sites officiels, au taux du jour du relevé), les marques sans boutique en Israël, puis le
 // budget réparti par priorité. Remplace « Zara, ici ou en Israël » : le détail Zara (6 articles, 9/12) reste, sous Zara.
-import { COMPARAISON, COMPARAISON_MARQUES, MARQUES_ISRAEL } from '../../data/shopping';
-import type { Source, Statut } from '../../data/types';
+import { COMPARAISON_MARQUES, MARQUES_ISRAEL } from '../../data/shopping';
+import { COMPARAISONS, ecartDe, type ComparaisonMarque } from '../../lib/marques';
 import { useStockage } from '../../lib/stockage';
 import { CLE_BUDGET, euros, shekels } from '../../lib/shopping';
 import { PiedSource } from '../PiedSource';
@@ -12,36 +12,13 @@ const titre = 'mb-2 text-titre-3 font-bold tracking-[-0.02em]';
 /** 30 % de moins ou plus : « Achète ici ». Sous 5 %, acheter ici ne change rien. Entre les deux : un peu moins cher. */
 const FORT = 30;
 const FAIBLE = 5;
-interface Ligne { nom: string; prixEspagne: number; prixIsrael: number; urlEs: string; urlIl: string; note?: string }
-interface ParMarque { marque: string; taux: number; articles: Ligne[]; ecart: number; releve: string; sources: Source[]; statut: Statut }
-
-const ecartDe = (a: Ligne, taux: number) => ((a.prixIsrael - a.prixEspagne * taux) / a.prixIsrael) * 100;
-const moyenne = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
+type ParMarque = ComparaisonMarque;
 const enumerer = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} et ${xs[xs.length - 1]}`);
 /** « −46 % » : ce qu'on paie en moins ici ; « +4 % » : plus cher ici. */
 const pourcent = (e: number) => (Math.round(e) >= 0 ? `−${Math.round(e)} %` : `+${-Math.round(e)} %`);
-const jourMois = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
-// Calculé une fois : les relevés ne changent pas pendant que l'app tourne.
-const LIGNES: ParMarque[] = (() => {
-  const l: ParMarque[] = [];
-  if (COMPARAISON?.articles.length) {
-    const c = COMPARAISON;
-    const arts = c.articles.map((a) => ({ ...a, nom: a.nom.replace(/\s*\(.*\)\s*$/, '') }));
-    l.push({ marque: 'Zara', taux: c.taux, articles: arts, ecart: moyenne(arts.map((a) => ecartDe(a, c.taux))), releve: `le ${jourMois(c.consulte)} sur zara.com Espagne et Israël, au taux de la BCE`, statut: c.statut,
-      sources: arts.slice(0, 1).flatMap((a) => [{ nom: 'zara.com Espagne', url: a.urlEs, consulte: c.consulte }, { nom: 'zara.com Israël', url: a.urlIl, consulte: c.consulte }]) });
-  }
-  const cm = COMPARAISON_MARQUES;
-  if (cm) {
-    for (const m of [...new Set(cm.articles.map((a) => a.marque))]) {
-      const arts = cm.articles.filter((a) => a.marque === m);
-      l.push({ marque: m, taux: cm.taux, articles: arts, ecart: moyenne(arts.map((a) => ecartDe(a, cm.taux))), statut: arts.every((a) => a.statut === 'verifie') ? 'verifie' : 'a-confirmer',
-        releve: `le ${jourMois(arts[0]?.consulte ?? cm.tauxDate)} sur les sites officiels de ${m}, au taux de la Banque d’Israël`,
-        sources: arts.flatMap((a) => [{ nom: `${m} Espagne`, url: a.urlEs, consulte: a.consulte }, { nom: `${m} Israël`, url: a.urlIl, consulte: a.consulte }]) });
-    }
-  }
-  return l.sort((a, b) => b.ecart - a.ecart);
-})();
+// Le calcul est partagé avec la page de chaque marque (lib/marques.ts) : une seule source pour l'écart.
+const LIGNES = COMPARAISONS;
 // Seulement ce qui est vérifié : ni boutique ni livraison en Israël (pour les autres marques, on ne sait pas).
 const INTROUVABLES = MARQUES_ISRAEL.filter((m) => m.boutique === false && m.livraison === false && m.statut === 'verifie');
 const NON_COMPARES = COMPARAISON_MARQUES?.nonCompares ?? [];

@@ -35,7 +35,7 @@ const J2_GRANVIA: Variante = {
   id: 'gran-via', nom: 'Gran Vía', idee: 'Gran Vía et Plaza de España, le marché de Noël, puis YASS!',
   etapes: [
       { id: 'j2g-zara', heure: '10:30', titre: 'Zara, Gran Vía 34', detail: 'Le grand Zara de la Gran Vía, de 10 h à 22 h', lieuId: 'zara-gran-via-34', vers: 'pied' },
-      { id: 'j2g-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', vers: 'pied' },
+      { id: 'j2g-inditex', heure: '11:30', titre: 'Primark et le groupe Inditex', detail: 'Primark au 32, Bershka au 25, Stradivarius au 30', lieuId: 'primark-gran-via-32', passePar: ['bershka-gran-via-25', 'stradivarius-gran-via-30'], vers: 'pied' },
       { id: 'j2g-zara-espana', heure: '13:00', titre: 'Zara, Plaza de España', detail: 'Le plus grand Zara de la ville', lieuId: 'zara-plaza-de-espana-19', vers: 'pied' },
       { id: 'j2g-dejeuner', heure: '14:30', titre: 'Déjeuner au Mercado de San Antón', detail: 'Le marché de Chueca, comptoirs et terrasse', lieuId: 'mercado-de-san-anton', vers: 'pied' },
       { id: 'j2g-pause', heure: '16:30', titre: 'Pause à l’hôtel', detail: 'Les magasins ne ferment pas, toi si', vers: 'pied' },
@@ -141,7 +141,7 @@ const J5_SERRANO: Variante = {
   etapes: [
       { id: 'j5s-thyssen', heure: '12:00', titre: 'Museo Thyssen-Bornemisza', detail: 'Gratuit le lundi de 12 h à 16 h', lieuId: 'museo-thyssen-bornemisza', vers: 'pied' },
       { id: 'j5s-dejeuner', heure: '14:00', titre: 'Déjeuner à La Gloria de Montera', detail: 'Près de la Gran Vía', lieuId: 'la-gloria-de-montera', vers: 'ligne' },
-      { id: 'j5s-serrano', heure: '15:30', titre: 'Shopping rue Serrano', detail: 'Bimba y Lola au 22, Camper au 24, Loewe au 34', lieuId: 'bimba-y-lola-serrano-22', vers: 'ligne' },
+      { id: 'j5s-serrano', heure: '15:30', titre: 'Shopping rue Serrano', detail: 'Bimba y Lola au 22, Camper au 24, Loewe au 34', lieuId: 'bimba-y-lola-serrano-22', passePar: ['camper-serrano-24', 'casa-loewe-serrano-34'], vers: 'ligne' },
       { id: 'j5s-debod', heure: '17:15', titre: 'Coucher de soleil au Templo de Debod', detail: 'Ligne 4 de Serrano à Argüelles ; intérieur fermé le lundi, jardins libres', lieuId: 'templo-de-debod', vers: 'ligne', exterieur: true },
       { id: 'j5s-melendi', heure: '20:30', titre: 'Melendi', detail: 'Movistar Arena, dès 44 €, peut-être complet', evenementId: 'melendi-movistar-arena', vers: null, option: true },
   ],
@@ -244,14 +244,14 @@ export const PROGRAMME: Jour[] = [
     // Horaires des boutiques : fiches Google Maps du 14/12 (recherche « Bons plans chaussures et petits prix »).
     etapes: [
       { id: 'j2-bus', heure: '09:15', titre: 'Bus pour Las Rozas Village', detail: 'Lignes 625, 628 ou 629 depuis l’échangeur de Moncloa (ligne 3 depuis Sol), environ 30 min', vers: 'ligne' },
-      { id: 'j2-village', heure: '10:00', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet ; chez New Balance, 30 % de plus jusqu’au 26 décembre', lieuId: 'las-rozas-village', vers: 'ligne' },
+      { id: 'j2-village', heure: '10:00', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet ; chez New Balance, 30 % de plus jusqu’au 26 décembre', lieuId: 'las-rozas-village', passePar: ['scuffers-las-rozas-village'], vers: 'ligne' },
       { id: 'j2-retour', heure: '13:00', titre: 'Retour vers Madrid', detail: 'Bus 625, 628 ou 629 jusqu’à Moncloa, puis ligne 3 jusqu’à Callao ; ou taxi, environ 35 €', vers: 'ligne' },
       { id: 'j2-dejeuner', heure: '14:00', titre: 'Déjeuner au Mercado de San Ildefonso', detail: 'Le marché à manger de Fuencarral, au 57', lieuId: 'mercado-de-san-ildefonso', vers: 'pied' },
-      { id: 'j2-fuencarral', heure: '15:00', titre: 'Fuencarral : Scuffers, Morrison, EME Studios', detail: 'En descendant la rue : Scuffers au 74, Morrison au 55, EME Studios au 47, New Balance au 23', lieuId: 'scuffers-fuencarral-74', vers: 'pied' },
-      { id: 'j2-sneakers', heure: '16:15', titre: 'Footdistrict, puis Foot Locker', detail: 'Les sneakers pointues de la calle de Valverde 35 (jusqu’à 20 h), puis Foot Locker au 4 de Fuencarral', lieuId: 'footdistrict-valverde-35', vers: 'ligne' },
-      { id: 'j2-serrano', heure: '17:15', titre: 'Serrano : On, Nike, adidas Originals, Zara', detail: 'Côte à côte aux numéros 17, 19, 21 et 23', lieuId: 'nike-serrano-19', vers: 'pied' },
+      { id: 'j2-fuencarral', heure: '15:00', titre: 'Fuencarral : Scuffers, Morrison, EME Studios', detail: 'En descendant la rue : Scuffers au 74, Morrison au 55, EME Studios au 47, New Balance au 23', lieuId: 'scuffers-fuencarral-74', passePar: ['morrison-fuencarral-55', 'eme-studios-fuencarral-47', 'new-balance-fuencarral-23'], vers: 'pied' },
+      { id: 'j2-sneakers', heure: '16:15', titre: 'Footdistrict, puis Foot Locker', detail: 'Les sneakers pointues de la calle de Valverde 35 (jusqu’à 20 h), puis Foot Locker au 4 de Fuencarral', lieuId: 'footdistrict-valverde-35', passePar: ['foot-locker-fuencarral-4'], vers: 'ligne' },
+      { id: 'j2-serrano', heure: '17:15', titre: 'Serrano : On, Nike, adidas Originals, Zara', detail: 'Côte à côte aux numéros 17, 19, 21 et 23', lieuId: 'nike-serrano-19', passePar: ['on-serrano-17', 'adidas-originals-serrano-21', 'zara-serrano-23'], vers: 'pied' },
       { id: 'j2-hoff', heure: '18:15', titre: 'HOFF, Velázquez 37', detail: 'La marque de sneakers espagnole, à quelques rues de Serrano', lieuId: 'hoff-velazquez-37', vers: 'ligne' },
-      { id: 'j2-gran-via', heure: '19:15', titre: 'Gran Vía : Nike, Primark, Zara', detail: 'Nike au 30, Primark au 32, le grand Zara au 34, jusqu’à 22 h', lieuId: 'nike-gran-via-30', vers: 'pied' },
+      { id: 'j2-gran-via', heure: '19:15', titre: 'Gran Vía : Nike, Primark, Zara', detail: 'Nike au 30, Primark au 32, le grand Zara au 34, jusqu’à 22 h', lieuId: 'nike-gran-via-30', passePar: ['primark-gran-via-32', 'zara-gran-via-34'], vers: 'pied' },
       { id: 'j2-preciados', heure: '20:30', titre: 'Preciados : Foot Locker, puis El Corte Inglés', detail: 'Foot Locker au 6 jusqu’à 21 h 30 ; la détaxe au 1er étage d’El Corte Inglés (Preciados 3)', lieuId: 'foot-locker-preciados-6', vers: 'pied' },
       { id: 'j2-zahara', heure: '20:30', titre: 'Zahara, ZAHARAVE:lite', detail: 'Sala Villanos, portes à 20 h, dès 27,50 €', evenementId: 'zahara-zaharavelite-sala-villanos', vers: 'ligne', option: true },
       { id: 'j2-sacs', heure: '21:30', titre: 'Déposer les sacs à l’hôtel', detail: 'À 5 min de Preciados', vers: 'pied' },

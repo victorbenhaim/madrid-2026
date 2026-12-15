@@ -1,7 +1,7 @@
 // Écran « Conseils » : une liste de sujets (façon Réglages d'iOS), chacun ouvre sa page.
 // Chaque fait affiche sa source et son statut ; les checklists se cochent et restent sur l'iPhone.
 import type { ReactNode } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import {
   ChevronRight, ChevronLeft, PlaneTakeoff, TrainFront, Clock, Receipt, Coins, ShieldAlert, Siren, Languages, Luggage, ListChecks,
   Smartphone, CloudSun, Phone, Check, Banknote, ShoppingBag, CalendarPlus, PiggyBank, type LucideIcon,
@@ -44,8 +44,6 @@ export function Conseils(_: { actif: boolean }) {
   const { pathname } = useLocation();
   const naviguer = useNavigate();
   const id = pathname.split('/')[2];
-  // L'ancienne adresse du shopping (liens, notifications, favoris) mène à son guide, dans l'onglet Shopping.
-  if (pathname.startsWith('/conseils/shopping')) return <Navigate to="/shopping/guide" replace />;
   const sujet = SUJETS.find((s) => s.id === id);
   if (sujet) return <PageSujet sujet={sujet} onRetour={() => naviguer('/conseils')} />;
   return (
