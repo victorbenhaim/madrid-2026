@@ -53,11 +53,6 @@ const VUES = {
   'shopping-marque-scuffers': { route: '/shopping/marque/scuffers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-marque-scalpers': { route: '/shopping/marque/scalpers', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE },
   'shopping-vitrine-modifier': { route: '/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: LISTE, clic: 'Modifier' },
-  // Maquettes de l'onglet Shopping (15/12) : a Vitrine, b Cartes, c Pour toi, fiche d'une marque.
-  'shopping-a': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-a', stockage: LISTE },
-  'shopping-b': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-b', stockage: LISTE },
-  'shopping-c': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-c', stockage: LISTE },
-  'shopping-fiche': { route: '/', maintenant: '2026-12-18T11:20:00+01:00', extra: '&maquette=shopping-fiche', stockage: LISTE },
   'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
   'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },

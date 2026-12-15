@@ -18,10 +18,7 @@ import { useSynchroNotifs } from './NotifsVoyage';
 const Programme = lazy(() => import('../ecrans/Programme').then((m) => ({ default: m.Programme })));
 // Développement seulement : ?maquette=a|b|c remplace Aujourd'hui par une maquette de la signature Línea.
 const MAQUETTE = import.meta.env.DEV && new URLSearchParams(location.search).has('maquette');
-// ?maquette=shopping-a|b|c|fiche : les maquettes de l'onglet Shopping (15/12), à la place d'Aujourd'hui.
-const MAQUETTE_SHOPPING = MAQUETTE && (new URLSearchParams(location.search).get('maquette') ?? '').startsWith('shopping');
 const Maquettes = import.meta.env.DEV ? lazy(() => import('../maquettes/Maquettes').then((m) => ({ default: m.Maquettes }))) : null;
-const MaquettesShopping = import.meta.env.DEV ? lazy(() => import('../maquettes/MaquettesShopping').then((m) => ({ default: m.MaquettesShopping }))) : null;
 const Explorer = lazy(() => import('../ecrans/Explorer').then((m) => ({ default: m.Explorer })));
 const Shopping = lazy(() => import('../ecrans/Shopping').then((m) => ({ default: m.Shopping })));
 const Reservations = lazy(() => import('../ecrans/Reservations').then((m) => ({ default: m.Reservations })));
@@ -30,7 +27,7 @@ const Conseils = lazy(() => import('../ecrans/Conseils').then((m) => ({ default:
 export type Onglet = 'aujourdhui' | 'programme' | 'explorer' | 'shopping' | 'reservations' | 'conseils';
 
 const ONGLETS: { id: Onglet; racine: string; nom: string; Icone: LucideIcon; Ecran: ComponentType<{ actif: boolean }> }[] = [
-  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: MAQUETTE_SHOPPING && MaquettesShopping ? MaquettesShopping : MAQUETTE && Maquettes ? Maquettes : Aujourdhui },
+  { id: 'aujourdhui', racine: '/', nom: "Aujourd'hui", Icone: Sunrise, Ecran: MAQUETTE && Maquettes ? Maquettes : Aujourdhui },
   { id: 'programme', racine: '/programme', nom: 'Programme', Icone: Route, Ecran: Programme },
   { id: 'explorer', racine: '/explorer', nom: 'Explorer', Icone: Compass, Ecran: Explorer },
   // Sa demande du 15/12 : le shopping a son onglet, avec ses marques en logos.

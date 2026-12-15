@@ -46,6 +46,18 @@ for (const [route, nom, attendu] of [['/', 'aujourdhui', 'Avant le départ'], ['
   verifier(texte.includes(attendu), `hors ligne, ${nom} s'affiche (« ${attendu} »)`);
   await page.screenshot({ path: path.join(DOSSIER, `${nom}.png`) });
 }
+// L'onglet Shopping, sans réseau (15/12) : la Vitrine et ses 29 logos, gardés dans l'app ; la page d'une marque.
+await page.goto(`${BASE}#/shopping`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
+await page.waitForTimeout(1500);
+const vitrine = await page.evaluate(() => {
+  const s = document.querySelector('section[aria-hidden="false"]');
+  const imgs = [...(s?.querySelectorAll('img') ?? [])];
+  return { texte: s?.innerText ?? '', n: imgs.length, ko: imgs.filter((i) => !i.complete || i.naturalWidth === 0).length };
+});
+verifier(vitrine.texte.includes('Tes marques') && vitrine.n === 29 && vitrine.ko === 0, `hors ligne, Shopping montre ses 29 logos (${vitrine.n} images, ${vitrine.ko} pas chargées)`);
+await page.goto(`${BASE}#/shopping/marque/zara`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
+await page.waitForTimeout(900);
+verifier((await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '')).includes('Ses boutiques'), 'hors ligne, la page de Zara s’affiche avec ses boutiques');
 // Aujourd'hui à Madrid, sans réseau : la consigne du copilote et la ligne du jour restent, le plan vivant se dessine.
 await page.goto(`${BASE}?maintenant=${encodeURIComponent('2026-12-19T12:05:00+01:00')}&position=hotel#/`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
 await page.waitForTimeout(3500);
