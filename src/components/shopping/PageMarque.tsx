@@ -15,7 +15,9 @@ import { TENUES, piece } from '../../data/styliste';
 import { PROGRAMME } from '../../data/programme';
 import type { Indispensable } from '../../data/types';
 import { boutiquesDe, comparaisonDe, introuvableEnIsrael, piecesDe, sourcesIntrouvable } from '../../lib/marques';
-import { etapesDuJour, type Ajout } from '../../lib/programme';
+import { cleOrdre, etapesDuJour, ordonner, type Ajout } from '../../lib/programme';
+import { decalerSelonReveil } from '../../lib/reveil';
+import { useReveils } from '../Reveil';
 import { useMaintenant } from '../../lib/maintenant';
 import { heureFr, majuscule, phase } from '../../lib/temps';
 import { CLE_LISTE, euros, type Article } from '../../lib/shopping';
@@ -44,6 +46,8 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
   const [articles, setArticles] = useStockage<Article[]>(CLE_LISTE, []);
   const [choix] = useStockage<Record<string, string>>('choix-programme', {});
   const [ajouts] = useStockage<Record<string, Ajout[]>>('ajouts', {});
+  const [ordres] = useStockage<Record<string, string[]>>('ordre', {});
+  const [reveils] = useReveils();
   const enVoyage = phase(maintenant).nom === 'pendant';
 
   const comparaison = comparaisonDe(m.nom);
@@ -59,10 +63,14 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
   const tenues = TENUES.filter((t) => t.pieces.some((id) => piece(id)?.marque === m.nom));
   const fiche = MARQUES.find((x) => x.nom === m.nom || x.nom.startsWith(`${m.nom} (`));
   const ficheEme = m.id === 'eme-studios' ? EME_STUDIOS : null;
-  // Ses passages dans le programme qu'il a choisi (variante, ajouts), à l'heure prévue.
-  const programme = useMemo(() => PROGRAMME.flatMap((j) => etapesDuJour(j, choix[j.date], ajouts[j.date] ?? []).etapes
-    .filter((e) => [e.lieuId, ...(e.passePar ?? [])].some((id) => id !== undefined && m.lieux.includes(id)))
-    .map((e) => ({ cle: `${j.date}-${e.id}`, numero: j.numero, quand: `${jourCourt(j.date)} à ${heureFr(e.heure)}`, quoi: e.titre }))), [choix, ajouts, m]);
+  // Ses passages dans le programme qu'il a choisi (variante, ajouts, ordre), à l'heure du Programme : décalée
+  // par le réveil déposé ce jour-là ; une étape qui n'a plus le temps ce jour-là n'est pas proposée.
+  const programme = useMemo(() => PROGRAMME.flatMap((j) => {
+    const { variante, etapes } = etapesDuJour(j, choix[j.date], ajouts[j.date] ?? []);
+    return decalerSelonReveil(j, ordonner(etapes, ordres[cleOrdre(j.date, variante.id)]), reveils[j.date])
+      .filter((e) => !e.plusLeTemps && [e.lieuId, ...(e.passePar ?? [])].some((id) => id !== undefined && m.lieux.includes(id)))
+      .map((e) => ({ cle: `${j.date}-${e.id}`, numero: j.numero, quand: `${jourCourt(j.date)} à ${heureFr(e.heure)}`, quoi: e.titre }));
+  }), [choix, ajouts, ordres, reveils, m]);
 
   const ajouter = (p: Indispensable) => setArticles((l) => (l.some((a) => a.url === p.url) ? l : [...l, { id: crypto.randomUUID(), nom: p.nom, magasin: p.marque, prix: p.prix, achete: false, url: p.url }]));
   const famille = FAMILLES.find((f) => f.id === m.famille)?.nom ?? '';

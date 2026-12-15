@@ -33,10 +33,13 @@ export function Vitrine() {
   const [hotel] = useHotel();
   const [epinglees, setEpinglees] = useStockage<string[]>(CLE_EPINGLEES, EPINGLEES_PAR_DEFAUT);
   const [edition, setEdition] = useState(false);
+  // Pendant « Modifier », la grille reste comme au début : une tuile touchée change de pastille (+ ou −) sans
+  // bouger, pour que le toucher suivant tombe sur la bonne marque. « OK » range tout.
+  const [cliche, setCliche] = useState<string[] | null>(null);
   const [articles] = useStockage<Article[]>(CLE_LISTE, []);
   const [budget] = useStockage<number | null>(CLE_BUDGET, null);
   // Une épingle d'une ancienne version (marque disparue) est ignorée.
-  const tes = epinglees.map(marqueParId).filter((m): m is MarqueVitrine => Boolean(m));
+  const tes = (cliche ?? epinglees).map(marqueParId).filter((m): m is MarqueVitrine => Boolean(m));
   const basculer = (id: string) => setEpinglees((e) => {
     const connues = e.filter((x) => marqueParId(x));
     return connues.includes(id) ? connues.filter((x) => x !== id) : [...connues, id];
@@ -89,7 +92,7 @@ export function Vitrine() {
         <section aria-labelledby="titre-tes-marques" className="mt-7">
           <div className="mb-2.5 flex items-center justify-between px-[var(--marge)]">
             <h2 id="titre-tes-marques" className={titre}>Tes marques</h2>
-            <button type="button" onClick={() => setEdition((e) => !e)} className="-mr-1 min-h-11 min-w-11 px-1 text-right text-legende font-semibold text-ligne-texte">{edition ? 'OK' : 'Modifier'}</button>
+            <button type="button" onClick={() => { setCliche(edition ? null : epinglees); setEdition(!edition); }} className="-mr-1 min-h-11 min-w-11 px-1 text-right text-legende font-semibold text-ligne-texte">{edition ? 'OK' : 'Modifier'}</button>
           </div>
           {tes.length ? grille(tes, 'Tes marques') : <p className="mx-[var(--marge)] rounded-carte bg-surface px-4 py-3.5 text-legende text-encre-2 shadow-carte">Épingle tes marques avec Modifier.</p>}
         </section>

@@ -113,7 +113,7 @@ export function Coque() {
       // Une nouvelle version a pris la main entre-temps : elle a effacé les morceaux de celle-ci (essai réel,
       // outils/eprouver-mise-a-jour.mjs : le préchargement échouait et l'app se rechargeait sous ses yeux).
       if (versionRemplacee()) return;
-      for (const morceau of [import('../ecrans/Programme'), import('../ecrans/Conseils'), import('../ecrans/Reservations'), import('../ecrans/Explorer')]) {
+      for (const morceau of [import('../ecrans/Programme'), import('../ecrans/Shopping'), import('../ecrans/Conseils'), import('../ecrans/Reservations'), import('../ecrans/Explorer')]) {
         morceau.catch(() => undefined); // d'avance seulement : un échec ici n'empêche rien
       }
     };

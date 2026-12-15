@@ -1031,6 +1031,13 @@ if (doit(33)) {
       return { nom: b.textContent.trim(), texte: t ? r.getBoundingClientRect().width : 0, bouton: b.getBoundingClientRect().width };
     }));
     if (barre.length !== 6) fautes.push(`${largeur} px : ${barre.length} onglets dans la barre au lieu de 6`);
+    const dehors = await page.evaluate(() => {
+      const n = document.querySelector('nav[aria-label="Sections"]');
+      const boutons = [...(n?.querySelectorAll('button') ?? [])];
+      const dernier = boutons[boutons.length - 1]?.getBoundingClientRect();
+      return n ? n.scrollWidth > n.clientWidth + 1 || (dernier ? dernier.right > innerWidth + 0.5 : true) : true;
+    });
+    if (dehors) fautes.push(`${largeur} px : la barre du bas déborde de l’écran`);
     for (const o of barre.filter((o) => o.texte > o.bouton - 4)) fautes.push(`${largeur} px : « ${o.nom} » déborde de son onglet (${Math.round(o.texte)}/${Math.round(o.bouton)})`);
     await ctx.close();
   }
@@ -1346,6 +1353,66 @@ if (doit(38)) {
   await page.waitForTimeout(700);
   verifier(/^#\/explorer\/zara-/.test(await ou()), `38. Toucher une boutique ouvre sa fiche dans Explorer (${await ou()})`);
   await ctx.close();
+}
+
+// ---------- 42. Onglet Shopping : les 7 petits défauts de la relecture (15/12) ----------
+if (doit(42)) {
+  const reveil = () => localStorage.setItem('madrid26.v1.reveil', JSON.stringify({ '2026-12-18': '09:20' }));
+  const { ctx, page, ecran } = await iphoneNeuf(reveil);
+  // Le préchargement : l'onglet Shopping est chargé d'avance, comme les autres (pas d'écran blanc au premier toucher).
+  await page.goto(url('/', VEN));
+  await page.waitForTimeout(8000);
+  const precharge = await page.evaluate(() => performance.getEntriesByType('resource').some((e) => /ecrans\/Shopping/.test(e.name)));
+  verifier(precharge, '42. L’onglet Shopping se charge d’avance, sans écran blanc au premier toucher');
+  // Le réveil : la page de marque donne l'heure décalée, comme le Programme.
+  await page.goto(url('/shopping/marque/scuffers', VEN));
+  await page.waitForTimeout(1000);
+  const sc = await texte(ecran);
+  verifier(/Vendredi 18 à 16 h 20/.test(sc) && !/Vendredi 18 à 15 h 00/.test(sc), '42. Réveillé à 9 h 20 : Scuffers passe à 16 h 20, comme dans le Programme');
+  // VoiceOver : une tuile sans logo ne dit pas deux fois le nom.
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(1000);
+  verifier((await ecran.getByRole('button', { name: 'El Corte Inglés', exact: true }).count()) === 1, '42. VoiceOver lit « El Corte Inglés » une seule fois');
+  // Modifier : les tuiles ne bougent pas sous le doigt ; tout se range au « OK ».
+  await ecran.getByRole('button', { name: 'Modifier' }).click();
+  await ecran.getByRole('button', { name: 'Retirer Zara de tes marques' }).click();
+  const pendant = (await ecran.getByRole('list', { name: 'Tes marques' }).getByRole('button').evaluateAll((l) => l.map((b) => b.getAttribute('aria-label'))));
+  verifier(pendant.length === 8 && pendant[3] === 'Ajouter Zara à tes marques' && pendant[4] === 'Retirer Mango de tes marques', `42. Modifier : Zara reste à sa place, avec un « + » (${pendant[3]}, ${pendant[4]})`);
+  await ecran.getByRole('button', { name: 'OK' }).click();
+  await page.waitForTimeout(300);
+  verifier(!/Zara/.test(await texte(ecran.getByRole('list', { name: 'Tes marques' }))), '42. « OK » range la grille : Zara quitte tes marques');
+  await ctx.close();
+  // Le nom des marques sans logo tient dans sa tuile, à 320 et 393 px, dans la Vitrine et sur sa page.
+  const fautes = [];
+  for (const largeur of [320, 393]) {
+    const c = await nav.newContext({ ...iphone, viewport: { width: largeur, height: 800 } });
+    const pg = await c.newPage();
+    for (const r of ['/shopping', '/shopping/marque/springfield']) {
+      await pg.goto(url(r, VEN));
+      await pg.waitForTimeout(900);
+      await pg.evaluate(() => document.fonts.ready);
+      const t = await pg.evaluate(() => [...document.querySelectorAll('section[aria-hidden="false"] [data-sans-logo]')].map((el) => ({ nom: el.textContent, deborde: el.scrollWidth > el.clientWidth + 1 })));
+      if (!t.length) fautes.push(`${largeur} px ${r} : aucune tuile sans logo trouvée`);
+      for (const x of t.filter((x) => x.deborde)) fautes.push(`${largeur} px ${r} : « ${x.nom} » est coupé`);
+    }
+    await c.close();
+  }
+  verifier(!fautes.length, `42. Les noms sans logo tiennent dans leur tuile (${fautes.slice(0, 3).join(' ; ') || 'Springfield compris'})`);
+  // Changer d'onglet ne fait pas perdre ce qu'on écrivait dans Shopping.
+  const d = await iphoneNeuf();
+  await d.page.goto(url('/shopping/guide/liste', VEN));
+  await d.page.waitForTimeout(1000);
+  await d.ecran.getByLabel('Article', { exact: true }).fill('Ceinture');
+  // Le clavier ouvert cache la barre d'onglets : on le ferme d'abord, comme sur l'iPhone.
+  await d.page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await d.page.waitForTimeout(400);
+  await onglet(d.page, 'Explorer');
+  await d.page.waitForTimeout(600);
+  await onglet(d.page, 'Shopping');
+  await d.page.waitForTimeout(600);
+  const garde = await d.ecran.getByLabel('Article', { exact: true }).inputValue().catch(() => '(champ disparu)');
+  verifier(garde === 'Ceinture', `42. Retour dans Shopping : la saisie en cours est gardée (« ${garde} »)`);
+  await d.ctx.close();
 }
 
 await nav.close();
