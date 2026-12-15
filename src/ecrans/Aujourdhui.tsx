@@ -137,7 +137,7 @@ export function Aujourdhui({ actif }: { actif: boolean }) {
               {entete('Ta journée')}
               <div className="mt-2">{plan}</div>
               <div className="mx-[var(--marge)] mt-5">
-                <Journee jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} dejaVue={photoDuJour(numero)?.cle ?? null} />
+                <Journee jour={jour} etapes={etapes} coches={coches} prochaineId={suivante?.id ?? null} onCocher={cocher} dejaVue={photoDuJour(numero)?.cle ?? null} hotel={hotel.nom} />
               </div>
               {rentrer}
             </section>

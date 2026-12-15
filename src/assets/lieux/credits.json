@@ -51,13 +51,15 @@
   "auteur": "Vsieger",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:PlazadelDosdeMayo.jpg",
-  "sujet": "rue"
+  "sujet": "quartier",
+  "montre": "la Plaza del Dos de Mayo, à Malasaña"
  },
  "fulanita-de-tal": {
   "auteur": "Carlos Reusser Monsalvez",
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Chueca_Neigborhood.jpg",
-  "sujet": "rue"
+  "sujet": "quartier",
+  "montre": "une rue de Chueca"
  },
  "galeria-de-las-colecciones-reales": {
   "auteur": "Javier Perez Montes",
@@ -72,13 +74,13 @@
   "sujet": "rue"
  },
  "hoff-velazquez-37": {
-  "auteur": "Luis García (Zaqarbal)",
+  "auteur": "Luis García",
   "licence": "CC BY-SA 3.0 es",
   "page": "https://commons.wikimedia.org/wiki/File:Calle_de_Vel%C3%A1zquez_(Madrid)_01.jpg",
   "sujet": "rue"
  },
  "hotel-regina": {
-  "auteur": "Luis García (Zaqarbal)",
+  "auteur": "Luis García",
   "licence": "CC BY-SA 3.0 es",
   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Regina_(Madrid)_01.jpg",
   "sujet": "lieu"
@@ -156,7 +158,7 @@
   "sujet": "lieu"
  },
  "puerta-del-sol": {
-  "auteur": "Matt Joseph",
+  "auteur": "© Matt Joseph / https://mattj.io",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2026-09-03_-_Puerta_del_Sol_in_Madrid_Spain.jpg",
   "sujet": "lieu"
@@ -168,7 +170,7 @@
   "sujet": "lieu"
  },
  "taberna-la-carmencita": {
-  "auteur": "Luis García (Zaqarbal)",
+  "auteur": "Luis García",
   "licence": "CC BY-SA 3.0 es",
   "page": "https://commons.wikimedia.org/wiki/File:Taberna_La_Carmencita_(Madrid)_01.jpg",
   "sujet": "lieu"

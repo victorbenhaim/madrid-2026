@@ -33,7 +33,13 @@ export function horaireDuJour(horaires: Horaires | null, dateISO: string): strin
 export function fermeA(horaires: Horaires | null | undefined, dateISO: string): string | null {
   const brut = horaires?.[cleJour(dateISO)]?.trim();
   if (!brut || brut.toLowerCase().startsWith('ferm') || /^0?0:00-(24:00|23:59)$/.test(brut)) return null;
-  const fin = brut.split(',').pop()?.split('-')[1]?.trim();
+  let fin = brut.split(',').pop()?.split('-')[1]?.trim();
+  // Une nuit qui passe minuit est saisie en deux plages (« 22:00-24:00 », puis « 0:00-6:00 » le lendemain) : elle ferme à 6 h.
+  if (fin && /^(24|0?0):00$/.test(fin)) {
+    const lendemain = horaires?.[CLES[(CLES.indexOf(cleJour(dateISO)) + 1) % 7]!]?.trim() ?? '';
+    const [debut, suite] = lendemain.split(',')[0]?.split('-') ?? [];
+    if (debut && suite && /^0?0:00$/.test(debut.trim())) fin = suite.trim();
+  }
   if (!fin || !/^\d{1,2}:\d{2}$/.test(fin)) return null;
   const [hh = '0', mm = '00'] = fin.split(':');
   return Number(hh) % 24 === 0 && !Number(mm) ? 'Ferme à minuit' : `Ferme à ${h(fin)}`;

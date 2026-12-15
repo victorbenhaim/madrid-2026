@@ -19,7 +19,7 @@ export function Station({ etape: e, precedent, faite, suivante, onCocher, trajet
     <div className={`station grid grid-cols-[58px_30px_minmax(0,1fr)_auto] gap-x-2.5 ${classes}`}>
       <time className={`num whitespace-nowrap pt-[13px] text-right text-legende font-semibold ${suivante ? 'text-ligne-texte' : 'text-encre-2'} ${e.plusLeTemps ? 'opacity-50' : ''}`}>
         {heureFr(e.heure)}
-        {e.heurePrevue ? <span className="block text-mini font-normal text-encre-3"><span className="sr-only">prévu à </span><s aria-hidden>{heureFr(e.heurePrevue)}</s></span> : null}
+        {e.heurePrevue ? <span className="block text-mini font-normal text-encre-3"><span className="sr-only">prévu à {heureFr(e.heurePrevue)}</span><s aria-hidden>{heureFr(e.heurePrevue)}</s></span> : null}
       </time>
       <span className="rail">
         <button type="button" onClick={onCocher} aria-pressed={faite}

@@ -109,10 +109,10 @@ export function Maintenant({ jour, etapes, coches, maintenant, hotel, actif, met
     <>
       <p className="flex items-center gap-1.5">
         <descr.Icone aria-hidden size={18} strokeWidth={1.9} className="shrink-0" />
-        <span><b className="font-semibold text-white">{Math.round(actuel.temperature)}°</b> à Madrid, {descr.libelle.toLowerCase()}</span>
+        <span><b className="font-semibold">{Math.round(actuel.temperature)}°</b> à Madrid, {descr.libelle.toLowerCase()}</span>
       </p>
       {prevision || cp.pluie || (horsLigne && releve) ? (
-        <p className="text-note text-white/80">
+        <p className="text-note">
           {prevision ? `Aujourd’hui : de ${prevision.min}° à ${prevision.max}°` : ''}
           {cp.pluie
             ? `${prevision ? ', p' : 'P'}luie probable vers ${heureFr(cp.pluie.heure)} (${cp.pluie.probabilite} %)`

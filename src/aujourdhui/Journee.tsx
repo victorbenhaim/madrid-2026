@@ -11,15 +11,17 @@ import { fermeA } from '../lib/horaires';
 import { photoEtape, type Photo } from '../lib/photos';
 import { PhotoLieu } from './Affiche';
 
-export function Journee({ jour, etapes, coches, prochaineId, onCocher, dejaVue }: {
+export function Journee({ jour, etapes, coches, prochaineId, onCocher, dejaVue, hotel }: {
   jour: Jour; etapes: Etape[]; coches: string[]; prochaineId: string | null; onCocher: (id: string) => void;
+  /** Le nom de l'hôtel enregistré : sa photo n'est montrée que si c'est le bon. */
+  hotel: string;
   /** La photo déjà en haut de l'écran : elle ne revient pas sur une carte. */
   dejaVue: string | null;
 }) {
   // Une photo ne revient pas deux fois dans la journée (deux boutiques de la même rue, l'hôtel, la photo du haut).
   const vues = new Set(dejaVue ? [dejaVue] : []);
   const photos = etapes.map((e) => {
-    const p = photoEtape(e);
+    const p = photoEtape(e, hotel);
     if (!p || vues.has(p.cle)) return null;
     vues.add(p.cle);
     return p;
@@ -56,7 +58,7 @@ function CarteEtape({ etape: e, photo, date, faite, prochaine, onCocher }: {
           <div className={pale ? 'opacity-55' : ''}>
             <p className="num text-legende font-semibold text-encre-2">
               {heureFr(e.heure)}
-              {e.heurePrevue ? <> <span className="sr-only">prévu à </span><s aria-hidden className="font-normal text-encre-3">{heureFr(e.heurePrevue)}</s></> : null}
+              {e.heurePrevue ? <> <span className="sr-only">prévu à {heureFr(e.heurePrevue)}</span><s aria-hidden className="font-normal text-encre-3">{heureFr(e.heurePrevue)}</s></> : null}
             </p>
             <h3 className={`text-titre-3 font-bold leading-[1.2] tracking-[-0.02em] ${faite ? 'text-encre-3' : ''}`}>
               {e.titre}{e.option ? <span className="ml-2 align-[2px] text-mini font-semibold text-encre-2">en option</span> : null}

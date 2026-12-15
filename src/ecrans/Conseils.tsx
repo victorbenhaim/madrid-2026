@@ -116,13 +116,15 @@ function CreditsPhotos() {
               <img src={p.url} alt="" loading="lazy" decoding="async" className="mt-0.5 h-14 w-14 shrink-0 rounded-[10px] bg-surface-2 object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="text-legende font-semibold">
-                  {nomPhoto(p.cle)}{p.credit.sujet === 'rue' && REPERES[p.cle] ? <span className="font-normal text-encre-2">, sa rue</span> : null}
+                  {nomPhoto(p.cle)}
+                  {p.credit.sujet === 'rue' && REPERES[p.cle] ? <span className="font-normal text-encre-2">, sa rue</span> : null}
+                  {p.credit.sujet === 'quartier' ? <span className="font-normal text-encre-2">, son quartier ({p.credit.montre})</span> : null}
                 </p>
                 <p className="text-note text-encre-2 [overflow-wrap:anywhere]">{p.credit.auteur}</p>
                 <p className="flex flex-wrap gap-x-4 text-note font-semibold text-ligne-texte">
-                  <a href={p.credit.page} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center">Sa page sur Commons</a>
-                  {licence ? <a href={licence} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center">{p.credit.licence}</a>
-                    : <span className="inline-flex min-h-9 items-center font-normal text-encre-2">{p.credit.licence}</span>}
+                  <a href={p.credit.page} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center">Sa page sur Commons</a>
+                  {licence ? <a href={licence} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center">{p.credit.licence}</a>
+                    : <span className="inline-flex min-h-11 items-center font-normal text-encre-2">{p.credit.licence}</span>}
                 </p>
               </div>
             </li>

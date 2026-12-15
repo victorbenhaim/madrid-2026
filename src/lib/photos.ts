@@ -6,8 +6,8 @@ import { REPERES } from '../data/reperes';
 
 const URLS = import.meta.glob('../assets/lieux/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
-/** `sujet` : la photo montre le lieu lui-même, ou sa rue (quand le lieu n'avait pas de photo libre). */
-export interface Credit { auteur: string; licence: string; page: string; sujet: 'lieu' | 'rue' }
+/** `sujet` : la photo montre le lieu lui-même, sa rue, ou son quartier (`montre` dit lequel), faute de photo libre du lieu. */
+export interface Credit { auteur: string; licence: string; page: string; sujet: 'lieu' | 'rue' | 'quartier'; montre?: string }
 export const CREDITS = credits as Record<string, Credit>;
 export interface Photo { cle: string; url: string; credit: Credit }
 
@@ -26,8 +26,9 @@ const ALIAS: Record<string, string> = { 'palacio-de-cibeles-cibeles': 'cibeles',
 /** Les rues commerçantes : une boutique sans photo à elle prend celle de sa rue. */
 const RUES: [RegExp, string][] = [[/Fuencarral/i, 'rue-fuencarral'], [/Serrano/i, 'rue-serrano'], [/Gran V[ií]a/i, 'rue-gran-via'], [/Preciados/i, 'rue-preciados']];
 
-/** La photo d'une étape : celle de son lieu, sinon celle de sa rue ; une étape à l'hôtel a celle de l'hôtel. */
-export function photoEtape(e: Etape): Photo | null {
+/** La photo d'une étape : celle de son lieu, sinon celle de sa rue ; une étape à l'hôtel a celle du Regina, si c'est
+ *  toujours l'hôtel enregistré dans l'app. */
+export function photoEtape(e: Etape, hotel = ''): Photo | null {
   for (const id of [e.lieuId, e.evenementId]) {
     if (!id) continue;
     const propre = photo(ALIAS[id] ?? id);
@@ -36,7 +37,7 @@ export function photoEtape(e: Etape): Photo | null {
     const rue = RUES.find(([motif]) => motif.test(adresse));
     if (rue) return photo(rue[1]);
   }
-  return /h[ôo]tel/i.test(e.titre) ? photo('hotel-regina') : null;
+  return /h[ôo]tel/i.test(e.titre) && /regina/i.test(hotel) ? photo('hotel-regina') : null;
 }
 
 /** Le nom de ce que montre une photo, pour la page des crédits. */

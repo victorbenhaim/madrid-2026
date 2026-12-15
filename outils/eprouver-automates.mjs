@@ -1507,7 +1507,77 @@ if (doit(44)) {
   const liens = await ecran.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]').count();
   const licences = await ecran.locator('a[href^="https://creativecommons.org/"]').count();
   verifier(liens === 30 && licences === 30, `44. Crédits des photos : 30 photos, chacune avec son lien vers Commons et sa licence (${liens}, ${licences})`);
+  // Relecture du 16/12 : chaque photo dit ce qu'elle montre (le quartier n'est pas « sa rue »), et l'auteur comme il le demande.
+  const ct = await texte(ecran);
+  verifier(/Footdistrict Madrid, son quartier \(la Plaza del Dos de Mayo/.test(ct) && /Fulanita de Tal, son quartier/.test(ct) && /© Matt Joseph \/ https:\/\/mattj\.io/.test(ct) && !/Zaqarbal/.test(ct),
+    '44. Crédits : « son quartier » pour Footdistrict et Fulanita de Tal, « © Matt Joseph / https://mattj.io », « Luis García » comme il le demande');
+  // Relecture du 16/12 : « Ferme à » suit une nuit qui passe minuit ; la photo de l'hôtel ne va qu'au Regina.
+  const lib = await page.evaluate(async (racine) => {
+    const { fermeA } = await import(`${racine}src/lib/horaires.ts`);
+    const { photoEtape } = await import(`${racine}src/lib/photos.ts`);
+    const { REPERES } = await import(`${racine}src/data/reperes.ts`);
+    const vide = { lun: null, mar: null, mer: null, jeu: null, ven: null, sam: null, dim: null };
+    // Les heures s'écrivent avec une espace insécable (« 6 h ») : on compare le texte lu.
+    const lu = (t) => (t ?? '').replace(/\s+/g, ' ');
+    const pause = { id: 'x', heure: '14:00', titre: 'Pause à l’hôtel' };
+    return {
+      escape: lu(fermeA(REPERES['escape-fluide'].horaires, '2026-12-19')),
+      minuit: lu(fermeA({ ...vide, lun: '20:00-24:00', mar: '9:00-14:00' }, '2026-12-21')),
+      bar: lu(fermeA({ ...vide, ven: '9:00-2:00' }, '2026-12-18')),
+      regina: photoEtape(pause, 'Hotel Regina')?.cle ?? null,
+      autre: photoEtape(pause, 'Hotel Catalonia Gran Vía')?.cle ?? null,
+    };
+  }, RACINE);
+  verifier(lib.escape === 'Ferme à 6 h' && lib.minuit === 'Ferme à minuit' && lib.bar === 'Ferme à 2 h' && lib.regina === 'hotel-regina' && lib.autre === null,
+    `44. « Ferme à 6 h » après une nuit qui passe minuit (Escape), « minuit » sinon ; la photo de l’hôtel seulement pour le Regina (${JSON.stringify(lib)})`);
   await ctx.close();
+  // Relecture du 16/12 : le texte de l'affiche reste lisible sur les photos claires. On mesure le fond sous chaque ligne,
+  // texte effacé : contraste moyen d'au moins 4,5 et, sur les 10 % les plus clairs, d'au moins 3.
+  const lisible = async (moment, choix) => {
+    const c2 = await nav.newContext(iphone);
+    if (choix) await c2.addInitScript((c) => localStorage.setItem('madrid26.v1.choix-programme', JSON.stringify(c)), choix);
+    const p2 = await c2.newPage();
+    await p2.goto(url('/', moment, '&position=hotel'));
+    await p2.waitForFunction(() => { const i = document.querySelector('section[aria-hidden="false"] .affiche-du-jour img'); return Boolean(i && i.complete && i.naturalWidth > 0); }, null, { timeout: 15000 });
+    await p2.waitForTimeout(900);
+    const haut = p2.locator('section[aria-hidden="false"] .affiche-du-jour');
+    const lignes = await haut.evaluate((h) => {
+      const r0 = h.getBoundingClientRect();
+      return [...h.querySelectorAll('.affiche-texte p')].flatMap((el) => {
+        const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect();
+        return b.width > 0 ? [{ texte: (el.textContent ?? '').slice(0, 22), x: b.left - r0.left, y: b.top - r0.top, w: b.width, h: b.height, largeur: r0.width }] : [];
+      });
+    });
+    await p2.addStyleTag({ content: '.affiche-texte, .affiche-texte * { color: transparent !important; text-shadow: none !important; } .affiche-texte svg { visibility: hidden !important; }' });
+    await p2.waitForTimeout(150);
+    const png = await haut.screenshot();
+    const mesures = lignes.length ? await p2.evaluate(async ({ b64, lignes }) => {
+      const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+      const x = c.getContext('2d'); x.drawImage(bmp, 0, 0);
+      const k = bmp.width / lignes[0].largeur;
+      const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      return lignes.map((l) => {
+        const d = x.getImageData(Math.round(l.x * k), Math.round(l.y * k), Math.max(1, Math.round(l.w * k)), Math.max(1, Math.round(l.h * k))).data;
+        const L = [];
+        for (let i = 0; i < d.length; i += 4) L.push(0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
+        L.sort((a, b) => a - b);
+        const moyenne = L.reduce((t, v) => t + v, 0) / L.length;
+        return { texte: l.texte, moyen: Math.round((1.05 / (moyenne + 0.05)) * 10) / 10, pire: Math.round((1.05 / (L[Math.floor(L.length * 0.9)] + 0.05)) * 10) / 10 };
+      });
+    }, { b64: png.toString('base64'), lignes }) : [];
+    await c2.close();
+    return mesures;
+  };
+  for (const [nom, moment, choix] of [
+    ['le 17 (Puerta del Sol)', '2026-12-17T22:30:00+01:00'], ['le 18 (Gran Vía)', '2026-12-18T15:05:00+01:00'],
+    ['le 19 (Palacio Real)', '2026-12-19T08:40:00+01:00'], ['le 19, titre long (Musées)', '2026-12-19T08:40:00+01:00', { '2026-12-19': 'musees' }],
+    ['le 20 (Retiro)', '2026-12-20T21:30:00+01:00'], ['le 21 (Templo de Debod)', '2026-12-21T23:50:00+01:00'],
+  ]) {
+    const m = await lisible(moment, choix);
+    verifier(m.length >= 2 && m.every((l) => l.moyen >= 4.5 && l.pire >= 3),
+      `44. Affiche lisible ${nom} : ${m.map((l) => `« ${l.texte} » ${l.moyen}:1 (pire ${l.pire})`).join(', ')}`);
+  }
 }
 
 await nav.close();
