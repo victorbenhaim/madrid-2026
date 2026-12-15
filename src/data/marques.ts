@@ -1,13 +1,14 @@
 // Les marques de l'onglet Shopping (15/12, choix de Victor : la « Vitrine »). Écrit à la main : les boutiques
 // viennent des lieux relevés (data/lieux.ts), les logos de src/assets/marques/, gardés dans l'app pour marcher
 // sans réseau. Chaque logo a sa source et sa licence ; sans logo, la tuile écrit le nom de la marque.
-//   - Simple Icons (CC0) : Zara, Nike, adidas, New Balance, Fnac, Uniqlo ;
+//   - Simple Icons (CC0) : Zara, Nike, adidas, New Balance, Fnac, Uniqlo, The North Face ;
 //   - le site officiel de la marque (lu le 15/12) : Scuffers, EME Studios, Morrison, Foot Locker, Footdistrict,
 //     HOFF, Camper, Ecoalf, Scalpers, El Ganso, Pedro del Hierro, Adolfo Domínguez, Bimba y Lola, Birkenstock,
 //     Las Rozas Village ;
 //   - Wikimedia Commons (domaine public), pour les sites qui refusent les robots : Mango, Massimo Dutti,
-//     Pull&Bear, Bershka, Stradivarius, ASICS, Vans, Primark, Loewe.
-// Sans logo trouvé : El Corte Inglés, Lefties, Sfera, On, Springfield, The Style Outlets.
+//     Pull&Bear, Bershka, Stradivarius, ASICS, Vans, Primark, Loewe, Levi’s.
+// Sans logo trouvé : El Corte Inglés, Lefties, Sfera, On, Springfield, The Style Outlets, COS, Nude Project, et Carhartt WIP
+// (Commons n'a que le logo de Carhartt, la marque mère : on écrit le nom plutôt que de montrer un autre logo).
 
 export type Famille = 'sneakers' | 'createurs' | 'espagnole' | 'internationale' | 'grands';
 export const FAMILLES: { id: Famille; nom: string }[] = [
@@ -52,6 +53,7 @@ export const MARQUES_VITRINE: MarqueVitrine[] = [
   { id: 'bimba-y-lola', nom: 'Bimba y Lola', famille: 'createurs', logo: officiel('bimba-y-lola.svg', 'bimbaylola.com'), lieux: ['bimba-y-lola-serrano-22'] },
   { id: 'adolfo-dominguez', nom: 'Adolfo Domínguez', famille: 'createurs', logo: officiel('adolfo-dominguez.svg', 'adolfodominguez.com'), lieux: ['adolfo-dominguez-serrano-40'] },
   { id: 'loewe', nom: 'Loewe', famille: 'createurs', logo: commons('loewe.svg', 'File:LOEWE-Logo.svg'), lieux: ['casa-loewe-serrano-34'] },
+  { id: 'nude-project', nom: 'Nude Project', famille: 'createurs', logo: null, lieux: ['nude-project-fuencarral-18'] },
   // Mode espagnole
   { id: 'zara', nom: 'Zara', famille: 'espagnole', logo: si('zara.svg'), lieux: ['zara-gran-via-34', 'zara-preciados-18', 'zara-serrano-23', 'zara-fuencarral-126', 'zara-plaza-de-espana-19'] },
   { id: 'mango', nom: 'Mango', famille: 'espagnole', logo: commons('mango.svg', 'File:Mango logo.svg'), lieux: ['mango-serrano-60'] },
@@ -67,6 +69,11 @@ export const MARQUES_VITRINE: MarqueVitrine[] = [
   { id: 'springfield', nom: 'Springfield', famille: 'espagnole', logo: null, lieux: [] },
   // Mode internationale (15/12 : Uniqlo, sa demande ; les marques de l'audit casual viendront ici)
   { id: 'uniqlo', nom: 'Uniqlo', famille: 'internationale', logo: si('uniqlo.svg'), lieux: ['uniqlo-gran-via-37', 'uniqlo-goya-6', 'uniqlo-castellana-85'] },
+  // L'audit casual du 15/12 : les marques qui manquaient pour son style (boutiques vérifiées sur Google Maps).
+  { id: 'levis', nom: 'Levi’s', famille: 'internationale', logo: commons('levis.svg', 'File:Levi\'s logo.svg'), lieux: ['levis-fuencarral-24', 'levis-preciados-28'] },
+  { id: 'carhartt-wip', nom: 'Carhartt WIP', famille: 'internationale', logo: null, lieux: ['carhartt-wip-fuencarral-90'] },
+  { id: 'the-north-face', nom: 'The North Face', famille: 'internationale', logo: si('the-north-face.svg'), lieux: ['the-north-face-fuencarral-26'] },
+  { id: 'cos', nom: 'COS', famille: 'internationale', logo: null, lieux: ['cos-claudio-coello-53'] },
   // Grands magasins et outlets
   { id: 'las-rozas-village', nom: 'Las Rozas Village', famille: 'grands', logo: officiel('las-rozas-village.svg', 'thebicestercollection.com'), foncer: true, lieux: ['las-rozas-village'] },
   { id: 'el-corte-ingles', nom: 'El Corte Inglés', famille: 'grands', logo: null, lieux: ['el-corte-ingles-callao-gourmet-experience'] },

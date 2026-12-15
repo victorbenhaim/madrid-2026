@@ -4528,6 +4528,52 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "carhartt-wip-fuencarral-90",
+  "nom": "Carhartt WIP Tribunal",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Malasaña",
+  "adresse": "Calle de Fuencarral 90, 28004 Madrid",
+  "lat": 40.4271028,
+  "lon": -3.7013726,
+  "pourquoi": "Le streetwear de travail de Carhartt WIP, en haut de la rue de Fuencarral, près du métro Tribunal.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "11:00-21:00",
+   "mar": "11:00-21:00",
+   "mer": "11:00-21:00",
+   "jeu": "11:00-21:00",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : Carhartt WIP Tribunal",
+    "url": "https://www.google.com/maps/place/@40.4271028,-3.7013726,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Carhartt WIP Newsroom, « Carhartt WIP Madrid Store Opening » (19/12/2024)",
+    "url": "https://newsroom.carhartt-wip.com/carhartt-wip-madrid-store-opening",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Apparel Resources, « Chore coats lead workwear-inspired outerwear » (31/08/2026)",
+    "url": "https://apparelresources.com/fashion-news/trends/chore-coats-lead-workwear-inspired-outerwear-fall-winter-2026/",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "casa-camacho",
   "nom": "Casa Camacho",
   "categories": [
@@ -5022,6 +5068,52 @@ export const LIEUX: Lieu[] = [
   ],
   "pertinence": 3,
   "petitPrix": true
+ },
+ {
+  "id": "cos-claudio-coello-53",
+  "nom": "COS Claudio Coello",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Salamanca",
+  "adresse": "Calle de Claudio Coello 53-55, 28001 Madrid",
+  "lat": 40.4272713,
+  "lon": -3.6863878,
+  "pourquoi": "Le minimalisme de COS, à une rue de Serrano.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : COS Claudio Coello",
+    "url": "https://www.google.com/maps/place/@40.4272713,-3.6863878,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Grazia España, « COS reabre en Madrid con un concepto renovado » (16/10/2025)",
+    "url": "https://graziamagazine.com/es/articles/cos-reabre-en-madrid-con-un-concepto-renovado/",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "FashionUnited España, « H&M refuerza COS en España, con una nueva tienda en Madrid » (18/08/2026, adresse non lue)",
+    "url": "https://fashionunited.es/noticias/retail/h-m-refuerza-cos-en-espana-con-una-nueva-tienda-en-madrid/2026081850362",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
  },
  {
   "id": "cuesta-de-moyano",
@@ -6757,6 +6849,98 @@ export const LIEUX: Lieu[] = [
   "pertinence": 3
  },
  {
+  "id": "levis-preciados-28",
+  "nom": "Levi's Callao Preciados",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Sol / Preciados",
+  "adresse": "Calle de Preciados 28, 28013 Madrid",
+  "lat": 40.4188287,
+  "lon": -3.7053336,
+  "pourquoi": "Le grand Levi's de Preciados, avec un atelier de retouches, à deux pas de Callao.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "10:00-21:30",
+   "mar": "10:00-21:30",
+   "mer": "10:00-21:30",
+   "jeu": "10:00-21:30",
+   "ven": "10:00-21:30",
+   "sam": "10:00-21:30",
+   "dim": "11:00-21:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : Levi's Callao Preciados",
+    "url": "https://www.google.com/maps/place/@40.4188287,-3.7053336,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Levi's, localisateur officiel (Fuencarral)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_4082.html",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Levi's, localisateur officiel (Callao Preciados)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_5213.html",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
+  "id": "levis-fuencarral-24",
+  "nom": "Levi's Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral",
+  "adresse": "Calle de Fuencarral 24, 28004 Madrid",
+  "lat": 40.422014,
+  "lon": -3.700787,
+  "pourquoi": "Le jean droit, la tendance de l'hiver, en bas de la rue de Fuencarral, sur ta descente du vendredi.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "10:00-21:00",
+   "mar": "10:00-21:00",
+   "mer": "10:00-21:00",
+   "jeu": "10:00-21:00",
+   "ven": "10:00-21:00",
+   "sam": "10:00-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : Levi's Fuencarral",
+    "url": "https://www.google.com/maps/place/@40.422014,-3.700787,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Levi's, localisateur officiel (Fuencarral)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_4082.html",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Levi's, localisateur officiel (Callao Preciados)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_5213.html",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "lhardy",
   "nom": "Lhardy",
   "categories": [
@@ -7753,6 +7937,52 @@ export const LIEUX: Lieu[] = [
   "chaussures": true
  },
  {
+  "id": "nude-project-fuencarral-18",
+  "nom": "Nude Project Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral",
+  "adresse": "Calle de Fuencarral 18, 28004 Madrid",
+  "lat": 40.4216575,
+  "lon": -3.7008551,
+  "pourquoi": "Le streetwear espagnol de Nude Project, en bas de la rue de Fuencarral, sur ta descente du vendredi.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "11:00-20:30",
+   "mar": "11:00-20:30",
+   "mer": "11:00-20:30",
+   "jeu": "11:00-20:30",
+   "ven": "11:00-21:00",
+   "sam": "11:00-21:00",
+   "dim": "12:00-19:30"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : Nude Project Fuencarral",
+    "url": "https://www.google.com/maps/place/@40.4216575,-3.7008551,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "Forbes España, « Nude Project se expande en España con la apertura de su primera flagship en Madrid » (07/04/2025)",
+    "url": "https://forbes.es/economia/675785/nude-project-se-expande-en-espana-con-la-apertura-de-su-primera-flagship-en-madrid/",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "IFEMA MADRID, « Mejores tiendas de streetwear en Madrid » (mis à jour le 20/01/2026)",
+    "url": "https://www.ifema.es/visita-madrid/turismo/mejores-tiendas-streetwear-madrid",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
+ },
+ {
   "id": "on-serrano-17",
   "nom": "On Store Madrid Serrano",
   "categories": [
@@ -8525,6 +8755,47 @@ export const LIEUX: Lieu[] = [
   ],
   "pertinence": 3,
   "petitPrix": true
+ },
+ {
+  "id": "the-north-face-fuencarral-26",
+  "nom": "The North Face Fuencarral",
+  "categories": [
+   "shopping"
+  ],
+  "quartier": "Fuencarral",
+  "adresse": "Calle de Fuencarral 26, 28004 Madrid",
+  "lat": 40.4221875,
+  "lon": -3.7007443,
+  "pourquoi": "Les vestes et doudounes outdoor, en bas de la rue de Fuencarral, sur ta descente du vendredi.",
+  "aFaire": [],
+  "horaires": {
+   "lun": "10:30-21:00",
+   "mar": "10:30-21:00",
+   "mer": "10:30-21:00",
+   "jeu": "10:30-21:00",
+   "ven": "10:30-21:00",
+   "sam": "10:30-21:00",
+   "dim": "12:00-20:00"
+  },
+  "horairesNote": "Horaires de sa fiche Google Maps au 15 décembre 2026.",
+  "bonHoraire": null,
+  "prix": null,
+  "site": null,
+  "sources": [
+   {
+    "nom": "Google Maps : The North Face Fuencarral",
+    "url": "https://www.google.com/maps/place/@40.4221875,-3.7007443,17z",
+    "consulte": "2026-12-15"
+   },
+   {
+    "nom": "The North Face Espagne, page « Rebajas en tiendas »",
+    "url": "https://www.thenorthface.com/es-es/store-sale",
+    "consulte": "2026-12-15"
+   }
+  ],
+  "statut": "verifie",
+  "aConfirmer": [],
+  "pertinence": 3
  },
  {
   "id": "thick-madrid",

@@ -1,8 +1,204 @@
 // Shopping : généré par outils/donnees.mjs à partir de la recherche (.recherche/). Ne pas modifier à la main :
 // corriger la recherche puis relancer « node outils/donnees.mjs ». Chaque entrée porte ses sources et sa date.
-import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque, RegleCabine, TailleMarque, ComparaisonMarques, MarqueIsrael } from './types';
+import type { Tendance, CouleurSaison, Marque, FaitShopping, ComparaisonPrix, Source, Indispensable, Buzz, FicheMarque, RegleCabine, TailleMarque, ComparaisonMarques, MarqueIsrael, Statut } from './types';
 
 export const TENDANCES: Tendance[] = [
+ {
+  "id": "casual-blouson",
+  "titre": "Le blouson court (bomber)",
+  "quoi": "Le blouson qui s'arrête à la taille est une pièce forte de l'hiver. On le voit en nylon, en daim, en laine ou à carreaux.",
+  "commentLePorter": "Un bomber noir ou marine sur un pull en maille, avec un jean droit et tes baskets.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "FashionUnited Allemagne (DPA), « Herbst und Winter: Das sind die Trends in der Männermode » (17/08/2026)",
+    "url": "https://fashionunited.de/nachrichten/mode/herbst-und-winter-das-sind-die-trends-in-der-mannermode/2026081768112",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Apparel Resources, « Bomber jacket grows » (26/09/2026)",
+    "url": "https://apparelresources.com/fashion-news/trends/bomber-jacket-grows/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "TimesLive, « Autumn/winter 2026 menswear is all about intent » (06/07/2026)",
+    "url": "https://www.timeslive.co.za/lifestyle/2026-07-06-autumnwinter-2026-menswear-is-all-about-intent/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-veste-travail",
+  "titre": "La veste de travail",
+  "quoi": "La veste de travail (« chore jacket ») est droite et carrée, avec de grandes poches. Elle remplace parfois le manteau en laine.",
+  "commentLePorter": "Ouverte sur un sweat ou un pull fin, avec un jean ; ajoute un manteau les soirs froids.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Apparel Resources, « Chore coats lead workwear-inspired outerwear » (31/08/2026)",
+    "url": "https://apparelresources.com/fashion-news/trends/chore-coats-lead-workwear-inspired-outerwear-fall-winter-2026/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Shortlist, « Autumn's most wearable menswear trends » (18/08/2026)",
+    "url": "https://www.shortlist.com/style/as-a-36-year-old-father-who-needs-both-style-and-comfort-these-are-autumns-most-wearable-menswear-trends",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Hypebeast, « RIP Quiet Luxury: FW26 Wants to Be Seen » (20/03/2026)",
+    "url": "https://hypebeast.com/2026/3/rip-quiet-luxury-fw26-runway-fall-2026-trends",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-survetement-retro",
+  "titre": "La veste de survêtement rétro",
+  "quoi": "La veste de survêtement zippée sort du sport. Les défilés la portent sur une chemise, ou en ensemble avec le pantalon.",
+  "commentLePorter": "Une seule pièce sport à la fois : la veste à bandes sur une chemise blanche et un jean droit.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Numéro, « 11 trends spotted at the fall-winter 2026-2027 men's fashion week » (06/02/2026, mis à jour le 31/08/2026)",
+    "url": "https://numero.com/en/fashion/fashion-week-en/11-trends-spotted-at-the-fall-winter-2026-2027-mens-fashion-week/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "TimesLive, « Autumn/winter 2026 menswear is all about intent » (06/07/2026)",
+    "url": "https://www.timeslive.co.za/lifestyle/2026-07-06-autumnwinter-2026-menswear-is-all-about-intent/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-polo-maille",
+  "titre": "Le polo en maille",
+  "quoi": "Le polo tricoté remplace le pull classique. Il est léger et se porte seul ou par-dessus un t-shirt.",
+  "commentLePorter": "Un polo en laine rentré dans un jean droit, avec un blouson ou une veste de travail par-dessus.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "END. (magasin), « The Fall Knitwear Report 2026 » (07/10/2026)",
+    "url": "https://www.endclothing.com/blogs/features/the-fall-knitwear-report-2026",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "TimesLive, « Autumn/winter 2026 menswear is all about intent » (06/07/2026)",
+    "url": "https://www.timeslive.co.za/lifestyle/2026-07-06-autumnwinter-2026-menswear-is-all-about-intent/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-jean-droit",
+  "titre": "Le jean droit",
+  "quoi": "Sur les défilés, le jean revient à une jambe droite, brut ou un peu délavé. Le très large perd du terrain.",
+  "commentLePorter": "Un jean droit bleu brut ou bleu moyen, avec le blouson, le polo ou la veste de travail.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "FashionUnited, « Men's denim FW26 highlights » (28/02/2026)",
+    "url": "https://fashionunited.com/news/fashion/mens-denim-fw26-highlights-dior-homme-juun-j-dsquared2-and-more/2026022870732",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "FashionUnited Allemagne (DPA), « Herbst und Winter: Das sind die Trends in der Männermode » (17/08/2026)",
+    "url": "https://fashionunited.de/nachrichten/mode/herbst-und-winter-das-sind-die-trends-in-der-mannermode/2026081768112",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-rouge",
+  "titre": "Le rouge",
+  "quoi": "Le rouge est la couleur forte de l'hiver, du rouge vif au rouge vin. Il prend la place du marron et du bordeaux des saisons passées.",
+  "commentLePorter": "Une seule pièce rouge par tenue, par exemple un pull, avec un jean et une veste neutre.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "Numéro, « 11 trends spotted at the fall-winter 2026-2027 men's fashion week » (06/02/2026, mis à jour le 31/08/2026)",
+    "url": "https://numero.com/en/fashion/fashion-week-en/11-trends-spotted-at-the-fall-winter-2026-2027-mens-fashion-week/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Hypebeast, « RIP Quiet Luxury: FW26 Wants to Be Seen » (20/03/2026)",
+    "url": "https://hypebeast.com/2026/3/rip-quiet-luxury-fw26-runway-fall-2026-trends",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "FashionUnited Allemagne (DPA), « Herbst und Winter: Das sind die Trends in der Männermode » (17/08/2026)",
+    "url": "https://fashionunited.de/nachrichten/mode/herbst-und-winter-das-sind-die-trends-in-der-mannermode/2026081768112",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-velours-cotele",
+  "titre": "Le velours côtelé",
+  "quoi": "Les matières qu'on a envie de toucher reviennent : velours côtelé, velours, grosse laine. Chez Zara, le côtelé se trouve en pantalon, en surchemise et en veste.",
+  "commentLePorter": "Un pantalon droit en velours côtelé à la place du jean, avec un pull en maille et des baskets.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "FashionUnited Allemagne (DPA), « Herbst und Winter: Das sind die Trends in der Männermode » (17/08/2026)",
+    "url": "https://fashionunited.de/nachrichten/mode/herbst-und-winter-das-sind-die-trends-in-der-mannermode/2026081768112",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Shortlist, « Autumn's most wearable menswear trends » (18/08/2026)",
+    "url": "https://www.shortlist.com/style/as-a-36-year-old-father-who-needs-both-style-and-comfort-these-are-autumns-most-wearable-menswear-trends",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie",
+  "casual": true
+ },
+ {
+  "id": "casual-outdoor",
+  "titre": "La veste outdoor des années 90",
+  "quoi": "Le vêtement technique de montagne, façon années 90, quitte la montagne pour la ville. Une seule source datée de 2026 le dit clairement.",
+  "commentLePorter": "Une doudoune ou une veste avec polaire sur un sweat et un jean : pratique pour marcher toute la journée à Madrid.",
+  "pieces": [],
+  "ouChercher": [],
+  "sources": [
+   {
+    "nom": "FashionUnited España, « Estas son las tendencias que arrasarás en las tiendas este Otoño/Invierno 2026 » (06/08/2026)",
+    "url": "https://fashionunited.es/noticias/moda/estas-son-las-tendencias-que-arrasaras-en-las-tiendas-este-otono-invierno-2026/2026080650241",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Numéro, accessoires utilitaires seulement (06/02/2026, mis à jour le 31/08/2026)",
+    "url": "https://numero.com/en/fashion/fashion-week-en/11-trends-spotted-at-the-fall-winter-2026-2027-mens-fashion-week/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Ape to Gentleman, « 10 Men's Jacket & Coat Trends … Fall/Winter 2026 » (non daté)",
+    "url": "https://www.apetogentleman.com/mens-jacket-trends-fall-winter/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "a-confirmer",
+  "casual": true
+ },
  {
   "id": "costume-ajuste",
   "titre": "Le costume ajusté",
@@ -1564,6 +1760,226 @@ export const INDISPENSABLES: Indispensable[] = [
   "tendance": "chaussures-runners-retro-trail",
   "pourquoi": "Une basket de trail à 93 € au lieu de 140 € à l’outlet New Balance de Las Rozas Village (prix affiché sur la page du Village, décembre 2026).",
   "consulte": "2026-12-14"
+ },
+ {
+  "id": "zara-casual-1",
+  "marque": "Zara",
+  "nom": "Bomber déperlant",
+  "nomBoutique": "CAZADORA BOMBER REGULAR FIT WATER REPELLENT",
+  "prix": 49.95,
+  "url": "https://www.zara.com/es/es/cazadora-bomber-regular-fit-water-repellent-p03918215.html",
+  "tendance": "casual-blouson",
+  "pourquoi": "Le bomber classique, en noir ou marine, qui ne craint pas la pluie.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-2",
+  "marque": "Zara",
+  "nom": "Bomber effet daim",
+  "nomBoutique": "CAZADORA BOMBER EFECTO ANTE",
+  "prix": 49.95,
+  "url": "https://www.zara.com/es/es/cazadora-bomber-efecto-ante-p03918411.html",
+  "tendance": "casual-blouson",
+  "pourquoi": "Apparel Resources note que le bomber se fait maintenant aussi en daim.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-3",
+  "marque": "Zara",
+  "nom": "Bomber technique",
+  "nomBoutique": "CAZADORA BOMBER TÉCNICA",
+  "prix": 29.95,
+  "url": "https://www.zara.com/es/es/cazadora-bomber-tecnica-p04302360.html",
+  "tendance": "casual-blouson",
+  "pourquoi": "Le moins cher des trois, en plusieurs couleurs dont noir et marine.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-4",
+  "marque": "Zara",
+  "nom": "Surchemise à poches",
+  "nomBoutique": "SOBRECAMISA REGULAR FIT BOLSILLOS",
+  "prix": 59.95,
+  "url": "https://www.zara.com/es/es/sobrecamisa-regular-fit-bolsillos-p04258320.html",
+  "tendance": "casual-veste-travail",
+  "pourquoi": "Une surchemise à poches, l'esprit veste de travail, à porter ouverte.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-5",
+  "marque": "Zara",
+  "nom": "Surchemise coupe carrée",
+  "nomBoutique": "SOBRECAMISA BOXY FIT",
+  "prix": 49.95,
+  "url": "https://www.zara.com/es/es/sobrecamisa-boxy-fit-p08281730.html",
+  "tendance": "casual-veste-travail",
+  "pourquoi": "La coupe carrée de la veste de travail, en noir, marron ou grenat.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-6",
+  "marque": "Zara",
+  "nom": "Veste de survêtement rétro à bandes",
+  "nomBoutique": "CHAQUETA CHÁNDAL RETRO BANDA CONTRASTES",
+  "prix": 39.95,
+  "url": "https://www.zara.com/es/es/chaqueta-chandal-retro-contrastes-p00526334.html",
+  "tendance": "casual-survetement-retro",
+  "pourquoi": "La veste zippée à bandes des défilés, en vert, bleu acier ou grenat.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-7",
+  "marque": "Zara",
+  "nom": "Pantalon de survêtement rétro à bandes",
+  "nomBoutique": "PANTALÓN CHÁNDAL RETRO BANDA CONTRASTE",
+  "prix": 39.95,
+  "url": "https://www.zara.com/es/es/pantalon-chandal-retro-banda-contraste-p00526335.html",
+  "tendance": "casual-survetement-retro",
+  "pourquoi": "Le pantalon assorti, pour l'ensemble complet ; sinon, garde la veste avec un jean.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-8",
+  "marque": "Zara",
+  "nom": "Polo en maille 100 % laine",
+  "nomBoutique": "POLO PUNTO 100% LANA",
+  "prix": 49.95,
+  "url": "https://www.zara.com/es/es/polo-punto-100-lana-p04696320.html",
+  "tendance": "casual-polo-maille",
+  "pourquoi": "Le plus chaud des trois polos, tout en laine.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-9",
+  "marque": "Zara",
+  "nom": "Polo en maille laine mélangée",
+  "nomBoutique": "POLO PUNTO REGULAR FIT MEZCLA LANA",
+  "prix": 39.95,
+  "url": "https://www.zara.com/es/es/polo-punto-regular-fit-mezcla-lana-p02893371.html",
+  "tendance": "casual-polo-maille",
+  "pourquoi": "Un polo en laine mélangée, en couleurs neutres comme l'écru, le chocolat ou le noir.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-10",
+  "marque": "Zara",
+  "nom": "Polo en maille douce",
+  "nomBoutique": "POLO PUNTO SOFT",
+  "prix": 29.95,
+  "url": "https://www.zara.com/es/es/polo-punto-relaxed-fit-soft-p05536340.html",
+  "tendance": "casual-polo-maille",
+  "pourquoi": "Le moins cher, et il existe en rouge, la couleur de l'hiver.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-11",
+  "marque": "Zara",
+  "nom": "Jean droit",
+  "nomBoutique": "JEANS STRAIGHT FIT",
+  "prix": 29.95,
+  "url": "https://www.zara.com/es/es/jeans-straight-fit-p00774360.html",
+  "tendance": "casual-jean-droit",
+  "pourquoi": "La jambe droite des défilés, en bleu moyen, bleu marine, noir ou gris.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "eme-casual-1",
+  "marque": "EME Studios",
+  "nom": "Jean brut coupe barrel",
+  "nomBoutique": "Beisic Raw Denim",
+  "prix": 89,
+  "url": "https://emestudios.com/es/es/product/beisic-raw-denim",
+  "tendance": "casual-jean-droit",
+  "pourquoi": "Le denim brut de la saison chez EME ; attention, la coupe est « Barrel » (jambe arrondie), pas droite.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-12",
+  "marque": "Zara",
+  "nom": "Pull col V en laine mélangée",
+  "nomBoutique": "JERSEY CUELLO PICO MEZCLA LANA",
+  "prix": 49.95,
+  "url": "https://www.zara.com/es/es/jersey-cuello-pico-mezcla-lana-p02893355.html",
+  "tendance": "casual-rouge",
+  "pourquoi": "Il existe en rouge : la pièce rouge facile à porter avec un jean.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-13",
+  "marque": "Zara",
+  "nom": "Pull délavé coupe ample",
+  "nomBoutique": "JERSEY RELAXED FIT LAVADO",
+  "prix": 25.95,
+  "url": "https://www.zara.com/es/es/jersey-relaxed-fit-lavado-p02621490.html",
+  "tendance": "casual-rouge",
+  "pourquoi": "Le rouge à petit prix, existe aussi en bleu et en noir.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "eme-casual-2",
+  "marque": "EME Studios",
+  "nom": "Sweat à capuche bordeaux",
+  "nomBoutique": "Trace Burgundy Hoodie",
+  "prix": 75,
+  "url": "https://emestudios.com/es/es/product/trace-burgundy-hoodie",
+  "tendance": "casual-rouge",
+  "pourquoi": "Le rouge vin version EME, dans les nouveautés homme de la marque.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-14",
+  "marque": "Zara",
+  "nom": "Pantalon droit en velours côtelé",
+  "nomBoutique": "PANTALÓN STRAIGHT FIT PANA",
+  "prix": 39.95,
+  "url": "https://www.zara.com/es/es/pantalon-straight-fit-pana-p04391205.html",
+  "tendance": "casual-velours-cotele",
+  "pourquoi": "Le velours côtelé en jambe droite : deux tendances en une pièce.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-15",
+  "marque": "Zara",
+  "nom": "Blouson matelassé en velours côtelé",
+  "nomBoutique": "CAZADORA PANA ACOLCHADA RELAXED FIT",
+  "prix": 59.95,
+  "url": "https://www.zara.com/es/es/cazadora-pana-acolchada-relaxed-fit-p08281406.html",
+  "tendance": "casual-velours-cotele",
+  "pourquoi": "Une veste en côtelé doublée pour l'hiver, en bleu ou en marron clair.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-16",
+  "marque": "Zara",
+  "nom": "Surchemise matelassée en velours côtelé",
+  "nomBoutique": "SOBRECAMISA ACOLCHADA PANA",
+  "prix": 39.95,
+  "url": "https://www.zara.com/es/es/sobrecamisa-acolchada-pana-p03715823.html",
+  "tendance": "casual-velours-cotele",
+  "pourquoi": "Entre la surchemise et la veste de travail, en côtelé.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-17",
+  "marque": "Zara",
+  "nom": "Veste technique avec polaire",
+  "nomBoutique": "CHAQUETA TÉCNICA COMBINADO POLAR",
+  "prix": 59.95,
+  "url": "https://www.zara.com/es/es/chaqueta-tecnica-combinado-polar-p03121300.html",
+  "tendance": "casual-outdoor",
+  "pourquoi": "Le mélange de veste technique et de polaire, typique du style outdoor.",
+  "consulte": "2026-12-15"
+ },
+ {
+  "id": "zara-casual-18",
+  "marque": "Zara",
+  "nom": "Doudoune en duvet déperlante",
+  "nomBoutique": "CAZADORA 80% PLUMÓN - 20% PLUMA WATER REPELLENT",
+  "prix": 99.95,
+  "url": "https://www.zara.com/es/es/cazadora-80-plumon---20-pluma-water-repellent-p03411001.html",
+  "tendance": "casual-outdoor",
+  "pourquoi": "La plus chaude de la liste (80 % de duvet), en noir, moutarde, bleu, kaki ou marron.",
+  "consulte": "2026-12-15"
  }
 ];
 
@@ -2088,6 +2504,110 @@ export const MARQUES_ISRAEL: MarqueIsrael[] = [
    }
   ],
   "statut": "a-confirmer"
+ }
+];
+
+/** L'audit casual du 15/12 : ce qui manquait à l'app pour son style. */
+export const AUDIT_CASUAL: { lignes: string[]; consulte: string } = {
+ "lignes": [
+  "L’app couvre bien les manteaux, le cuir, la grosse maille, le tartan et les baskets.",
+  "Pour un style casual, il manque les vestes courtes de tous les jours : le blouson, la veste de travail et la veste de survêtement rétro.",
+  "Il manque aussi le jean : les défilés de 2026 reviennent au jean droit, ni slim ni très large.",
+  "Le rouge est la couleur de l’hiver selon trois sources de 2026, et l’app n’en parle pas.",
+  "À ajouter en priorité : le blouson, la veste de travail et le jean droit, faciles à trouver chez Zara entre 30 et 60 €.",
+  "Côté boutiques, il manque Carhartt WIP, Levi’s, COS, The North Face et Nude Project, toutes à Madrid.",
+  "Le sweat oversize et le cargo sont écartés : une source de 2026 dit l’oversize dépassé, et aucune ne cite le cargo.",
+  "La veste outdoor des années 90 reste à confirmer : une seule source de 2026 la cite clairement."
+ ],
+ "consulte": "2026-12-15"
+};
+
+/** Les marques ajoutées par l'audit : pourquoi elles collent à son style, avec leurs sources. */
+export const MARQUES_AUDIT: { id: string; nom: string; pourquoi: string; sources: Source[]; statut: Statut }[] = [
+ {
+  "id": "carhartt-wip",
+  "nom": "Carhartt WIP",
+  "pourquoi": "Le spécialiste de la veste de travail : Apparel Resources la cite pour la « chore jacket » de cet hiver.",
+  "sources": [
+   {
+    "nom": "Carhartt WIP Newsroom, « Carhartt WIP Madrid Store Opening » (19/12/2024)",
+    "url": "https://newsroom.carhartt-wip.com/carhartt-wip-madrid-store-opening",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Apparel Resources, « Chore coats lead workwear-inspired outerwear » (31/08/2026)",
+    "url": "https://apparelresources.com/fashion-news/trends/chore-coats-lead-workwear-inspired-outerwear-fall-winter-2026/",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "levis",
+  "nom": "Levi's",
+  "pourquoi": "Le spécialiste du jean, pour trouver un jean droit à ta taille ; la boutique Callao Preciados fait aussi les retouches.",
+  "sources": [
+   {
+    "nom": "Levi's, localisateur officiel (Fuencarral)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_4082.html",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "Levi's, localisateur officiel (Callao Preciados)",
+    "url": "https://locations.levi.com/en-es/es-md/madrid/denim_madrid_es-md_5213.html",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "cos",
+  "nom": "COS",
+  "pourquoi": "Des vêtements simples et sobres, un cran au-dessus de Zara ; la boutique de Claudio Coello vend la collection homme.",
+  "sources": [
+   {
+    "nom": "Grazia España, « COS reabre en Madrid con un concepto renovado » (16/10/2025)",
+    "url": "https://graziamagazine.com/es/articles/cos-reabre-en-madrid-con-un-concepto-renovado/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "FashionUnited España, « H&M refuerza COS en España, con una nueva tienda en Madrid » (18/08/2026, adresse non lue)",
+    "url": "https://fashionunited.es/noticias/retail/h-m-refuerza-cos-en-espana-con-una-nueva-tienda-en-madrid/2026081850362",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "the-north-face",
+  "nom": "The North Face",
+  "pourquoi": "Pour la veste outdoor : doudounes, polaires et vestes techniques à porter en ville.",
+  "sources": [
+   {
+    "nom": "The North Face Espagne, page « Rebajas en tiendas »",
+    "url": "https://www.thenorthface.com/es-es/store-sale",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
+ },
+ {
+  "id": "nude-project",
+  "nom": "Nude Project",
+  "pourquoi": "Du streetwear espagnol dans l’esprit d’EME et de Scuffers ; IFEMA la classe parmi les marques streetwear les plus influentes de Madrid.",
+  "sources": [
+   {
+    "nom": "Forbes España, « Nude Project se expande en España con la apertura de su primera flagship en Madrid » (07/04/2025)",
+    "url": "https://forbes.es/economia/675785/nude-project-se-expande-en-espana-con-la-apertura-de-su-primera-flagship-en-madrid/",
+    "consulte": "2026-12-09"
+   },
+   {
+    "nom": "IFEMA MADRID, « Mejores tiendas de streetwear en Madrid » (mis à jour le 20/01/2026)",
+    "url": "https://www.ifema.es/visita-madrid/turismo/mejores-tiendas-streetwear-madrid",
+    "consulte": "2026-12-09"
+   }
+  ],
+  "statut": "verifie"
  }
 ];
 

@@ -1,14 +1,16 @@
 // « À acheter » : les tendances homme de l'hiver 2026-2027, chacune avec des pièces réelles relevées sur les
 // boutiques en ligne espagnoles (lien direct, prix du jour du relevé), à ajouter à sa liste d'un geste ;
 // puis ce qu'il se dit sur internet, et les couleurs de la saison. Un filtre par marque en tête.
+import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowUpRight, Check, ChevronRight, Plus } from 'lucide-react';
-import { TENDANCES, COULEURS, COULEUR_ANNEE, INDISPENSABLES, BUZZ, MARQUES, EME_STUDIOS } from '../../data/shopping';
+import { TENDANCES, COULEURS, COULEUR_ANNEE, INDISPENSABLES, BUZZ, MARQUES, EME_STUDIOS, AUDIT_CASUAL } from '../../data/shopping';
 import type { Indispensable } from '../../data/types';
 import { useStockage } from '../../lib/stockage';
 import { useTaux } from '../../lib/taux';
 import { CLE_LISTE, type Article, euros, shekels } from '../../lib/shopping';
 import { PiedSource } from '../PiedSource';
+import { Depliable } from './Depliable';
 
 const ORDRE = ['Zara', 'Bershka', 'EME Studios', 'Scuffers', 'Mango', 'Massimo Dutti', 'Pull&Bear', 'Lefties', 'Springfield', 'Scalpers'];
 const presentes = new Set([...INDISPENSABLES.map((x) => x.marque), ...BUZZ.map((x) => x.marque)]);
@@ -53,10 +55,23 @@ export function AAcheter() {
         </section>
       ) : null}
 
-      <h2 className={`mx-[var(--marge)] mt-6 ${titre}`}>Les pièces de l’hiver</h2>
+      {/* L'audit casual du 15/12 passe en tête : son style, entre Zara et EME Studios. */}
+      <h2 className={`mx-[var(--marge)] mt-6 ${titre}`}>{tendances[0]?.t.casual ? 'Pour ton style casual' : 'Les pièces de l’hiver'}</h2>
+      {tendances[0]?.t.casual && AUDIT_CASUAL.lignes.length ? (
+        <>
+          <p className="mx-[var(--marge)] -mt-1 mb-3 text-legende leading-[1.45] text-encre-2">Les tendances de l’hiver 2026-2027 pour un style entre Zara et EME Studios, d’après l’audit du 15 décembre.</p>
+          <ul className="mx-[var(--marge)] mb-3 overflow-hidden rounded-liste bg-surface shadow-carte">
+            <Depliable titre="Ce qui manquait à l’app" bref={`${AUDIT_CASUAL.lignes.length} constats : ce qui manquait, ce qui a été écarté`}>
+              <ul className="list-disc space-y-1 pl-5 text-legende leading-[1.45]">{AUDIT_CASUAL.lignes.map((l) => <li key={l}>{l}</li>)}</ul>
+            </Depliable>
+          </ul>
+        </>
+      ) : null}
       <ul className="mx-[var(--marge)] space-y-3">
-        {tendances.map(({ t, pieces }) => (
-          <li key={t.id} className="rounded-carte bg-surface p-4 shadow-carte">
+        {tendances.map(({ t, pieces }, i) => (
+          <Fragment key={t.id}>
+          {!t.casual && tendances[i - 1]?.t.casual ? <li className="pt-5"><h2 className={titre}>Les pièces de l’hiver</h2></li> : null}
+          <li className="rounded-carte bg-surface p-4 shadow-carte">
             <h3 className="text-titre-3 font-bold tracking-[-0.02em]">{t.titre}</h3>
             <p className="mt-1 text-legende leading-[1.45]">{t.quoi}</p>
             {t.commentLePorter ? (
@@ -94,9 +109,10 @@ export function AAcheter() {
             ) : null}
             <PiedSource statut={t.statut} sources={t.sources} />
           </li>
+          </Fragment>
         ))}
       </ul>
-      {INDISPENSABLES.length ? <p className="mx-[var(--marge)] mt-2 text-note text-encre-2">Prix relevés le 9 décembre sur les boutiques en ligne espagnoles. Les collections changent vite : une pièce peut avoir disparu en magasin.</p> : null}
+      {INDISPENSABLES.length ? <p className="mx-[var(--marge)] mt-2 text-note text-encre-2">Prix relevés du 9 au 15 décembre sur les boutiques en ligne espagnoles. Les collections changent vite : une pièce peut avoir disparu en magasin.</p> : null}
 
       {buzz.length ? (
         <section className="mx-[var(--marge)] mt-8">

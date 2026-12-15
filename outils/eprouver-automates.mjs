@@ -1176,10 +1176,10 @@ if (doit(37)) {
       defaut: d.EPINGLEES_PAR_DEFAUT.join(','), cle: d.CLE_EPINGLEES, familles: d.FAMILLES.map((f) => f.nom).join(' | '),
     };
   }, BASE);
-  verifier(r.total === 36 && r.logos === 30 && r.enErreur === 0 && !r.sansSource.length && !r.lieuxInconnus.length,
-    `37. 36 marques (Uniqlo compris), 30 vrais logos servis par l’app, chacun avec sa source et sa licence (${r.logos} logos, ${r.enErreur} en erreur, sans source : ${r.sansSource.join(', ') || 'aucun'}, lieux inconnus : ${r.lieuxInconnus.join(', ') || 'aucun'})`);
-  verifier(r.zara === 46 && r.nike === 19 && r.mango === null && r.scuffers && !r.nikeIntrouvable && r.eme === 3,
-    `37. Les faits : Zara −46 %, Nike −19 %, Mango pas comparé, Scuffers introuvable en Israël, 3 pièces EME (${JSON.stringify({ zara: r.zara, nike: r.nike, mango: r.mango, eme: r.eme })})`);
+  verifier(r.total === 41 && r.logos === 32 && r.enErreur === 0 && !r.sansSource.length && !r.lieuxInconnus.length,
+    `37. 41 marques (Uniqlo et l’audit casual compris), 32 vrais logos servis par l’app, chacun avec sa source et sa licence (${r.logos} logos, ${r.enErreur} en erreur, sans source : ${r.sansSource.join(', ') || 'aucun'}, lieux inconnus : ${r.lieuxInconnus.join(', ') || 'aucun'})`);
+  verifier(r.zara === 46 && r.nike === 19 && r.mango === null && r.scuffers && !r.nikeIntrouvable && r.eme === 5,
+    `37. Les faits : Zara −46 %, Nike −19 %, Mango pas comparé, Scuffers introuvable en Israël, 5 pièces EME, dont 2 de l’audit casual (${JSON.stringify({ zara: r.zara, nike: r.nike, mango: r.mango, eme: r.eme })})`);
   verifier(r.rozas.length === 1 && r.rozas[0] === null && r.zaraN === 5 && r.zaraMinutes,
     `37. À pied : Las Rozas Village « hors du centre », les 5 Zara avec leurs minutes (${JSON.stringify(r.rozas)}, ${r.zaraN})`);
   verifier(r.defaut === 'las-rozas-village,scuffers,eme-studios,zara,mango,nike,footdistrict,hoff' && r.cle === 'marques-epinglees'
@@ -1237,7 +1237,7 @@ if (doit(41)) {
   verifier(tes.join(',') === 'Las Rozas Village,Scuffers,EME Studios,Zara,Mango,Nike,Footdistrict,HOFF', `41. Tes marques : les 8 par défaut, dans l’ordre (${tes.join(', ')})`);
   const familles = await Promise.all(['Sneakers', 'Créateurs espagnols', 'Mode espagnole', 'Mode internationale', 'Grands magasins et outlets'].map((f) => ecran.getByRole('heading', { name: f }).count()));
   const images = await ecran.locator('img').evaluateAll((l) => ({ n: l.length, ko: l.filter((i) => !i.complete || i.naturalWidth === 0).length }));
-  verifier(familles.every((n) => n === 1) && images.n === 30 && images.ko === 0, `41. Les 5 familles, et les 30 logos tous chargés (${images.n} images, ${images.ko} pas chargées)`);
+  verifier(familles.every((n) => n === 1) && images.n === 32 && images.ko === 0, `41. Les 5 familles, et les 32 logos tous chargés (${images.n} images, ${images.ko} pas chargées)`);
   verifier(/El Corte Inglés/.test(await texte(ecran.getByRole('list', { name: 'Grands magasins et outlets' }))), '41. Une marque sans logo garde son nom dans sa tuile (El Corte Inglés)');
   const resume = await texte(ecran.getByRole('button', { name: /Il te reste/ }));
   await ecran.getByRole('button', { name: /Il te reste/ }).click();
@@ -1262,7 +1262,7 @@ if (doit(41)) {
   await d.page.goto(url('/shopping', '2026-12-15T10:00:00+02:00'));
   await d.page.waitForTimeout(1200);
   const avant = await texte(d.ecran);
-  verifier(/^Shopping 36 marques à Madrid, tes marques d’abord/.test(avant) && !/leurs prix/.test(avant) && /Budget dépassé 12 €/.test(avant) && /Tout est acheté/.test(avant),
+  verifier(/^Shopping 41 marques à Madrid, tes marques d’abord/.test(avant) && !/leurs prix/.test(avant) && /Budget dépassé 12 €/.test(avant) && /Tout est acheté/.test(avant),
     `41. Avant le séjour : un sous-titre vrai ; budget dépassé dit comme tel ; liste toute achetée (« ${avant.slice(0, 120)} »)`);
   await d.ctx.close();
 }
@@ -1418,6 +1418,37 @@ if (doit(42)) {
   const garde = await d.ecran.getByLabel('Article', { exact: true }).inputValue().catch(() => '(champ disparu)');
   verifier(garde === 'Ceinture', `42. Retour dans Shopping : la saisie en cours est gardée (« ${garde} »)`);
   await d.ctx.close();
+}
+
+// ---------- 43. Shopping : l'audit casual du 15/12 (tendances en tête, 5 marques, la descente de Fuencarral) ----------
+if (doit(43)) {
+  const { ctx, page, ecran } = await iphoneNeuf();
+  const ou = () => page.evaluate(() => location.hash);
+  await page.goto(url('/shopping/guide/tendances', VEN));
+  await page.waitForTimeout(1200);
+  const titres = await ecran.getByRole('heading', { level: 2 }).allInnerTexts();
+  const iCasual = titres.indexOf('Pour ton style casual'); const iHiver = titres.indexOf('Les pièces de l’hiver');
+  const t = await texte(ecran);
+  verifier(iCasual >= 0 && iHiver > iCasual && /Le blouson court \(bomber\)/.test(t) && /Le jean droit/.test(t) && (await ecran.getByRole('button', { name: /^Ce qui manquait à l’app/ }).count()) === 1,
+    `43. À acheter : « Pour ton style casual » d’abord (blouson, jean droit), l’audit dépliable, puis « Les pièces de l’hiver » (${titres.slice(0, 3).join(' / ')})`);
+  await page.goto(url('/shopping', VEN));
+  await page.waitForTimeout(1000);
+  const inter = await texte(ecran.getByRole('list', { name: 'Mode internationale' }));
+  verifier(['Uniqlo', 'Levi’s', 'Carhartt WIP', 'The North Face', 'COS'].every((m) => inter.includes(m)) && /Nude Project/.test(await texte(ecran.getByRole('list', { name: 'Créateurs espagnols' }))),
+    `43. La Vitrine : Mode internationale (Uniqlo, Levi’s, Carhartt WIP, The North Face, COS), et Nude Project chez les créateurs espagnols`);
+  await page.goto(url('/shopping/marque/levis', VEN));
+  await page.waitForTimeout(1000);
+  const lv = await texte(ecran);
+  const lvB = await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').count();
+  verifier(lvB === 2 && /Vendredi 18 à 15 h/.test(lv) && /Pour toi\./.test(lv), `43. Levi’s : 2 boutiques vérifiées, sur ta descente de Fuencarral (15 h), et pourquoi elle colle à ton style (${lvB} boutiques)`);
+  await page.goto(url('/shopping/marque/zara', VEN));
+  await page.waitForTimeout(1000);
+  const rangees = await ecran.getByRole('list', { name: 'À regarder' }).getByRole('listitem').count();
+  await ecran.getByRole('button', { name: /^Voir ses \d+ pièces/ }).click();
+  await page.waitForTimeout(800);
+  const filtre = await ecran.getByRole('radio', { name: 'Zara', exact: true }).getAttribute('aria-checked').catch(() => null);
+  verifier(rangees === 6 && (await ou()) === '#/shopping/guide/tendances' && filtre === 'true', `43. Zara : 6 pièces sur sa page, puis « Voir ses pièces » ouvre À acheter filtré sur Zara (${rangees}, ${await ou()}, ${filtre})`);
+  await ctx.close();
 }
 
 await nav.close();

@@ -173,7 +173,8 @@ export interface Avantage {
 }
 
 /** Shopping (Conseils › Shopping) : tendances de la saison, marques espagnoles, faits pratiques, prix comparés. */
-export interface Tendance { id: string; titre: string; quoi: string; commentLePorter: string; pieces: string[]; ouChercher: string[]; sources: Source[]; statut: Statut }
+/** `casual` : une tendance de l'audit casual du 15/12 (son style, entre Zara et EME Studios), montrée en premier. */
+export interface Tendance { id: string; titre: string; quoi: string; commentLePorter: string; pieces: string[]; ouChercher: string[]; sources: Source[]; statut: Statut; casual?: boolean }
 export interface CouleurSaison { nom: string; hex: string; sources: Source[] }
 export interface Marque {
   id: string; nom: string; groupe: string; style: string; gamme: string; exemplePrix: string | null; pourToi: string;

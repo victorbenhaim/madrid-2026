@@ -10,7 +10,7 @@ import { PiedSource } from '../PiedSource';
 import { useHotel } from '../Hotel';
 import { TuileMarque } from './TuileMarque';
 import { FAMILLES, type MarqueVitrine } from '../../data/marques';
-import { BUZZ, EME_STUDIOS, MARQUES, PRATIQUE_SHOPPING, TAILLES_MARQUES } from '../../data/shopping';
+import { BUZZ, EME_STUDIOS, MARQUES, MARQUES_AUDIT, PRATIQUE_SHOPPING, TAILLES_MARQUES } from '../../data/shopping';
 import { TENUES, piece } from '../../data/styliste';
 import { PROGRAMME } from '../../data/programme';
 import type { Indispensable } from '../../data/types';
@@ -63,6 +63,10 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
   const tenues = TENUES.filter((t) => t.pieces.some((id) => piece(id)?.marque === m.nom));
   const fiche = MARQUES.find((x) => x.nom === m.nom || x.nom.startsWith(`${m.nom} (`));
   const ficheEme = m.id === 'eme-studios' ? EME_STUDIOS : null;
+  const ficheAudit = MARQUES_AUDIT.find((x) => x.id === m.id) ?? null;
+  // Six pièces ici ; toutes dans « À acheter », filtrées sur la marque.
+  const [, setFiltreMarque] = useStockage<string>('shopping-marque', 'Tout');
+  const PIECES_MAX = 6;
   // Ses passages dans le programme qu'il a choisi (variante, ajouts, ordre), à l'heure du Programme : décalée
   // par le réveil déposé ce jour-là ; une étape qui n'a plus le temps ce jour-là n'est pas proposée.
   const programme = useMemo(() => PROGRAMME.flatMap((j) => {
@@ -171,7 +175,7 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
           <section>
             <h2 className={titre}>À regarder</h2>
             <ul aria-label="À regarder" className={liste}>
-              {pieces.map((p) => {
+              {pieces.slice(0, PIECES_MAX).map((p) => {
                 const dans = articles.some((a) => a.url === p.url);
                 return (
                   <li key={p.id} className={`flex items-center gap-2 py-1.5 pl-4 pr-2 ${ligne}`}>
@@ -194,6 +198,12 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
                 );
               })}
             </ul>
+            {pieces.length > PIECES_MAX ? (
+              <button type="button" onClick={() => { setFiltreMarque(m.nom); naviguer('/shopping/guide/tendances'); }}
+                className="mx-[var(--marge)] mt-2 inline-flex min-h-11 items-center gap-1 text-legende font-semibold text-ligne-texte">
+                {`Voir ses ${pieces.length} pièces`} <ChevronRight aria-hidden size={17} />
+              </button>
+            ) : null}
             <p className="mx-[var(--marge)] mt-2 text-note text-encre-2">{`Prix relevés en ligne ${quandReleve(pieces)} ; une pièce peut manquer en magasin.`}</p>
           </section>
         ) : null}
@@ -233,7 +243,7 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
           </section>
         ) : null}
 
-        {fiche || ficheEme ? (
+        {fiche || ficheEme || ficheAudit ? (
           <section>
             <h2 className={titre}>Sa fiche</h2>
             <div className="mx-[var(--marge)] rounded-carte bg-surface p-4 shadow-carte">
@@ -250,6 +260,11 @@ export function PageMarque({ m }: { m: MarqueVitrine }) {
                   <p className="text-legende leading-[1.45]">{ficheEme.bref}</p>
                   {ficheEme.exemplePrix ? <p className="mt-1.5 text-note text-encre-2">{ficheEme.exemplePrix}</p> : null}
                   <PiedSource statut={ficheEme.statut} sources={ficheEme.sources} />
+                </>
+              ) : ficheAudit ? (
+                <>
+                  <p className="text-legende leading-[1.45]"><b className="font-semibold">Pour toi. </b>{ficheAudit.pourquoi}</p>
+                  <PiedSource statut={ficheAudit.statut} sources={ficheAudit.sources.slice(0, 2)} />
                 </>
               ) : null}
             </div>
