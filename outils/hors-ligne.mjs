@@ -40,7 +40,8 @@ console.log('      caches :', JSON.stringify(caches));
 // 3. Mode avion
 await ctx.setOffline(true);
 for (const [route, nom, attendu] of [['/', 'aujourdhui', 'Avant le départ'], ['/programme/2', 'programme', 'Vendredi 18 décembre'], ['/reservations', 'reservations', 'Réservations'], ['/conseils/phrases', 'conseils', 'Gracias'], ['/conseils/argent', 'convertisseur (taux gardé)', '1 € ='], ['/explorer', 'explorer', 'Lieux']]) {
-  await page.goto(`${BASE}#${route}`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
+  // Une date fixe avant le départ : depuis le 17/12, l'horloge réelle n'affiche plus « Avant le départ ».
+  await page.goto(`${BASE}?maintenant=${encodeURIComponent('2026-12-16T10:00:00+02:00')}#${route}`, { waitUntil: 'load' }).catch((e) => erreurs.push(String(e)));
   await page.waitForTimeout(route === '/explorer' ? 4500 : 900);
   const texte = await page.evaluate(() => document.querySelector('section[aria-hidden="false"]')?.innerText ?? '');
   verifier(texte.includes(attendu), `hors ligne, ${nom} s'affiche (« ${attendu} »)`);

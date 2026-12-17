@@ -44,8 +44,8 @@ const VUES = {
   'shopping-boutiques': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'boutiques' } },
   'shopping-tendances': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'taux-eur-ils': 'TAUX' } },
   // Le plan vivant d'Aujourd'hui (à photographier avec --moteur chromium : WebKit sans écran ne dessine pas le plan).
-  'aujourdhui-madrid': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
-  'aujourdhui-sur-place': { route: '/', maintenant: '2026-12-19T12:35:00+01:00', extra: '&position=40.41548,-3.70740', stockage: { coches: ['j3-palais', 'j3-almudena'] }, attente: 3500 },
+  'aujourdhui-madrid': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&position=hotel', stockage: { coches: ['j3-almudena'] }, attente: 3500 },
+  'aujourdhui-sur-place': { route: '/', maintenant: '2026-12-19T12:35:00+01:00', extra: '&position=40.41548,-3.70740', stockage: { coches: ['j3-almudena'] }, attente: 3500 },
   'aujourdhui-soiree': { route: '/', maintenant: '2026-12-20T02:00:00+01:00', extra: '&position=hotel', attente: 3500 },
   // Le vendredi 18 vu par l'écran Aujourd'hui (question de Victor du 15/12 : « comment l'app réagira le jour-même ? »).
   'aujourdhui-vendredi-15h': { route: '/', maintenant: '2026-12-18T15:05:00+01:00', extra: '&position=hotel' },
@@ -62,9 +62,9 @@ const VUES = {
   'affiche-samedi-matin': { route: '/', maintenant: '2026-12-19T08:40:00+01:00', extra: '&position=hotel', attente: 3000 },
   'affiche-17-soir': { route: '/', maintenant: '2026-12-17T22:30:00+01:00', extra: '&position=hotel', attente: 3000 },
   'credits-photos': { route: '/conseils/photos', maintenant: '2026-12-18T15:05:00+01:00', attente: 1500 },
-  'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
-  'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
-  'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-palais', 'j3-almudena'] } },
+  'maquette-a': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=a&position=hotel', stockage: { coches: ['j3-almudena'] } },
+  'maquette-b': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=b&position=hotel', stockage: { coches: ['j3-almudena'] } },
+  'maquette-c': { route: '/', maintenant: '2026-12-19T12:05:00+01:00', extra: '&maquette=c&position=hotel', stockage: { coches: ['j3-almudena'] } },
   'shopping-eme': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'EME Studios', 'taux-eur-ils': 'TAUX' } },
   'shopping-scuffers': { route: '/conseils/shopping', maintenant: '2026-12-18T11:20:00+01:00', stockage: { 'shopping-vue': 'tendances', 'shopping-marque': 'Scuffers', 'taux-eur-ils': 'TAUX' } },
   'lieu-scuffers': { route: '/explorer/scuffers-fuencarral-74', maintenant: '2026-12-18T11:20:00+01:00' },

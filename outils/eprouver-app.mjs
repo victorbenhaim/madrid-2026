@@ -193,7 +193,7 @@ verifier((await ecran().getByRole('textbox').first().inputValue()) === 'M', 'Sho
 // 9. Aujourd'hui à Madrid : le plan vivant et le copilote ; le jour des vols, le compte à rebours.
 const PLAN = 'La ligne du jour sur le plan de Madrid';
 const consigne = () => ecran().getByRole('region', { name: 'Maintenant' });
-await page.evaluate(() => { localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])); localStorage.removeItem('madrid26.v1.position-accord'); });
+await page.evaluate(() => { localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-almudena'])); localStorage.removeItem('madrid26.v1.position-accord'); });
 await page.goto(url('/', '2026-12-19T12:05:00+01:00', '&position=hotel'));
 await page.waitForTimeout(800);
 verifier(await ecran().getByRole('img', { name: PLAN }).isVisible(), 'Aujourd’hui à Madrid : le plan de la journée est là');
@@ -211,7 +211,7 @@ verifier(cochees.includes('j3-plaza-mayor'), 'Copilote : l’étape cochée est 
 // La position : rien avant le geste ; après « Me situer », la marche part de Victor, et seul le « oui » est gardé.
 await ctx.grantPermissions(['geolocation']);
 await ctx.setGeolocation({ latitude: 40.41694, longitude: -3.70361 });
-await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-almudena'])));
 await page.goto(url('/', '2026-12-19T12:05:00+01:00'));
 await page.waitForTimeout(800);
 verifier(await consigne().getByText(/à pied depuis Catedral de la Almudena/).isVisible(), 'Sans position : la marche part de l’étape d’avant (l’Almudena)');

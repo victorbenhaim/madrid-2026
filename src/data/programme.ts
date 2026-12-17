@@ -260,19 +260,19 @@ export const PROGRAMME: Jour[] = [
     ],
   },
   {
-    numero: 3, date: '2026-12-19', titre: 'Les grandes visites', ligne: 'Ligne 2, Prado et Palacio Real',
+    numero: 3, date: '2026-12-19', titre: 'Plaza Mayor, Círculo, Guernica', ligne: 'Ligne 2, Sol et Banco de España',
     nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES, J3_GUIDE],
+    // Audit du 17/12 (8 guides « Madrid en 5-6 jours ») : plus de doublons. Le palais se voit gratuitement lundi, le Prado
+    // dimanche et le Thyssen lundi ; le Reina Sofía, présent dans les 8 guides, prend le créneau gratuit du samedi soir.
     etapes: [
-      { id: 'j3-palais', heure: '10:00', titre: 'Palacio Real', detail: '18 €, compter 1 h 30', lieuId: 'palacio-real-de-madrid', vers: 'pied' },
       { id: 'j3-almudena', heure: '11:45', titre: 'Catedral de la Almudena', detail: 'En face du palais, entrée libre', lieuId: 'catedral-de-la-almudena', vers: 'pied' },
       { id: 'j3-plaza-mayor', heure: '12:30', titre: 'Plaza Mayor et son marché de Noël', lieuId: 'plaza-mayor', vers: 'pied' },
       { id: 'j3-calamares', heure: '13:15', titre: 'Bocadillo de calamares à La Campana', detail: 'Le sandwich aux calmars, à deux pas', lieuId: 'la-campana-calamares', vers: 'pied' },
-      { id: 'j3-prado', heure: '14:30', titre: 'Museo del Prado', detail: '15 €, ou gratuit de 18 h à 20 h (files longues)', lieuId: 'museo-del-prado', vers: 'pied' },
+      { id: 'j3-pause', heure: '14:30', titre: 'Sieste à l’hôtel', detail: 'La YASS a fini à 6 h ; l’hôtel est à 10 min à pied', vers: 'pied' },
       { id: 'j3-azotea', heure: '17:15', titre: 'Coucher de soleil sur la terrasse du Círculo', detail: 'Soleil couché vers 17 h 50, 6 €', lieuId: 'azotea-circulo-de-bellas-artes', vers: 'pied' },
-      { id: 'j3-pause', heure: '18:30', titre: 'Pause à l’hôtel', detail: 'À 5 min à pied', vers: 'ligne' },
+      { id: 'j3-reina', heure: '19:00', titre: 'Museo Reina Sofía, gratuit', detail: 'De 19 h à 21 h, Guernica en salle 206 ; billet gratuit à réserver en ligne', lieuId: 'museo-reina-sofia', vers: 'ligne', fixe: true },
       { id: 'j3-raphael', heure: '20:30', titre: 'Raphael, Raphaelísimo', detail: 'Movistar Arena, portes à 19 h, dès 38,50 €', evenementId: 'raphael-raphaelisimo-movistar-arena', vers: 'ligne', option: true },
-      { id: 'j3-thyssen-nuit', heure: '21:00', titre: 'Le Thyssen gratuit, le samedi soir', detail: 'De 21 h à 23 h (Thyssen Nights)', lieuId: 'museo-thyssen-bornemisza', vers: 'ligne', fixe: true },
-      { id: 'j3-nuit', heure: '23:00', titre: 'Dîner tardif à la Casa Macareno', detail: 'Malasaña, cuisine tard', lieuId: 'casa-macareno', vers: null },
+      { id: 'j3-nuit', heure: '21:30', titre: 'Dîner à la Casa Macareno', detail: 'Malasaña, ouvert jusqu’à 1 h 30', lieuId: 'casa-macareno', vers: null },
     ],
   },
   {

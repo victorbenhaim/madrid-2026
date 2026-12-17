@@ -18,7 +18,7 @@ export function photo(cle: string): Photo | null {
 }
 
 /** La photo du haut d'« Aujourd'hui », jour par jour (le 22, l'écran garde le compte à rebours du vol). */
-const DU_JOUR: Record<number, string> = { 1: 'puerta-del-sol', 2: 'rue-gran-via', 3: 'palacio-real-de-madrid', 4: 'parque-del-retiro', 5: 'templo-de-debod' };
+const DU_JOUR: Record<number, string> = { 1: 'puerta-del-sol', 2: 'rue-gran-via', 3: 'plaza-mayor', 4: 'parque-del-retiro', 5: 'templo-de-debod' };
 export const photoDuJour = (numero: number) => photo(DU_JOUR[numero] ?? '');
 
 /** Les lieux dont la photo porte un autre nom. */

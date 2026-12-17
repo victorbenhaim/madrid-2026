@@ -96,10 +96,10 @@ if (doit(3)) {
     const tout = j3.etapes.map((e) => e.id);
     return {
       // La cathédrale (11 h 45) sautée le matin ; il repasse devant à 19 h.
-      soir: dire('2026-12-19T19:00:00+01:00', ['j3-palais'], pres('catedral-de-la-almudena')),
+      soir: dire('2026-12-19T19:00:00+01:00', [], pres('catedral-de-la-almudena')),
       // À 12 h 20, la Plaza Mayor (12 h 30) n'a pas commencé : il est encore à la cathédrale.
-      midi: dire('2026-12-19T12:20:00+01:00', ['j3-palais'], pres('catedral-de-la-almudena')),
-      // La dernière étape (Casa Macareno, 23 h) dure jusqu'au bout de la nuit.
+      midi: dire('2026-12-19T12:20:00+01:00', [], pres('catedral-de-la-almudena')),
+      // La dernière étape (Casa Macareno, 21 h 30) dure jusqu'au bout de la nuit.
       nuit: dire('2026-12-20T01:30:00+01:00', tout.filter((id) => id !== 'j3-nuit'), pres('casa-macareno')),
     };
   }, RACINE);
@@ -107,13 +107,13 @@ if (doit(3)) {
   verifier(r.midi === 'sur-place j3-almudena', `3. Copilote : « Tu y es » à la cathédrale à 12 h 20, avant la Plaza Mayor (${r.midi})`);
   verifier(r.nuit === 'sur-place j3-nuit', `3. Copilote : « Tu y es » à 1 h 30 à la dernière étape de la nuit (${r.nuit})`);
 
-  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-almudena'])));
   await page.goto(url('/', '2026-12-19T12:05:00+01:00', '&position=hotel'));
   await page.waitForTimeout(900);
   await ecran.getByRole('region', { name: 'Maintenant' }).getByRole('button', { name: 'J’y suis' }).dblclick();
   await page.waitForTimeout(500);
   const cochees = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'));
-  verifier(cochees.join() === 'j3-palais,j3-almudena,j3-plaza-mayor', `3. Copilote : un double toucher sur « J’y suis » ne coche qu’une étape (${cochees.join(', ')})`);
+  verifier(cochees.join() === 'j3-almudena,j3-plaza-mayor', `3. Copilote : un double toucher sur « J’y suis » ne coche qu’une étape (${cochees.join(', ')})`);
 
   await page.evaluate(() => { localStorage.removeItem('madrid26.v1.coches'); localStorage.removeItem('madrid26.v1.hotel'); });
   await page.goto(url('/', '2026-12-12T10:00:00+02:00'));
@@ -138,14 +138,14 @@ if (doit(4)) {
     const j3 = PROGRAMME.find((j) => j.numero === 3);
     const ids = j3.etapes.map((e) => e.id);
     // Victor a mis la Plaza Mayor avant la cathédrale, puis ajoute La Venencia à 14 h depuis Explorer.
-    const ordre = [ids[0], ids[2], ids[1], ...ids.slice(3)];
+    const ordre = [ids[1], ids[0], ...ids.slice(2)];
     const { etapes } = etapesDuJour(j3, 'prevu', [{ id: 'ajout-venencia', lieuId: 'la-venencia', titre: 'La Venencia', heure: '14:00' }]);
     const range = ordonner(etapes, ordre);
-    const m = copilote({ maintenant: new Date('2026-12-19T13:50:00+01:00'), jour: j3, etapes: range, coches: ['j3-palais', 'j3-almudena', 'j3-plaza-mayor', 'j3-calamares'], position: null, reperes: REPERES, hotel: null, nuit: NUIT, meteo: null }).moment;
+    const m = copilote({ maintenant: new Date('2026-12-19T13:50:00+01:00'), jour: j3, etapes: range, coches: ['j3-almudena', 'j3-plaza-mayor', 'j3-calamares'], position: null, reperes: REPERES, hotel: null, nuit: NUIT, meteo: null }).moment;
     return { ordre: range.map((e) => e.id), prochaine: m.etape?.id ?? m.type };
   }, RACINE);
   const i = r.ordre.indexOf('ajout-venencia');
-  verifier(r.ordre[i - 1] === 'j3-calamares' && r.ordre[i + 1] === 'j3-prado', `4. Programme : l’ajout de 14 h se range entre 13 h 15 et 14 h 30, ordre perso gardé (${r.ordre.slice(1, 6).join(', ')}…)`);
+  verifier(r.ordre[i - 1] === 'j3-calamares' && r.ordre[i + 1] === 'j3-pause', `4. Programme : l’ajout de 14 h se range entre 13 h 15 et 14 h 30, ordre perso gardé (${r.ordre.slice(1, 6).join(', ')}…)`);
   verifier(r.prochaine === 'ajout-venencia', `4. Copilote : à 13 h 50, la prochaine étape est l’ajout de 14 h (${r.prochaine})`);
   await ctx.close();
 }
@@ -269,7 +269,7 @@ const fausseGeoloc = () => {
 for (const cas of doit(9) ? ['onglet', 'indisponible'] : []) {
   const { ctx, page, ecran } = await iphoneNeuf(fausseGeoloc);
   await page.goto(url('/', '2026-12-19T12:05:00+01:00'));
-  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-palais', 'j3-almudena'])));
+  await page.evaluate(() => localStorage.setItem('madrid26.v1.coches', JSON.stringify(['j3-almudena'])));
   await page.reload();
   await page.waitForTimeout(900);
   const consigne = ecran.getByRole('region', { name: 'Maintenant' });
@@ -899,7 +899,7 @@ if (doit(30)) {
 // ---------- 32. Le réveil du matin : la journée glisse, les heures fixes restent ----------
 if (doit(32)) {
   const { ctx, page, ecran } = await iphoneNeuf();
-  await page.goto(url('/', '2026-12-19T09:40:00+01:00'));
+  await page.goto(url('/', '2026-12-19T10:40:00+01:00'));
   await page.waitForTimeout(900);
   // Le calcul, sur des journées inventées pour l'essai (aucune donnée réelle ne change le résultat).
   const r = await page.evaluate(async (racine) => {
@@ -931,12 +931,12 @@ if (doit(32)) {
     await page.waitForTimeout(400);
     const garde = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.reveil') ?? '{}'));
     const t = (await carte.innerText()).replace(/\s+/g, ' ');
-    verifier(garde['2026-12-19'] === '09:40' && /Réveil à 9 h 40/.test(t), `32. « Maintenant » dépose 9 h 40 pour le 19 (« ${t.slice(0, 90)} »)`);
-    await page.goto(url('/programme/3', '2026-12-19T09:40:00+01:00'));
+    verifier(garde['2026-12-19'] === '10:40' && /Réveil à 10 h 40/.test(t), `32. « Maintenant » dépose 10 h 40 pour le 19 (« ${t.slice(0, 90)} »)`);
+    await page.goto(url('/programme/3', '2026-12-19T10:40:00+01:00'));
     await page.waitForTimeout(900);
     const prog = await texte(ecran);
     const decale = await ecran.locator('time s').count();
-    verifier(decale > 0 && /Réveil à 9 h 40/.test(prog), `32. Programme du 19 : les heures décalées montrent l’heure prévue, barrée (${decale} étape(s))`);
+    verifier(decale > 0 && /Réveil à 10 h 40/.test(prog), `32. Programme du 19 : les heures décalées montrent l’heure prévue, barrée (${decale} étape(s))`);
     await ecran.getByRole('region', { name: 'Ton réveil' }).getByRole('button', { name: 'Changer' }).click();
     await ecran.getByRole('button', { name: 'Revenir au programme prévu' }).click();
     await page.waitForTimeout(400);
@@ -1571,7 +1571,7 @@ if (doit(44)) {
   };
   for (const [nom, moment, choix] of [
     ['le 17 (Puerta del Sol)', '2026-12-17T22:30:00+01:00'], ['le 18 (Gran Vía)', '2026-12-18T15:05:00+01:00'],
-    ['le 19 (Palacio Real)', '2026-12-19T08:40:00+01:00'], ['le 19, titre long (Musées)', '2026-12-19T08:40:00+01:00', { '2026-12-19': 'musees' }],
+    ['le 19 (Plaza Mayor)', '2026-12-19T08:40:00+01:00'], ['le 19, titre long (Musées)', '2026-12-19T08:40:00+01:00', { '2026-12-19': 'musees' }],
     ['le 20 (Retiro)', '2026-12-20T21:30:00+01:00'], ['le 21 (Templo de Debod)', '2026-12-21T23:50:00+01:00'],
   ]) {
     const m = await lisible(moment, choix);

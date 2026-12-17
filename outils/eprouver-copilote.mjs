@@ -28,19 +28,19 @@ const resultats = await page.evaluate(async (base) => {
   const almudena = REPERES['catedral-de-la-almudena'];
 
   // Samedi 19, 12 h 05, à 100 m de la cathédrale : il y est, la Plaza Mayor suit à 12 h 30.
-  essai('sur place à 100 m de l’Almudena', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-palais'], position: { lat: almudena.lat + 0.0009, lon: almudena.lon } },
+  essai('sur place à 100 m de l’Almudena', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: [], position: { lat: almudena.lat + 0.0009, lon: almudena.lon } },
     (r) => r.moment.type === 'sur-place' && r.moment.etape.id === 'j3-almudena' && r.moment.suivante?.id === 'j3-plaza-mayor' && r.moment.resteMinutes === 25);
   // À 300 m, il n'y est pas encore : en route, quelques minutes de marche.
-  essai('à 300 m, pas encore sur place', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-palais'], position: { lat: almudena.lat + 0.0027, lon: almudena.lon } },
+  essai('à 300 m, pas encore sur place', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: [], position: { lat: almudena.lat + 0.0027, lon: almudena.lon } },
     (r) => r.moment.type === 'en-route' && r.moment.etape.id === 'j3-almudena' && r.moment.marche >= 3 && r.moment.marche <= 8);
   // Même heure, depuis l'hôtel, cathédrale cochée : en route vers la Plaza Mayor, ouverte, départ dans un quart d'heure environ.
-  essai('en route depuis l’hôtel', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-palais', 'j3-almudena'], position: hotel },
+  essai('en route depuis l’hôtel', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-almudena'], position: hotel },
     (r) => r.moment.type === 'en-route' && r.moment.etape.id === 'j3-plaza-mayor' && r.moment.depuis === 'toi' && r.moment.marche > 5 && r.moment.marche < 20 && r.moment.partirDans === 25 - r.moment.marche && r.moment.ouvertALArrivee === true);
   // Sans position : la marche se compte depuis l'étape d'avant.
-  essai('sans position', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-palais', 'j3-almudena'] },
+  essai('sans position', { maintenant: new Date('2026-12-19T12:05:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-almudena'] },
     (r) => r.moment.type === 'en-route' && r.moment.depuis === 'etape-precedente' && r.moment.marche !== null);
   // En retard : 12 h 40, Plaza Mayor (12 h 30) pas cochée, depuis l'hôtel : départ négatif.
-  essai('en retard', { maintenant: new Date('2026-12-19T12:40:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-palais', 'j3-almudena'], position: hotel },
+  essai('en retard', { maintenant: new Date('2026-12-19T12:40:00+01:00'), jour: j3, etapes: j3.etapes, coches: ['j3-almudena'], position: hotel },
     (r) => r.moment.type === 'en-route' && r.moment.partirDans < 0);
   // Samedi soir 23 h 50, tout coché : les bars et clubs ouverts autour de l'hôtel, LGBT d'abord.
   essai('soirée autour de l’hôtel', { maintenant: new Date('2026-12-19T23:50:00+01:00'), jour: j3, etapes: [], coches: [] },
