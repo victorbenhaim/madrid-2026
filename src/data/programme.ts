@@ -264,11 +264,14 @@ export const PROGRAMME: Jour[] = [
     nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES, J3_GUIDE],
     // Audit du 17/12 (8 guides « Madrid en 5-6 jours ») : plus de doublons. Le palais se voit gratuitement lundi, le Prado
     // dimanche et le Thyssen lundi ; le Reina Sofía, présent dans les 8 guides, prend le créneau gratuit du samedi soir.
+    // Puis sa demande du 17/12 : le Mercado de San Miguel (apéritif) et les churros de San Ginés (goûter) s'ajoutent au samedi.
     etapes: [
       { id: 'j3-almudena', heure: '11:45', titre: 'Catedral de la Almudena', detail: 'En face du palais, entrée libre', lieuId: 'catedral-de-la-almudena', vers: 'pied' },
       { id: 'j3-plaza-mayor', heure: '12:30', titre: 'Plaza Mayor et son marché de Noël', lieuId: 'plaza-mayor', vers: 'pied' },
-      { id: 'j3-calamares', heure: '13:15', titre: 'Bocadillo de calamares à La Campana', detail: 'Le sandwich aux calmars, à deux pas', lieuId: 'la-campana-calamares', vers: 'pied' },
+      { id: 'j3-san-miguel', heure: '13:00', titre: 'Apéritif au Mercado de San Miguel', detail: 'Croquetas et vermouth au comptoir, à côté de la Plaza Mayor', lieuId: 'mercado-de-san-miguel', vers: 'pied' },
+      { id: 'j3-calamares', heure: '13:30', titre: 'Bocadillo de calamares à La Campana', detail: 'Le sandwich aux calmars, à deux pas', lieuId: 'la-campana-calamares', vers: 'pied' },
       { id: 'j3-pause', heure: '14:30', titre: 'Sieste à l’hôtel', detail: 'La YASS a fini à 6 h ; l’hôtel est à 10 min à pied', vers: 'pied' },
+      { id: 'j3-churros', heure: '16:30', titre: 'Churros à la Chocolatería San Ginés', detail: 'Chocolat chaud et churros, environ 5 €, à 9 min de l’hôtel', lieuId: 'chocolateria-san-gines', vers: 'pied' },
       { id: 'j3-azotea', heure: '17:15', titre: 'Coucher de soleil sur la terrasse du Círculo', detail: 'Soleil couché vers 17 h 50, 6 €', lieuId: 'azotea-circulo-de-bellas-artes', vers: 'pied' },
       { id: 'j3-reina', heure: '19:00', titre: 'Museo Reina Sofía, gratuit', detail: 'De 19 h à 21 h, Guernica en salle 206 ; billet gratuit à réserver en ligne', lieuId: 'museo-reina-sofia', vers: 'ligne', fixe: true },
       { id: 'j3-raphael', heure: '20:30', titre: 'Raphael, Raphaelísimo', detail: 'Movistar Arena, portes à 19 h, dès 38,50 €', evenementId: 'raphael-raphaelisimo-movistar-arena', vers: 'ligne', option: true },

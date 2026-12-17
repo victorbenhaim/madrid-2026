@@ -204,7 +204,7 @@ const iti = (await consigne().getByRole('link', { name: 'Itinéraire' }).getAttr
 verifier(/destination=Plaza%20Mayor/.test(iti) && !/origin=/.test(iti), 'Copilote : l’itinéraire vise la Plaza Mayor et n’envoie pas ta position');
 await consigne().getByRole('button', { name: 'J’y suis' }).click();
 await page.waitForTimeout(500);
-verifier(await consigne().getByText('Cervecería La Campana, 13 h 15').isVisible(), 'Copilote : « J’y suis » coche l’étape et passe à la suivante');
+verifier(await consigne().getByText('Mercado de San Miguel, 13 h 00').isVisible(), 'Copilote : « J’y suis » coche l’étape et passe à la suivante');
 const cochees = await page.evaluate(() => JSON.parse(localStorage.getItem('madrid26.v1.coches') ?? '[]'));
 verifier(cochees.includes('j3-plaza-mayor'), 'Copilote : l’étape cochée est gardée (la ligne du jour et Programme la voient)');
 

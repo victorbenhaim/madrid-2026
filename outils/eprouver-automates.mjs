@@ -145,7 +145,7 @@ if (doit(4)) {
     return { ordre: range.map((e) => e.id), prochaine: m.etape?.id ?? m.type };
   }, RACINE);
   const i = r.ordre.indexOf('ajout-venencia');
-  verifier(r.ordre[i - 1] === 'j3-calamares' && r.ordre[i + 1] === 'j3-pause', `4. Programme : l’ajout de 14 h se range entre 13 h 15 et 14 h 30, ordre perso gardé (${r.ordre.slice(1, 6).join(', ')}…)`);
+  verifier(r.ordre[i - 1] === 'j3-calamares' && r.ordre[i + 1] === 'j3-pause', `4. Programme : l’ajout de 14 h se range entre 13 h 30 et 14 h 30, ordre perso gardé (${r.ordre.slice(1, 6).join(', ')}…)`);
   verifier(r.prochaine === 'ajout-venencia', `4. Copilote : à 13 h 50, la prochaine étape est l’ajout de 14 h (${r.prochaine})`);
   await ctx.close();
 }
