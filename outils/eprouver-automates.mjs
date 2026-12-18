@@ -994,8 +994,8 @@ if (doit(31)) {
   await page.goto(url('/programme/2', VEN));
   await page.waitForTimeout(900);
   const j2 = await texte(ecran);
-  verifier(/Las Rozas Village/.test(j2) && /Fuencarral : Scuffers, Morrison, EME Studios/.test(j2) && /Serrano : On, Nike, adidas Originals, Zara/.test(j2) && /Gran Vía : Nike, Primark, Zara/.test(j2) && /YASS/.test(j2),
-    '31. Vendredi 18 : la grosse journée shopping (Las Rozas, Fuencarral, Serrano, Gran Vía), puis YASS!');
+  verifier(/Fuencarral : Scuffers, Morrison, EME Studios/.test(j2) && /Bus pour Las Rozas Village/.test(j2) && /Las Rozas Village/.test(j2) && /Retour vers Madrid/.test(j2) && /YASS/.test(j2) && !/Serrano : On/.test(j2),
+    '31. Vendredi 18 : sa vraie journée (Fuencarral le midi, Las Rozas l’après-midi), puis YASS!');
   await page.goto(url('/programme/5', VEN));
   await page.waitForTimeout(900);
   const j5 = await texte(ecran);
@@ -1308,7 +1308,7 @@ if (doit(38)) {
   await page.goto(url('/shopping/marque/scuffers', VEN));
   await page.waitForTimeout(1000);
   const sc = await texte(ecran);
-  verifier(/Introuvable en Israël/.test(sc) && /Vendredi 18 à 15 h/.test(sc), `38. Scuffers : introuvable en Israël, et ton passage du vendredi 18 à 15 h (« ${sc.slice(0, 220)} »)`);
+  verifier(/Introuvable en Israël/.test(sc) && /Vendredi 18 à 12 h/.test(sc), `38. Scuffers : introuvable en Israël, et ton passage du vendredi 18 à 12 h (« ${sc.slice(0, 220)} »)`);
   await page.goto(url('/shopping/marque/las-rozas-village', VEN));
   await page.waitForTimeout(1000);
   verifier(/hors du centre/.test(await texte(ecran)), '38. Las Rozas Village : « hors du centre », pas des heures de marche');
@@ -1330,8 +1330,11 @@ if (doit(38)) {
   await page.goto(url('/shopping/marque/eme-studios', VEN));
   await page.waitForTimeout(1000);
   const em = await texte(ecran);
-  verifier(/Vendredi 18 à 17 h 15/.test(zp) && /Vendredi 18 à 19 h 15/.test(zp) && /Vendredi 18 à 15 h/.test(em),
-    '38. Dans ton programme : Zara à 17 h 15 (Serrano) et 19 h 15 (Gran Vía), EME Studios à 15 h (Fuencarral), nommés dans les étapes');
+  await page.goto(url('/shopping/marque/scuffers', VEN));
+  await page.waitForTimeout(1000);
+  const scp = await texte(ecran);
+  verifier(/Vendredi 18 à 12 h/.test(scp) && /Vendredi 18 à 17 h 15/.test(scp) && /Vendredi 18 à 12 h/.test(em),
+    '38. Dans ton programme : Scuffers à 12 h (Fuencarral) et 17 h 15 (Las Rozas), EME Studios à 12 h, nommés dans les étapes');
   await page.goto(url('/shopping/marque/massimo-dutti', VEN));
   await page.waitForTimeout(1000);
   const cleM = await texte(ecran.getByRole('region', { name: 'Ce qui compte' }));
@@ -1347,7 +1350,7 @@ if (doit(38)) {
   await page.waitForTimeout(1000);
   const un = await texte(ecran);
   const unB = await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').allInnerTexts();
-  verifier(unB.length === 3 && /Gran Vía 37|Uniqlo Gran Vía/.test(unB.join(' ')) && /Vendredi 18 à 19 h 15/.test(un), `38. Uniqlo (demande du 15/12) : 3 boutiques vérifiées, et ton arrêt Gran Vía du vendredi (${unB.length} boutiques)`);
+  verifier(unB.length === 3 && /Gran Vía 37|Uniqlo Gran Vía/.test(unB.join(' ')) && !/Vendredi 18 à 19 h 15/.test(un), `38. Uniqlo (demande du 15/12) : 3 boutiques vérifiées, dont Gran Vía 37 ; plus d’arrêt le 18, parti à Las Rozas (${unB.length} boutiques)`);
   await page.goto(url('/shopping/marque/new-balance', VEN));
   await page.waitForTimeout(1000);
   const nb = await texte(ecran);
@@ -1362,7 +1365,7 @@ if (doit(38)) {
 
 // ---------- 42. Onglet Shopping : les 7 petits défauts de la relecture (15/12) ----------
 if (doit(42)) {
-  const reveil = () => localStorage.setItem('madrid26.v1.reveil', JSON.stringify({ '2026-12-18': '09:20' }));
+  const reveil = () => localStorage.setItem('madrid26.v1.reveil', JSON.stringify({ '2026-12-18': '11:20' }));
   const { ctx, page, ecran } = await iphoneNeuf(reveil);
   // Le préchargement : l'onglet Shopping est chargé d'avance, comme les autres (pas d'écran blanc au premier toucher).
   await page.goto(url('/', VEN));
@@ -1373,7 +1376,7 @@ if (doit(42)) {
   await page.goto(url('/shopping/marque/scuffers', VEN));
   await page.waitForTimeout(1000);
   const sc = await texte(ecran);
-  verifier(/Vendredi 18 à 16 h 20/.test(sc) && !/Vendredi 18 à 15 h 00/.test(sc), '42. Réveillé à 9 h 20 : Scuffers passe à 16 h 20, comme dans le Programme');
+  verifier(/Vendredi 18 à 12 h 35/.test(sc) && !/Vendredi 18 à 12 h 00/.test(sc) && /Vendredi 18 à 17 h 15/.test(sc), '42. Réveillé à 11 h 20 : Scuffers passe à 12 h 35, comme dans le Programme ; Las Rozas, après le bus fixe, reste à 17 h 15');
   // VoiceOver : une tuile sans logo ne dit pas deux fois le nom.
   await page.goto(url('/shopping', VEN));
   await page.waitForTimeout(1000);
@@ -1440,7 +1443,7 @@ if (doit(43)) {
   await page.waitForTimeout(1000);
   const lv = await texte(ecran);
   const lvB = await ecran.getByRole('list', { name: 'Ses boutiques' }).getByRole('button').count();
-  verifier(lvB === 2 && /Vendredi 18 à 15 h/.test(lv) && /Pour toi\./.test(lv), `43. Levi’s : 2 boutiques vérifiées, sur ta descente de Fuencarral (15 h), et pourquoi elle colle à ton style (${lvB} boutiques)`);
+  verifier(lvB === 2 && /Vendredi 18 à 12 h/.test(lv) && /Pour toi\./.test(lv), `43. Levi’s : 2 boutiques vérifiées, sur ta descente de Fuencarral (12 h), et pourquoi elle colle à ton style (${lvB} boutiques)`);
   await page.goto(url('/shopping/marque/zara', VEN));
   await page.waitForTimeout(1000);
   const rangees = await ecran.getByRole('list', { name: 'À regarder' }).getByRole('listitem').count();
@@ -1471,7 +1474,7 @@ if (doit(44)) {
   }) : false;
   const cartes = await journee.locator('article[data-etape]').count();
   const boutons = await journee.getByRole('button', { name: /^Marquer « .+ » comme fait$/ }).count();
-  verifier(ordre && cartes >= 10 && boutons === cartes && (await journee.getByRole('heading', { level: 2, name: 'Ta journée' }).count()) === 1,
+  verifier(ordre && cartes >= 7 && boutons === cartes && (await journee.getByRole('heading', { level: 2, name: 'Ta journée' }).count()) === 1,
     `44. Ta journée : le plan d’abord, puis ${cartes} cartes, chacune avec « fait » (${boutons} boutons)`);
   // Pas deux fois la même photo à l'écran, et chaque photo porte son auteur et sa licence.
   const photos = await ecran.locator('figure.photo-lieu').evaluateAll((fs) => fs.map((f) => ({ src: f.querySelector('img')?.getAttribute('src') ?? '', credit: f.querySelector('figcaption')?.textContent ?? '' })));
@@ -1480,8 +1483,15 @@ if (doit(44)) {
     `44. ${photos.length} photos à l’écran, aucune en double, chacune avec son auteur et sa licence`);
   // La prochaine étape mise en avant, le chemin entre deux cartes, l'heure de fermeture.
   const jt = (await journee.count()) ? await texte(journee) : '';
-  verifier(/Prochaine station/.test(jt) && /Puis environ \d+ min à pied/.test(jt) && /Puis en métro ou en bus/.test(jt) && /Ferme à \d+ h/.test(jt),
-    '44. La prochaine station, les chemins (à pied, en métro ou en bus) et l’heure de fermeture');
+  verifier(/Prochaine station/.test(jt) && /Puis environ \d+ min à pied/.test(jt) && /Ferme à \d+ h/.test(jt),
+    '44. La prochaine station, le chemin à pied et l’heure de fermeture');
+  // Le 18 n'a plus de trajet en métro entre deux lieux (Las Rozas, sa réponse du 18/12) : le samedi en a, du Reina Sofía au dîner.
+  const p19 = await ctx.newPage();
+  await p19.goto(url('/', '2026-12-19T09:00:00+01:00'));
+  await p19.waitForTimeout(1500);
+  const jt19 = await p19.locator('section[aria-hidden="false"] section.journee').innerText().catch(() => '');
+  await p19.close();
+  verifier(/Puis en métro ou en bus/.test(jt19), '44. Le 19 : « Puis en métro ou en bus » entre deux lieux reliés par le métro');
   // « Fait » d'un toucher sur une carte, puis décoché.
   if (boutons) {
     await journee.getByRole('button', { name: /^Marquer « .+ » comme fait$/ }).first().click();
