@@ -202,6 +202,19 @@ const J3_GUIDE: Variante = {
   ],
 };
 
+// Sa demande du 18/12 au soir : Las Rozas le samedi, « tout dépend de l’heure du réveil » après la YASS. Rien n’est fixe
+// avant le dîner : la journée glisse avec le réveil déposé (src/lib/reveil.ts), le dîner de 21 h 30 reste.
+const J3_ROZAS: Variante = {
+  id: 'las-rozas', nom: 'Las Rozas', idee: 'L’outlet l’après-midi, à l’heure de ton réveil, puis le dîner à Malasaña',
+  etapes: [
+    { id: 'j3r-bus', heure: '13:00', titre: 'Bus pour Las Rozas Village', detail: 'Ligne 3 de Sol à Moncloa, puis bus 625, 628 ou 629 depuis l’échangeur, environ 30 min', vers: 'ligne', lien: maps('Intercambiador de Moncloa, Madrid') },
+    { id: 'j3r-village', heure: '13:45', titre: 'Las Rozas Village', detail: 'Plus de 100 boutiques à prix d’outlet, jusqu’à 21 h au moins le samedi ; chez New Balance, 30 % de plus jusqu’au 26 décembre', lieuId: 'las-rozas-village', passePar: ['scuffers-las-rozas-village'], vers: 'ligne' },
+    { id: 'j3r-retour', heure: '18:00', titre: 'Retour vers Madrid', detail: 'Bus 625, 628 ou 629 jusqu’à Moncloa, puis ligne 3 jusqu’à Sol ; ou taxi, environ 35 €', vers: 'ligne' },
+    { id: 'j3r-sacs', heure: '19:00', titre: 'Déposer les sacs à l’hôtel', vers: 'pied' },
+    { id: 'j3r-diner', heure: '21:30', titre: 'Dîner à la Casa Macareno', detail: 'Malasaña, ouvert jusqu’à 1 h 30', lieuId: 'casa-macareno', vers: null },
+  ],
+};
+
 const J4_GUIDE: Variante = {
   id: 'guide', nom: 'Guide', idee: 'Le programme de ton guide : le Rastro, Casa Lucio, puis un dimanche tranquille à Chueca',
   etapes: [
@@ -254,7 +267,7 @@ export const PROGRAMME: Jour[] = [
   },
   {
     numero: 3, date: '2026-12-19', titre: 'Plaza Mayor, Círculo, Guernica', ligne: 'Ligne 2, Sol et Banco de España',
-    nomPrevu: 'Classiques', variantes: [J3_TOLEDE, J3_MUSEES, J3_GUIDE],
+    nomPrevu: 'Classiques', variantes: [J3_ROZAS, J3_TOLEDE, J3_MUSEES, J3_GUIDE],
     // Audit du 17/12 (8 guides « Madrid en 5-6 jours ») : plus de doublons. Le palais se voit gratuitement lundi, le Prado
     // dimanche et le Thyssen lundi ; le Reina Sofía, présent dans les 8 guides, prend le créneau gratuit du samedi soir.
     // Puis sa demande du 17/12 : le Mercado de San Miguel (apéritif) et les churros de San Ginés (goûter) s'ajoutent au samedi.
